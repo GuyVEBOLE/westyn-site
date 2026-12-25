@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un arbre fractal avec une fonction qui s'appelle elle-même — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : dessiner un arbre fractal en français avec une fonction récursive, des lignes et des angles en degrés.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-arbre.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Un arbre fractal avec une fonction qui s&#x27;appelle elle-même — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : dessiner un arbre fractal en français avec une fonction récursive, des lignes et des angles en degrés.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-arbre.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>Un arbre fractal avec une fonction qui s'appelle elle-même</h1>
+  <p class="chapeau">Une branche se divise en deux branches plus petites, qui se divisent à leur tour… Niveau : intermédiaire.</p>
+</section>
+<article class="tuto">
+
+<h2>1. La fonction branche</h2>
+<p><code>branche(x, y, angle, longueur, n)</code> trace un trait depuis (x, y), puis, s'il reste des étages (<code>n &gt; 1</code>),
+appelle deux fois <code>branche</code> depuis le bout du trait : une fois tournée de 25° à gauche, une fois de 25° à droite, chaque fois 25 % plus courte.
+Avec 3 étages :</p>
+<div class="exemple"><pre class="code"><span class="mot">fn</span> <span class="fon">branche</span>(x, y, angle, longueur, n)
+    x2 = x + longueur * <span class="fon">cos</span>(angle)
+    y2 = y + longueur * <span class="fon">sin</span>(angle)
+    <span class="fon">ligne</span> (x, y) a (x2, y2) couleur <span class="fon">melange</span>(<span class="txt">&quot;#6b4226&quot;</span>, <span class="txt">&quot;#2e9e4f&quot;</span>, (<span class="num">10</span> - n) / <span class="num">9</span>)
+    <span class="mot">si</span> n &gt; <span class="num">1</span>
+        <span class="fon">branche</span>(x2, y2, angle + <span class="num">25</span>, longueur * <span class="num">0.75</span>, n - <span class="num">1</span>)
+        <span class="fon">branche</span>(x2, y2, angle - <span class="num">25</span>, longueur * <span class="num">0.75</span>, n - <span class="num">1</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="fon">branche</span>(<span class="num">0</span>, <span class="num">0</span>, <span class="num">90</span>, <span class="num">4</span>, <span class="num">3</span>)</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/arbre1.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>2. Dix étages</h2>
+<p>Le même programme, en ne changeant que le dernier nombre : 10 étages, soit 1 023 traits. La couleur passe du brun du tronc au vert des feuilles.</p>
+<div class="exemple"><pre class="code"><span class="mot">fn</span> <span class="fon">branche</span>(x, y, angle, longueur, n)
+    x2 = x + longueur * <span class="fon">cos</span>(angle)
+    y2 = y + longueur * <span class="fon">sin</span>(angle)
+    <span class="fon">ligne</span> (x, y) a (x2, y2) couleur <span class="fon">melange</span>(<span class="txt">&quot;#6b4226&quot;</span>, <span class="txt">&quot;#2e9e4f&quot;</span>, (<span class="num">10</span> - n) / <span class="num">9</span>)
+    <span class="mot">si</span> n &gt; <span class="num">1</span>
+        <span class="fon">branche</span>(x2, y2, angle + <span class="num">25</span>, longueur * <span class="num">0.75</span>, n - <span class="num">1</span>)
+        <span class="fon">branche</span>(x2, y2, angle - <span class="num">25</span>, longueur * <span class="num">0.75</span>, n - <span class="num">1</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="fon">branche</span>(<span class="num">0</span>, <span class="num">0</span>, <span class="num">90</span>, <span class="num">4</span>, <span class="num">10</span>)</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/arbre.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>À vous</h2>
+<ul><li>Changez les angles (15°, 40°) ou le coefficient 0.75.</li>
+<li>Donnez des angles différents à gauche et à droite : l'arbre penche comme sous le vent.</li></ul>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le triangle de Pascal et la figure de Sierpiński — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : calculer le triangle de Pascal avec des listes, puis dessiner les nombres impairs pour voir apparaître le triangle de Sierpiński.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-pascal.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le triangle de Pascal et la figure de Sierpiński — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : calculer le triangle de Pascal avec des listes, puis dessiner les nombres impairs pour voir apparaître le triangle de Sierpiński.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-pascal.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>Le triangle de Pascal et la figure de Sierpiński</h1>
+  <p class="chapeau">Des listes, une boucle, un reste de division… et une fractale apparaît. Niveau : intermédiaire.</p>
+</section>
+<article class="tuto">
+
+<h2>1. Calculer les rangées</h2>
+<p>Chaque nombre est la somme des deux nombres au-dessus de lui. On garde une rangée dans une liste, et on fabrique la suivante
+avec <code>ajoute</code>. <code>colle(rangee, " ")</code> écrit la liste avec des espaces.</p>
+<div class="exemple"><pre class="code">rangee = [<span class="num">1</span>]
+<span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">8</span>)
+    <span class="fon">affl</span> <span class="fon">colle</span>(rangee, <span class="txt">&quot; &quot;</span>)
+    suivante = [<span class="num">1</span>]
+    <span class="mot">si</span> n &gt;= <span class="num">2</span>
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n)
+            suivante = <span class="fon">ajoute</span>(suivante, rangee[i - <span class="num">1</span>] + rangee[i])
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    rangee = <span class="fon">ajoute</span>(suivante, <span class="num">1</span>)
+<span class="mot">fin</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+1 5 10 10 5 1
+1 6 15 20 15 6 1
+1 7 21 35 35 21 7 1</pre></div>
+<h2>2. Dessiner les nombres impairs</h2>
+<p>Les nombres deviennent vite énormes ; on ne garde que leur reste dans la division par 2 (<code>% 2</code>) : 1 pour impair, 0 pour pair.
+On dessine un point pour chaque nombre impair, sur 64 rangées.</p>
+<div class="exemple"><pre class="code">N = <span class="num">64</span>
+rangee = [<span class="num">1</span>]
+<span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">1</span> a N)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)
+        <span class="mot">si</span> rangee[i] % <span class="num">2</span> == <span class="num">1</span>
+            x = i - (n + <span class="num">1</span>) / <span class="num">2</span>
+            <span class="fon">point</span> (x, <span class="num">0</span> - n * <span class="num">0.87</span>) rayon <span class="num">0.45</span> couleur <span class="fon">melange</span>(<span class="txt">&quot;#0e2a4f&quot;</span>, <span class="txt">&quot;#2ec4b6&quot;</span>, n / N)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    suivante = [<span class="num">1</span>]
+    <span class="mot">si</span> n &gt;= <span class="num">2</span>
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n)
+            suivante = <span class="fon">ajoute</span>(suivante, (rangee[i - <span class="num">1</span>] + rangee[i]) % <span class="num">2</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    rangee = <span class="fon">ajoute</span>(suivante, <span class="num">1</span>)
+<span class="mot">fin</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/pascal2.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<p>Le triangle de Sierpiński apparaît : des triangles vides dans des triangles. Il n'est écrit nulle part dans le programme : il sort de la règle d'addition.</p>
+<h2>À vous</h2>
+<ul><li>Remplacez <code>% 2</code> par <code>% 3</code> ou <code>% 5</code> (aux deux endroits) et dessinez quand le reste n'est pas 0.</li>
+<li>Passez à 128 rangées avec des points plus petits.</li></ul>
+<p>La <a href="galerie.html">galerie</a> montre la version modulo 7, avec une couleur par reste.</p>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

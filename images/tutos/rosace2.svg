@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14cm" height="14cm" viewBox="-7 -7 14 14">
+<g fill="none" stroke="black" stroke-width="0.03">
+<circle cx="3" cy="0" r="3"/>
+<circle cx="2.598" cy="-1.5" r="3"/>
+<circle cx="1.5" cy="-2.598" r="3"/>
+<circle cx="0" cy="-3" r="3"/>
+<circle cx="-1.5" cy="-2.598" r="3"/>
+<circle cx="-2.598" cy="-1.5" r="3"/>
+<circle cx="-3" cy="0" r="3"/>
+<circle cx="-2.598" cy="1.5" r="3"/>
+<circle cx="-1.5" cy="2.598" r="3"/>
+<circle cx="0" cy="3" r="3"/>
+<circle cx="1.5" cy="2.598" r="3"/>
+<circle cx="2.598" cy="1.5" r="3"/>
+</g>
+</svg>

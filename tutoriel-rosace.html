@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dessiner une rosace en français — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : dessiner une rosace de cercles en quelques lignes de code en français, avec une boucle, cos, sin et un dégradé de couleurs.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-rosace.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Dessiner une rosace en français — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : dessiner une rosace de cercles en quelques lignes de code en français, avec une boucle, cos, sin et un dégradé de couleurs.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-rosace.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>Dessiner une rosace en français</h1>
+  <p class="chapeau">Une boucle, deux fonctions de trigonométrie, et 36 cercles forment une rosace. Niveau : débutant.</p>
+</section>
+<article class="tuto">
+
+<h2>1. Un cercle</h2>
+<p><code>cercle (x, y) rayon r</code> dessine un cercle de centre (x, y). Le dessin s'ouvre dans le navigateur.</p>
+<div class="exemple"><pre class="code"><span class="fon">cercle</span> (<span class="num">3</span>, <span class="num">0</span>) rayon <span class="num">3</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/rosace1.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>2. Douze cercles qui tournent</h2>
+<p>On place les centres sur un cercle : pour un angle <code>a</code> en degrés, le point <code>(3 × cos(a), 3 × sin(a))</code> est à 3 du centre.
+La boucle <code>de k interv(0 a 11)</code> répète le bloc pour k = 0, 1, …, 11 ; l'angle avance de 30° à chaque tour.</p>
+<div class="exemple"><pre class="code"><span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">11</span>)
+    a = k * <span class="num">30</span>
+    <span class="fon">cercle</span> (<span class="num">3</span> * <span class="fon">cos</span>(a), <span class="num">3</span> * <span class="fon">sin</span>(a)) rayon <span class="num">3</span>
+<span class="mot">fin</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/rosace2.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>3. Plus de cercles et un dégradé</h2>
+<p>Avec <code>N = 36</code> cercles, l'angle avance de 360 / 36 = 10°. <code>melange(couleur1, couleur2, t)</code> donne une couleur entre les deux : t va de 0 (bleu-vert) à 1 (doré).</p>
+<div class="exemple"><pre class="code">N = <span class="num">36</span>
+<span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a N - <span class="num">1</span>)
+    a = k * <span class="num">360</span> / N
+    c = <span class="fon">melange</span>(<span class="txt">&quot;#0e8c8c&quot;</span>, <span class="txt">&quot;#e9a23b&quot;</span>, k / (N - <span class="num">1</span>))
+    <span class="fon">cercle</span> (<span class="num">3</span> * <span class="fon">cos</span>(a), <span class="num">3</span> * <span class="fon">sin</span>(a)) rayon <span class="num">3</span> couleur c
+<span class="mot">fin</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/rosace3.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>À vous</h2>
+<ul><li>Changez <code>N</code> (12, 60, 100…) et le rayon des cercles.</li>
+<li>Remplacez <code>3 * cos(a)</code> par <code>2 * cos(a)</code> : que se passe-t-il ?</li>
+<li>Essayez d'autres couleurs : <code>"rouge"</code>, <code>"#3a0ca3"</code>…</li></ul>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

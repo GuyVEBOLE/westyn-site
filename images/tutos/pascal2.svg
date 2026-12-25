@@ -1,0 +1,857 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="65.9cm" height="57.71cm" viewBox="-32.95 -0.58 65.9 57.71">
+<circle cx="0" cy="0.87" r="0.45" fill="#0f2c51"/>
+<g fill="#0f2f52">
+<circle cx="-0.5" cy="1.74" r="0.45"/>
+<circle cx="0.5" cy="1.74" r="0.45"/>
+</g>
+<g fill="#103154">
+<circle cx="-1" cy="2.61" r="0.45"/>
+<circle cx="1" cy="2.61" r="0.45"/>
+</g>
+<g fill="#103455">
+<circle cx="-1.5" cy="3.48" r="0.45"/>
+<circle cx="-0.5" cy="3.48" r="0.45"/>
+<circle cx="0.5" cy="3.48" r="0.45"/>
+<circle cx="1.5" cy="3.48" r="0.45"/>
+</g>
+<g fill="#113657">
+<circle cx="-2" cy="4.35" r="0.45"/>
+<circle cx="2" cy="4.35" r="0.45"/>
+</g>
+<g fill="#113859">
+<circle cx="-2.5" cy="5.22" r="0.45"/>
+<circle cx="-1.5" cy="5.22" r="0.45"/>
+<circle cx="1.5" cy="5.22" r="0.45"/>
+<circle cx="2.5" cy="5.22" r="0.45"/>
+</g>
+<g fill="#123b5a">
+<circle cx="-3" cy="6.09" r="0.45"/>
+<circle cx="-1" cy="6.09" r="0.45"/>
+<circle cx="1" cy="6.09" r="0.45"/>
+<circle cx="3" cy="6.09" r="0.45"/>
+</g>
+<g fill="#123d5c">
+<circle cx="-3.5" cy="6.96" r="0.45"/>
+<circle cx="-2.5" cy="6.96" r="0.45"/>
+<circle cx="-1.5" cy="6.96" r="0.45"/>
+<circle cx="-0.5" cy="6.96" r="0.45"/>
+<circle cx="0.5" cy="6.96" r="0.45"/>
+<circle cx="1.5" cy="6.96" r="0.45"/>
+<circle cx="2.5" cy="6.96" r="0.45"/>
+<circle cx="3.5" cy="6.96" r="0.45"/>
+</g>
+<g fill="#13405d">
+<circle cx="-4" cy="7.83" r="0.45"/>
+<circle cx="4" cy="7.83" r="0.45"/>
+</g>
+<g fill="#13425f">
+<circle cx="-4.5" cy="8.7" r="0.45"/>
+<circle cx="-3.5" cy="8.7" r="0.45"/>
+<circle cx="3.5" cy="8.7" r="0.45"/>
+<circle cx="4.5" cy="8.7" r="0.45"/>
+</g>
+<g fill="#144461">
+<circle cx="-5" cy="9.57" r="0.45"/>
+<circle cx="-3" cy="9.57" r="0.45"/>
+<circle cx="3" cy="9.57" r="0.45"/>
+<circle cx="5" cy="9.57" r="0.45"/>
+</g>
+<g fill="#144762">
+<circle cx="-5.5" cy="10.44" r="0.45"/>
+<circle cx="-4.5" cy="10.44" r="0.45"/>
+<circle cx="-3.5" cy="10.44" r="0.45"/>
+<circle cx="-2.5" cy="10.44" r="0.45"/>
+<circle cx="2.5" cy="10.44" r="0.45"/>
+<circle cx="3.5" cy="10.44" r="0.45"/>
+<circle cx="4.5" cy="10.44" r="0.45"/>
+<circle cx="5.5" cy="10.44" r="0.45"/>
+</g>
+<g fill="#154964">
+<circle cx="-6" cy="11.31" r="0.45"/>
+<circle cx="-2" cy="11.31" r="0.45"/>
+<circle cx="2" cy="11.31" r="0.45"/>
+<circle cx="6" cy="11.31" r="0.45"/>
+</g>
+<g fill="#154c66">
+<circle cx="-6.5" cy="12.18" r="0.45"/>
+<circle cx="-5.5" cy="12.18" r="0.45"/>
+<circle cx="-2.5" cy="12.18" r="0.45"/>
+<circle cx="-1.5" cy="12.18" r="0.45"/>
+<circle cx="1.5" cy="12.18" r="0.45"/>
+<circle cx="2.5" cy="12.18" r="0.45"/>
+<circle cx="5.5" cy="12.18" r="0.45"/>
+<circle cx="6.5" cy="12.18" r="0.45"/>
+</g>
+<g fill="#164e67">
+<circle cx="-7" cy="13.05" r="0.45"/>
+<circle cx="-5" cy="13.05" r="0.45"/>
+<circle cx="-3" cy="13.05" r="0.45"/>
+<circle cx="-1" cy="13.05" r="0.45"/>
+<circle cx="1" cy="13.05" r="0.45"/>
+<circle cx="3" cy="13.05" r="0.45"/>
+<circle cx="5" cy="13.05" r="0.45"/>
+<circle cx="7" cy="13.05" r="0.45"/>
+</g>
+<g fill="#165169">
+<circle cx="-7.5" cy="13.92" r="0.45"/>
+<circle cx="-6.5" cy="13.92" r="0.45"/>
+<circle cx="-5.5" cy="13.92" r="0.45"/>
+<circle cx="-4.5" cy="13.92" r="0.45"/>
+<circle cx="-3.5" cy="13.92" r="0.45"/>
+<circle cx="-2.5" cy="13.92" r="0.45"/>
+<circle cx="-1.5" cy="13.92" r="0.45"/>
+<circle cx="-0.5" cy="13.92" r="0.45"/>
+<circle cx="0.5" cy="13.92" r="0.45"/>
+<circle cx="1.5" cy="13.92" r="0.45"/>
+<circle cx="2.5" cy="13.92" r="0.45"/>
+<circle cx="3.5" cy="13.92" r="0.45"/>
+<circle cx="4.5" cy="13.92" r="0.45"/>
+<circle cx="5.5" cy="13.92" r="0.45"/>
+<circle cx="6.5" cy="13.92" r="0.45"/>
+<circle cx="7.5" cy="13.92" r="0.45"/>
+</g>
+<g fill="#17536a">
+<circle cx="-8" cy="14.79" r="0.45"/>
+<circle cx="8" cy="14.79" r="0.45"/>
+</g>
+<g fill="#17556c">
+<circle cx="-8.5" cy="15.66" r="0.45"/>
+<circle cx="-7.5" cy="15.66" r="0.45"/>
+<circle cx="7.5" cy="15.66" r="0.45"/>
+<circle cx="8.5" cy="15.66" r="0.45"/>
+</g>
+<g fill="#18586e">
+<circle cx="-9" cy="16.53" r="0.45"/>
+<circle cx="-7" cy="16.53" r="0.45"/>
+<circle cx="7" cy="16.53" r="0.45"/>
+<circle cx="9" cy="16.53" r="0.45"/>
+</g>
+<g fill="#185a6f">
+<circle cx="-9.5" cy="17.4" r="0.45"/>
+<circle cx="-8.5" cy="17.4" r="0.45"/>
+<circle cx="-7.5" cy="17.4" r="0.45"/>
+<circle cx="-6.5" cy="17.4" r="0.45"/>
+<circle cx="6.5" cy="17.4" r="0.45"/>
+<circle cx="7.5" cy="17.4" r="0.45"/>
+<circle cx="8.5" cy="17.4" r="0.45"/>
+<circle cx="9.5" cy="17.4" r="0.45"/>
+</g>
+<g fill="#195d71">
+<circle cx="-10" cy="18.27" r="0.45"/>
+<circle cx="-6" cy="18.27" r="0.45"/>
+<circle cx="6" cy="18.27" r="0.45"/>
+<circle cx="10" cy="18.27" r="0.45"/>
+</g>
+<g fill="#195f72">
+<circle cx="-10.5" cy="19.14" r="0.45"/>
+<circle cx="-9.5" cy="19.14" r="0.45"/>
+<circle cx="-6.5" cy="19.14" r="0.45"/>
+<circle cx="-5.5" cy="19.14" r="0.45"/>
+<circle cx="5.5" cy="19.14" r="0.45"/>
+<circle cx="6.5" cy="19.14" r="0.45"/>
+<circle cx="9.5" cy="19.14" r="0.45"/>
+<circle cx="10.5" cy="19.14" r="0.45"/>
+</g>
+<g fill="#1a6174">
+<circle cx="-11" cy="20.01" r="0.45"/>
+<circle cx="-9" cy="20.01" r="0.45"/>
+<circle cx="-7" cy="20.01" r="0.45"/>
+<circle cx="-5" cy="20.01" r="0.45"/>
+<circle cx="5" cy="20.01" r="0.45"/>
+<circle cx="7" cy="20.01" r="0.45"/>
+<circle cx="9" cy="20.01" r="0.45"/>
+<circle cx="11" cy="20.01" r="0.45"/>
+</g>
+<g fill="#1a6476">
+<circle cx="-11.5" cy="20.88" r="0.45"/>
+<circle cx="-10.5" cy="20.88" r="0.45"/>
+<circle cx="-9.5" cy="20.88" r="0.45"/>
+<circle cx="-8.5" cy="20.88" r="0.45"/>
+<circle cx="-7.5" cy="20.88" r="0.45"/>
+<circle cx="-6.5" cy="20.88" r="0.45"/>
+<circle cx="-5.5" cy="20.88" r="0.45"/>
+<circle cx="-4.5" cy="20.88" r="0.45"/>
+<circle cx="4.5" cy="20.88" r="0.45"/>
+<circle cx="5.5" cy="20.88" r="0.45"/>
+<circle cx="6.5" cy="20.88" r="0.45"/>
+<circle cx="7.5" cy="20.88" r="0.45"/>
+<circle cx="8.5" cy="20.88" r="0.45"/>
+<circle cx="9.5" cy="20.88" r="0.45"/>
+<circle cx="10.5" cy="20.88" r="0.45"/>
+<circle cx="11.5" cy="20.88" r="0.45"/>
+</g>
+<g fill="#1b6677">
+<circle cx="-12" cy="21.75" r="0.45"/>
+<circle cx="-4" cy="21.75" r="0.45"/>
+<circle cx="4" cy="21.75" r="0.45"/>
+<circle cx="12" cy="21.75" r="0.45"/>
+</g>
+<g fill="#1b6979">
+<circle cx="-12.5" cy="22.62" r="0.45"/>
+<circle cx="-11.5" cy="22.62" r="0.45"/>
+<circle cx="-4.5" cy="22.62" r="0.45"/>
+<circle cx="-3.5" cy="22.62" r="0.45"/>
+<circle cx="3.5" cy="22.62" r="0.45"/>
+<circle cx="4.5" cy="22.62" r="0.45"/>
+<circle cx="11.5" cy="22.62" r="0.45"/>
+<circle cx="12.5" cy="22.62" r="0.45"/>
+</g>
+<g fill="#1c6b7a">
+<circle cx="-13" cy="23.49" r="0.45"/>
+<circle cx="-11" cy="23.49" r="0.45"/>
+<circle cx="-5" cy="23.49" r="0.45"/>
+<circle cx="-3" cy="23.49" r="0.45"/>
+<circle cx="3" cy="23.49" r="0.45"/>
+<circle cx="5" cy="23.49" r="0.45"/>
+<circle cx="11" cy="23.49" r="0.45"/>
+<circle cx="13" cy="23.49" r="0.45"/>
+</g>
+<g fill="#1c6d7c">
+<circle cx="-13.5" cy="24.36" r="0.45"/>
+<circle cx="-12.5" cy="24.36" r="0.45"/>
+<circle cx="-11.5" cy="24.36" r="0.45"/>
+<circle cx="-10.5" cy="24.36" r="0.45"/>
+<circle cx="-5.5" cy="24.36" r="0.45"/>
+<circle cx="-4.5" cy="24.36" r="0.45"/>
+<circle cx="-3.5" cy="24.36" r="0.45"/>
+<circle cx="-2.5" cy="24.36" r="0.45"/>
+<circle cx="2.5" cy="24.36" r="0.45"/>
+<circle cx="3.5" cy="24.36" r="0.45"/>
+<circle cx="4.5" cy="24.36" r="0.45"/>
+<circle cx="5.5" cy="24.36" r="0.45"/>
+<circle cx="10.5" cy="24.36" r="0.45"/>
+<circle cx="11.5" cy="24.36" r="0.45"/>
+<circle cx="12.5" cy="24.36" r="0.45"/>
+<circle cx="13.5" cy="24.36" r="0.45"/>
+</g>
+<g fill="#1d707e">
+<circle cx="-14" cy="25.23" r="0.45"/>
+<circle cx="-10" cy="25.23" r="0.45"/>
+<circle cx="-6" cy="25.23" r="0.45"/>
+<circle cx="-2" cy="25.23" r="0.45"/>
+<circle cx="2" cy="25.23" r="0.45"/>
+<circle cx="6" cy="25.23" r="0.45"/>
+<circle cx="10" cy="25.23" r="0.45"/>
+<circle cx="14" cy="25.23" r="0.45"/>
+</g>
+<g fill="#1d727f">
+<circle cx="-14.5" cy="26.1" r="0.45"/>
+<circle cx="-13.5" cy="26.1" r="0.45"/>
+<circle cx="-10.5" cy="26.1" r="0.45"/>
+<circle cx="-9.5" cy="26.1" r="0.45"/>
+<circle cx="-6.5" cy="26.1" r="0.45"/>
+<circle cx="-5.5" cy="26.1" r="0.45"/>
+<circle cx="-2.5" cy="26.1" r="0.45"/>
+<circle cx="-1.5" cy="26.1" r="0.45"/>
+<circle cx="1.5" cy="26.1" r="0.45"/>
+<circle cx="2.5" cy="26.1" r="0.45"/>
+<circle cx="5.5" cy="26.1" r="0.45"/>
+<circle cx="6.5" cy="26.1" r="0.45"/>
+<circle cx="9.5" cy="26.1" r="0.45"/>
+<circle cx="10.5" cy="26.1" r="0.45"/>
+<circle cx="13.5" cy="26.1" r="0.45"/>
+<circle cx="14.5" cy="26.1" r="0.45"/>
+</g>
+<g fill="#1e7581">
+<circle cx="-15" cy="26.97" r="0.45"/>
+<circle cx="-13" cy="26.97" r="0.45"/>
+<circle cx="-11" cy="26.97" r="0.45"/>
+<circle cx="-9" cy="26.97" r="0.45"/>
+<circle cx="-7" cy="26.97" r="0.45"/>
+<circle cx="-5" cy="26.97" r="0.45"/>
+<circle cx="-3" cy="26.97" r="0.45"/>
+<circle cx="-1" cy="26.97" r="0.45"/>
+<circle cx="1" cy="26.97" r="0.45"/>
+<circle cx="3" cy="26.97" r="0.45"/>
+<circle cx="5" cy="26.97" r="0.45"/>
+<circle cx="7" cy="26.97" r="0.45"/>
+<circle cx="9" cy="26.97" r="0.45"/>
+<circle cx="11" cy="26.97" r="0.45"/>
+<circle cx="13" cy="26.97" r="0.45"/>
+<circle cx="15" cy="26.97" r="0.45"/>
+</g>
+<g fill="#1e7783">
+<circle cx="-15.5" cy="27.84" r="0.45"/>
+<circle cx="-14.5" cy="27.84" r="0.45"/>
+<circle cx="-13.5" cy="27.84" r="0.45"/>
+<circle cx="-12.5" cy="27.84" r="0.45"/>
+<circle cx="-11.5" cy="27.84" r="0.45"/>
+<circle cx="-10.5" cy="27.84" r="0.45"/>
+<circle cx="-9.5" cy="27.84" r="0.45"/>
+<circle cx="-8.5" cy="27.84" r="0.45"/>
+<circle cx="-7.5" cy="27.84" r="0.45"/>
+<circle cx="-6.5" cy="27.84" r="0.45"/>
+<circle cx="-5.5" cy="27.84" r="0.45"/>
+<circle cx="-4.5" cy="27.84" r="0.45"/>
+<circle cx="-3.5" cy="27.84" r="0.45"/>
+<circle cx="-2.5" cy="27.84" r="0.45"/>
+<circle cx="-1.5" cy="27.84" r="0.45"/>
+<circle cx="-0.5" cy="27.84" r="0.45"/>
+<circle cx="0.5" cy="27.84" r="0.45"/>
+<circle cx="1.5" cy="27.84" r="0.45"/>
+<circle cx="2.5" cy="27.84" r="0.45"/>
+<circle cx="3.5" cy="27.84" r="0.45"/>
+<circle cx="4.5" cy="27.84" r="0.45"/>
+<circle cx="5.5" cy="27.84" r="0.45"/>
+<circle cx="6.5" cy="27.84" r="0.45"/>
+<circle cx="7.5" cy="27.84" r="0.45"/>
+<circle cx="8.5" cy="27.84" r="0.45"/>
+<circle cx="9.5" cy="27.84" r="0.45"/>
+<circle cx="10.5" cy="27.84" r="0.45"/>
+<circle cx="11.5" cy="27.84" r="0.45"/>
+<circle cx="12.5" cy="27.84" r="0.45"/>
+<circle cx="13.5" cy="27.84" r="0.45"/>
+<circle cx="14.5" cy="27.84" r="0.45"/>
+<circle cx="15.5" cy="27.84" r="0.45"/>
+</g>
+<g fill="#1f7984">
+<circle cx="-16" cy="28.71" r="0.45"/>
+<circle cx="16" cy="28.71" r="0.45"/>
+</g>
+<g fill="#1f7c86">
+<circle cx="-16.5" cy="29.58" r="0.45"/>
+<circle cx="-15.5" cy="29.58" r="0.45"/>
+<circle cx="15.5" cy="29.58" r="0.45"/>
+<circle cx="16.5" cy="29.58" r="0.45"/>
+</g>
+<g fill="#207e87">
+<circle cx="-17" cy="30.45" r="0.45"/>
+<circle cx="-15" cy="30.45" r="0.45"/>
+<circle cx="15" cy="30.45" r="0.45"/>
+<circle cx="17" cy="30.45" r="0.45"/>
+</g>
+<g fill="#208189">
+<circle cx="-17.5" cy="31.32" r="0.45"/>
+<circle cx="-16.5" cy="31.32" r="0.45"/>
+<circle cx="-15.5" cy="31.32" r="0.45"/>
+<circle cx="-14.5" cy="31.32" r="0.45"/>
+<circle cx="14.5" cy="31.32" r="0.45"/>
+<circle cx="15.5" cy="31.32" r="0.45"/>
+<circle cx="16.5" cy="31.32" r="0.45"/>
+<circle cx="17.5" cy="31.32" r="0.45"/>
+</g>
+<g fill="#21838b">
+<circle cx="-18" cy="32.19" r="0.45"/>
+<circle cx="-14" cy="32.19" r="0.45"/>
+<circle cx="14" cy="32.19" r="0.45"/>
+<circle cx="18" cy="32.19" r="0.45"/>
+</g>
+<g fill="#21858c">
+<circle cx="-18.5" cy="33.06" r="0.45"/>
+<circle cx="-17.5" cy="33.06" r="0.45"/>
+<circle cx="-14.5" cy="33.06" r="0.45"/>
+<circle cx="-13.5" cy="33.06" r="0.45"/>
+<circle cx="13.5" cy="33.06" r="0.45"/>
+<circle cx="14.5" cy="33.06" r="0.45"/>
+<circle cx="17.5" cy="33.06" r="0.45"/>
+<circle cx="18.5" cy="33.06" r="0.45"/>
+</g>
+<g fill="#22888e">
+<circle cx="-19" cy="33.93" r="0.45"/>
+<circle cx="-17" cy="33.93" r="0.45"/>
+<circle cx="-15" cy="33.93" r="0.45"/>
+<circle cx="-13" cy="33.93" r="0.45"/>
+<circle cx="13" cy="33.93" r="0.45"/>
+<circle cx="15" cy="33.93" r="0.45"/>
+<circle cx="17" cy="33.93" r="0.45"/>
+<circle cx="19" cy="33.93" r="0.45"/>
+</g>
+<g fill="#228a8f">
+<circle cx="-19.5" cy="34.8" r="0.45"/>
+<circle cx="-18.5" cy="34.8" r="0.45"/>
+<circle cx="-17.5" cy="34.8" r="0.45"/>
+<circle cx="-16.5" cy="34.8" r="0.45"/>
+<circle cx="-15.5" cy="34.8" r="0.45"/>
+<circle cx="-14.5" cy="34.8" r="0.45"/>
+<circle cx="-13.5" cy="34.8" r="0.45"/>
+<circle cx="-12.5" cy="34.8" r="0.45"/>
+<circle cx="12.5" cy="34.8" r="0.45"/>
+<circle cx="13.5" cy="34.8" r="0.45"/>
+<circle cx="14.5" cy="34.8" r="0.45"/>
+<circle cx="15.5" cy="34.8" r="0.45"/>
+<circle cx="16.5" cy="34.8" r="0.45"/>
+<circle cx="17.5" cy="34.8" r="0.45"/>
+<circle cx="18.5" cy="34.8" r="0.45"/>
+<circle cx="19.5" cy="34.8" r="0.45"/>
+</g>
+<g fill="#238d91">
+<circle cx="-20" cy="35.67" r="0.45"/>
+<circle cx="-12" cy="35.67" r="0.45"/>
+<circle cx="12" cy="35.67" r="0.45"/>
+<circle cx="20" cy="35.67" r="0.45"/>
+</g>
+<g fill="#238f93">
+<circle cx="-20.5" cy="36.54" r="0.45"/>
+<circle cx="-19.5" cy="36.54" r="0.45"/>
+<circle cx="-12.5" cy="36.54" r="0.45"/>
+<circle cx="-11.5" cy="36.54" r="0.45"/>
+<circle cx="11.5" cy="36.54" r="0.45"/>
+<circle cx="12.5" cy="36.54" r="0.45"/>
+<circle cx="19.5" cy="36.54" r="0.45"/>
+<circle cx="20.5" cy="36.54" r="0.45"/>
+</g>
+<g fill="#249194">
+<circle cx="-21" cy="37.41" r="0.45"/>
+<circle cx="-19" cy="37.41" r="0.45"/>
+<circle cx="-13" cy="37.41" r="0.45"/>
+<circle cx="-11" cy="37.41" r="0.45"/>
+<circle cx="11" cy="37.41" r="0.45"/>
+<circle cx="13" cy="37.41" r="0.45"/>
+<circle cx="19" cy="37.41" r="0.45"/>
+<circle cx="21" cy="37.41" r="0.45"/>
+</g>
+<g fill="#249496">
+<circle cx="-21.5" cy="38.28" r="0.45"/>
+<circle cx="-20.5" cy="38.28" r="0.45"/>
+<circle cx="-19.5" cy="38.28" r="0.45"/>
+<circle cx="-18.5" cy="38.28" r="0.45"/>
+<circle cx="-13.5" cy="38.28" r="0.45"/>
+<circle cx="-12.5" cy="38.28" r="0.45"/>
+<circle cx="-11.5" cy="38.28" r="0.45"/>
+<circle cx="-10.5" cy="38.28" r="0.45"/>
+<circle cx="10.5" cy="38.28" r="0.45"/>
+<circle cx="11.5" cy="38.28" r="0.45"/>
+<circle cx="12.5" cy="38.28" r="0.45"/>
+<circle cx="13.5" cy="38.28" r="0.45"/>
+<circle cx="18.5" cy="38.28" r="0.45"/>
+<circle cx="19.5" cy="38.28" r="0.45"/>
+<circle cx="20.5" cy="38.28" r="0.45"/>
+<circle cx="21.5" cy="38.28" r="0.45"/>
+</g>
+<g fill="#259697">
+<circle cx="-22" cy="39.15" r="0.45"/>
+<circle cx="-18" cy="39.15" r="0.45"/>
+<circle cx="-14" cy="39.15" r="0.45"/>
+<circle cx="-10" cy="39.15" r="0.45"/>
+<circle cx="10" cy="39.15" r="0.45"/>
+<circle cx="14" cy="39.15" r="0.45"/>
+<circle cx="18" cy="39.15" r="0.45"/>
+<circle cx="22" cy="39.15" r="0.45"/>
+</g>
+<g fill="#259999">
+<circle cx="-22.5" cy="40.02" r="0.45"/>
+<circle cx="-21.5" cy="40.02" r="0.45"/>
+<circle cx="-18.5" cy="40.02" r="0.45"/>
+<circle cx="-17.5" cy="40.02" r="0.45"/>
+<circle cx="-14.5" cy="40.02" r="0.45"/>
+<circle cx="-13.5" cy="40.02" r="0.45"/>
+<circle cx="-10.5" cy="40.02" r="0.45"/>
+<circle cx="-9.5" cy="40.02" r="0.45"/>
+<circle cx="9.5" cy="40.02" r="0.45"/>
+<circle cx="10.5" cy="40.02" r="0.45"/>
+<circle cx="13.5" cy="40.02" r="0.45"/>
+<circle cx="14.5" cy="40.02" r="0.45"/>
+<circle cx="17.5" cy="40.02" r="0.45"/>
+<circle cx="18.5" cy="40.02" r="0.45"/>
+<circle cx="21.5" cy="40.02" r="0.45"/>
+<circle cx="22.5" cy="40.02" r="0.45"/>
+</g>
+<g fill="#269b9b">
+<circle cx="-23" cy="40.89" r="0.45"/>
+<circle cx="-21" cy="40.89" r="0.45"/>
+<circle cx="-19" cy="40.89" r="0.45"/>
+<circle cx="-17" cy="40.89" r="0.45"/>
+<circle cx="-15" cy="40.89" r="0.45"/>
+<circle cx="-13" cy="40.89" r="0.45"/>
+<circle cx="-11" cy="40.89" r="0.45"/>
+<circle cx="-9" cy="40.89" r="0.45"/>
+<circle cx="9" cy="40.89" r="0.45"/>
+<circle cx="11" cy="40.89" r="0.45"/>
+<circle cx="13" cy="40.89" r="0.45"/>
+<circle cx="15" cy="40.89" r="0.45"/>
+<circle cx="17" cy="40.89" r="0.45"/>
+<circle cx="19" cy="40.89" r="0.45"/>
+<circle cx="21" cy="40.89" r="0.45"/>
+<circle cx="23" cy="40.89" r="0.45"/>
+</g>
+<g fill="#269e9c">
+<circle cx="-23.5" cy="41.76" r="0.45"/>
+<circle cx="-22.5" cy="41.76" r="0.45"/>
+<circle cx="-21.5" cy="41.76" r="0.45"/>
+<circle cx="-20.5" cy="41.76" r="0.45"/>
+<circle cx="-19.5" cy="41.76" r="0.45"/>
+<circle cx="-18.5" cy="41.76" r="0.45"/>
+<circle cx="-17.5" cy="41.76" r="0.45"/>
+<circle cx="-16.5" cy="41.76" r="0.45"/>
+<circle cx="-15.5" cy="41.76" r="0.45"/>
+<circle cx="-14.5" cy="41.76" r="0.45"/>
+<circle cx="-13.5" cy="41.76" r="0.45"/>
+<circle cx="-12.5" cy="41.76" r="0.45"/>
+<circle cx="-11.5" cy="41.76" r="0.45"/>
+<circle cx="-10.5" cy="41.76" r="0.45"/>
+<circle cx="-9.5" cy="41.76" r="0.45"/>
+<circle cx="-8.5" cy="41.76" r="0.45"/>
+<circle cx="8.5" cy="41.76" r="0.45"/>
+<circle cx="9.5" cy="41.76" r="0.45"/>
+<circle cx="10.5" cy="41.76" r="0.45"/>
+<circle cx="11.5" cy="41.76" r="0.45"/>
+<circle cx="12.5" cy="41.76" r="0.45"/>
+<circle cx="13.5" cy="41.76" r="0.45"/>
+<circle cx="14.5" cy="41.76" r="0.45"/>
+<circle cx="15.5" cy="41.76" r="0.45"/>
+<circle cx="16.5" cy="41.76" r="0.45"/>
+<circle cx="17.5" cy="41.76" r="0.45"/>
+<circle cx="18.5" cy="41.76" r="0.45"/>
+<circle cx="19.5" cy="41.76" r="0.45"/>
+<circle cx="20.5" cy="41.76" r="0.45"/>
+<circle cx="21.5" cy="41.76" r="0.45"/>
+<circle cx="22.5" cy="41.76" r="0.45"/>
+<circle cx="23.5" cy="41.76" r="0.45"/>
+</g>
+<g fill="#27a09e">
+<circle cx="-24" cy="42.63" r="0.45"/>
+<circle cx="-8" cy="42.63" r="0.45"/>
+<circle cx="8" cy="42.63" r="0.45"/>
+<circle cx="24" cy="42.63" r="0.45"/>
+</g>
+<g fill="#27a29f">
+<circle cx="-24.5" cy="43.5" r="0.45"/>
+<circle cx="-23.5" cy="43.5" r="0.45"/>
+<circle cx="-8.5" cy="43.5" r="0.45"/>
+<circle cx="-7.5" cy="43.5" r="0.45"/>
+<circle cx="7.5" cy="43.5" r="0.45"/>
+<circle cx="8.5" cy="43.5" r="0.45"/>
+<circle cx="23.5" cy="43.5" r="0.45"/>
+<circle cx="24.5" cy="43.5" r="0.45"/>
+</g>
+<g fill="#28a5a1">
+<circle cx="-25" cy="44.37" r="0.45"/>
+<circle cx="-23" cy="44.37" r="0.45"/>
+<circle cx="-9" cy="44.37" r="0.45"/>
+<circle cx="-7" cy="44.37" r="0.45"/>
+<circle cx="7" cy="44.37" r="0.45"/>
+<circle cx="9" cy="44.37" r="0.45"/>
+<circle cx="23" cy="44.37" r="0.45"/>
+<circle cx="25" cy="44.37" r="0.45"/>
+</g>
+<g fill="#28a7a3">
+<circle cx="-25.5" cy="45.24" r="0.45"/>
+<circle cx="-24.5" cy="45.24" r="0.45"/>
+<circle cx="-23.5" cy="45.24" r="0.45"/>
+<circle cx="-22.5" cy="45.24" r="0.45"/>
+<circle cx="-9.5" cy="45.24" r="0.45"/>
+<circle cx="-8.5" cy="45.24" r="0.45"/>
+<circle cx="-7.5" cy="45.24" r="0.45"/>
+<circle cx="-6.5" cy="45.24" r="0.45"/>
+<circle cx="6.5" cy="45.24" r="0.45"/>
+<circle cx="7.5" cy="45.24" r="0.45"/>
+<circle cx="8.5" cy="45.24" r="0.45"/>
+<circle cx="9.5" cy="45.24" r="0.45"/>
+<circle cx="22.5" cy="45.24" r="0.45"/>
+<circle cx="23.5" cy="45.24" r="0.45"/>
+<circle cx="24.5" cy="45.24" r="0.45"/>
+<circle cx="25.5" cy="45.24" r="0.45"/>
+</g>
+<g fill="#29aaa4">
+<circle cx="-26" cy="46.11" r="0.45"/>
+<circle cx="-22" cy="46.11" r="0.45"/>
+<circle cx="-10" cy="46.11" r="0.45"/>
+<circle cx="-6" cy="46.11" r="0.45"/>
+<circle cx="6" cy="46.11" r="0.45"/>
+<circle cx="10" cy="46.11" r="0.45"/>
+<circle cx="22" cy="46.11" r="0.45"/>
+<circle cx="26" cy="46.11" r="0.45"/>
+</g>
+<g fill="#29aca6">
+<circle cx="-26.5" cy="46.98" r="0.45"/>
+<circle cx="-25.5" cy="46.98" r="0.45"/>
+<circle cx="-22.5" cy="46.98" r="0.45"/>
+<circle cx="-21.5" cy="46.98" r="0.45"/>
+<circle cx="-10.5" cy="46.98" r="0.45"/>
+<circle cx="-9.5" cy="46.98" r="0.45"/>
+<circle cx="-6.5" cy="46.98" r="0.45"/>
+<circle cx="-5.5" cy="46.98" r="0.45"/>
+<circle cx="5.5" cy="46.98" r="0.45"/>
+<circle cx="6.5" cy="46.98" r="0.45"/>
+<circle cx="9.5" cy="46.98" r="0.45"/>
+<circle cx="10.5" cy="46.98" r="0.45"/>
+<circle cx="21.5" cy="46.98" r="0.45"/>
+<circle cx="22.5" cy="46.98" r="0.45"/>
+<circle cx="25.5" cy="46.98" r="0.45"/>
+<circle cx="26.5" cy="46.98" r="0.45"/>
+</g>
+<g fill="#2aaea8">
+<circle cx="-27" cy="47.85" r="0.45"/>
+<circle cx="-25" cy="47.85" r="0.45"/>
+<circle cx="-23" cy="47.85" r="0.45"/>
+<circle cx="-21" cy="47.85" r="0.45"/>
+<circle cx="-11" cy="47.85" r="0.45"/>
+<circle cx="-9" cy="47.85" r="0.45"/>
+<circle cx="-7" cy="47.85" r="0.45"/>
+<circle cx="-5" cy="47.85" r="0.45"/>
+<circle cx="5" cy="47.85" r="0.45"/>
+<circle cx="7" cy="47.85" r="0.45"/>
+<circle cx="9" cy="47.85" r="0.45"/>
+<circle cx="11" cy="47.85" r="0.45"/>
+<circle cx="21" cy="47.85" r="0.45"/>
+<circle cx="23" cy="47.85" r="0.45"/>
+<circle cx="25" cy="47.85" r="0.45"/>
+<circle cx="27" cy="47.85" r="0.45"/>
+</g>
+<g fill="#2ab1a9">
+<circle cx="-27.5" cy="48.72" r="0.45"/>
+<circle cx="-26.5" cy="48.72" r="0.45"/>
+<circle cx="-25.5" cy="48.72" r="0.45"/>
+<circle cx="-24.5" cy="48.72" r="0.45"/>
+<circle cx="-23.5" cy="48.72" r="0.45"/>
+<circle cx="-22.5" cy="48.72" r="0.45"/>
+<circle cx="-21.5" cy="48.72" r="0.45"/>
+<circle cx="-20.5" cy="48.72" r="0.45"/>
+<circle cx="-11.5" cy="48.72" r="0.45"/>
+<circle cx="-10.5" cy="48.72" r="0.45"/>
+<circle cx="-9.5" cy="48.72" r="0.45"/>
+<circle cx="-8.5" cy="48.72" r="0.45"/>
+<circle cx="-7.5" cy="48.72" r="0.45"/>
+<circle cx="-6.5" cy="48.72" r="0.45"/>
+<circle cx="-5.5" cy="48.72" r="0.45"/>
+<circle cx="-4.5" cy="48.72" r="0.45"/>
+<circle cx="4.5" cy="48.72" r="0.45"/>
+<circle cx="5.5" cy="48.72" r="0.45"/>
+<circle cx="6.5" cy="48.72" r="0.45"/>
+<circle cx="7.5" cy="48.72" r="0.45"/>
+<circle cx="8.5" cy="48.72" r="0.45"/>
+<circle cx="9.5" cy="48.72" r="0.45"/>
+<circle cx="10.5" cy="48.72" r="0.45"/>
+<circle cx="11.5" cy="48.72" r="0.45"/>
+<circle cx="20.5" cy="48.72" r="0.45"/>
+<circle cx="21.5" cy="48.72" r="0.45"/>
+<circle cx="22.5" cy="48.72" r="0.45"/>
+<circle cx="23.5" cy="48.72" r="0.45"/>
+<circle cx="24.5" cy="48.72" r="0.45"/>
+<circle cx="25.5" cy="48.72" r="0.45"/>
+<circle cx="26.5" cy="48.72" r="0.45"/>
+<circle cx="27.5" cy="48.72" r="0.45"/>
+</g>
+<g fill="#2bb3ab">
+<circle cx="-28" cy="49.59" r="0.45"/>
+<circle cx="-20" cy="49.59" r="0.45"/>
+<circle cx="-12" cy="49.59" r="0.45"/>
+<circle cx="-4" cy="49.59" r="0.45"/>
+<circle cx="4" cy="49.59" r="0.45"/>
+<circle cx="12" cy="49.59" r="0.45"/>
+<circle cx="20" cy="49.59" r="0.45"/>
+<circle cx="28" cy="49.59" r="0.45"/>
+</g>
+<g fill="#2bb6ac">
+<circle cx="-28.5" cy="50.46" r="0.45"/>
+<circle cx="-27.5" cy="50.46" r="0.45"/>
+<circle cx="-20.5" cy="50.46" r="0.45"/>
+<circle cx="-19.5" cy="50.46" r="0.45"/>
+<circle cx="-12.5" cy="50.46" r="0.45"/>
+<circle cx="-11.5" cy="50.46" r="0.45"/>
+<circle cx="-4.5" cy="50.46" r="0.45"/>
+<circle cx="-3.5" cy="50.46" r="0.45"/>
+<circle cx="3.5" cy="50.46" r="0.45"/>
+<circle cx="4.5" cy="50.46" r="0.45"/>
+<circle cx="11.5" cy="50.46" r="0.45"/>
+<circle cx="12.5" cy="50.46" r="0.45"/>
+<circle cx="19.5" cy="50.46" r="0.45"/>
+<circle cx="20.5" cy="50.46" r="0.45"/>
+<circle cx="27.5" cy="50.46" r="0.45"/>
+<circle cx="28.5" cy="50.46" r="0.45"/>
+</g>
+<g fill="#2cb8ae">
+<circle cx="-29" cy="51.33" r="0.45"/>
+<circle cx="-27" cy="51.33" r="0.45"/>
+<circle cx="-21" cy="51.33" r="0.45"/>
+<circle cx="-19" cy="51.33" r="0.45"/>
+<circle cx="-13" cy="51.33" r="0.45"/>
+<circle cx="-11" cy="51.33" r="0.45"/>
+<circle cx="-5" cy="51.33" r="0.45"/>
+<circle cx="-3" cy="51.33" r="0.45"/>
+<circle cx="3" cy="51.33" r="0.45"/>
+<circle cx="5" cy="51.33" r="0.45"/>
+<circle cx="11" cy="51.33" r="0.45"/>
+<circle cx="13" cy="51.33" r="0.45"/>
+<circle cx="19" cy="51.33" r="0.45"/>
+<circle cx="21" cy="51.33" r="0.45"/>
+<circle cx="27" cy="51.33" r="0.45"/>
+<circle cx="29" cy="51.33" r="0.45"/>
+</g>
+<g fill="#2cbab0">
+<circle cx="-29.5" cy="52.2" r="0.45"/>
+<circle cx="-28.5" cy="52.2" r="0.45"/>
+<circle cx="-27.5" cy="52.2" r="0.45"/>
+<circle cx="-26.5" cy="52.2" r="0.45"/>
+<circle cx="-21.5" cy="52.2" r="0.45"/>
+<circle cx="-20.5" cy="52.2" r="0.45"/>
+<circle cx="-19.5" cy="52.2" r="0.45"/>
+<circle cx="-18.5" cy="52.2" r="0.45"/>
+<circle cx="-13.5" cy="52.2" r="0.45"/>
+<circle cx="-12.5" cy="52.2" r="0.45"/>
+<circle cx="-11.5" cy="52.2" r="0.45"/>
+<circle cx="-10.5" cy="52.2" r="0.45"/>
+<circle cx="-5.5" cy="52.2" r="0.45"/>
+<circle cx="-4.5" cy="52.2" r="0.45"/>
+<circle cx="-3.5" cy="52.2" r="0.45"/>
+<circle cx="-2.5" cy="52.2" r="0.45"/>
+<circle cx="2.5" cy="52.2" r="0.45"/>
+<circle cx="3.5" cy="52.2" r="0.45"/>
+<circle cx="4.5" cy="52.2" r="0.45"/>
+<circle cx="5.5" cy="52.2" r="0.45"/>
+<circle cx="10.5" cy="52.2" r="0.45"/>
+<circle cx="11.5" cy="52.2" r="0.45"/>
+<circle cx="12.5" cy="52.2" r="0.45"/>
+<circle cx="13.5" cy="52.2" r="0.45"/>
+<circle cx="18.5" cy="52.2" r="0.45"/>
+<circle cx="19.5" cy="52.2" r="0.45"/>
+<circle cx="20.5" cy="52.2" r="0.45"/>
+<circle cx="21.5" cy="52.2" r="0.45"/>
+<circle cx="26.5" cy="52.2" r="0.45"/>
+<circle cx="27.5" cy="52.2" r="0.45"/>
+<circle cx="28.5" cy="52.2" r="0.45"/>
+<circle cx="29.5" cy="52.2" r="0.45"/>
+</g>
+<g fill="#2dbdb1">
+<circle cx="-30" cy="53.07" r="0.45"/>
+<circle cx="-26" cy="53.07" r="0.45"/>
+<circle cx="-22" cy="53.07" r="0.45"/>
+<circle cx="-18" cy="53.07" r="0.45"/>
+<circle cx="-14" cy="53.07" r="0.45"/>
+<circle cx="-10" cy="53.07" r="0.45"/>
+<circle cx="-6" cy="53.07" r="0.45"/>
+<circle cx="-2" cy="53.07" r="0.45"/>
+<circle cx="2" cy="53.07" r="0.45"/>
+<circle cx="6" cy="53.07" r="0.45"/>
+<circle cx="10" cy="53.07" r="0.45"/>
+<circle cx="14" cy="53.07" r="0.45"/>
+<circle cx="18" cy="53.07" r="0.45"/>
+<circle cx="22" cy="53.07" r="0.45"/>
+<circle cx="26" cy="53.07" r="0.45"/>
+<circle cx="30" cy="53.07" r="0.45"/>
+</g>
+<g fill="#2dbfb3">
+<circle cx="-30.5" cy="53.94" r="0.45"/>
+<circle cx="-29.5" cy="53.94" r="0.45"/>
+<circle cx="-26.5" cy="53.94" r="0.45"/>
+<circle cx="-25.5" cy="53.94" r="0.45"/>
+<circle cx="-22.5" cy="53.94" r="0.45"/>
+<circle cx="-21.5" cy="53.94" r="0.45"/>
+<circle cx="-18.5" cy="53.94" r="0.45"/>
+<circle cx="-17.5" cy="53.94" r="0.45"/>
+<circle cx="-14.5" cy="53.94" r="0.45"/>
+<circle cx="-13.5" cy="53.94" r="0.45"/>
+<circle cx="-10.5" cy="53.94" r="0.45"/>
+<circle cx="-9.5" cy="53.94" r="0.45"/>
+<circle cx="-6.5" cy="53.94" r="0.45"/>
+<circle cx="-5.5" cy="53.94" r="0.45"/>
+<circle cx="-2.5" cy="53.94" r="0.45"/>
+<circle cx="-1.5" cy="53.94" r="0.45"/>
+<circle cx="1.5" cy="53.94" r="0.45"/>
+<circle cx="2.5" cy="53.94" r="0.45"/>
+<circle cx="5.5" cy="53.94" r="0.45"/>
+<circle cx="6.5" cy="53.94" r="0.45"/>
+<circle cx="9.5" cy="53.94" r="0.45"/>
+<circle cx="10.5" cy="53.94" r="0.45"/>
+<circle cx="13.5" cy="53.94" r="0.45"/>
+<circle cx="14.5" cy="53.94" r="0.45"/>
+<circle cx="17.5" cy="53.94" r="0.45"/>
+<circle cx="18.5" cy="53.94" r="0.45"/>
+<circle cx="21.5" cy="53.94" r="0.45"/>
+<circle cx="22.5" cy="53.94" r="0.45"/>
+<circle cx="25.5" cy="53.94" r="0.45"/>
+<circle cx="26.5" cy="53.94" r="0.45"/>
+<circle cx="29.5" cy="53.94" r="0.45"/>
+<circle cx="30.5" cy="53.94" r="0.45"/>
+</g>
+<g fill="#2ec2b4">
+<circle cx="-31" cy="54.81" r="0.45"/>
+<circle cx="-29" cy="54.81" r="0.45"/>
+<circle cx="-27" cy="54.81" r="0.45"/>
+<circle cx="-25" cy="54.81" r="0.45"/>
+<circle cx="-23" cy="54.81" r="0.45"/>
+<circle cx="-21" cy="54.81" r="0.45"/>
+<circle cx="-19" cy="54.81" r="0.45"/>
+<circle cx="-17" cy="54.81" r="0.45"/>
+<circle cx="-15" cy="54.81" r="0.45"/>
+<circle cx="-13" cy="54.81" r="0.45"/>
+<circle cx="-11" cy="54.81" r="0.45"/>
+<circle cx="-9" cy="54.81" r="0.45"/>
+<circle cx="-7" cy="54.81" r="0.45"/>
+<circle cx="-5" cy="54.81" r="0.45"/>
+<circle cx="-3" cy="54.81" r="0.45"/>
+<circle cx="-1" cy="54.81" r="0.45"/>
+<circle cx="1" cy="54.81" r="0.45"/>
+<circle cx="3" cy="54.81" r="0.45"/>
+<circle cx="5" cy="54.81" r="0.45"/>
+<circle cx="7" cy="54.81" r="0.45"/>
+<circle cx="9" cy="54.81" r="0.45"/>
+<circle cx="11" cy="54.81" r="0.45"/>
+<circle cx="13" cy="54.81" r="0.45"/>
+<circle cx="15" cy="54.81" r="0.45"/>
+<circle cx="17" cy="54.81" r="0.45"/>
+<circle cx="19" cy="54.81" r="0.45"/>
+<circle cx="21" cy="54.81" r="0.45"/>
+<circle cx="23" cy="54.81" r="0.45"/>
+<circle cx="25" cy="54.81" r="0.45"/>
+<circle cx="27" cy="54.81" r="0.45"/>
+<circle cx="29" cy="54.81" r="0.45"/>
+<circle cx="31" cy="54.81" r="0.45"/>
+</g>
+<g fill="#2ec4b6">
+<circle cx="-31.5" cy="55.68" r="0.45"/>
+<circle cx="-30.5" cy="55.68" r="0.45"/>
+<circle cx="-29.5" cy="55.68" r="0.45"/>
+<circle cx="-28.5" cy="55.68" r="0.45"/>
+<circle cx="-27.5" cy="55.68" r="0.45"/>
+<circle cx="-26.5" cy="55.68" r="0.45"/>
+<circle cx="-25.5" cy="55.68" r="0.45"/>
+<circle cx="-24.5" cy="55.68" r="0.45"/>
+<circle cx="-23.5" cy="55.68" r="0.45"/>
+<circle cx="-22.5" cy="55.68" r="0.45"/>
+<circle cx="-21.5" cy="55.68" r="0.45"/>
+<circle cx="-20.5" cy="55.68" r="0.45"/>
+<circle cx="-19.5" cy="55.68" r="0.45"/>
+<circle cx="-18.5" cy="55.68" r="0.45"/>
+<circle cx="-17.5" cy="55.68" r="0.45"/>
+<circle cx="-16.5" cy="55.68" r="0.45"/>
+<circle cx="-15.5" cy="55.68" r="0.45"/>
+<circle cx="-14.5" cy="55.68" r="0.45"/>
+<circle cx="-13.5" cy="55.68" r="0.45"/>
+<circle cx="-12.5" cy="55.68" r="0.45"/>
+<circle cx="-11.5" cy="55.68" r="0.45"/>
+<circle cx="-10.5" cy="55.68" r="0.45"/>
+<circle cx="-9.5" cy="55.68" r="0.45"/>
+<circle cx="-8.5" cy="55.68" r="0.45"/>
+<circle cx="-7.5" cy="55.68" r="0.45"/>
+<circle cx="-6.5" cy="55.68" r="0.45"/>
+<circle cx="-5.5" cy="55.68" r="0.45"/>
+<circle cx="-4.5" cy="55.68" r="0.45"/>
+<circle cx="-3.5" cy="55.68" r="0.45"/>
+<circle cx="-2.5" cy="55.68" r="0.45"/>
+<circle cx="-1.5" cy="55.68" r="0.45"/>
+<circle cx="-0.5" cy="55.68" r="0.45"/>
+<circle cx="0.5" cy="55.68" r="0.45"/>
+<circle cx="1.5" cy="55.68" r="0.45"/>
+<circle cx="2.5" cy="55.68" r="0.45"/>
+<circle cx="3.5" cy="55.68" r="0.45"/>
+<circle cx="4.5" cy="55.68" r="0.45"/>
+<circle cx="5.5" cy="55.68" r="0.45"/>
+<circle cx="6.5" cy="55.68" r="0.45"/>
+<circle cx="7.5" cy="55.68" r="0.45"/>
+<circle cx="8.5" cy="55.68" r="0.45"/>
+<circle cx="9.5" cy="55.68" r="0.45"/>
+<circle cx="10.5" cy="55.68" r="0.45"/>
+<circle cx="11.5" cy="55.68" r="0.45"/>
+<circle cx="12.5" cy="55.68" r="0.45"/>
+<circle cx="13.5" cy="55.68" r="0.45"/>
+<circle cx="14.5" cy="55.68" r="0.45"/>
+<circle cx="15.5" cy="55.68" r="0.45"/>
+<circle cx="16.5" cy="55.68" r="0.45"/>
+<circle cx="17.5" cy="55.68" r="0.45"/>
+<circle cx="18.5" cy="55.68" r="0.45"/>
+<circle cx="19.5" cy="55.68" r="0.45"/>
+<circle cx="20.5" cy="55.68" r="0.45"/>
+<circle cx="21.5" cy="55.68" r="0.45"/>
+<circle cx="22.5" cy="55.68" r="0.45"/>
+<circle cx="23.5" cy="55.68" r="0.45"/>
+<circle cx="24.5" cy="55.68" r="0.45"/>
+<circle cx="25.5" cy="55.68" r="0.45"/>
+<circle cx="26.5" cy="55.68" r="0.45"/>
+<circle cx="27.5" cy="55.68" r="0.45"/>
+<circle cx="28.5" cy="55.68" r="0.45"/>
+<circle cx="29.5" cy="55.68" r="0.45"/>
+<circle cx="30.5" cy="55.68" r="0.45"/>
+<circle cx="31.5" cy="55.68" r="0.45"/>
+</g>
+</svg>

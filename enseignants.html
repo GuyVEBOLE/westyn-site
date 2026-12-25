@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westyn pour les enseignants — Westyn</title>
+<meta name="description" content="Westyn pour enseigner l&#x27;algorithmique et la programmation en français au collège et au lycée : mots-clés français, erreurs expliquées, dessins mathématiques, gratuit et sans compte.">
+<link rel="canonical" href="https://westyn.fr/enseignants.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Westyn pour les enseignants — Westyn">
+<meta property="og:description" content="Westyn pour enseigner l&#x27;algorithmique et la programmation en français au collège et au lycée : mots-clés français, erreurs expliquées, dessins mathématiques, gratuit et sans compte.">
+<meta property="og:url" content="https://westyn.fr/enseignants.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html" class="ici">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <h1>Westyn pour les enseignants</h1>
+  <p class="chapeau">Un langage textuel en français, pour passer des blocs à l'écriture de vrais programmes sans buter sur l'anglais.</p>
+</section>
+
+<section class="atouts">
+  <div><h3>Les mots sont français</h3><p><code>si</code>, <code>sinon</code>, <code>tq</code> (tant que), <code>de … interv(1 a 10)</code>, <code>fn</code>, <code>ret</code> : l'élève lit son programme comme une phrase.</p></div>
+  <div><h3>Les erreurs sont expliquées</h3><p>« Erreur ligne 3 : variable inconnue « totl » — voulez-vous dire « total » ? » plutôt qu&#39;un message en anglais. <code>wy explique</code> exécute pas à pas en commentant chaque ligne.</p></div>
+  <div><h3>Des maths qui se voient</h3><p>Angles en degrés, <code>cercle</code>, <code>ligne</code>, <code>forme</code>, <code>solutions("x² - 5x + 6 = 0")</code> : géométrie, suites et fonctions deviennent des dessins.</p></div>
+  <div><h3>Gratuit, sans compte</h3><p>Westyn fonctionne sans connexion et ne collecte aucune donnée : rien à créer pour les élèves, rien à déclarer.</p></div>
+</section>
+
+<section class="tuto">
+<h2>Idées de séances</h2>
+<h3>Boucles et angles : un polygone régulier</h3>
+<p>Les élèves changent <code>cotes</code> et observent ; on relie l'angle au centre à 360 / n.</p>
+<div class="exemple"><pre class="code">cotes = <span class="num">7</span>
+<span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a cotes - <span class="num">1</span>)
+    a1 = k * <span class="num">360</span> / cotes
+    a2 = (k + <span class="num">1</span>) * <span class="num">360</span> / cotes
+    <span class="fon">ligne</span> (<span class="num">3</span> * <span class="fon">cos</span>(a1), <span class="num">3</span> * <span class="fon">sin</span>(a1)) a (<span class="num">3</span> * <span class="fon">cos</span>(a2), <span class="num">3</span> * <span class="fon">sin</span>(a2)) couleur <span class="txt">&quot;bleu&quot;</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;Chaque angle au centre mesure environ &quot;</span>, <span class="fon">arrondi</span>(<span class="num">360</span> / cotes, <span class="num">1</span>), <span class="txt">&quot; degrés&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">Chaque angle au centre mesure environ 51.4 degrés</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/polygone.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h3>Listes et statistiques : moyenne, minimum, maximum</h3>
+<p>Une liste de notes, une boucle pour la somme ; <code>min</code>, <code>max</code> et <code>arrondi</code> pour vérifier.</p>
+<div class="exemple"><pre class="code">notes = [<span class="num">12</span>, <span class="num">8</span>, <span class="num">15</span>, <span class="num">17</span>, <span class="num">11</span>, <span class="num">14</span>]
+somme = <span class="num">0</span>
+<span class="mot">de</span> n notes
+    somme = somme + n
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;Moyenne : &quot;</span>, <span class="fon">arrondi</span>(somme / <span class="fon">taille</span>(notes), <span class="num">2</span>)
+<span class="fon">affl</span> <span class="txt">&quot;Plus basse : &quot;</span>, <span class="fon">min</span>(notes), <span class="txt">&quot; ; plus haute : &quot;</span>, <span class="fon">max</span>(notes)</pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">Moyenne : 12.83
+Plus basse : 8 ; plus haute : 17</pre></div>
+<h3>Tant que et conditions : deviner un nombre</h3>
+<p>Un jeu classique pour <code>tq</code>, <code>si … sinon si</code> et la saisie au clavier. Ici, l'ordinateur a tiré 88 et l'élève a tapé 50, 75, 90, 82, 86 puis 88.</p>
+<div class="exemple"><pre class="code">secret = <span class="fon">alea</span>(<span class="num">1</span>, <span class="num">100</span>)
+essais = <span class="num">0</span>
+trouve = <span class="mot">faux</span>
+<span class="mot">tq</span> <span class="mot">non</span> trouve
+    n = <span class="fon">lis_entier</span>(<span class="txt">&quot;Ton nombre : &quot;</span>, <span class="num">1</span>, <span class="num">100</span>)
+    essais = essais + <span class="num">1</span>
+    <span class="mot">si</span> n &lt; secret
+        <span class="fon">affl</span> <span class="txt">&quot;Plus grand !&quot;</span>
+    <span class="mot">sinon</span> <span class="mot">si</span> n &gt; secret
+        <span class="fon">affl</span> <span class="txt">&quot;Plus petit !&quot;</span>
+    <span class="mot">sinon</span>
+        trouve = <span class="mot">vrai</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;Bravo, trouvé en &quot;</span>, essais, <span class="txt">&quot; essais&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">Ton nombre : 50
+Plus grand !
+Ton nombre : 75
+Plus grand !
+Ton nombre : 90
+Plus petit !
+Ton nombre : 82
+Plus grand !
+Ton nombre : 86
+Plus grand !
+Ton nombre : 88
+Bravo, trouvé en 6 essais</pre></div>
+<p>Plus d'idées, avec dessins, dans les <a href="tutoriels.html">tutoriels</a>.</p>
+
+<h2>Entre Scratch et Python</h2>
+<table class="comparaison">
+  <tr><th></th><th>Scratch</th><th>Westyn</th><th>Python</th></tr>
+  <tr><td>Écriture</td><td>blocs à assembler</td><td>texte, mots français</td><td>texte, mots anglais</td></tr>
+  <tr><td>Messages d'erreur</td><td>peu d'erreurs possibles</td><td>en français, avec la ligne</td><td>en anglais</td></tr>
+  <tr><td>Dessin</td><td>lutins et stylo</td><td>figures en coordonnées, angles en degrés</td><td>avec des bibliothèques (turtle, matplotlib)</td></tr>
+  <tr><td>Usage professionnel</td><td>non</td><td>non</td><td>oui, très répandu</td></tr>
+</table>
+<p>Westyn ne remplace pas Python quand il est demandé (en NSI par exemple) : il peut servir de marche intermédiaire, le temps
+que les notions — variable, boucle, condition, fonction, liste — soient comprises sans la barrière de la langue.</p>
+
+<h2>Pour commencer</h2>
+<ul>
+  <li>Le <a href="guide.html">guide de programmation</a> et les <a href="reference.html">fiches des instructions</a> (aussi en PDF, imprimables).</li>
+  <li>Le paquet d'installation pour Windows arrive bientôt sur la page <a href="telecharger.html">Télécharger</a>.</li>
+  <li>Vous voulez l'essayer en classe, ou il vous manque quelque chose ? <a href="contact.html">Écrivez-nous</a> : les retours d'enseignants orientent la suite du langage.</li>
+</ul>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
