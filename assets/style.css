@@ -114,3 +114,4 @@ pre.res { background: var(--nuit); color: #e8eef5; border-radius: 6px; padding: 
   .atouts { grid-template-columns: 1fr; }
   pre.code, pre.res { font-size: 0.85rem; padding: 12px 14px; }
 }
+.adresse { font-size: 1.3rem; font-weight: 600; }
