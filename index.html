@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westyn — programmer en français</title>
+<meta name="description" content="Westyn est un langage de programmation en français, gratuit, pour apprendre à programmer et dessiner avec les mathématiques.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="index.html" class="ici">Accueil</a><a href="apprendre.html">Apprendre</a><a href="galerie.html">Galerie</a><a href="telecharger.html">Télécharger</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <div class="hero-texte">
+    <h1>Programmer <span class="or">en français</span>.</h1>
+    <p class="chapeau">Westyn est un langage de programmation dont tous les mots sont français :
+    <code>si</code>, <code>sinon</code>, <code>tq</code> (tant que), <code>affl</code> (affiche la ligne)…
+    Pour apprendre à programmer, faire des calculs, des jeux et des dessins mathématiques.</p>
+    <p class="boutons"><a class="bouton" href="apprendre.html">Apprendre Westyn</a> <a class="bouton clair" href="galerie.html">Voir la galerie</a></p>
+  </div>
+  <img class="hero-logo" src="assets/logo.svg" alt="Logo Westyn">
+</section>
+
+<section class="duo">
+  <div>
+    <h2>Un programme se lit comme une phrase</h2>
+    <pre class="code">nom = <span class="txt">&quot;Léa&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;Bonjour &quot;</span>, nom, <span class="txt">&quot; !&quot;</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+    <span class="fon">affl</span> i, <span class="txt">&quot; × 7 = &quot;</span>, i * <span class="num">7</span>
+<span class="mot">fin</span>
+notes = [<span class="num">12</span>, <span class="num">15</span>, <span class="num">9</span>, <span class="num">17</span>]
+<span class="fon">affl</span> <span class="txt">&quot;Meilleure note : &quot;</span>, <span class="fon">max</span>(notes)</pre>
+    <div class="res-titre">Ce qui s'affiche</div>
+    <pre class="res">Bonjour Léa !
+1 × 7 = 7
+2 × 7 = 14
+3 × 7 = 21
+4 × 7 = 28
+Meilleure note : 17</pre>
+  </div>
+  <div>
+    <h2>Quatre lignes, un dessin</h2>
+    <pre class="code"><span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">35</span>)
+    a = k * <span class="num">10</span>
+    c = <span class="fon">melange</span>(<span class="txt">&quot;#0e8c8c&quot;</span>, <span class="txt">&quot;#e9a23b&quot;</span>, k / <span class="num">35</span>)
+    <span class="fon">cercle</span> (<span class="num">3</span> * <span class="fon">cos</span>(a), <span class="num">3</span> * <span class="fon">sin</span>(a)) rayon <span class="num">3</span> couleur c
+<span class="mot">fin</span></pre>
+    <div class="res-titre">Le dessin obtenu</div>
+    <img class="rosace" src="images/rosace.svg" alt="Rosace de 36 cercles, du bleu-vert au doré">
+  </div>
+</section>
+
+<section class="atouts">
+  <div><h3>Tout en français</h3><p>Les mots du langage, les messages d'erreur et l'aide : <code>wy aide cercle</code> explique chaque mot avec un exemple.</p></div>
+  <div><h3>Des dessins tout de suite</h3><p><code>cercle</code>, <code>ligne</code>, <code>forme</code>, <code>ecris</code> : le dessin s'ouvre dans le navigateur. Des animations, des sons, des formulaires.</p></div>
+  <div><h3>Rapide quand il le faut</h3><p><code>wy run</code> pour essayer, <code>wy build</code> pour fabriquer un vrai programme Windows : des millions de calculs en moins d'une seconde.</p></div>
+  <div><h3>Gratuit, sans abonnement</h3><p>Westyn fonctionne seul, sans compte et sans connexion. Un élève ou un étudiant peut tout faire sans rien payer.</p></div>
+</section>
+
+<section class="apercu">
+  <h2>Fait avec Westyn</h2>
+  <div class="vignettes"><a href="galerie.html#vitrine7"><img src="images/vitrine7.jpg" alt="L&#x27;art des grilles" loading="lazy"></a><a href="galerie.html#fleur"><img src="images/fleur.jpg" alt="Fleur" loading="lazy"></a><a href="galerie.html#kaleidoscope"><img src="images/kaleidoscope.jpg" alt="Kaléidoscope" loading="lazy"></a><a href="galerie.html#courbes"><img src="images/courbes.jpg" alt="Recueil de courbes" loading="lazy"></a></div>
+  <p><a href="galerie.html">Toute la galerie →</a></p>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
