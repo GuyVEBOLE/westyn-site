@@ -1,0 +1,84 @@
+# RECUEIL DE COURBES MATHÉMATIQUES — 12 courbes célèbres avec leurs équations
+# Chaque courbe : pour un angle t (en degrés), on calcule le point (x, y),
+# puis on relie les points voisins par un petit segment.
+# Pour en ajouter une : un nom, ses deux équations dans px et py, son t maximum.
+# Lancer :  wy run exemples/courbes.wy   ->  dessin dans exemples/courbes.svg
+
+NOMS = ["Ellipse", "Cardioïde", "Astroïde", "Deltoïde",
+        "Néphroïde", "Rose à 8 pétales", "Rose à 5 pétales", "Cœur",
+        "Courbe de Lissajous", "Lemniscate de Bernoulli", "Spirale d'Archimède", "Cycloïde"]
+EQX = ["x = 3 cos t", "x = 2 cos t − cos 2t", "x = 3 cos³ t", "x = 2 cos t + cos 2t",
+       "x = 0,75 (3 cos t − cos 3t)", "x = 3 cos 4t · cos t", "x = 3 cos 5t · cos t", "x = 16 sin³ t  (× 0,18)",
+       "x = 3 sin(3t + 90)", "x = 3 cos t / (1 + sin² t)", "x = t/360 · cos t", "x = 0,65 (t en radians − sin t)"]
+EQY = ["y = 1,8 sin t", "y = 2 sin t − sin 2t", "y = 3 sin³ t", "y = 2 sin t − sin 2t",
+       "y = 0,75 (3 sin t − sin 3t)", "y = 3 cos 4t · sin t", "y = 3 cos 5t · sin t", "y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t",
+       "y = 2,5 sin 2t", "y = 3 sin t · cos t / (1 + sin² t)", "y = t/360 · sin t", "y = 0,65 (1 − cos t)"]
+TMAX = [360, 360, 360, 360, 360, 360, 360, 360, 360, 360, 1080, 720]
+DX = [0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -4.08]      # recentrage dans la case
+DY = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -0.65]
+COUL = ["#1d4ed8", "#dc2626", "#7c3aed", "#059669", "#d97706", "#db2777",
+        "#e11d48", "#e11d48", "#0891b2", "#4f46e5", "#16a34a", "#9333ea"]
+
+fn cube(v) ret v * v * v
+
+fn px(no, t)
+    si no == 1 ret 3 * cos(t)
+    si no == 2 ret 2 * cos(t) - cos(2 * t)
+    si no == 3 ret 3 * cube(cos(t))
+    si no == 4 ret 2 * cos(t) + cos(2 * t)
+    si no == 5 ret 0.75 * (3 * cos(t) - cos(3 * t))
+    si no == 6 ret 3 * cos(4 * t) * cos(t)
+    si no == 7 ret 3 * cos(5 * t) * cos(t)
+    si no == 8 ret 0.18 * 16 * cube(sin(t))
+    si no == 9 ret 3 * sin(3 * t + 90)
+    si no == 10 ret 3 * cos(t) / (1 + sin(t) * sin(t))
+    si no == 11 ret t / 360 * cos(t)
+    ret 0.65 * (t * pi / 180 - sin(t))
+fin
+
+fn py(no, t)
+    si no == 1 ret 1.8 * sin(t)
+    si no == 2 ret 2 * sin(t) - sin(2 * t)
+    si no == 3 ret 3 * cube(sin(t))
+    si no == 4 ret 2 * sin(t) - sin(2 * t)
+    si no == 5 ret 0.75 * (3 * sin(t) - sin(3 * t))
+    si no == 6 ret 3 * cos(4 * t) * sin(t)
+    si no == 7 ret 3 * cos(5 * t) * sin(t)
+    si no == 8 ret 0.18 * (13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t))
+    si no == 9 ret 2.5 * sin(2 * t)
+    si no == 10 ret 3 * sin(t) * cos(t) / (1 + sin(t) * sin(t))
+    si no == 11 ret t / 360 * sin(t)
+    ret 0.65 * (1 - cos(t))
+fin
+
+PAS = 2.0                         # un point tous les 2 degrés
+total = 0
+de no interv(1 a 12)
+    cx = ((no - 1) % 4) * 9.0 + DX[no]           # centre de la case
+    cy = 0.0 - entier((no - 1) / 4) * 10.0 + DY[no]
+    # cadre léger de la case
+    bx = ((no - 1) % 4) * 9.0 - 4.3
+    by = 0.0 - entier((no - 1) / 4) * 10.0
+    ligne (bx, by - 5.6) a (bx + 8.6, by - 5.6) couleur "#dddddd"
+    # la courbe
+    x0 = cx + px(no, 0.0)
+    y0 = cy + py(no, 0.0)
+    de i interv(1 a entier(TMAX[no] / PAS))
+        t = i * PAS
+        x1 = cx + px(no, t)
+        y1 = cy + py(no, t)
+        ligne (x0, y0) a (x1, y1) couleur COUL[no]
+        x0 = x1
+        y0 = y1
+        total = total + 1
+    fin
+    # nom et équations
+    ecris (bx + 4.3, by - 4.1) NOMS[no] taille 0.5
+    ecris (bx + 4.3, by - 4.75) EQX[no] taille 0.26 couleur "#555555"
+    ecris (bx + 4.3, by - 5.25) EQY[no] taille 0.26 couleur "#555555"
+    affl no, ". ", NOMS[no], " : ", entier(TMAX[no] / PAS), " segments    ", EQX[no], "   ", EQY[no]
+fin
+
+ecris (13.5, 4.6) "Recueil de courbes mathématiques (t en degrés)" taille 0.7 couleur "#12355b"
+ecris (13.5, -26.6) "Westyn — créé par Guy VEBOLE" taille 0.45 couleur "#12355b"
+affl "Total : ", total, " segments tracés"

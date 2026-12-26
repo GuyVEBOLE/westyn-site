@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : L'art des grilles — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « L&#x27;art des grilles » (229 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-vitrine7.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : L&#x27;art des grilles — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « L&#x27;art des grilles » (229 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-vitrine7.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#vitrine7">Galerie</a> ›</p>
+  <h1>L&#x27;art des grilles</h1>
+  <p class="chapeau">Le programme complet : 229 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/vitrine7.jpg"><img class="apercu-prog" src="images/vitrine7.jpg" alt="L&#x27;art des grilles"></a>
+  <p class="actions"><a class="bouton" href="programmes/vitrine7.wy" download>Télécharger vitrine7.wy</a>
+  <a class="bouton clair" href="galerie.html#vitrine7">Retour à la galerie</a></p>
+  <p>Pour le lancer : <code>wy run vitrine7.wy</code> ; pour en faire un programme autonome : <code>wy build vitrine7.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># VITRINE WESTYN n°7 : quatre œuvres d&#x27;art mathématique nées d&#x27;une grille</span>
+<span class="com"># Lancer :  wy build exemples/vitrine7.wy  puis  vitrine7   (moins d&#x27;une seconde : 16 millions d&#x27;éboulements)</span>
+<span class="com">#           wy run exemples/vitrine7.wy marche aussi, mais met environ 2 minutes 30</span>
+<span class="com"># Dessin  :  exemples/vitrine7.svg</span>
+<span class="com">#   1. le tas de sable (Bak, Tang, Wiesenfeld, 1987) : des grains qui s&#x27;écroulent dessinent un mandala</span>
+<span class="com">#   2. la fourmi de Langton à 4 couleurs (1986) : une fourmi, une règle de 4 lettres, un tapis symétrique</span>
+<span class="com">#   3. le triangle de Pascal modulo 7 : des triangles dans des triangles (une fractale)</span>
+<span class="com">#   4. les cercles de Gauss : la couleur de (i² + j²) modulo 37 fait apparaître des moirés</span>
+<span class="com"># Tout repose sur des listes de listes : grille[i][j] et grille[i][j] = x.</span>
+
+<span class="fon">affl</span> <span class="txt">&quot;==================================================&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;   VITRINE WESTYN n°7 — l&#x27;art des grilles&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;==================================================&quot;</span>
+
+<span class="com"># Les palettes : une liste de listes [rouge, vert, bleu].</span>
+MER = [[<span class="num">10</span>, <span class="num">18</span>, <span class="num">52</span>], [<span class="num">38</span>, <span class="num">166</span>, <span class="num">164</span>], [<span class="num">242</span>, <span class="num">193</span>, <span class="num">78</span>], [<span class="num">231</span>, <span class="num">111</span>, <span class="num">81</span>]]
+FEU = [[<span class="num">20</span>, <span class="num">12</span>, <span class="num">40</span>], [<span class="num">122</span>, <span class="num">31</span>, <span class="num">92</span>], [<span class="num">214</span>, <span class="num">69</span>, <span class="num">65</span>], [<span class="num">246</span>, <span class="num">162</span>, <span class="num">52</span>], [<span class="num">255</span>, <span class="num">230</span>, <span class="num">140</span>], [<span class="num">94</span>, <span class="num">200</span>, <span class="num">190</span>], [<span class="num">40</span>, <span class="num">120</span>, <span class="num">160</span>], [<span class="num">235</span>, <span class="num">235</span>, <span class="num">245</span>], [<span class="num">170</span>, <span class="num">60</span>, <span class="num">140</span>]]
+
+<span class="mot">fn</span> teinte(palette, k)
+    c = palette[k]
+    <span class="mot">ret</span> rgb(c[<span class="num">1</span>], c[<span class="num">2</span>], c[<span class="num">3</span>])
+<span class="mot">fin</span>
+
+<span class="com"># Une grille de n × n zéros.</span>
+<span class="mot">fn</span> grille(n)
+    g = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)
+        r = []
+        <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a n)
+            r = <span class="fon">ajoute</span>(r, <span class="num">0</span>)
+        <span class="mot">fin</span>
+        g = <span class="fon">ajoute</span>(g, r)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> g
+<span class="mot">fin</span>
+
+<span class="com"># Une case carrée (un peu plus grande que le pas, pour ne pas voir de joints).</span>
+<span class="mot">fn</span> case(x, y, c, coul)
+    forme [x, x + c * <span class="num">1.04</span>, x + c * <span class="num">1.04</span>, x], [y, y, y + c * <span class="num">1.04</span>, y + c * <span class="num">1.04</span>] couleur coul
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> cadre(x, y, l, titre, sous_titre)
+    forme [x - <span class="num">0.3</span>, x + l + <span class="num">0.3</span>, x + l + <span class="num">0.3</span>, x - <span class="num">0.3</span>], [y - <span class="num">0.3</span>, y - <span class="num">0.3</span>, y + l + <span class="num">0.3</span>, y + l + <span class="num">0.3</span>] couleur <span class="txt">&quot;#0d0d14&quot;</span>
+    ecris (x + l / <span class="num">2</span>, y - <span class="num">0.95</span>) titre <span class="fon">taille</span> <span class="num">0.42</span> couleur <span class="txt">&quot;#222222&quot;</span>
+    ecris (x + l / <span class="num">2</span>, y - <span class="num">1.5</span>) sous_titre <span class="fon">taille</span> <span class="num">0.27</span> couleur <span class="txt">&quot;#666666&quot;</span>
+<span class="mot">fin</span>
+
+TAILLE = <span class="num">10.0</span>          <span class="com"># chaque tableau mesure 10 cm de côté</span>
+X2 = <span class="num">12.5</span>              <span class="com"># 2e colonne</span>
+Y1 = <span class="num">13.5</span>              <span class="com"># 1re rangée (la 2e est en y = 0)</span>
+
+<span class="com"># ================================================================ 1. le tas de sable</span>
+<span class="com"># On verse des grains au centre. Une case qui a 4 grains ou plus s&#x27;écroule : elle en donne un à</span>
+<span class="com"># chacune de ses 4 voisines. On recommence jusqu&#x27;au calme. Chaque case finit avec 0, 1, 2 ou 3 grains.</span>
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;1. Le tas de sable&quot;</span>
+N1 = <span class="num">141</span>
+GRAINS = <span class="num">30000</span>
+sable = grille(N1)
+c = <span class="num">71</span>
+sable[c][c] = GRAINS
+rayon = <span class="num">1</span>                                   <span class="com"># on ne parcourt que la zone déjà atteinte</span>
+balayages = <span class="num">0</span>
+eboulements = <span class="num">0</span>
+calme = <span class="mot">faux</span>
+<span class="mot">tq</span> <span class="mot">non</span> calme
+    calme = <span class="mot">vrai</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(c - rayon a c + rayon)
+        <span class="mot">de</span> j <span class="fon">interv</span>(c - rayon a c + rayon)
+            v = sable[i][j]
+            <span class="mot">si</span> v &gt;= <span class="num">4</span>
+                q = <span class="fon">entier</span>(v / <span class="num">4</span>)
+                sable[i][j] = v - <span class="num">4</span> * q
+                sable[i - <span class="num">1</span>][j] = sable[i - <span class="num">1</span>][j] + q
+                sable[i + <span class="num">1</span>][j] = sable[i + <span class="num">1</span>][j] + q
+                sable[i][j - <span class="num">1</span>] = sable[i][j - <span class="num">1</span>] + q
+                sable[i][j + <span class="num">1</span>] = sable[i][j + <span class="num">1</span>] + q
+                eboulements = eboulements + q
+                calme = <span class="mot">faux</span>
+                d = abs(i - c) + <span class="num">1</span>
+                <span class="mot">si</span> abs(j - c) + <span class="num">1</span> &gt; d
+                    d = abs(j - c) + <span class="num">1</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> d &gt; rayon
+                    rayon = d
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    balayages = balayages + <span class="num">1</span>
+<span class="mot">fin</span>
+compte = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]
+<span class="mot">de</span> r sable
+    <span class="mot">de</span> v r
+        compte[v + <span class="num">1</span>] = compte[v + <span class="num">1</span>] + <span class="num">1</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, GRAINS, <span class="txt">&quot; grains versés au centre : &quot;</span>, eboulements, <span class="txt">&quot; éboulements, &quot;</span>, balayages, <span class="txt">&quot; balayages de la grille&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;   cases à 0, 1, 2, 3 grains : &quot;</span>, <span class="fon">colle</span>(compte, <span class="txt">&quot; / &quot;</span>), <span class="txt">&quot; (rayon atteint : &quot;</span>, rayon, <span class="txt">&quot; cases)&quot;</span>
+
+cadre(<span class="num">0.0</span>, Y1, TAILLE, <span class="txt">&quot;Le tas de sable&quot;</span>, <span class="fon">texte</span>(GRAINS) + <span class="txt">&quot; grains, chaque case garde 0 à 3 grains&quot;</span>)
+p1 = TAILLE / N1
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a N1)
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a N1)
+        case((j - <span class="num">1</span>) * p1, Y1 + (N1 - i) * p1, p1, teinte(MER, sable[i][j] + <span class="num">1</span>))
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ================================================================ 2. la fourmi de Langton multicolore</span>
+<span class="com"># Une fourmi avance de case en case. Sur une case de couleur k, elle tourne selon la k-ième lettre de</span>
+<span class="com"># la règle (D : à droite, G : à gauche), fait passer la case à la couleur suivante, puis avance.</span>
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;2. La fourmi de Langton à 4 couleurs&quot;</span>
+REGLE = <span class="txt">&quot;DGGD&quot;</span>
+NC = <span class="fon">taille</span>(REGLE)
+N2 = <span class="num">151</span>
+sol = grille(N2)
+fi = <span class="num">76</span>                     <span class="com"># ligne de la fourmi</span>
+fj = <span class="num">76</span>                     <span class="com"># colonne</span>
+dir = <span class="num">0</span>                     <span class="com"># 0 haut, 1 droite, 2 bas, 3 gauche</span>
+DI = [-<span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>]
+DJ = [<span class="num">0</span>, <span class="num">1</span>, <span class="num">0</span>, -<span class="num">1</span>]
+pas = <span class="num">0</span>
+dedans = <span class="mot">vrai</span>
+<span class="mot">tq</span> pas &lt; <span class="num">250000</span> <span class="mot">et</span> dedans
+    k = sol[fi][fj]
+    <span class="mot">si</span> morceau(REGLE, k + <span class="num">1</span>, k + <span class="num">1</span>) == <span class="txt">&quot;D&quot;</span>
+        dir = (dir + <span class="num">1</span>) % <span class="num">4</span>
+    <span class="mot">sinon</span>
+        dir = (dir + <span class="num">3</span>) % <span class="num">4</span>
+    <span class="mot">fin</span>
+    sol[fi][fj] = (k + <span class="num">1</span>) % NC
+    fi = fi + DI[dir + <span class="num">1</span>]
+    fj = fj + DJ[dir + <span class="num">1</span>]
+    pas = pas + <span class="num">1</span>
+    dedans = fi &gt;= <span class="num">1</span> <span class="mot">et</span> fi &lt;= N2 <span class="mot">et</span> fj &gt;= <span class="num">1</span> <span class="mot">et</span> fj &lt;= N2
+<span class="mot">fin</span>
+peintes = <span class="num">0</span>
+<span class="mot">de</span> r sol
+    <span class="mot">de</span> v r
+        <span class="mot">si</span> v &gt; <span class="num">0</span>
+            peintes = peintes + <span class="num">1</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;   règle &quot;</span>, REGLE, <span class="txt">&quot; (&quot;</span>, NC, <span class="txt">&quot; couleurs) : &quot;</span>, pas, <span class="txt">&quot; pas, &quot;</span>, peintes, <span class="txt">&quot; cases colorées&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;   la règle tourne &quot;</span>, <span class="fon">taille</span>(decoupe(REGLE, <span class="txt">&quot;D&quot;</span>)) - <span class="num">1</span>, <span class="txt">&quot; fois à droite ; le premier G est la lettre n° &quot;</span>, position(REGLE, <span class="txt">&quot;G&quot;</span>)
+
+cadre(X2, Y1, TAILLE, <span class="txt">&quot;La fourmi de Langton&quot;</span>, <span class="txt">&quot;règle &quot;</span> + REGLE + <span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(pas) + <span class="txt">&quot; pas&quot;</span>)
+p2 = TAILLE / N2
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a N2)
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a N2)
+        <span class="mot">si</span> sol[i][j] &gt; <span class="num">0</span>
+            case(X2 + (j - <span class="num">1</span>) * p2, Y1 + (N2 - i) * p2, p2, teinte(FEU, sol[i][j] * <span class="num">2</span> + <span class="num">1</span>))
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ================================================================ 3. le triangle de Pascal modulo 7</span>
+<span class="com"># Chaque nombre est la somme des deux nombres au-dessus. Les rangées ont des longueurs différentes :</span>
+<span class="com"># une liste de listes n&#x27;a pas besoin d&#x27;être carrée. On ne garde que le reste de la division par 7.</span>
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;3. Le triangle de Pascal modulo 7&quot;</span>
+M = <span class="num">7</span>
+RANGS = <span class="num">98</span>
+pascal = [[<span class="num">1</span>]]
+<span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">2</span> a RANGS)
+    prec = pascal[n - <span class="num">1</span>]
+    r = [<span class="num">1</span>]
+    <span class="mot">si</span> n &gt;= <span class="num">3</span>                                <span class="com"># (interv(2 a 1) compterait à rebours)</span>
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a n - <span class="num">1</span>)
+            r = <span class="fon">ajoute</span>(r, (prec[k - <span class="num">1</span>] + prec[k]) % M)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    r = <span class="fon">ajoute</span>(r, <span class="num">1</span>)
+    pascal = <span class="fon">ajoute</span>(pascal, r)
+<span class="mot">fin</span>
+zeros = <span class="num">0</span>
+<span class="mot">de</span> r pascal
+    <span class="mot">de</span> v r
+        <span class="mot">si</span> v == <span class="num">0</span>
+            zeros = zeros + <span class="num">1</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, RANGS, <span class="txt">&quot; rangées ; rangée 8 : &quot;</span>, pascal[<span class="num">8</span>], <span class="txt">&quot; (7 divise tous les nombres du milieu)&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, zeros, <span class="txt">&quot; nombres divisibles par 7 sur &quot;</span>, RANGS * (RANGS + <span class="num">1</span>) / <span class="num">2</span>
+
+cadre(<span class="num">0.0</span>, <span class="num">0.0</span>, TAILLE, <span class="txt">&quot;Le triangle de Pascal modulo 7&quot;</span>, <span class="txt">&quot;couleur = reste de la division par 7&quot;</span>)
+p3 = TAILLE / RANGS
+<span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">1</span> a RANGS)
+    r = pascal[n]
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a n)
+        v = r[k]
+        <span class="mot">si</span> v &gt; <span class="num">0</span>
+            x = TAILLE / <span class="num">2</span> + (k - <span class="num">1</span> - (n - <span class="num">1</span>) / <span class="num">2</span>) * p3
+            case(x - p3 / <span class="num">2</span>, TAILLE - n * p3, p3, <span class="fon">melange</span>(<span class="txt">&quot;#ffd23f&quot;</span>, <span class="txt">&quot;#3a0ca3&quot;</span>, (v - <span class="num">1</span>) / (M - <span class="num">2</span>)))
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ================================================================ 4. les cercles de Gauss</span>
+<span class="com"># La case (i, j) prend la couleur du reste de i² + j² divisé par 37 : des cercles et des moirés</span>
+<span class="com"># apparaissent, alors que la formule ne parle d&#x27;aucun cercle.</span>
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;4. Les cercles de Gauss&quot;</span>
+N4 = <span class="num">90</span>
+MOD = <span class="num">37</span>
+gauss = grille(N4)
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a N4)
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a N4)
+        gauss[i][j] = (i * i + j * j) % MOD
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;   la case (3, 4) vaut &quot;</span>, gauss[<span class="num">3</span>][<span class="num">4</span>], <span class="txt">&quot; car 3² + 4² = 25 ; la case (90, 90) vaut &quot;</span>, gauss[<span class="num">90</span>][<span class="num">90</span>]
+<span class="fon">affl</span> <span class="txt">&quot;   la rangée 1 commence par &quot;</span>, morceau(gauss[<span class="num">1</span>], <span class="num">1</span>, <span class="num">6</span>), <span class="txt">&quot; ; 0 apparaît dans la rangée 6 ? &quot;</span>, contient(gauss[<span class="num">6</span>], <span class="num">0</span>)
+
+cadre(X2, <span class="num">0.0</span>, TAILLE, <span class="txt">&quot;Les cercles de Gauss&quot;</span>, <span class="txt">&quot;couleur = (i² + j²) modulo 37&quot;</span>)
+p4 = TAILLE / N4
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a N4)
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a N4)
+        v = gauss[i][j]
+        case(X2 + (j - <span class="num">1</span>) * p4, (N4 - i) * p4, p4, <span class="fon">melange</span>(<span class="fon">melange</span>(<span class="txt">&quot;#0b132b&quot;</span>, <span class="txt">&quot;#5bc0be&quot;</span>, v / MOD), <span class="txt">&quot;#f4d35e&quot;</span>, v * v / (MOD * MOD)))
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+ecris (X2 / <span class="num">2</span> + TAILLE / <span class="num">2</span> + <span class="num">0.1</span>, Y1 + TAILLE + <span class="num">1.2</span>) <span class="txt">&quot;L&#x27;art des grilles — Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#222222&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;Dessin : exemples/vitrine7.svg&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

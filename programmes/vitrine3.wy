@@ -1,0 +1,128 @@
+# VITRINE WESTYN n°3 : sinus et cosinus (angles en degrés)
+# Arbre fractal, tournesol, rosace, horloge, et pi retrouvé comme Archimède
+# Lancer :  wy run exemples/vitrine3.wy     (ou wy build exemples/vitrine3.wy)
+# Dessin  :  exemples/vitrine3.svg
+
+affl "=============================================="
+affl "   VITRINE WESTYN n°3 — sinus et cosinus"
+affl "=============================================="
+
+# ---------- couleurs calculées ----------
+HEX = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"]
+fn hex2(n)
+    ret HEX[entier(n / 16) + 1] + HEX[n % 16 + 1]
+fin
+fn melange(r1, v1, b1, r2, v2, b2, t)     # couleur entre deux couleurs, t de 0 à 1
+    ret "#" + hex2(entier(r1 + (r2 - r1) * t)) + hex2(entier(v1 + (v2 - v1) * t)) + hex2(entier(b1 + (b2 - b1) * t))
+fin
+
+# ---------- 1. Arbre fractal : chaque branche en porte deux, écartées de 25° ----------
+PROF = 11
+branches = 0
+fn branche(x, y, long, angle, n)
+    glob branches
+    x2 = x + long * cos(angle)          # le bout de la branche, dans la direction « angle »
+    y2 = y + long * sin(angle)
+    ligne (x, y) a (x2, y2) couleur melange(100, 60, 25, 60, 170, 60, (PROF - n) / PROF)
+    branches = branches + 1
+    si n > 1
+        branche(x2, y2, long * 0.74, angle + 22 + alea(-6, 6), n - 1)
+        branche(x2, y2, long * 0.74, angle - 22 + alea(-6, 6), n - 1)
+    fin
+fin
+branche(5, 0, 2.3, 90, PROF)
+ecris (5, -1.5) "Arbre fractal" taille 0.6
+affl "1. Arbre fractal : ", branches, " branches, angles de 22° ± 6° au hasard"
+
+# ---------- 2. Tournesol : une graine tous les 137,5° (l'angle d'or) ----------
+GRAINES = 700
+ANGLE_OR = 137.50776405003785     # 360 × (1 - 1/φ)
+cx = 17.0
+cy = 4.8
+de i interv(1 a GRAINES)
+    r = 0.165 * racine(i)
+    point (cx + r * cos(i * ANGLE_OR), cy + r * sin(i * ANGLE_OR)) rayon 0.1 couleur melange(250, 200, 20, 140, 60, 10, i / GRAINES)
+fin
+ecris (cx, -1.5) "Tournesol (angle d'or)" taille 0.6
+affl "2. Tournesol : ", GRAINES, " graines tournées de ", ANGLE_OR, "° chacune"
+
+# ---------- 3. Rosace : la courbe d'un spirographe ----------
+GR = 10.0         # grand cercle fixe
+PE = 7.0          # petit cercle qui roule dedans
+CR = 5.0          # position du crayon
+ech = 0.52
+rx = 28.0
+ry = 4.8
+x0 = rx + ech * (GR - PE + CR)
+y0 = ry
+pas_r = 0
+de t interv(1 a 1260)
+    a = t * 2.0                       # 7 tours complets : 2520°
+    x1 = rx + ech * ((GR - PE) * cos(a) + CR * cos((GR - PE) / PE * a))
+    y1 = ry + ech * ((GR - PE) * sin(a) - CR * sin((GR - PE) / PE * a))
+    ligne (x0, y0) a (x1, y1) couleur melange(220, 30, 140, 40, 80, 220, t / 1260)
+    x0 = x1
+    y0 = y1
+    pas_r = pas_r + 1
+fin
+ecris (rx, -1.5) "Rosace (spirographe)" taille 0.6
+affl "3. Rosace : ", pas_r, " segments, 7 tours de roue"
+
+# ---------- 4. Horloge à 10 h 10 min 30 s ----------
+hx = 39.5
+hy = 4.8
+R = 4.2
+cercle hx, hy, R couleur "#12355b"
+cercle hx, hy, R - 0.08 couleur "#12355b"
+de m interv(0 a 59)                   # 60 graduations, plus longues toutes les 5 minutes
+    a = 90.0 - m * 6
+    l = 0.25
+    si m % 5 == 0 l = 0.55
+    ligne (hx + (R - l) * cos(a), hy + (R - l) * sin(a)) a (hx + (R - 0.1) * cos(a), hy + (R - 0.1) * sin(a)) couleur "#12355b"
+fin
+de h interv(1 a 12)
+    a = 90.0 - h * 30
+    ecris (hx + 3.0 * cos(a), hy + 3.0 * sin(a) - 0.22) texte(h) taille 0.6 couleur "#12355b"
+fin
+fn aiguille(a, longueur, epaisseur, c)    # une aiguille = quelques traits côte à côte
+    glob hx, hy
+    de k interv(-epaisseur a epaisseur)
+        dx = k * 0.025 * cos(a + 90)
+        dy = k * 0.025 * sin(a + 90)
+        ligne (hx + dx, hy + dy) a (hx + longueur * cos(a) + dx, hy + longueur * sin(a) + dy) couleur c
+    fin
+fin
+heure = 10
+minute = 10
+seconde = 30
+aiguille(90 - 30 * (heure + minute / 60), 2.2, 3, "noir")
+aiguille(90 - 6 * (minute + seconde / 60), 3.3, 2, "noir")
+aiguille(90 - 6 * seconde, 3.6, 0, "rouge")
+point (hx, hy) rayon 0.15 couleur "rouge"
+ecris (hx, -1.5) "Horloge (10 h 10 min 30 s)" taille 0.6
+affl "4. Horloge : 60 graduations, 12 chiffres et 3 aiguilles placés avec cos et sin"
+
+# ---------- 5. Pi retrouvé comme Archimède ----------
+# Un polygone à n côtés inscrit dans un cercle de rayon 1 a un périmètre de 2 × n × sin(180 / n).
+affl "5. Pi par les polygones d'Archimède (demi-périmètre) :"
+n = 6
+de k interv(1 a 8)
+    affl "   ", n, " côtés : ", n * sin(180 / n)
+    n = n * 4
+fin
+affl "   vraie valeur  : ", pi
+
+# ---------- 6. Vérifications ----------
+pire = 0.0
+de i interv(1 a 1000)
+    a = alea(-100000, 100000) / 7.0
+    e = abs(sin(a) * sin(a) + cos(a) * cos(a) - 1)
+    si e > pire pire = e
+fin
+affl "6. sin² + cos² = 1 sur 1000 angles au hasard : plus grand écart ", pire
+affl "   Hypoténuse d'un triangle 3, 4 : ", racine(puissance(3, 2) + puissance(4, 2)), " ; sin(30) = ", sin(30), " ; tan(45) = ", tan(45)
+
+# ---------- signature ----------
+ligne (-1, -2.4) a (45, -2.4) couleur "gris"
+ecris (22, -3.3) "Westyn — créé par Guy VEBOLE" taille 0.5 couleur "#12355b"
+affl "=============================================="

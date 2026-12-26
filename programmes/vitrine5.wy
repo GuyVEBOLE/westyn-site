@@ -1,0 +1,90 @@
+# VITRINE WESTYN n°5 : la courbe du papillon et les ensembles de Julia
+# Lancer :  wy run exemples/vitrine5.wy     (ou wy build exemples/vitrine5.wy, bien plus rapide)
+# Dessin  :  exemples/vitrine5.svg
+
+affl "=============================================="
+affl "   VITRINE WESTYN n°5 — papillon et Julia"
+affl "=============================================="
+
+# ---------- couleurs calculées ----------
+HEX = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"]
+fn hex2(n)
+    ret HEX[entier(n / 16) + 1] + HEX[n % 16 + 1]
+fin
+fn melange(r1, v1, b1, r2, v2, b2, t)     # couleur entre deux couleurs, t de 0 à 1
+    ret "#" + hex2(entier(r1 + (r2 - r1) * t)) + hex2(entier(v1 + (v2 - v1) * t)) + hex2(entier(b1 + (b2 - b1) * t))
+fin
+
+# ---------- 1. Courbe du papillon (Temple H. Fay, 1989) ----------
+# r = exp(cos t) − 2 cos 4t − sin⁵((2t − 180) / 24)     x = r sin t    y = r cos t
+# t de 0 à 2160° (6 tours) pour que les ailes se referment
+fn rayon_papillon(t)
+    s = sin((2 * t - 180) / 24)
+    ret exp(cos(t)) - 2 * cos(4 * t) - s * s * s * s * s
+fin
+ECH_P = 1.05
+bx = 4.5
+by = 4.4
+x0 = bx + ECH_P * rayon_papillon(0.0) * sin(0.0)
+y0 = by + ECH_P * rayon_papillon(0.0) * cos(0.0)
+PAS_P = 2400
+de i interv(1 a PAS_P)
+    t = i * 2160.0 / PAS_P
+    r = rayon_papillon(t)
+    x1 = bx + ECH_P * r * sin(t)
+    y1 = by + ECH_P * r * cos(t)
+    ligne (x0, y0) a (x1, y1) couleur melange(230, 40, 120, 60, 40, 200, i / PAS_P)
+    x0 = x1
+    y0 = y1
+fin
+ecris (bx, 0.4) "Courbe du papillon" taille 0.6
+affl "1. Courbe du papillon : ", PAS_P, " segments, 6 tours, exp(cos t) dans l'équation"
+
+# ---------- 2. Ensembles de Julia : z → z² + c ----------
+# Pour chaque point z du plan, on répète z = z² + c. S'il ne s'échappe jamais,
+# z est dans l'ensemble (en noir). Sinon, sa couleur dit à quelle vitesse il s'échappe.
+ITER = 80
+PASJ = 0.02                      # finesse de la grille
+ECH_J = 2.6                      # cm par unité
+fn echappe(zx, zy, cx, cy)
+    n = 0
+    tq n < ITER et zx * zx + zy * zy <= 4.0
+        t = zx * zx - zy * zy + cx
+        zy = 2.0 * zx * zy + cy
+        zx = t
+        n = n + 1
+    fin
+    ret n
+fin
+fn julia(centre_x, cx, cy, nom)
+    dedans = 0
+    de i interv(-80 a 80)
+        de j interv(-60 a 60)
+            zx = i * PASJ
+            zy = j * PASJ
+            n = echappe(zx, zy, cx, cy)
+            px = centre_x + zx * ECH_J
+            py = 4.4 + zy * ECH_J
+            si n == ITER
+                point (px, py) rayon 0.034 couleur "#000000"
+                dedans = dedans + 1
+            sinon
+                t = racine(n / ITER)           # racine : plus de nuances près du bord
+                point (px, py) rayon 0.034 couleur melange(10, 20, 70, 255, 205, 40, t)
+            fin
+        fin
+    fin
+    ecris (centre_x, 0.4) nom taille 0.55
+    ecris (centre_x, -0.3) "c = " + texte(cx) + " + " + texte(cy) + " i" taille 0.35 couleur "gris"
+    ret dedans
+fin
+d1 = julia(14.5, -0.8, 0.156, "Julia « dendrite »")
+d2 = julia(23.5, 0.285, 0.01, "Julia « hippocampes »")
+d3 = julia(32.5, -0.4, 0.6, "Julia « lapin de Douady »")
+affl "2. Ensembles de Julia : 3 × ", 161 * 121, " points calculés, jusqu'à ", ITER, " itérations chacun"
+affl "   points dans l'ensemble : ", d1, " ; ", d2, " ; ", d3
+
+# ---------- signature ----------
+ligne (-0.5, -1.0) a (37.5, -1.0) couleur "gris"
+ecris (18.5, -1.8) "Westyn — créé par Guy VEBOLE" taille 0.5 couleur "#12355b"
+affl "=============================================="

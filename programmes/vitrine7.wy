@@ -1,0 +1,229 @@
+# VITRINE WESTYN n°7 : quatre œuvres d'art mathématique nées d'une grille
+# Lancer :  wy build exemples/vitrine7.wy  puis  vitrine7   (moins d'une seconde : 16 millions d'éboulements)
+#           wy run exemples/vitrine7.wy marche aussi, mais met environ 2 minutes 30
+# Dessin  :  exemples/vitrine7.svg
+#   1. le tas de sable (Bak, Tang, Wiesenfeld, 1987) : des grains qui s'écroulent dessinent un mandala
+#   2. la fourmi de Langton à 4 couleurs (1986) : une fourmi, une règle de 4 lettres, un tapis symétrique
+#   3. le triangle de Pascal modulo 7 : des triangles dans des triangles (une fractale)
+#   4. les cercles de Gauss : la couleur de (i² + j²) modulo 37 fait apparaître des moirés
+# Tout repose sur des listes de listes : grille[i][j] et grille[i][j] = x.
+
+affl "=================================================="
+affl "   VITRINE WESTYN n°7 — l'art des grilles"
+affl "=================================================="
+
+# Les palettes : une liste de listes [rouge, vert, bleu].
+MER = [[10, 18, 52], [38, 166, 164], [242, 193, 78], [231, 111, 81]]
+FEU = [[20, 12, 40], [122, 31, 92], [214, 69, 65], [246, 162, 52], [255, 230, 140], [94, 200, 190], [40, 120, 160], [235, 235, 245], [170, 60, 140]]
+
+fn teinte(palette, k)
+    c = palette[k]
+    ret rgb(c[1], c[2], c[3])
+fin
+
+# Une grille de n × n zéros.
+fn grille(n)
+    g = []
+    de i interv(1 a n)
+        r = []
+        de j interv(1 a n)
+            r = ajoute(r, 0)
+        fin
+        g = ajoute(g, r)
+    fin
+    ret g
+fin
+
+# Une case carrée (un peu plus grande que le pas, pour ne pas voir de joints).
+fn case(x, y, c, coul)
+    forme [x, x + c * 1.04, x + c * 1.04, x], [y, y, y + c * 1.04, y + c * 1.04] couleur coul
+fin
+
+fn cadre(x, y, l, titre, sous_titre)
+    forme [x - 0.3, x + l + 0.3, x + l + 0.3, x - 0.3], [y - 0.3, y - 0.3, y + l + 0.3, y + l + 0.3] couleur "#0d0d14"
+    ecris (x + l / 2, y - 0.95) titre taille 0.42 couleur "#222222"
+    ecris (x + l / 2, y - 1.5) sous_titre taille 0.27 couleur "#666666"
+fin
+
+TAILLE = 10.0          # chaque tableau mesure 10 cm de côté
+X2 = 12.5              # 2e colonne
+Y1 = 13.5              # 1re rangée (la 2e est en y = 0)
+
+# ================================================================ 1. le tas de sable
+# On verse des grains au centre. Une case qui a 4 grains ou plus s'écroule : elle en donne un à
+# chacune de ses 4 voisines. On recommence jusqu'au calme. Chaque case finit avec 0, 1, 2 ou 3 grains.
+affl ""
+affl "1. Le tas de sable"
+N1 = 141
+GRAINS = 30000
+sable = grille(N1)
+c = 71
+sable[c][c] = GRAINS
+rayon = 1                                   # on ne parcourt que la zone déjà atteinte
+balayages = 0
+eboulements = 0
+calme = faux
+tq non calme
+    calme = vrai
+    de i interv(c - rayon a c + rayon)
+        de j interv(c - rayon a c + rayon)
+            v = sable[i][j]
+            si v >= 4
+                q = entier(v / 4)
+                sable[i][j] = v - 4 * q
+                sable[i - 1][j] = sable[i - 1][j] + q
+                sable[i + 1][j] = sable[i + 1][j] + q
+                sable[i][j - 1] = sable[i][j - 1] + q
+                sable[i][j + 1] = sable[i][j + 1] + q
+                eboulements = eboulements + q
+                calme = faux
+                d = abs(i - c) + 1
+                si abs(j - c) + 1 > d
+                    d = abs(j - c) + 1
+                fin
+                si d > rayon
+                    rayon = d
+                fin
+            fin
+        fin
+    fin
+    balayages = balayages + 1
+fin
+compte = [0, 0, 0, 0]
+de r sable
+    de v r
+        compte[v + 1] = compte[v + 1] + 1
+    fin
+fin
+affl "   ", GRAINS, " grains versés au centre : ", eboulements, " éboulements, ", balayages, " balayages de la grille"
+affl "   cases à 0, 1, 2, 3 grains : ", colle(compte, " / "), " (rayon atteint : ", rayon, " cases)"
+
+cadre(0.0, Y1, TAILLE, "Le tas de sable", texte(GRAINS) + " grains, chaque case garde 0 à 3 grains")
+p1 = TAILLE / N1
+de i interv(1 a N1)
+    de j interv(1 a N1)
+        case((j - 1) * p1, Y1 + (N1 - i) * p1, p1, teinte(MER, sable[i][j] + 1))
+    fin
+fin
+
+# ================================================================ 2. la fourmi de Langton multicolore
+# Une fourmi avance de case en case. Sur une case de couleur k, elle tourne selon la k-ième lettre de
+# la règle (D : à droite, G : à gauche), fait passer la case à la couleur suivante, puis avance.
+affl ""
+affl "2. La fourmi de Langton à 4 couleurs"
+REGLE = "DGGD"
+NC = taille(REGLE)
+N2 = 151
+sol = grille(N2)
+fi = 76                     # ligne de la fourmi
+fj = 76                     # colonne
+dir = 0                     # 0 haut, 1 droite, 2 bas, 3 gauche
+DI = [-1, 0, 1, 0]
+DJ = [0, 1, 0, -1]
+pas = 0
+dedans = vrai
+tq pas < 250000 et dedans
+    k = sol[fi][fj]
+    si morceau(REGLE, k + 1, k + 1) == "D"
+        dir = (dir + 1) % 4
+    sinon
+        dir = (dir + 3) % 4
+    fin
+    sol[fi][fj] = (k + 1) % NC
+    fi = fi + DI[dir + 1]
+    fj = fj + DJ[dir + 1]
+    pas = pas + 1
+    dedans = fi >= 1 et fi <= N2 et fj >= 1 et fj <= N2
+fin
+peintes = 0
+de r sol
+    de v r
+        si v > 0
+            peintes = peintes + 1
+        fin
+    fin
+fin
+affl "   règle ", REGLE, " (", NC, " couleurs) : ", pas, " pas, ", peintes, " cases colorées"
+affl "   la règle tourne ", taille(decoupe(REGLE, "D")) - 1, " fois à droite ; le premier G est la lettre n° ", position(REGLE, "G")
+
+cadre(X2, Y1, TAILLE, "La fourmi de Langton", "règle " + REGLE + ", " + texte(pas) + " pas")
+p2 = TAILLE / N2
+de i interv(1 a N2)
+    de j interv(1 a N2)
+        si sol[i][j] > 0
+            case(X2 + (j - 1) * p2, Y1 + (N2 - i) * p2, p2, teinte(FEU, sol[i][j] * 2 + 1))
+        fin
+    fin
+fin
+
+# ================================================================ 3. le triangle de Pascal modulo 7
+# Chaque nombre est la somme des deux nombres au-dessus. Les rangées ont des longueurs différentes :
+# une liste de listes n'a pas besoin d'être carrée. On ne garde que le reste de la division par 7.
+affl ""
+affl "3. Le triangle de Pascal modulo 7"
+M = 7
+RANGS = 98
+pascal = [[1]]
+de n interv(2 a RANGS)
+    prec = pascal[n - 1]
+    r = [1]
+    si n >= 3                                # (interv(2 a 1) compterait à rebours)
+        de k interv(2 a n - 1)
+            r = ajoute(r, (prec[k - 1] + prec[k]) % M)
+        fin
+    fin
+    r = ajoute(r, 1)
+    pascal = ajoute(pascal, r)
+fin
+zeros = 0
+de r pascal
+    de v r
+        si v == 0
+            zeros = zeros + 1
+        fin
+    fin
+fin
+affl "   ", RANGS, " rangées ; rangée 8 : ", pascal[8], " (7 divise tous les nombres du milieu)"
+affl "   ", zeros, " nombres divisibles par 7 sur ", RANGS * (RANGS + 1) / 2
+
+cadre(0.0, 0.0, TAILLE, "Le triangle de Pascal modulo 7", "couleur = reste de la division par 7")
+p3 = TAILLE / RANGS
+de n interv(1 a RANGS)
+    r = pascal[n]
+    de k interv(1 a n)
+        v = r[k]
+        si v > 0
+            x = TAILLE / 2 + (k - 1 - (n - 1) / 2) * p3
+            case(x - p3 / 2, TAILLE - n * p3, p3, melange("#ffd23f", "#3a0ca3", (v - 1) / (M - 2)))
+        fin
+    fin
+fin
+
+# ================================================================ 4. les cercles de Gauss
+# La case (i, j) prend la couleur du reste de i² + j² divisé par 37 : des cercles et des moirés
+# apparaissent, alors que la formule ne parle d'aucun cercle.
+affl ""
+affl "4. Les cercles de Gauss"
+N4 = 90
+MOD = 37
+gauss = grille(N4)
+de i interv(1 a N4)
+    de j interv(1 a N4)
+        gauss[i][j] = (i * i + j * j) % MOD
+    fin
+fin
+affl "   la case (3, 4) vaut ", gauss[3][4], " car 3² + 4² = 25 ; la case (90, 90) vaut ", gauss[90][90]
+affl "   la rangée 1 commence par ", morceau(gauss[1], 1, 6), " ; 0 apparaît dans la rangée 6 ? ", contient(gauss[6], 0)
+
+cadre(X2, 0.0, TAILLE, "Les cercles de Gauss", "couleur = (i² + j²) modulo 37")
+p4 = TAILLE / N4
+de i interv(1 a N4)
+    de j interv(1 a N4)
+        v = gauss[i][j]
+        case(X2 + (j - 1) * p4, (N4 - i) * p4, p4, melange(melange("#0b132b", "#5bc0be", v / MOD), "#f4d35e", v * v / (MOD * MOD)))
+    fin
+fin
+
+ecris (X2 / 2 + TAILLE / 2 + 0.1, Y1 + TAILLE + 1.2) "L'art des grilles — Westyn" taille 0.6 couleur "#222222"
+affl ""
+affl "Dessin : exemples/vitrine7.svg"

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Recueil de courbes — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Recueil de courbes » (84 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-courbes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Recueil de courbes — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Recueil de courbes » (84 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-courbes.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#courbes">Galerie</a> ›</p>
+  <h1>Recueil de courbes</h1>
+  <p class="chapeau">Le programme complet : 84 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/courbes.jpg"><img class="apercu-prog" src="images/courbes.jpg" alt="Recueil de courbes"></a>
+  <p class="actions"><a class="bouton" href="programmes/courbes.wy" download>Télécharger courbes.wy</a>
+  <a class="bouton clair" href="galerie.html#courbes">Retour à la galerie</a></p>
+  <p>Pour le lancer : <code>wy run courbes.wy</code> ; pour en faire un programme autonome : <code>wy build courbes.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># RECUEIL DE COURBES MATHÉMATIQUES — 12 courbes célèbres avec leurs équations</span>
+<span class="com"># Chaque courbe : pour un angle t (en degrés), on calcule le point (x, y),</span>
+<span class="com"># puis on relie les points voisins par un petit segment.</span>
+<span class="com"># Pour en ajouter une : un nom, ses deux équations dans px et py, son t maximum.</span>
+<span class="com"># Lancer :  wy run exemples/courbes.wy   -&gt;  dessin dans exemples/courbes.svg</span>
+
+NOMS = [<span class="txt">&quot;Ellipse&quot;</span>, <span class="txt">&quot;Cardioïde&quot;</span>, <span class="txt">&quot;Astroïde&quot;</span>, <span class="txt">&quot;Deltoïde&quot;</span>,
+        <span class="txt">&quot;Néphroïde&quot;</span>, <span class="txt">&quot;Rose à 8 pétales&quot;</span>, <span class="txt">&quot;Rose à 5 pétales&quot;</span>, <span class="txt">&quot;Cœur&quot;</span>,
+        <span class="txt">&quot;Courbe de Lissajous&quot;</span>, <span class="txt">&quot;Lemniscate de Bernoulli&quot;</span>, <span class="txt">&quot;Spirale d&#x27;Archimède&quot;</span>, <span class="txt">&quot;Cycloïde&quot;</span>]
+EQX = [<span class="txt">&quot;x = 3 cos t&quot;</span>, <span class="txt">&quot;x = 2 cos t − cos 2t&quot;</span>, <span class="txt">&quot;x = 3 cos³ t&quot;</span>, <span class="txt">&quot;x = 2 cos t + cos 2t&quot;</span>,
+       <span class="txt">&quot;x = 0,75 (3 cos t − cos 3t)&quot;</span>, <span class="txt">&quot;x = 3 cos 4t · cos t&quot;</span>, <span class="txt">&quot;x = 3 cos 5t · cos t&quot;</span>, <span class="txt">&quot;x = 16 sin³ t  (× 0,18)&quot;</span>,
+       <span class="txt">&quot;x = 3 sin(3t + 90)&quot;</span>, <span class="txt">&quot;x = 3 cos t / (1 + sin² t)&quot;</span>, <span class="txt">&quot;x = t/360 · cos t&quot;</span>, <span class="txt">&quot;x = 0,65 (t en radians − sin t)&quot;</span>]
+EQY = [<span class="txt">&quot;y = 1,8 sin t&quot;</span>, <span class="txt">&quot;y = 2 sin t − sin 2t&quot;</span>, <span class="txt">&quot;y = 3 sin³ t&quot;</span>, <span class="txt">&quot;y = 2 sin t − sin 2t&quot;</span>,
+       <span class="txt">&quot;y = 0,75 (3 sin t − sin 3t)&quot;</span>, <span class="txt">&quot;y = 3 cos 4t · sin t&quot;</span>, <span class="txt">&quot;y = 3 cos 5t · sin t&quot;</span>, <span class="txt">&quot;y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t&quot;</span>,
+       <span class="txt">&quot;y = 2,5 sin 2t&quot;</span>, <span class="txt">&quot;y = 3 sin t · cos t / (1 + sin² t)&quot;</span>, <span class="txt">&quot;y = t/360 · sin t&quot;</span>, <span class="txt">&quot;y = 0,65 (1 − cos t)&quot;</span>]
+TMAX = [<span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">360</span>, <span class="num">1080</span>, <span class="num">720</span>]
+DX = [<span class="num">0.0</span>, <span class="num">1.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, -<span class="num">4.08</span>]      <span class="com"># recentrage dans la case</span>
+DY = [<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">1.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, -<span class="num">0.65</span>]
+COUL = [<span class="txt">&quot;#1d4ed8&quot;</span>, <span class="txt">&quot;#dc2626&quot;</span>, <span class="txt">&quot;#7c3aed&quot;</span>, <span class="txt">&quot;#059669&quot;</span>, <span class="txt">&quot;#d97706&quot;</span>, <span class="txt">&quot;#db2777&quot;</span>,
+        <span class="txt">&quot;#e11d48&quot;</span>, <span class="txt">&quot;#e11d48&quot;</span>, <span class="txt">&quot;#0891b2&quot;</span>, <span class="txt">&quot;#4f46e5&quot;</span>, <span class="txt">&quot;#16a34a&quot;</span>, <span class="txt">&quot;#9333ea&quot;</span>]
+
+<span class="mot">fn</span> cube(v) <span class="mot">ret</span> v * v * v
+
+<span class="mot">fn</span> px(no, t)
+    <span class="mot">si</span> no == <span class="num">1</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">cos</span>(t)
+    <span class="mot">si</span> no == <span class="num">2</span> <span class="mot">ret</span> <span class="num">2</span> * <span class="fon">cos</span>(t) - <span class="fon">cos</span>(<span class="num">2</span> * t)
+    <span class="mot">si</span> no == <span class="num">3</span> <span class="mot">ret</span> <span class="num">3</span> * cube(<span class="fon">cos</span>(t))
+    <span class="mot">si</span> no == <span class="num">4</span> <span class="mot">ret</span> <span class="num">2</span> * <span class="fon">cos</span>(t) + <span class="fon">cos</span>(<span class="num">2</span> * t)
+    <span class="mot">si</span> no == <span class="num">5</span> <span class="mot">ret</span> <span class="num">0.75</span> * (<span class="num">3</span> * <span class="fon">cos</span>(t) - <span class="fon">cos</span>(<span class="num">3</span> * t))
+    <span class="mot">si</span> no == <span class="num">6</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">cos</span>(<span class="num">4</span> * t) * <span class="fon">cos</span>(t)
+    <span class="mot">si</span> no == <span class="num">7</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">cos</span>(<span class="num">5</span> * t) * <span class="fon">cos</span>(t)
+    <span class="mot">si</span> no == <span class="num">8</span> <span class="mot">ret</span> <span class="num">0.18</span> * <span class="num">16</span> * cube(<span class="fon">sin</span>(t))
+    <span class="mot">si</span> no == <span class="num">9</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">sin</span>(<span class="num">3</span> * t + <span class="num">90</span>)
+    <span class="mot">si</span> no == <span class="num">10</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">cos</span>(t) / (<span class="num">1</span> + <span class="fon">sin</span>(t) * <span class="fon">sin</span>(t))
+    <span class="mot">si</span> no == <span class="num">11</span> <span class="mot">ret</span> t / <span class="num">360</span> * <span class="fon">cos</span>(t)
+    <span class="mot">ret</span> <span class="num">0.65</span> * (t * pi / <span class="num">180</span> - <span class="fon">sin</span>(t))
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> py(no, t)
+    <span class="mot">si</span> no == <span class="num">1</span> <span class="mot">ret</span> <span class="num">1.8</span> * <span class="fon">sin</span>(t)
+    <span class="mot">si</span> no == <span class="num">2</span> <span class="mot">ret</span> <span class="num">2</span> * <span class="fon">sin</span>(t) - <span class="fon">sin</span>(<span class="num">2</span> * t)
+    <span class="mot">si</span> no == <span class="num">3</span> <span class="mot">ret</span> <span class="num">3</span> * cube(<span class="fon">sin</span>(t))
+    <span class="mot">si</span> no == <span class="num">4</span> <span class="mot">ret</span> <span class="num">2</span> * <span class="fon">sin</span>(t) - <span class="fon">sin</span>(<span class="num">2</span> * t)
+    <span class="mot">si</span> no == <span class="num">5</span> <span class="mot">ret</span> <span class="num">0.75</span> * (<span class="num">3</span> * <span class="fon">sin</span>(t) - <span class="fon">sin</span>(<span class="num">3</span> * t))
+    <span class="mot">si</span> no == <span class="num">6</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">cos</span>(<span class="num">4</span> * t) * <span class="fon">sin</span>(t)
+    <span class="mot">si</span> no == <span class="num">7</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">cos</span>(<span class="num">5</span> * t) * <span class="fon">sin</span>(t)
+    <span class="mot">si</span> no == <span class="num">8</span> <span class="mot">ret</span> <span class="num">0.18</span> * (<span class="num">13</span> * <span class="fon">cos</span>(t) - <span class="num">5</span> * <span class="fon">cos</span>(<span class="num">2</span> * t) - <span class="num">2</span> * <span class="fon">cos</span>(<span class="num">3</span> * t) - <span class="fon">cos</span>(<span class="num">4</span> * t))
+    <span class="mot">si</span> no == <span class="num">9</span> <span class="mot">ret</span> <span class="num">2.5</span> * <span class="fon">sin</span>(<span class="num">2</span> * t)
+    <span class="mot">si</span> no == <span class="num">10</span> <span class="mot">ret</span> <span class="num">3</span> * <span class="fon">sin</span>(t) * <span class="fon">cos</span>(t) / (<span class="num">1</span> + <span class="fon">sin</span>(t) * <span class="fon">sin</span>(t))
+    <span class="mot">si</span> no == <span class="num">11</span> <span class="mot">ret</span> t / <span class="num">360</span> * <span class="fon">sin</span>(t)
+    <span class="mot">ret</span> <span class="num">0.65</span> * (<span class="num">1</span> - <span class="fon">cos</span>(t))
+<span class="mot">fin</span>
+
+PAS = <span class="num">2.0</span>                         <span class="com"># un point tous les 2 degrés</span>
+total = <span class="num">0</span>
+<span class="mot">de</span> no <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">12</span>)
+    cx = ((no - <span class="num">1</span>) % <span class="num">4</span>) * <span class="num">9.0</span> + DX[no]           <span class="com"># centre de la case</span>
+    cy = <span class="num">0.0</span> - <span class="fon">entier</span>((no - <span class="num">1</span>) / <span class="num">4</span>) * <span class="num">10.0</span> + DY[no]
+    <span class="com"># cadre léger de la case</span>
+    bx = ((no - <span class="num">1</span>) % <span class="num">4</span>) * <span class="num">9.0</span> - <span class="num">4.3</span>
+    by = <span class="num">0.0</span> - <span class="fon">entier</span>((no - <span class="num">1</span>) / <span class="num">4</span>) * <span class="num">10.0</span>
+    <span class="fon">ligne</span> (bx, by - <span class="num">5.6</span>) a (bx + <span class="num">8.6</span>, by - <span class="num">5.6</span>) couleur <span class="txt">&quot;#dddddd&quot;</span>
+    <span class="com"># la courbe</span>
+    x0 = cx + px(no, <span class="num">0.0</span>)
+    y0 = cy + py(no, <span class="num">0.0</span>)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">entier</span>(TMAX[no] / PAS))
+        t = i * PAS
+        x1 = cx + px(no, t)
+        y1 = cy + py(no, t)
+        <span class="fon">ligne</span> (x0, y0) a (x1, y1) couleur COUL[no]
+        x0 = x1
+        y0 = y1
+        total = total + <span class="num">1</span>
+    <span class="mot">fin</span>
+    <span class="com"># nom et équations</span>
+    ecris (bx + <span class="num">4.3</span>, by - <span class="num">4.1</span>) NOMS[no] <span class="fon">taille</span> <span class="num">0.5</span>
+    ecris (bx + <span class="num">4.3</span>, by - <span class="num">4.75</span>) EQX[no] <span class="fon">taille</span> <span class="num">0.26</span> couleur <span class="txt">&quot;#555555&quot;</span>
+    ecris (bx + <span class="num">4.3</span>, by - <span class="num">5.25</span>) EQY[no] <span class="fon">taille</span> <span class="num">0.26</span> couleur <span class="txt">&quot;#555555&quot;</span>
+    <span class="fon">affl</span> no, <span class="txt">&quot;. &quot;</span>, NOMS[no], <span class="txt">&quot; : &quot;</span>, <span class="fon">entier</span>(TMAX[no] / PAS), <span class="txt">&quot; segments    &quot;</span>, EQX[no], <span class="txt">&quot;   &quot;</span>, EQY[no]
+<span class="mot">fin</span>
+
+ecris (<span class="num">13.5</span>, <span class="num">4.6</span>) <span class="txt">&quot;Recueil de courbes mathématiques (t en degrés)&quot;</span> <span class="fon">taille</span> <span class="num">0.7</span> couleur <span class="txt">&quot;#12355b&quot;</span>
+ecris (<span class="num">13.5</span>, -<span class="num">26.6</span>) <span class="txt">&quot;Westyn — créé par Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;Total : &quot;</span>, total, <span class="txt">&quot; segments tracés&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

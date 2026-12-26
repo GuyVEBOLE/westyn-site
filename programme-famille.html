@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Une famille d'équations — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Une famille d&#x27;équations » (113 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-famille.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Une famille d&#x27;équations — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Une famille d&#x27;équations » (113 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-famille.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#famille">Galerie</a> ›</p>
+  <h1>Une famille d&#x27;équations</h1>
+  <p class="chapeau">Le programme complet : 113 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/famille.jpg"><img class="apercu-prog" src="images/famille.jpg" alt="Une famille d&#x27;équations"></a>
+  <p class="actions"><a class="bouton" href="programmes/famille.wy" download>Télécharger famille.wy</a>
+  <a class="bouton clair" href="galerie.html#famille">Retour à la galerie</a></p>
+  <p>Pour le lancer : <code>wy run famille.wy</code> ; pour en faire un programme autonome : <code>wy build famille.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># ART GÉNÉRATIF : une famille d&#x27;équations résolue dans des boucles</span>
+<span class="com"># solutions(&quot;x² = mx + 1&quot;) est recalculée pour chaque valeur de m : les lettres autres que x</span>
+<span class="com"># sont des variables du programme. Les deux solutions x1 &lt; x2 servent à dessiner :</span>
+<span class="com">#  - la grande solution μ est un « nombre métallique » (or pour m = 1, argent pour m = 2, bronze pour m = 3…) ;</span>
+<span class="com">#    à gauche, elle fixe la croissance de 90 spirales ;</span>
+<span class="com">#  - à droite, pour x² = mx + c, un fil relie (x1, 0) à (0, x2) ; comme x1 × x2 = -c pour tout m,</span>
+<span class="com">#    les fils dessinent d&#x27;eux-mêmes une étoile.</span>
+<span class="com"># Lancer :  wy run exemples/famille.wy   -&gt;  dessin dans exemples/famille.svg</span>
+
+HEX = [<span class="txt">&quot;0&quot;</span>, <span class="txt">&quot;1&quot;</span>, <span class="txt">&quot;2&quot;</span>, <span class="txt">&quot;3&quot;</span>, <span class="txt">&quot;4&quot;</span>, <span class="txt">&quot;5&quot;</span>, <span class="txt">&quot;6&quot;</span>, <span class="txt">&quot;7&quot;</span>, <span class="txt">&quot;8&quot;</span>, <span class="txt">&quot;9&quot;</span>, <span class="txt">&quot;a&quot;</span>, <span class="txt">&quot;b&quot;</span>, <span class="txt">&quot;c&quot;</span>, <span class="txt">&quot;d&quot;</span>, <span class="txt">&quot;e&quot;</span>, <span class="txt">&quot;f&quot;</span>]
+<span class="mot">fn</span> hex2(n)
+    <span class="mot">ret</span> HEX[<span class="fon">entier</span>(n / <span class="num">16</span>) + <span class="num">1</span>] + HEX[n % <span class="num">16</span> + <span class="num">1</span>]
+<span class="mot">fin</span>
+<span class="mot">fn</span> <span class="fon">melange</span>(r1, v1, b1, r2, v2, b2, t)
+    <span class="mot">ret</span> <span class="txt">&quot;#&quot;</span> + hex2(<span class="fon">entier</span>(r1 + (r2 - r1) * t)) + hex2(<span class="fon">entier</span>(v1 + (v2 - v1) * t)) + hex2(<span class="fon">entier</span>(b1 + (b2 - b1) * t))
+<span class="mot">fin</span>
+<span class="mot">fn</span> <span class="fon">arrondi</span>(v)
+    <span class="mot">ret</span> <span class="fon">entier</span>(v * <span class="num">1000</span> + <span class="num">0.5</span>) / <span class="num">1000.0</span>
+<span class="mot">fin</span>
+traits = <span class="num">0</span>
+
+<span class="com"># =====================================================================</span>
+<span class="com"># 1. Tourbillon métallique : 90 spirales, une par valeur de m (équation x² = mx + 1)</span>
+<span class="com">#    la grande solution μ fixe la croissance : le rayon est divisé par μ à chaque quart de tour</span>
+<span class="com"># =====================================================================</span>
+<span class="fon">affl</span> <span class="txt">&quot;Nombres métalliques (grande solution de x² = kx + 1) :&quot;</span>
+MU = []
+<span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">8</span>)
+    mu = solutions(<span class="txt">&quot;x² = kx + 1&quot;</span>)[<span class="num">2</span>]
+    MU = <span class="fon">ajoute</span>(MU, mu)
+    <span class="fon">affl</span> <span class="txt">&quot;  k = &quot;</span>, k, <span class="txt">&quot; : μ = &quot;</span>, mu
+<span class="mot">fin</span>
+CX = -<span class="num">9.5</span>
+CY = <span class="num">0.0</span>
+NB = <span class="num">90</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a NB - <span class="num">1</span>)
+    m = <span class="num">0.25</span> + i * <span class="num">3.75</span> / (NB - <span class="num">1</span>)
+    mu = solutions(<span class="txt">&quot;x² = mx + 1&quot;</span>)[<span class="num">2</span>]
+    t = i / (NB - <span class="num">1.0</span>)
+    coul = <span class="fon">melange</span>(<span class="num">240</span>, <span class="num">190</span>, <span class="num">60</span>, <span class="num">80</span>, <span class="num">30</span>, <span class="num">150</span>, t)
+    depart = i * <span class="num">360.0</span> / NB
+    th = <span class="num">0.0</span>
+    r = <span class="num">7.0</span>
+    x0 = CX + r * <span class="fon">cos</span>(depart)
+    y0 = CY + r * <span class="fon">sin</span>(depart)
+    <span class="mot">tq</span> r &gt; <span class="num">0.05</span>
+        th = th + <span class="num">5.0</span>
+        r = <span class="num">7.0</span> / puissance(mu, th / <span class="num">90</span>)
+        x1 = CX + r * <span class="fon">cos</span>(depart + th)
+        y1 = CY + r * <span class="fon">sin</span>(depart + th)
+        <span class="fon">ligne</span> (x0, y0) a (x1, y1) couleur coul
+        x0 = x1
+        y0 = y1
+        traits = traits + <span class="num">1</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">cercle</span> (CX, CY) rayon <span class="num">7.15</span> couleur <span class="txt">&quot;#5a3a7a&quot;</span>
+
+<span class="com"># =====================================================================</span>
+<span class="com"># 2. Étoiles des racines : x² = mx + c, 201 valeurs de m, pour c = 0,5 ; 1,5 ; 3</span>
+<span class="com">#    un fil relie (x1, 0) à (0, x2) ; x1 × x2 = -c, donc les fils dessinent une étoile</span>
+<span class="com">#    (chaque étoile est doublée d&#x27;une copie tournée de 45°)</span>
+<span class="com"># =====================================================================</span>
+EX = <span class="num">9.5</span>
+EY = <span class="num">0.0</span>
+ECH = <span class="num">0.82</span>
+C45 = <span class="fon">cos</span>(<span class="num">45</span>)
+<span class="mot">fn</span> fil(u1, v1, u2, v2, tourne, coul)
+    <span class="mot">glob</span> traits, EX, EY, C45
+    <span class="mot">si</span> tourne
+        <span class="fon">ligne</span> (EX + (u1 - v1) * C45, EY + (u1 + v1) * C45) a (EX + (u2 - v2) * C45, EY + (u2 + v2) * C45) couleur coul
+    <span class="mot">sinon</span>
+        <span class="fon">ligne</span> (EX + u1, EY + v1) a (EX + u2, EY + v2) couleur coul
+    <span class="mot">fin</span>
+    traits = traits + <span class="num">1</span>
+<span class="mot">fin</span>
+CS = [<span class="num">3.0</span>, <span class="num">1.5</span>, <span class="num">0.5</span>]
+<span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+    c = CS[n]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">200</span>)
+        m = -<span class="num">8</span> + i * <span class="num">0.08</span>
+        s = solutions(<span class="txt">&quot;x² = mx + c&quot;</span>)
+        x1 = s[<span class="num">1</span>] * ECH
+        x2 = s[<span class="num">2</span>] * ECH
+        t = abs(m) / <span class="num">8</span>
+        <span class="mot">de</span> q <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">1</span>)
+            tourne = q == <span class="num">1</span>
+            <span class="mot">si</span> n == <span class="num">1</span>
+                coul = <span class="fon">melange</span>(<span class="num">20</span>, <span class="num">80</span>, <span class="num">160</span>, <span class="num">120</span>, <span class="num">200</span>, <span class="num">230</span>, t)
+            <span class="mot">sinon</span> <span class="mot">si</span> n == <span class="num">2</span>
+                coul = <span class="fon">melange</span>(<span class="num">120</span>, <span class="num">30</span>, <span class="num">120</span>, <span class="num">240</span>, <span class="num">120</span>, <span class="num">170</span>, t)
+            <span class="mot">sinon</span>
+                coul = <span class="fon">melange</span>(<span class="num">200</span>, <span class="num">120</span>, <span class="num">20</span>, <span class="num">250</span>, <span class="num">220</span>, <span class="num">120</span>, t)
+            <span class="mot">fin</span>
+            fil(x1, <span class="num">0.0</span>, <span class="num">0.0</span>, x2, tourne, coul)
+            fil(<span class="num">0.0</span> - x1, <span class="num">0.0</span>, <span class="num">0.0</span>, x2, tourne, coul)
+            fil(x1, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span> - x2, tourne, coul)
+            fil(<span class="num">0.0</span> - x1, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span> - x2, tourne, coul)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------- légendes ----------</span>
+ecris (CX, -<span class="num">8.3</span>) <span class="txt">&quot;Tourbillon : 90 spirales, μ = solution de x² = mx + 1, m de 0,25 à 4&quot;</span> <span class="fon">taille</span> <span class="num">0.42</span> couleur <span class="txt">&quot;#5a3a7a&quot;</span>
+ecris (CX, -<span class="num">9.0</span>) <span class="txt">&quot;or μ1 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">1</span>])) + <span class="txt">&quot; · argent μ2 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">2</span>])) + <span class="txt">&quot; · bronze μ3 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">3</span>])) <span class="fon">taille</span> <span class="num">0.34</span> couleur <span class="txt">&quot;gris&quot;</span>
+ecris (EX, -<span class="num">8.3</span>) <span class="txt">&quot;Étoiles des racines : x² = mx + c, 201 valeurs de m, c = 0,5 ; 1,5 ; 3&quot;</span> <span class="fon">taille</span> <span class="num">0.42</span> couleur <span class="txt">&quot;#1e5a8c&quot;</span>
+ecris (EX, -<span class="num">9.0</span>) <span class="txt">&quot;fils de (x1, 0) à (0, x2) ; x1 × x2 = -c pour tout m : les fils dessinent les étoiles&quot;</span> <span class="fon">taille</span> <span class="num">0.34</span> couleur <span class="txt">&quot;gris&quot;</span>
+ecris (<span class="num">0</span>, <span class="num">8.4</span>) <span class="txt">&quot;Une famille d&#x27;équations, résolue dans des boucles — Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.75</span> couleur <span class="txt">&quot;#333333&quot;</span>
+
+k = <span class="num">1</span>
+p = solutions(<span class="txt">&quot;x² = kx + 1&quot;</span>)
+<span class="fon">affl</span> <span class="txt">&quot;Vérification pour k = 1 : x1 × x2 = &quot;</span>, p[<span class="num">1</span>] * p[<span class="num">2</span>], <span class="txt">&quot; ; x1 + x2 = &quot;</span>, p[<span class="num">1</span>] + p[<span class="num">2</span>]
+<span class="fon">affl</span> <span class="txt">&quot;Dessin : &quot;</span>, traits, <span class="txt">&quot; traits&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+# UNE FLEUR EN WESTYN — avec forme, rgb et melange
+# 28 pétales et 2 feuilles remplis (chacun : 8 formes emboîtées, du clair au foncé),
+# un cœur de graines placées selon l'angle d'or, une tige courbe.
+# Lancer :  wy run exemples/fleur.wy   ->  dessin dans exemples/fleur.svg
+
+formes = 0
+
+# ---------- un pétale (ou une feuille) ----------
+# Une goutte : la base en (cx, cy), la pointe à la distance L dans la direction ang ; W = largeur.
+# 8 gouttes emboîtées, de plus en plus petites et foncées : le dégradé.
+fn petale(cx, cy, ang, L, W, clair, fonce)
+    glob formes
+    de n interv(0 a 7)
+        k = 1 - n / 10.0
+        xs = []
+        ys = []
+        de i interv(0 a 47)
+            s = i * 7.5
+            u = (1 - cos(s)) / 2                     # 0 à la base, 1 à la pointe
+            lx = L * k * u
+            ly = W * k / 2 * sin(s) * (0.3 + 0.7 * u)
+            xs = ajoute(xs, cx + lx * cos(ang) - ly * sin(ang))
+            ys = ajoute(ys, cy + lx * sin(ang) + ly * cos(ang))
+        fin
+        si n == 0
+            forme xs, ys couleur clair bord fonce
+        sinon
+            forme xs, ys couleur melange(clair, fonce, n / 8.0)
+        fin
+        formes = formes + 1
+    fin
+    ligne (cx, cy) a (cx + L * 0.75 * cos(ang), cy + L * 0.75 * sin(ang)) couleur melange(clair, fonce, 0.6)
+fin
+
+# ---------- la tige : une bande courbe, bord gauche puis bord droit ----------
+xs = []
+ys = []
+de i interv(0 a 60)
+    xs = ajoute(xs, 1.2 * sin(i / 60.0 * 140) - 0.1)
+    ys = ajoute(ys, 0.0 - i / 5.0)
+fin
+de i interv(60 a 0)
+    xs = ajoute(xs, 1.2 * sin(i / 60.0 * 140) + 0.1)
+    ys = ajoute(ys, 0.0 - i / 5.0)
+fin
+forme xs, ys couleur rgb(50, 120, 50) bord rgb(20, 70, 30)
+formes = formes + 1
+
+# ---------- deux feuilles accrochées à la tige ----------
+VERT_CLAIR = rgb(120, 200, 90)
+VERT_FONCE = rgb(20, 80, 30)
+petale(1.2 * sin(0.45 * 140), -5.4, 205.0, 5.0, 2.4, VERT_CLAIR, VERT_FONCE)
+petale(1.2 * sin(0.7 * 140), -8.4, -20.0, 4.2, 2.0, VERT_CLAIR, VERT_FONCE)
+
+# ---------- les trois couronnes de pétales ----------
+fn couronne(n, decalage, depart, L, W, clair, fonce)     # n pétales autour du cœur
+    de p interv(1 a n)
+        a = p * 360.0 / n + decalage
+        petale(depart * cos(a), depart * sin(a), a, L, W, clair, fonce)
+    fin
+fin
+couronne(12, 0.0, 0.9, 5.2, 2.5, rgb(255, 210, 228), rgb(150, 30, 90))     # rose pâle
+couronne(9, 20.0, 0.8, 3.9, 2.1, rgb(250, 125, 178), rgb(140, 10, 70))     # rose vif
+couronne(7, 8.0, 0.7, 2.5, 1.5, rgb(230, 60, 120), rgb(110, 0, 50))        # framboise
+
+# ---------- le cœur : 450 graines selon l'angle d'or ----------
+PHI = solutions("x² = x + 1")[2]          # le nombre d'or
+ANGLE_OR = 360 / (PHI * PHI)              # 137,5°
+GRAINES = 450
+de i interv(1 a GRAINES)
+    r = 0.058 * racine(i)
+    point (r * cos(i * ANGLE_OR), r * sin(i * ANGLE_OR)) rayon 0.065 couleur melange("#ffe13c", "#823c0a", i / GRAINES)
+fin
+
+ecris (0, -13.4) "Fleur en Westyn" taille 0.7 couleur "#7a1047"
+ecris (0, -14.2) "3 couronnes, 28 pétales, " + texte(GRAINES) + " graines — Guy VEBOLE" taille 0.35 couleur "gris"
+affl "Fleur : 28 pétales, 2 feuilles, ", GRAINES, " graines, ", formes, " formes"

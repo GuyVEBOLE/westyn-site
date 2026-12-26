@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Fleur — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Fleur » (77 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-fleur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Fleur — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Fleur » (77 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-fleur.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#fleur">Galerie</a> ›</p>
+  <h1>Fleur</h1>
+  <p class="chapeau">Le programme complet : 77 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/fleur.jpg"><img class="apercu-prog" src="images/fleur.jpg" alt="Fleur"></a>
+  <p class="actions"><a class="bouton" href="programmes/fleur.wy" download>Télécharger fleur.wy</a>
+  <a class="bouton clair" href="galerie.html#fleur">Retour à la galerie</a></p>
+  <p>Pour le lancer : <code>wy run fleur.wy</code> ; pour en faire un programme autonome : <code>wy build fleur.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># UNE FLEUR EN WESTYN — avec forme, rgb et melange</span>
+<span class="com"># 28 pétales et 2 feuilles remplis (chacun : 8 formes emboîtées, du clair au foncé),</span>
+<span class="com"># un cœur de graines placées selon l&#x27;angle d&#x27;or, une tige courbe.</span>
+<span class="com"># Lancer :  wy run exemples/fleur.wy   -&gt;  dessin dans exemples/fleur.svg</span>
+
+formes = <span class="num">0</span>
+
+<span class="com"># ---------- un pétale (ou une feuille) ----------</span>
+<span class="com"># Une goutte : la base en (cx, cy), la pointe à la distance L dans la direction ang ; W = largeur.</span>
+<span class="com"># 8 gouttes emboîtées, de plus en plus petites et foncées : le dégradé.</span>
+<span class="mot">fn</span> petale(cx, cy, ang, L, W, clair, fonce)
+    <span class="mot">glob</span> formes
+    <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">7</span>)
+        k = <span class="num">1</span> - n / <span class="num">10.0</span>
+        xs = []
+        ys = []
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">47</span>)
+            s = i * <span class="num">7.5</span>
+            u = (<span class="num">1</span> - <span class="fon">cos</span>(s)) / <span class="num">2</span>                     <span class="com"># 0 à la base, 1 à la pointe</span>
+            lx = L * k * u
+            ly = W * k / <span class="num">2</span> * <span class="fon">sin</span>(s) * (<span class="num">0.3</span> + <span class="num">0.7</span> * u)
+            xs = <span class="fon">ajoute</span>(xs, cx + lx * <span class="fon">cos</span>(ang) - ly * <span class="fon">sin</span>(ang))
+            ys = <span class="fon">ajoute</span>(ys, cy + lx * <span class="fon">sin</span>(ang) + ly * <span class="fon">cos</span>(ang))
+        <span class="mot">fin</span>
+        <span class="mot">si</span> n == <span class="num">0</span>
+            forme xs, ys couleur clair bord fonce
+        <span class="mot">sinon</span>
+            forme xs, ys couleur <span class="fon">melange</span>(clair, fonce, n / <span class="num">8.0</span>)
+        <span class="mot">fin</span>
+        formes = formes + <span class="num">1</span>
+    <span class="mot">fin</span>
+    <span class="fon">ligne</span> (cx, cy) a (cx + L * <span class="num">0.75</span> * <span class="fon">cos</span>(ang), cy + L * <span class="num">0.75</span> * <span class="fon">sin</span>(ang)) couleur <span class="fon">melange</span>(clair, fonce, <span class="num">0.6</span>)
+<span class="mot">fin</span>
+
+<span class="com"># ---------- la tige : une bande courbe, bord gauche puis bord droit ----------</span>
+xs = []
+ys = []
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">60</span>)
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">1.2</span> * <span class="fon">sin</span>(i / <span class="num">60.0</span> * <span class="num">140</span>) - <span class="num">0.1</span>)
+    ys = <span class="fon">ajoute</span>(ys, <span class="num">0.0</span> - i / <span class="num">5.0</span>)
+<span class="mot">fin</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">60</span> a <span class="num">0</span>)
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">1.2</span> * <span class="fon">sin</span>(i / <span class="num">60.0</span> * <span class="num">140</span>) + <span class="num">0.1</span>)
+    ys = <span class="fon">ajoute</span>(ys, <span class="num">0.0</span> - i / <span class="num">5.0</span>)
+<span class="mot">fin</span>
+forme xs, ys couleur rgb(<span class="num">50</span>, <span class="num">120</span>, <span class="num">50</span>) bord rgb(<span class="num">20</span>, <span class="num">70</span>, <span class="num">30</span>)
+formes = formes + <span class="num">1</span>
+
+<span class="com"># ---------- deux feuilles accrochées à la tige ----------</span>
+VERT_CLAIR = rgb(<span class="num">120</span>, <span class="num">200</span>, <span class="num">90</span>)
+VERT_FONCE = rgb(<span class="num">20</span>, <span class="num">80</span>, <span class="num">30</span>)
+petale(<span class="num">1.2</span> * <span class="fon">sin</span>(<span class="num">0.45</span> * <span class="num">140</span>), -<span class="num">5.4</span>, <span class="num">205.0</span>, <span class="num">5.0</span>, <span class="num">2.4</span>, VERT_CLAIR, VERT_FONCE)
+petale(<span class="num">1.2</span> * <span class="fon">sin</span>(<span class="num">0.7</span> * <span class="num">140</span>), -<span class="num">8.4</span>, -<span class="num">20.0</span>, <span class="num">4.2</span>, <span class="num">2.0</span>, VERT_CLAIR, VERT_FONCE)
+
+<span class="com"># ---------- les trois couronnes de pétales ----------</span>
+<span class="mot">fn</span> couronne(n, decalage, depart, L, W, clair, fonce)     <span class="com"># n pétales autour du cœur</span>
+    <span class="mot">de</span> p <span class="fon">interv</span>(<span class="num">1</span> a n)
+        a = p * <span class="num">360.0</span> / n + decalage
+        petale(depart * <span class="fon">cos</span>(a), depart * <span class="fon">sin</span>(a), a, L, W, clair, fonce)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+couronne(<span class="num">12</span>, <span class="num">0.0</span>, <span class="num">0.9</span>, <span class="num">5.2</span>, <span class="num">2.5</span>, rgb(<span class="num">255</span>, <span class="num">210</span>, <span class="num">228</span>), rgb(<span class="num">150</span>, <span class="num">30</span>, <span class="num">90</span>))     <span class="com"># rose pâle</span>
+couronne(<span class="num">9</span>, <span class="num">20.0</span>, <span class="num">0.8</span>, <span class="num">3.9</span>, <span class="num">2.1</span>, rgb(<span class="num">250</span>, <span class="num">125</span>, <span class="num">178</span>), rgb(<span class="num">140</span>, <span class="num">10</span>, <span class="num">70</span>))     <span class="com"># rose vif</span>
+couronne(<span class="num">7</span>, <span class="num">8.0</span>, <span class="num">0.7</span>, <span class="num">2.5</span>, <span class="num">1.5</span>, rgb(<span class="num">230</span>, <span class="num">60</span>, <span class="num">120</span>), rgb(<span class="num">110</span>, <span class="num">0</span>, <span class="num">50</span>))        <span class="com"># framboise</span>
+
+<span class="com"># ---------- le cœur : 450 graines selon l&#x27;angle d&#x27;or ----------</span>
+PHI = solutions(<span class="txt">&quot;x² = x + 1&quot;</span>)[<span class="num">2</span>]          <span class="com"># le nombre d&#x27;or</span>
+ANGLE_OR = <span class="num">360</span> / (PHI * PHI)              <span class="com"># 137,5°</span>
+GRAINES = <span class="num">450</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a GRAINES)
+    r = <span class="num">0.058</span> * racine(i)
+    <span class="fon">point</span> (r * <span class="fon">cos</span>(i * ANGLE_OR), r * <span class="fon">sin</span>(i * ANGLE_OR)) rayon <span class="num">0.065</span> couleur <span class="fon">melange</span>(<span class="txt">&quot;#ffe13c&quot;</span>, <span class="txt">&quot;#823c0a&quot;</span>, i / GRAINES)
+<span class="mot">fin</span>
+
+ecris (<span class="num">0</span>, -<span class="num">13.4</span>) <span class="txt">&quot;Fleur en Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.7</span> couleur <span class="txt">&quot;#7a1047&quot;</span>
+ecris (<span class="num">0</span>, -<span class="num">14.2</span>) <span class="txt">&quot;3 couronnes, 28 pétales, &quot;</span> + <span class="fon">texte</span>(GRAINES) + <span class="txt">&quot; graines — Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;gris&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;Fleur : 28 pétales, 2 feuilles, &quot;</span>, GRAINES, <span class="txt">&quot; graines, &quot;</span>, formes, <span class="txt">&quot; formes&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+# ART GÉNÉRATIF : une famille d'équations résolue dans des boucles
+# solutions("x² = mx + 1") est recalculée pour chaque valeur de m : les lettres autres que x
+# sont des variables du programme. Les deux solutions x1 < x2 servent à dessiner :
+#  - la grande solution μ est un « nombre métallique » (or pour m = 1, argent pour m = 2, bronze pour m = 3…) ;
+#    à gauche, elle fixe la croissance de 90 spirales ;
+#  - à droite, pour x² = mx + c, un fil relie (x1, 0) à (0, x2) ; comme x1 × x2 = -c pour tout m,
+#    les fils dessinent d'eux-mêmes une étoile.
+# Lancer :  wy run exemples/famille.wy   ->  dessin dans exemples/famille.svg
+
+HEX = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"]
+fn hex2(n)
+    ret HEX[entier(n / 16) + 1] + HEX[n % 16 + 1]
+fin
+fn melange(r1, v1, b1, r2, v2, b2, t)
+    ret "#" + hex2(entier(r1 + (r2 - r1) * t)) + hex2(entier(v1 + (v2 - v1) * t)) + hex2(entier(b1 + (b2 - b1) * t))
+fin
+fn arrondi(v)
+    ret entier(v * 1000 + 0.5) / 1000.0
+fin
+traits = 0
+
+# =====================================================================
+# 1. Tourbillon métallique : 90 spirales, une par valeur de m (équation x² = mx + 1)
+#    la grande solution μ fixe la croissance : le rayon est divisé par μ à chaque quart de tour
+# =====================================================================
+affl "Nombres métalliques (grande solution de x² = kx + 1) :"
+MU = []
+de k interv(1 a 8)
+    mu = solutions("x² = kx + 1")[2]
+    MU = ajoute(MU, mu)
+    affl "  k = ", k, " : μ = ", mu
+fin
+CX = -9.5
+CY = 0.0
+NB = 90
+de i interv(0 a NB - 1)
+    m = 0.25 + i * 3.75 / (NB - 1)
+    mu = solutions("x² = mx + 1")[2]
+    t = i / (NB - 1.0)
+    coul = melange(240, 190, 60, 80, 30, 150, t)
+    depart = i * 360.0 / NB
+    th = 0.0
+    r = 7.0
+    x0 = CX + r * cos(depart)
+    y0 = CY + r * sin(depart)
+    tq r > 0.05
+        th = th + 5.0
+        r = 7.0 / puissance(mu, th / 90)
+        x1 = CX + r * cos(depart + th)
+        y1 = CY + r * sin(depart + th)
+        ligne (x0, y0) a (x1, y1) couleur coul
+        x0 = x1
+        y0 = y1
+        traits = traits + 1
+    fin
+fin
+cercle (CX, CY) rayon 7.15 couleur "#5a3a7a"
+
+# =====================================================================
+# 2. Étoiles des racines : x² = mx + c, 201 valeurs de m, pour c = 0,5 ; 1,5 ; 3
+#    un fil relie (x1, 0) à (0, x2) ; x1 × x2 = -c, donc les fils dessinent une étoile
+#    (chaque étoile est doublée d'une copie tournée de 45°)
+# =====================================================================
+EX = 9.5
+EY = 0.0
+ECH = 0.82
+C45 = cos(45)
+fn fil(u1, v1, u2, v2, tourne, coul)
+    glob traits, EX, EY, C45
+    si tourne
+        ligne (EX + (u1 - v1) * C45, EY + (u1 + v1) * C45) a (EX + (u2 - v2) * C45, EY + (u2 + v2) * C45) couleur coul
+    sinon
+        ligne (EX + u1, EY + v1) a (EX + u2, EY + v2) couleur coul
+    fin
+    traits = traits + 1
+fin
+CS = [3.0, 1.5, 0.5]
+de n interv(1 a 3)
+    c = CS[n]
+    de i interv(0 a 200)
+        m = -8 + i * 0.08
+        s = solutions("x² = mx + c")
+        x1 = s[1] * ECH
+        x2 = s[2] * ECH
+        t = abs(m) / 8
+        de q interv(0 a 1)
+            tourne = q == 1
+            si n == 1
+                coul = melange(20, 80, 160, 120, 200, 230, t)
+            sinon si n == 2
+                coul = melange(120, 30, 120, 240, 120, 170, t)
+            sinon
+                coul = melange(200, 120, 20, 250, 220, 120, t)
+            fin
+            fil(x1, 0.0, 0.0, x2, tourne, coul)
+            fil(0.0 - x1, 0.0, 0.0, x2, tourne, coul)
+            fil(x1, 0.0, 0.0, 0.0 - x2, tourne, coul)
+            fil(0.0 - x1, 0.0, 0.0, 0.0 - x2, tourne, coul)
+        fin
+    fin
+fin
+
+# ---------- légendes ----------
+ecris (CX, -8.3) "Tourbillon : 90 spirales, μ = solution de x² = mx + 1, m de 0,25 à 4" taille 0.42 couleur "#5a3a7a"
+ecris (CX, -9.0) "or μ1 ≈ " + texte(arrondi(MU[1])) + " · argent μ2 ≈ " + texte(arrondi(MU[2])) + " · bronze μ3 ≈ " + texte(arrondi(MU[3])) taille 0.34 couleur "gris"
+ecris (EX, -8.3) "Étoiles des racines : x² = mx + c, 201 valeurs de m, c = 0,5 ; 1,5 ; 3" taille 0.42 couleur "#1e5a8c"
+ecris (EX, -9.0) "fils de (x1, 0) à (0, x2) ; x1 × x2 = -c pour tout m : les fils dessinent les étoiles" taille 0.34 couleur "gris"
+ecris (0, 8.4) "Une famille d'équations, résolue dans des boucles — Westyn" taille 0.75 couleur "#333333"
+
+k = 1
+p = solutions("x² = kx + 1")
+affl "Vérification pour k = 1 : x1 × x2 = ", p[1] * p[2], " ; x1 + x2 = ", p[1] + p[2]
+affl "Dessin : ", traits, " traits"

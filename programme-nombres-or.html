@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Les nombres d'or — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Les nombres d&#x27;or » (192 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-nombres-or.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Les nombres d&#x27;or — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Les nombres d&#x27;or » (192 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-nombres-or.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#nombres-or">Galerie</a> ›</p>
+  <h1>Les nombres d&#x27;or</h1>
+  <p class="chapeau">Le programme complet : 192 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/nombres-or.jpg"><img class="apercu-prog" src="images/nombres-or.jpg" alt="Les nombres d&#x27;or"></a>
+  <p class="actions"><a class="bouton" href="programmes/nombres-or.wy" download>Télécharger nombres-or.wy</a>
+  <a class="bouton clair" href="galerie.html#nombres-or">Retour à la galerie</a></p>
+  <p>Pour le lancer : <code>wy run nombres-or.wy</code> ; pour en faire un programme autonome : <code>wy build nombres-or.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># LES NOMBRES D&#x27;OR, D&#x27;ARGENT ET √3 : trois équations, trois figures</span>
+<span class="com"># Chaque nombre est obtenu en RÉSOLVANT une équation (resous l&#x27;explique, solutions le donne),</span>
+<span class="com"># puis il sert à construire le dessin :</span>
+<span class="com">#   x² = x + 1   -&gt;  φ = (1 + √5)/2  : rectangles d&#x27;or et spirale d&#x27;or</span>
+<span class="com">#   x² = 2x + 1  -&gt;  δ = 1 + √2      : pavage d&#x27;octogones et de carrés (largeur d&#x27;un octogone = côté × δ)</span>
+<span class="com">#   x² = 3       -&gt;  √3              : fleur de vie (les rangées d&#x27;un réseau hexagonal sont espacées de r√3/2)</span>
+<span class="com"># Lancer :  wy run exemples/nombres-or.wy   -&gt;  dessin dans exemples/nombres-or.svg</span>
+
+<span class="mot">resous</span> <span class="txt">&quot;x² = x + 1&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="mot">resous</span> <span class="txt">&quot;x² = 2x + 1&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="mot">resous</span> <span class="txt">&quot;x² = 3&quot;</span>
+
+PHI = solutions(<span class="txt">&quot;x² = x + 1&quot;</span>)[<span class="num">2</span>]
+DELTA = solutions(<span class="txt">&quot;x² = 2x + 1&quot;</span>)[<span class="num">2</span>]
+R3 = solutions(<span class="txt">&quot;x² = 3&quot;</span>)[<span class="num">2</span>]
+R2 = solutions(<span class="txt">&quot;x² = 2&quot;</span>)[<span class="num">2</span>]          <span class="com"># pour la demi-diagonale des petits carrés</span>
+
+<span class="com"># ---------- couleurs calculées ----------</span>
+HEX = [<span class="txt">&quot;0&quot;</span>, <span class="txt">&quot;1&quot;</span>, <span class="txt">&quot;2&quot;</span>, <span class="txt">&quot;3&quot;</span>, <span class="txt">&quot;4&quot;</span>, <span class="txt">&quot;5&quot;</span>, <span class="txt">&quot;6&quot;</span>, <span class="txt">&quot;7&quot;</span>, <span class="txt">&quot;8&quot;</span>, <span class="txt">&quot;9&quot;</span>, <span class="txt">&quot;a&quot;</span>, <span class="txt">&quot;b&quot;</span>, <span class="txt">&quot;c&quot;</span>, <span class="txt">&quot;d&quot;</span>, <span class="txt">&quot;e&quot;</span>, <span class="txt">&quot;f&quot;</span>]
+<span class="mot">fn</span> hex2(n)
+    <span class="mot">ret</span> HEX[<span class="fon">entier</span>(n / <span class="num">16</span>) + <span class="num">1</span>] + HEX[n % <span class="num">16</span> + <span class="num">1</span>]
+<span class="mot">fin</span>
+<span class="mot">fn</span> <span class="fon">melange</span>(r1, v1, b1, r2, v2, b2, t)
+    <span class="mot">ret</span> <span class="txt">&quot;#&quot;</span> + hex2(<span class="fon">entier</span>(r1 + (r2 - r1) * t)) + hex2(<span class="fon">entier</span>(v1 + (v2 - v1) * t)) + hex2(<span class="fon">entier</span>(b1 + (b2 - b1) * t))
+<span class="mot">fin</span>
+<span class="mot">fn</span> <span class="fon">arrondi</span>(v)                       <span class="com"># 3 décimales, pour les légendes</span>
+    <span class="mot">ret</span> <span class="fon">entier</span>(v * <span class="num">1000</span> + <span class="num">0.5</span>) / <span class="num">1000.0</span>
+<span class="mot">fin</span>
+
+traits = <span class="num">0</span>
+<span class="mot">fn</span> arc(cx, cy, r, a1, a2, c)        <span class="com"># arc de cercle de a1 à a2 degrés, 24 segments</span>
+    <span class="mot">glob</span> traits
+    x0 = cx + r * <span class="fon">cos</span>(a1)
+    y0 = cy + r * <span class="fon">sin</span>(a1)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">24</span>)
+        ang = a1 + (a2 - a1) * i / <span class="num">24.0</span>
+        x1 = cx + r * <span class="fon">cos</span>(ang)
+        y1 = cy + r * <span class="fon">sin</span>(ang)
+        <span class="fon">ligne</span> (x0, y0) a (x1, y1) couleur c
+        x0 = x1
+        y0 = y1
+        traits = traits + <span class="num">1</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="mot">fn</span> carre(x, y, s, c)
+    <span class="mot">glob</span> traits
+    <span class="fon">ligne</span> (x, y) a (x + s, y) couleur c
+    <span class="fon">ligne</span> (x + s, y) a (x + s, y + s) couleur c
+    <span class="fon">ligne</span> (x + s, y + s) a (x, y + s) couleur c
+    <span class="fon">ligne</span> (x, y + s) a (x, y) couleur c
+    traits = traits + <span class="num">4</span>
+<span class="mot">fin</span>
+
+<span class="com"># =====================================================================</span>
+<span class="com"># 1. φ : on découpe un rectangle d&#x27;or en carrés ; il reste chaque fois un rectangle d&#x27;or plus petit</span>
+<span class="com"># =====================================================================</span>
+x = -<span class="num">27.0</span>
+y = <span class="num">0.0</span>
+w = <span class="num">16.0</span>
+h = w / PHI
+CARRES = <span class="num">12</span>
+<span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a CARRES - <span class="num">1</span>)
+    t = k / (CARRES - <span class="num">1.0</span>)
+    etape = k % <span class="num">4</span>
+    <span class="mot">si</span> etape == <span class="num">0</span>
+        s = h
+        sx = x
+        sy = y
+        cx = x + s
+        cy = y
+        a1 = <span class="num">180.0</span>
+        x = x + s
+        w = w - s
+    <span class="mot">sinon</span> <span class="mot">si</span> etape == <span class="num">1</span>
+        s = w
+        sx = x
+        sy = y + h - s
+        cx = x
+        cy = y + h - s
+        a1 = <span class="num">90.0</span>
+        h = h - s
+    <span class="mot">sinon</span> <span class="mot">si</span> etape == <span class="num">2</span>
+        s = h
+        sx = x + w - s
+        sy = y
+        cx = x + w - s
+        cy = y + h
+        a1 = <span class="num">0.0</span>
+        w = w - s
+    <span class="mot">sinon</span>
+        s = w
+        sx = x
+        sy = y
+        cx = x + s
+        cy = y + s
+        a1 = -<span class="num">90.0</span>
+        y = y + s
+        h = h - s
+    <span class="mot">fin</span>
+    <span class="com"># le carré est rempli de quarts de cercle concentriques, du clair au doré</span>
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">14</span>)
+        arc(cx, cy, s * j / <span class="num">14.0</span>, a1, a1 - <span class="num">90</span>, <span class="fon">melange</span>(<span class="num">255</span>, <span class="num">244</span>, <span class="num">200</span>, <span class="num">235</span>, <span class="num">170</span>, <span class="num">40</span>, j / <span class="num">14.0</span>))
+    <span class="mot">fin</span>
+    carre(sx, sy, s, <span class="fon">melange</span>(<span class="num">150</span>, <span class="num">90</span>, <span class="num">20</span>, <span class="num">230</span>, <span class="num">150</span>, <span class="num">40</span>, t))
+    <span class="com"># la spirale d&#x27;or : un quart de cercle par carré, tracé épais</span>
+    <span class="mot">de</span> e <span class="fon">interv</span>(-<span class="num">2</span> a <span class="num">2</span>)
+        arc(cx, cy, s + e * <span class="num">0.025</span>, a1, a1 - <span class="num">90</span>, <span class="fon">melange</span>(<span class="num">120</span>, <span class="num">30</span>, <span class="num">10</span>, <span class="num">200</span>, <span class="num">60</span>, <span class="num">20</span>, t))
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># =====================================================================</span>
+<span class="com"># 2. δ : pavage d&#x27;octogones réguliers et de carrés. Un octogone de côté c a pour largeur c × δ :</span>
+<span class="com">#    en plaçant les centres tous les c × δ, les octogones se touchent et laissent des carrés.</span>
+<span class="com"># =====================================================================</span>
+C2X = <span class="num">0.0</span>
+C2Y = <span class="num">4.95</span>
+RAYON = <span class="num">5.0</span>
+COTE = <span class="num">0.42</span>
+PAS = COTE * DELTA
+RO = COTE / (<span class="num">2</span> * <span class="fon">sin</span>(<span class="num">22.5</span>))           <span class="com"># rayon du cercle qui passe par les sommets</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(-<span class="num">12</span> a <span class="num">12</span>)
+    <span class="mot">de</span> j <span class="fon">interv</span>(-<span class="num">12</span> a <span class="num">12</span>)
+        ox = C2X + i * PAS
+        oy = C2Y + j * PAS
+        dist = racine((ox - C2X) * (ox - C2X) + (oy - C2Y) * (oy - C2Y))
+        <span class="mot">si</span> dist + RO &lt;= RAYON
+            t = dist / RAYON
+            <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">4</span>)          <span class="com"># 5 octogones emboîtés, de la couleur vive au gris argent</span>
+                r = RO * (<span class="num">1</span> - n * <span class="num">0.18</span>)
+                coul = <span class="fon">melange</span>(<span class="num">30</span>, <span class="num">60</span>, <span class="num">140</span>, <span class="num">200</span>, <span class="num">205</span>, <span class="num">215</span>, (n / <span class="num">4.0</span> + t) / <span class="num">2</span>)
+                <span class="mot">de</span> q <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">7</span>)
+                    ang = <span class="num">22.5</span> + q * <span class="num">45</span>
+                    <span class="fon">ligne</span> (ox + r * <span class="fon">cos</span>(ang), oy + r * <span class="fon">sin</span>(ang)) a (ox + r * <span class="fon">cos</span>(ang + <span class="num">45</span>), oy + r * <span class="fon">sin</span>(ang + <span class="num">45</span>)) couleur coul
+                    traits = traits + <span class="num">1</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="com"># le carré (côté c, posé sur la pointe) laissé entre quatre octogones, en or</span>
+            qx = ox + PAS / <span class="num">2</span>
+            qy = oy + PAS / <span class="num">2</span>
+            d2 = racine((qx - C2X) * (qx - C2X) + (qy - C2Y) * (qy - C2Y))
+            <span class="mot">si</span> d2 + RO &lt;= RAYON
+                rq = COTE / R2
+                <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">2</span>)
+                    rr = rq * (<span class="num">1</span> - n * <span class="num">0.3</span>)
+                    cq = <span class="fon">melange</span>(<span class="num">200</span>, <span class="num">140</span>, <span class="num">20</span>, <span class="num">250</span>, <span class="num">215</span>, <span class="num">120</span>, n / <span class="num">2.0</span>)
+                    <span class="fon">ligne</span> (qx + rr, qy) a (qx, qy + rr) couleur cq
+                    <span class="fon">ligne</span> (qx, qy + rr) a (qx - rr, qy) couleur cq
+                    <span class="fon">ligne</span> (qx - rr, qy) a (qx, qy - rr) couleur cq
+                    <span class="fon">ligne</span> (qx, qy - rr) a (qx + rr, qy) couleur cq
+                    traits = traits + <span class="num">4</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">cercle</span> (C2X, C2Y) rayon RAYON couleur <span class="txt">&quot;#5a6a8a&quot;</span>
+
+<span class="com"># =====================================================================</span>
+<span class="com"># 3. √3 : fleur de vie. Centres sur un réseau hexagonal : pas r, rangées espacées de r × √3/2.</span>
+<span class="com"># =====================================================================</span>
+C3X = <span class="num">13.5</span>
+C3Y = <span class="num">4.95</span>
+R = <span class="num">1.55</span>
+<span class="mot">de</span> j <span class="fon">interv</span>(-<span class="num">4</span> a <span class="num">4</span>)
+    <span class="mot">de</span> i <span class="fon">interv</span>(-<span class="num">4</span> a <span class="num">4</span>)
+        px = C3X + (i + j / <span class="num">2.0</span>) * R
+        py = C3Y + j * R * R3 / <span class="num">2</span>
+        dist = racine((px - C3X) * (px - C3X) + (py - C3Y) * (py - C3Y))
+        <span class="mot">si</span> dist &lt;= <span class="num">2</span> * R + <span class="num">0.001</span>
+            <span class="fon">cercle</span> (px, py) rayon R couleur <span class="fon">melange</span>(<span class="num">120</span>, <span class="num">20</span>, <span class="num">90</span>, <span class="num">230</span>, <span class="num">120</span>, <span class="num">170</span>, dist / (<span class="num">2</span> * R))
+            traits = traits + <span class="num">1</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+    <span class="fon">cercle</span> (C3X, C3Y) rayon <span class="num">3</span> * R + k * <span class="num">0.07</span> couleur <span class="txt">&quot;#781458&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------- légendes ----------</span>
+ecris (-<span class="num">19</span>, -<span class="num">1.3</span>) <span class="txt">&quot;φ = (1 + √5)/2 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(PHI)) <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#8a3a0a&quot;</span>
+ecris (-<span class="num">19</span>, -<span class="num">2.1</span>) <span class="txt">&quot;solution de x² = x + 1&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;gris&quot;</span>
+ecris (C2X, -<span class="num">1.3</span>) <span class="txt">&quot;δ = 1 + √2 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(DELTA)) <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#1e3c8c&quot;</span>
+ecris (C2X, -<span class="num">2.1</span>) <span class="txt">&quot;solution de x² = 2x + 1&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;gris&quot;</span>
+ecris (C3X, -<span class="num">1.3</span>) <span class="txt">&quot;√3 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(R3)) <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#781458&quot;</span>
+ecris (C3X, -<span class="num">2.1</span>) <span class="txt">&quot;solution de x² = 3&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;gris&quot;</span>
+ecris (-<span class="num">6</span>, <span class="num">11.6</span>) <span class="txt">&quot;Trois équations, trois figures — Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.8</span> couleur <span class="txt">&quot;#333333&quot;</span>
+
+<span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;Nombres utilisés pour le dessin : φ = &quot;</span>, PHI, <span class="txt">&quot; ; δ = &quot;</span>, DELTA, <span class="txt">&quot; ; √3 = &quot;</span>, R3
+<span class="fon">affl</span> <span class="txt">&quot;Dessin : &quot;</span>, traits, <span class="txt">&quot; traits et cercles&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

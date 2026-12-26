@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Kaléidoscope — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Kaléidoscope » (86 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-kaleidoscope.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Kaléidoscope — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Kaléidoscope » (86 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-kaleidoscope.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#kaleidoscope">Galerie</a> ›</p>
+  <h1>Kaléidoscope</h1>
+  <p class="chapeau">Le programme complet : 86 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/kaleidoscope.jpg"><img class="apercu-prog" src="images/kaleidoscope.jpg" alt="Kaléidoscope"></a>
+  <p class="actions"><a class="bouton" href="programmes/kaleidoscope.wy" download>Télécharger kaleidoscope.wy</a>
+  <a class="bouton clair" href="galerie.html#kaleidoscope">Retour à la galerie</a></p>
+  <p>Pour le lancer : <code>wy run kaleidoscope.wy</code> ; pour en faire un programme autonome : <code>wy build kaleidoscope.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># KALÉIDOSCOPE — démonstration de rgb(rouge, vert, bleu)</span>
+<span class="com"># Chaque couleur est fabriquée avec rgb : trois nombres de 0 à 255 qui ondulent</span>
+<span class="com"># chacun à sa vitesse. Un motif dessiné dans un secteur de 30° est recopié 12 fois,</span>
+<span class="com"># un secteur sur deux en miroir : c&#x27;est le principe du kaléidoscope (deux miroirs).</span>
+<span class="com"># En bas : la recette de la couleur principale, en direct.</span>
+<span class="com"># Lancer :  wy run exemples/kaleidoscope.wy   (fermer la fenêtre arrête le programme)</span>
+
+N = <span class="num">12</span>
+SECTEUR = <span class="num">360</span> / N
+
+<span class="com"># une composante qui ondule entre 0 et 255 (arrondie : c&#x27;est ce que rgb reçoit)</span>
+<span class="mot">fn</span> onde(t, vitesse, phase)
+    <span class="mot">ret</span> <span class="fon">entier</span>(<span class="num">127.5</span> + <span class="num">127.5</span> * <span class="fon">sin</span>(t * vitesse + phase) + <span class="num">0.5</span>)
+<span class="mot">fin</span>
+
+<span class="com"># une forme donnée par ses rayons rs et ses angles as (de 0 à 30°), recopiée dans les 12 secteurs</span>
+<span class="mot">fn</span> kaleido(rs, as, couleur, bord)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a N - <span class="num">1</span>)
+        xs = []
+        ys = []
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(rs))
+            ang = as[i]
+            <span class="mot">si</span> k % <span class="num">2</span> == <span class="num">1</span>
+                ang = SECTEUR - ang                  <span class="com"># un secteur sur deux : le reflet du miroir</span>
+            <span class="mot">fin</span>
+            ang = ang + k * SECTEUR
+            xs = <span class="fon">ajoute</span>(xs, rs[i] * <span class="fon">cos</span>(ang))
+            ys = <span class="fon">ajoute</span>(ys, rs[i] * <span class="fon">sin</span>(ang))
+        <span class="mot">fin</span>
+        forme xs, ys couleur couleur bord bord
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># une barre du panneau : longueur proportionnelle à la valeur (255 = 6 cm)</span>
+<span class="mot">fn</span> barre(y, valeur, nom, couleur)
+    l = <span class="num">0.05</span> + <span class="num">6.0</span> * valeur / <span class="num">255</span>
+    forme [-<span class="num">3.0</span>, -<span class="num">3.0</span> + l, -<span class="num">3.0</span> + l, -<span class="num">3.0</span>], [y, y, y + <span class="num">0.45</span>, y + <span class="num">0.45</span>] couleur couleur
+    ecris (-<span class="num">4.2</span>, y + <span class="num">0.08</span>) nom <span class="fon">taille</span> <span class="num">0.38</span> couleur <span class="txt">&quot;#dddddd&quot;</span>
+    ecris (<span class="num">3.9</span>, y + <span class="num">0.08</span>) <span class="fon">texte</span>(valeur) <span class="fon">taille</span> <span class="num">0.38</span> couleur <span class="txt">&quot;#dddddd&quot;</span>
+<span class="mot">fin</span>
+
+fenetre(<span class="num">520</span>, <span class="num">700</span>)
+
+<span class="com"># ---------- le fond, dessiné une seule fois (garde) ----------</span>
+xs = []
+ys = []
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">71</span>)
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">7.6</span> * <span class="fon">cos</span>(i * <span class="num">5</span>))
+    ys = <span class="fon">ajoute</span>(ys, <span class="num">7.6</span> * <span class="fon">sin</span>(i * <span class="num">5</span>))
+<span class="mot">fin</span>
+forme xs, ys couleur rgb(<span class="num">18</span>, <span class="num">16</span>, <span class="num">32</span>) bord rgb(<span class="num">90</span>, <span class="num">90</span>, <span class="num">120</span>)
+forme [-<span class="num">7.6</span>, <span class="num">7.6</span>, <span class="num">7.6</span>, -<span class="num">7.6</span>], [-<span class="num">12.4</span>, -<span class="num">12.4</span>, -<span class="num">8.1</span>, -<span class="num">8.1</span>] couleur rgb(<span class="num">18</span>, <span class="num">16</span>, <span class="num">32</span>)
+garde()
+
+<span class="com"># ---------- l&#x27;animation ----------</span>
+IMAGES = <span class="num">1200</span>                                   <span class="com"># environ 2 minutes</span>
+<span class="mot">de</span> image <span class="fon">interv</span>(<span class="num">1</span> a IMAGES)
+    efface()
+    t = image * <span class="num">2.0</span>
+    <span class="com"># les couleurs : trois ondes de vitesses différentes, décalées</span>
+    r = onde(t, <span class="num">1.0</span>, <span class="num">0</span>)
+    v = onde(t, <span class="num">1.37</span>, <span class="num">120</span>)
+    b = onde(t, <span class="num">0.71</span>, <span class="num">240</span>)
+    c1 = rgb(r, v, b)
+    c2 = rgb(onde(t, <span class="num">0.83</span>, <span class="num">60</span>), onde(t, <span class="num">1.21</span>, <span class="num">200</span>), onde(t, <span class="num">1.63</span>, <span class="num">300</span>))
+    c3 = rgb(<span class="num">255</span> - r, <span class="num">255</span> - v, <span class="num">255</span> - b)        <span class="com"># la couleur complémentaire de c1</span>
+    c4 = rgb(onde(t, <span class="num">1.9</span>, <span class="num">30</span>), onde(t, <span class="num">0.6</span>, <span class="num">150</span>), onde(t, <span class="num">1.1</span>, <span class="num">90</span>))
+    sombre = rgb(r / <span class="num">4</span>, v / <span class="num">4</span>, b / <span class="num">4</span>)
+    <span class="com"># le motif d&#x27;un secteur ; il bouge avec t</span>
+    p = <span class="fon">sin</span>(t * <span class="num">1.5</span>)
+    q = <span class="fon">cos</span>(t * <span class="num">1.1</span>)
+    kaleido([<span class="num">0.0</span>, <span class="num">3.2</span> + <span class="num">1.2</span> * p, <span class="num">2.4</span>], [<span class="num">0.0</span>, <span class="num">4.0</span>, <span class="num">26.0</span> + <span class="num">4</span> * q], c1, sombre)
+    kaleido([<span class="num">2.6</span>, <span class="num">5.4</span> + <span class="num">0.8</span> * q, <span class="num">6.9</span>, <span class="num">4.6</span>], [<span class="num">15.0</span>, <span class="num">2.0</span>, <span class="num">15.0</span> + <span class="num">13</span> * p, <span class="num">28.0</span>], c2, sombre)
+    kaleido([<span class="num">4.4</span>, <span class="num">6.2</span>, <span class="num">7.3</span>, <span class="num">6.0</span>], [<span class="num">30.0</span>, <span class="num">22.0</span> + <span class="num">6</span> * p, <span class="num">30.0</span>, <span class="num">18.0</span> + <span class="num">8</span> * q], c3, sombre)
+    kaleido([<span class="num">1.3</span>, <span class="num">2.3</span> + <span class="num">0.5</span> * q, <span class="num">1.9</span>], [<span class="num">12.0</span> + <span class="num">10</span> * p, <span class="num">15.0</span>, <span class="num">29.0</span>], c4, sombre)
+    kaleido([<span class="num">6.4</span> + <span class="num">0.5</span> * p, <span class="num">7.4</span>, <span class="num">7.0</span>], [<span class="num">5.0</span>, <span class="num">0.0</span>, <span class="num">9.0</span> + <span class="num">6</span> * q], c1, sombre)
+    <span class="com"># la recette de la couleur principale</span>
+    forme [-<span class="num">7.0</span>, -<span class="num">5.6</span>, -<span class="num">5.6</span>, -<span class="num">7.0</span>], [-<span class="num">11.9</span>, -<span class="num">11.9</span>, -<span class="num">8.6</span>, -<span class="num">8.6</span>] couleur c1 bord <span class="txt">&quot;blanc&quot;</span>
+    barre(-<span class="num">9.3</span>, r, <span class="txt">&quot;R&quot;</span>, <span class="txt">&quot;rouge&quot;</span>)
+    barre(-<span class="num">10.3</span>, v, <span class="txt">&quot;V&quot;</span>, <span class="txt">&quot;#00c000&quot;</span>)
+    barre(-<span class="num">11.3</span>, b, <span class="txt">&quot;B&quot;</span>, <span class="txt">&quot;#3070ff&quot;</span>)
+    ecris (<span class="num">2.6</span>, -<span class="num">8.7</span>) <span class="txt">&quot;rgb(&quot;</span> + <span class="fon">texte</span>(r) + <span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(v) + <span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(b) + <span class="txt">&quot;)  =  &quot;</span> + c1 <span class="fon">taille</span> <span class="num">0.42</span> couleur <span class="txt">&quot;blanc&quot;</span>
+    montre()
+    attends(<span class="num">0.1</span>)
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;Kaléidoscope : &quot;</span>, IMAGES, <span class="txt">&quot; images&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

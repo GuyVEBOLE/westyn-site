@@ -1,0 +1,86 @@
+# KALÉIDOSCOPE — démonstration de rgb(rouge, vert, bleu)
+# Chaque couleur est fabriquée avec rgb : trois nombres de 0 à 255 qui ondulent
+# chacun à sa vitesse. Un motif dessiné dans un secteur de 30° est recopié 12 fois,
+# un secteur sur deux en miroir : c'est le principe du kaléidoscope (deux miroirs).
+# En bas : la recette de la couleur principale, en direct.
+# Lancer :  wy run exemples/kaleidoscope.wy   (fermer la fenêtre arrête le programme)
+
+N = 12
+SECTEUR = 360 / N
+
+# une composante qui ondule entre 0 et 255 (arrondie : c'est ce que rgb reçoit)
+fn onde(t, vitesse, phase)
+    ret entier(127.5 + 127.5 * sin(t * vitesse + phase) + 0.5)
+fin
+
+# une forme donnée par ses rayons rs et ses angles as (de 0 à 30°), recopiée dans les 12 secteurs
+fn kaleido(rs, as, couleur, bord)
+    de k interv(0 a N - 1)
+        xs = []
+        ys = []
+        de i interv(1 a taille(rs))
+            ang = as[i]
+            si k % 2 == 1
+                ang = SECTEUR - ang                  # un secteur sur deux : le reflet du miroir
+            fin
+            ang = ang + k * SECTEUR
+            xs = ajoute(xs, rs[i] * cos(ang))
+            ys = ajoute(ys, rs[i] * sin(ang))
+        fin
+        forme xs, ys couleur couleur bord bord
+    fin
+fin
+
+# une barre du panneau : longueur proportionnelle à la valeur (255 = 6 cm)
+fn barre(y, valeur, nom, couleur)
+    l = 0.05 + 6.0 * valeur / 255
+    forme [-3.0, -3.0 + l, -3.0 + l, -3.0], [y, y, y + 0.45, y + 0.45] couleur couleur
+    ecris (-4.2, y + 0.08) nom taille 0.38 couleur "#dddddd"
+    ecris (3.9, y + 0.08) texte(valeur) taille 0.38 couleur "#dddddd"
+fin
+
+fenetre(520, 700)
+
+# ---------- le fond, dessiné une seule fois (garde) ----------
+xs = []
+ys = []
+de i interv(0 a 71)
+    xs = ajoute(xs, 7.6 * cos(i * 5))
+    ys = ajoute(ys, 7.6 * sin(i * 5))
+fin
+forme xs, ys couleur rgb(18, 16, 32) bord rgb(90, 90, 120)
+forme [-7.6, 7.6, 7.6, -7.6], [-12.4, -12.4, -8.1, -8.1] couleur rgb(18, 16, 32)
+garde()
+
+# ---------- l'animation ----------
+IMAGES = 1200                                   # environ 2 minutes
+de image interv(1 a IMAGES)
+    efface()
+    t = image * 2.0
+    # les couleurs : trois ondes de vitesses différentes, décalées
+    r = onde(t, 1.0, 0)
+    v = onde(t, 1.37, 120)
+    b = onde(t, 0.71, 240)
+    c1 = rgb(r, v, b)
+    c2 = rgb(onde(t, 0.83, 60), onde(t, 1.21, 200), onde(t, 1.63, 300))
+    c3 = rgb(255 - r, 255 - v, 255 - b)        # la couleur complémentaire de c1
+    c4 = rgb(onde(t, 1.9, 30), onde(t, 0.6, 150), onde(t, 1.1, 90))
+    sombre = rgb(r / 4, v / 4, b / 4)
+    # le motif d'un secteur ; il bouge avec t
+    p = sin(t * 1.5)
+    q = cos(t * 1.1)
+    kaleido([0.0, 3.2 + 1.2 * p, 2.4], [0.0, 4.0, 26.0 + 4 * q], c1, sombre)
+    kaleido([2.6, 5.4 + 0.8 * q, 6.9, 4.6], [15.0, 2.0, 15.0 + 13 * p, 28.0], c2, sombre)
+    kaleido([4.4, 6.2, 7.3, 6.0], [30.0, 22.0 + 6 * p, 30.0, 18.0 + 8 * q], c3, sombre)
+    kaleido([1.3, 2.3 + 0.5 * q, 1.9], [12.0 + 10 * p, 15.0, 29.0], c4, sombre)
+    kaleido([6.4 + 0.5 * p, 7.4, 7.0], [5.0, 0.0, 9.0 + 6 * q], c1, sombre)
+    # la recette de la couleur principale
+    forme [-7.0, -5.6, -5.6, -7.0], [-11.9, -11.9, -8.6, -8.6] couleur c1 bord "blanc"
+    barre(-9.3, r, "R", "rouge")
+    barre(-10.3, v, "V", "#00c000")
+    barre(-11.3, b, "B", "#3070ff")
+    ecris (2.6, -8.7) "rgb(" + texte(r) + ", " + texte(v) + ", " + texte(b) + ")  =  " + c1 taille 0.42 couleur "blanc"
+    montre()
+    attends(0.1)
+fin
+affl "Kaléidoscope : ", IMAGES, " images"

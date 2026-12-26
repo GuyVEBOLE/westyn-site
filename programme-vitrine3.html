@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Arbre, tournesol et horloge — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Arbre, tournesol et horloge » (128 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-vitrine3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Arbre, tournesol et horloge — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Arbre, tournesol et horloge » (128 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-vitrine3.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#vitrine3">Galerie</a> ›</p>
+  <h1>Arbre, tournesol et horloge</h1>
+  <p class="chapeau">Le programme complet : 128 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/vitrine3.jpg"><img class="apercu-prog" src="images/vitrine3.jpg" alt="Arbre, tournesol et horloge"></a>
+  <p class="actions"><a class="bouton" href="programmes/vitrine3.wy" download>Télécharger vitrine3.wy</a>
+  <a class="bouton clair" href="galerie.html#vitrine3">Retour à la galerie</a></p>
+  <p>Pour le lancer : <code>wy run vitrine3.wy</code> ; pour en faire un programme autonome : <code>wy build vitrine3.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># VITRINE WESTYN n°3 : sinus et cosinus (angles en degrés)</span>
+<span class="com"># Arbre fractal, tournesol, rosace, horloge, et pi retrouvé comme Archimède</span>
+<span class="com"># Lancer :  wy run exemples/vitrine3.wy     (ou wy build exemples/vitrine3.wy)</span>
+<span class="com"># Dessin  :  exemples/vitrine3.svg</span>
+
+<span class="fon">affl</span> <span class="txt">&quot;==============================================&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;   VITRINE WESTYN n°3 — sinus et cosinus&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;==============================================&quot;</span>
+
+<span class="com"># ---------- couleurs calculées ----------</span>
+HEX = [<span class="txt">&quot;0&quot;</span>, <span class="txt">&quot;1&quot;</span>, <span class="txt">&quot;2&quot;</span>, <span class="txt">&quot;3&quot;</span>, <span class="txt">&quot;4&quot;</span>, <span class="txt">&quot;5&quot;</span>, <span class="txt">&quot;6&quot;</span>, <span class="txt">&quot;7&quot;</span>, <span class="txt">&quot;8&quot;</span>, <span class="txt">&quot;9&quot;</span>, <span class="txt">&quot;a&quot;</span>, <span class="txt">&quot;b&quot;</span>, <span class="txt">&quot;c&quot;</span>, <span class="txt">&quot;d&quot;</span>, <span class="txt">&quot;e&quot;</span>, <span class="txt">&quot;f&quot;</span>]
+<span class="mot">fn</span> hex2(n)
+    <span class="mot">ret</span> HEX[<span class="fon">entier</span>(n / <span class="num">16</span>) + <span class="num">1</span>] + HEX[n % <span class="num">16</span> + <span class="num">1</span>]
+<span class="mot">fin</span>
+<span class="mot">fn</span> <span class="fon">melange</span>(r1, v1, b1, r2, v2, b2, t)     <span class="com"># couleur entre deux couleurs, t de 0 à 1</span>
+    <span class="mot">ret</span> <span class="txt">&quot;#&quot;</span> + hex2(<span class="fon">entier</span>(r1 + (r2 - r1) * t)) + hex2(<span class="fon">entier</span>(v1 + (v2 - v1) * t)) + hex2(<span class="fon">entier</span>(b1 + (b2 - b1) * t))
+<span class="mot">fin</span>
+
+<span class="com"># ---------- 1. Arbre fractal : chaque branche en porte deux, écartées de 25° ----------</span>
+PROF = <span class="num">11</span>
+branches = <span class="num">0</span>
+<span class="mot">fn</span> <span class="fon">branche</span>(x, y, long, angle, n)
+    <span class="mot">glob</span> branches
+    x2 = x + long * <span class="fon">cos</span>(angle)          <span class="com"># le bout de la branche, dans la direction « angle »</span>
+    y2 = y + long * <span class="fon">sin</span>(angle)
+    <span class="fon">ligne</span> (x, y) a (x2, y2) couleur <span class="fon">melange</span>(<span class="num">100</span>, <span class="num">60</span>, <span class="num">25</span>, <span class="num">60</span>, <span class="num">170</span>, <span class="num">60</span>, (PROF - n) / PROF)
+    branches = branches + <span class="num">1</span>
+    <span class="mot">si</span> n &gt; <span class="num">1</span>
+        <span class="fon">branche</span>(x2, y2, long * <span class="num">0.74</span>, angle + <span class="num">22</span> + <span class="fon">alea</span>(-<span class="num">6</span>, <span class="num">6</span>), n - <span class="num">1</span>)
+        <span class="fon">branche</span>(x2, y2, long * <span class="num">0.74</span>, angle - <span class="num">22</span> + <span class="fon">alea</span>(-<span class="num">6</span>, <span class="num">6</span>), n - <span class="num">1</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">branche</span>(<span class="num">5</span>, <span class="num">0</span>, <span class="num">2.3</span>, <span class="num">90</span>, PROF)
+ecris (<span class="num">5</span>, -<span class="num">1.5</span>) <span class="txt">&quot;Arbre fractal&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span>
+<span class="fon">affl</span> <span class="txt">&quot;1. Arbre fractal : &quot;</span>, branches, <span class="txt">&quot; branches, angles de 22° ± 6° au hasard&quot;</span>
+
+<span class="com"># ---------- 2. Tournesol : une graine tous les 137,5° (l&#x27;angle d&#x27;or) ----------</span>
+GRAINES = <span class="num">700</span>
+ANGLE_OR = <span class="num">137.50776405003785</span>     <span class="com"># 360 × (1 - 1/φ)</span>
+cx = <span class="num">17.0</span>
+cy = <span class="num">4.8</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a GRAINES)
+    r = <span class="num">0.165</span> * racine(i)
+    <span class="fon">point</span> (cx + r * <span class="fon">cos</span>(i * ANGLE_OR), cy + r * <span class="fon">sin</span>(i * ANGLE_OR)) rayon <span class="num">0.1</span> couleur <span class="fon">melange</span>(<span class="num">250</span>, <span class="num">200</span>, <span class="num">20</span>, <span class="num">140</span>, <span class="num">60</span>, <span class="num">10</span>, i / GRAINES)
+<span class="mot">fin</span>
+ecris (cx, -<span class="num">1.5</span>) <span class="txt">&quot;Tournesol (angle d&#x27;or)&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span>
+<span class="fon">affl</span> <span class="txt">&quot;2. Tournesol : &quot;</span>, GRAINES, <span class="txt">&quot; graines tournées de &quot;</span>, ANGLE_OR, <span class="txt">&quot;° chacune&quot;</span>
+
+<span class="com"># ---------- 3. Rosace : la courbe d&#x27;un spirographe ----------</span>
+GR = <span class="num">10.0</span>         <span class="com"># grand cercle fixe</span>
+PE = <span class="num">7.0</span>          <span class="com"># petit cercle qui roule dedans</span>
+CR = <span class="num">5.0</span>          <span class="com"># position du crayon</span>
+ech = <span class="num">0.52</span>
+rx = <span class="num">28.0</span>
+ry = <span class="num">4.8</span>
+x0 = rx + ech * (GR - PE + CR)
+y0 = ry
+pas_r = <span class="num">0</span>
+<span class="mot">de</span> t <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">1260</span>)
+    a = t * <span class="num">2.0</span>                       <span class="com"># 7 tours complets : 2520°</span>
+    x1 = rx + ech * ((GR - PE) * <span class="fon">cos</span>(a) + CR * <span class="fon">cos</span>((GR - PE) / PE * a))
+    y1 = ry + ech * ((GR - PE) * <span class="fon">sin</span>(a) - CR * <span class="fon">sin</span>((GR - PE) / PE * a))
+    <span class="fon">ligne</span> (x0, y0) a (x1, y1) couleur <span class="fon">melange</span>(<span class="num">220</span>, <span class="num">30</span>, <span class="num">140</span>, <span class="num">40</span>, <span class="num">80</span>, <span class="num">220</span>, t / <span class="num">1260</span>)
+    x0 = x1
+    y0 = y1
+    pas_r = pas_r + <span class="num">1</span>
+<span class="mot">fin</span>
+ecris (rx, -<span class="num">1.5</span>) <span class="txt">&quot;Rosace (spirographe)&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span>
+<span class="fon">affl</span> <span class="txt">&quot;3. Rosace : &quot;</span>, pas_r, <span class="txt">&quot; segments, 7 tours de roue&quot;</span>
+
+<span class="com"># ---------- 4. Horloge à 10 h 10 min 30 s ----------</span>
+hx = <span class="num">39.5</span>
+hy = <span class="num">4.8</span>
+R = <span class="num">4.2</span>
+<span class="fon">cercle</span> hx, hy, R couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="fon">cercle</span> hx, hy, R - <span class="num">0.08</span> couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="mot">de</span> m <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">59</span>)                   <span class="com"># 60 graduations, plus longues toutes les 5 minutes</span>
+    a = <span class="num">90.0</span> - m * <span class="num">6</span>
+    l = <span class="num">0.25</span>
+    <span class="mot">si</span> m % <span class="num">5</span> == <span class="num">0</span> l = <span class="num">0.55</span>
+    <span class="fon">ligne</span> (hx + (R - l) * <span class="fon">cos</span>(a), hy + (R - l) * <span class="fon">sin</span>(a)) a (hx + (R - <span class="num">0.1</span>) * <span class="fon">cos</span>(a), hy + (R - <span class="num">0.1</span>) * <span class="fon">sin</span>(a)) couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="mot">fin</span>
+<span class="mot">de</span> h <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">12</span>)
+    a = <span class="num">90.0</span> - h * <span class="num">30</span>
+    ecris (hx + <span class="num">3.0</span> * <span class="fon">cos</span>(a), hy + <span class="num">3.0</span> * <span class="fon">sin</span>(a) - <span class="num">0.22</span>) <span class="fon">texte</span>(h) <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="mot">fin</span>
+<span class="mot">fn</span> aiguille(a, longueur, epaisseur, c)    <span class="com"># une aiguille = quelques traits côte à côte</span>
+    <span class="mot">glob</span> hx, hy
+    <span class="mot">de</span> k <span class="fon">interv</span>(-epaisseur a epaisseur)
+        dx = k * <span class="num">0.025</span> * <span class="fon">cos</span>(a + <span class="num">90</span>)
+        dy = k * <span class="num">0.025</span> * <span class="fon">sin</span>(a + <span class="num">90</span>)
+        <span class="fon">ligne</span> (hx + dx, hy + dy) a (hx + longueur * <span class="fon">cos</span>(a) + dx, hy + longueur * <span class="fon">sin</span>(a) + dy) couleur c
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+heure = <span class="num">10</span>
+minute = <span class="num">10</span>
+seconde = <span class="num">30</span>
+aiguille(<span class="num">90</span> - <span class="num">30</span> * (heure + minute / <span class="num">60</span>), <span class="num">2.2</span>, <span class="num">3</span>, <span class="txt">&quot;noir&quot;</span>)
+aiguille(<span class="num">90</span> - <span class="num">6</span> * (minute + seconde / <span class="num">60</span>), <span class="num">3.3</span>, <span class="num">2</span>, <span class="txt">&quot;noir&quot;</span>)
+aiguille(<span class="num">90</span> - <span class="num">6</span> * seconde, <span class="num">3.6</span>, <span class="num">0</span>, <span class="txt">&quot;rouge&quot;</span>)
+<span class="fon">point</span> (hx, hy) rayon <span class="num">0.15</span> couleur <span class="txt">&quot;rouge&quot;</span>
+ecris (hx, -<span class="num">1.5</span>) <span class="txt">&quot;Horloge (10 h 10 min 30 s)&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span>
+<span class="fon">affl</span> <span class="txt">&quot;4. Horloge : 60 graduations, 12 chiffres et 3 aiguilles placés avec cos et sin&quot;</span>
+
+<span class="com"># ---------- 5. Pi retrouvé comme Archimède ----------</span>
+<span class="com"># Un polygone à n côtés inscrit dans un cercle de rayon 1 a un périmètre de 2 × n × sin(180 / n).</span>
+<span class="fon">affl</span> <span class="txt">&quot;5. Pi par les polygones d&#x27;Archimède (demi-périmètre) :&quot;</span>
+n = <span class="num">6</span>
+<span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">8</span>)
+    <span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, n, <span class="txt">&quot; côtés : &quot;</span>, n * <span class="fon">sin</span>(<span class="num">180</span> / n)
+    n = n * <span class="num">4</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;   vraie valeur  : &quot;</span>, pi
+
+<span class="com"># ---------- 6. Vérifications ----------</span>
+pire = <span class="num">0.0</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">1000</span>)
+    a = <span class="fon">alea</span>(-<span class="num">100000</span>, <span class="num">100000</span>) / <span class="num">7.0</span>
+    e = abs(<span class="fon">sin</span>(a) * <span class="fon">sin</span>(a) + <span class="fon">cos</span>(a) * <span class="fon">cos</span>(a) - <span class="num">1</span>)
+    <span class="mot">si</span> e &gt; pire pire = e
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;6. sin² + cos² = 1 sur 1000 angles au hasard : plus grand écart &quot;</span>, pire
+<span class="fon">affl</span> <span class="txt">&quot;   Hypoténuse d&#x27;un triangle 3, 4 : &quot;</span>, racine(puissance(<span class="num">3</span>, <span class="num">2</span>) + puissance(<span class="num">4</span>, <span class="num">2</span>)), <span class="txt">&quot; ; sin(30) = &quot;</span>, <span class="fon">sin</span>(<span class="num">30</span>), <span class="txt">&quot; ; tan(45) = &quot;</span>, tan(<span class="num">45</span>)
+
+<span class="com"># ---------- signature ----------</span>
+<span class="fon">ligne</span> (-<span class="num">1</span>, -<span class="num">2.4</span>) a (<span class="num">45</span>, -<span class="num">2.4</span>) couleur <span class="txt">&quot;gris&quot;</span>
+ecris (<span class="num">22</span>, -<span class="num">3.3</span>) <span class="txt">&quot;Westyn — créé par Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;==============================================&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
