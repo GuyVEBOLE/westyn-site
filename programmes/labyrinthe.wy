@@ -2,8 +2,10 @@
 # Flèches du clavier (ou Z Q S D). Une fleur rend les frelons peureux : l'abeille peut alors les chasser.
 fenetre(620, 720)
 
-# vitesse du jeu : temps d'une étape en secondes (plus grand = plus lent)
-PAUSE = 0.17
+# vitesse du jeu : touches 1 (lente) à 5 (rapide) pendant la partie ;
+# PAUSES donne le temps d'une étape en secondes pour chaque vitesse (plus grand = plus lent)
+PAUSES = [0.26, 0.21, 0.17, 0.13, 0.10]
+vitesse = 2
 
 CARTE = ["###################", "#o.......#.......o#", "#.##.###.#.###.##.#", "#.................#", "#.##.#.#####.#.##.#", "#....#...#...#....#", "####.###.#.###.####", "####.#.......#.####", "#......#NNN#......#", "####.#.#####.#.####", "####.#.#####.#.####", "#........#........#", "#.##.###.#.###.##.#", "#o.#.....A.....#.o#", "##.#.#.#####.#.#.##", "#....#...#...#....#", "#.######.#.######.#", "#.................#", "###################"]
 H = taille(CARTE)
@@ -135,7 +137,8 @@ fn placer()
 fin
 
 # ---- le décor fixe : fond, bandeau, haies et nid (gardés d'une image à l'autre)
-forme [-0.5, 18.5, 18.5, -0.5], [-18.5, -18.5, 2.4, 2.4] couleur "#13221a"
+forme [-0.5, 18.5, 18.5, -0.5], [-19.9, -19.9, 2.4, 2.4] couleur "#13221a"
+forme [-0.5, 18.5, 18.5, -0.5], [-19.9, -19.9, -18.5, -18.5] couleur "#0c1610"
 forme [-0.5, 18.5, 18.5, -0.5], [0.6, 0.6, 2.4, 2.4] couleur "#0c1610"
 de r interv(1 a H)
     de c interv(1 a L)
@@ -186,6 +189,7 @@ fn dessiner()
     de k interv(1 a vies)
         image (13.4 + k * 1.1, 1.5) "abeille_droite.svg" largeur 0.85
     fin
+    ecris (9, -19.2) "Vitesse " + texte(vitesse) + "   (touches 1 lente … 5 rapide)" taille 0.5 couleur "#ffe082"
     si message != ""
         forme [2.5, 15.5, 15.5, 2.5], [-11.85, -11.85, -10.15, -10.15] couleur "#0c1610" bord "#d9a441"
         ecris (9, -11.2) message taille 0.55 couleur "#ffffff"
@@ -304,11 +308,27 @@ fn bouger_abeille()
 fin
 
 # ---- attendre une flèche (ou espace pour rejouer)
+# touches 1 à 5 : change la vitesse ; renvoie vrai si k en était une
+fn changer_vitesse(k)
+    glob vitesse
+    de n interv(1 a 5)
+        si k == texte(n)
+            vitesse = n
+            ret vrai
+        fin
+    fin
+    ret faux
+fin
+
 fn attendre_depart()
     glob voulu
     k = ""
     tq direction(k) == 0
         k = touche(1)
+        si changer_vitesse(k)
+            dessiner()
+            montre()
+        fin
     fin
     voulu = direction(k)
 fin
@@ -325,6 +345,7 @@ tq vrai
     tq k != ""
         d = direction(k)
         si d > 0 voulu = d
+        si changer_vitesse(k) d = 0
         k = touche()
     fin
     tic = tic + 1
@@ -381,5 +402,5 @@ tq vrai
     fin
     dessiner()
     montre()
-    attends(PAUSE)
+    attends(PAUSES[vitesse])
 fin

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programme : Labyrinthe — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Labyrinthe » (385 lignes), en français, à lire, copier ou télécharger.">
+<meta name="description" content="Le programme Westyn complet de « Labyrinthe » (406 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-labyrinthe.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Programme : Labyrinthe — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Labyrinthe » (385 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:description" content="Le programme Westyn complet de « Labyrinthe » (406 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-labyrinthe.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#labyrinthe">Galerie</a> ›</p>
   <h1>Labyrinthe</h1>
-  <p class="chapeau">Le programme complet : 385 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <p class="chapeau">Le programme complet : 406 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
   <a href="images/labyrinthe.jpg"><img class="apercu-prog" src="images/labyrinthe.jpg" alt="Labyrinthe"></a>
@@ -46,8 +46,10 @@
 <span class="com"># Flèches du clavier (ou Z Q S D). Une fleur rend les frelons peureux : l&#x27;abeille peut alors les chasser.</span>
 fenetre(<span class="num">620</span>, <span class="num">720</span>)
 
-<span class="com"># vitesse du jeu : temps d&#x27;une étape en secondes (plus grand = plus lent)</span>
-PAUSE = <span class="num">0.17</span>
+<span class="com"># vitesse du jeu : touches 1 (lente) à 5 (rapide) pendant la partie ;</span>
+<span class="com"># PAUSES donne le temps d&#x27;une étape en secondes pour chaque vitesse (plus grand = plus lent)</span>
+PAUSES = [<span class="num">0.26</span>, <span class="num">0.21</span>, <span class="num">0.17</span>, <span class="num">0.13</span>, <span class="num">0.10</span>]
+vitesse = <span class="num">2</span>
 
 CARTE = [<span class="txt">&quot;###################&quot;</span>, <span class="txt">&quot;#o.......#.......o#&quot;</span>, <span class="txt">&quot;#.##.###.#.###.##.#&quot;</span>, <span class="txt">&quot;#.................#&quot;</span>, <span class="txt">&quot;#.##.#.#####.#.##.#&quot;</span>, <span class="txt">&quot;#....#...#...#....#&quot;</span>, <span class="txt">&quot;####.###.#.###.####&quot;</span>, <span class="txt">&quot;####.#.......#.####&quot;</span>, <span class="txt">&quot;#......#NNN#......#&quot;</span>, <span class="txt">&quot;####.#.#####.#.####&quot;</span>, <span class="txt">&quot;####.#.#####.#.####&quot;</span>, <span class="txt">&quot;#........#........#&quot;</span>, <span class="txt">&quot;#.##.###.#.###.##.#&quot;</span>, <span class="txt">&quot;#o.#.....A.....#.o#&quot;</span>, <span class="txt">&quot;##.#.#.#####.#.#.##&quot;</span>, <span class="txt">&quot;#....#...#...#....#&quot;</span>, <span class="txt">&quot;#.######.#.######.#&quot;</span>, <span class="txt">&quot;#.................#&quot;</span>, <span class="txt">&quot;###################&quot;</span>]
 H = <span class="fon">taille</span>(CARTE)
@@ -179,7 +181,8 @@ effraye = [<span class="mot">faux</span>, <span class="mot">faux</span>, <span c
 <span class="mot">fin</span>
 
 <span class="com"># ---- le décor fixe : fond, bandeau, haies et nid (gardés d&#x27;une image à l&#x27;autre)</span>
-forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">18.5</span>, -<span class="num">18.5</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] couleur <span class="txt">&quot;#13221a&quot;</span>
+forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">19.9</span>, -<span class="num">19.9</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] couleur <span class="txt">&quot;#13221a&quot;</span>
+forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">19.9</span>, -<span class="num">19.9</span>, -<span class="num">18.5</span>, -<span class="num">18.5</span>] couleur <span class="txt">&quot;#0c1610&quot;</span>
 forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [<span class="num">0.6</span>, <span class="num">0.6</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] couleur <span class="txt">&quot;#0c1610&quot;</span>
 <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a H)
     <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a L)
@@ -230,6 +233,7 @@ garde()
     <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a vies)
         image (<span class="num">13.4</span> + k * <span class="num">1.1</span>, <span class="num">1.5</span>) <span class="txt">&quot;abeille_droite.svg&quot;</span> largeur <span class="num">0.85</span>
     <span class="mot">fin</span>
+    ecris (<span class="num">9</span>, -<span class="num">19.2</span>) <span class="txt">&quot;Vitesse &quot;</span> + <span class="fon">texte</span>(vitesse) + <span class="txt">&quot;   (touches 1 lente … 5 rapide)&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> couleur <span class="txt">&quot;#ffe082&quot;</span>
     <span class="mot">si</span> message != <span class="txt">&quot;&quot;</span>
         forme [<span class="num">2.5</span>, <span class="num">15.5</span>, <span class="num">15.5</span>, <span class="num">2.5</span>], [-<span class="num">11.85</span>, -<span class="num">11.85</span>, -<span class="num">10.15</span>, -<span class="num">10.15</span>] couleur <span class="txt">&quot;#0c1610&quot;</span> bord <span class="txt">&quot;#d9a441&quot;</span>
         ecris (<span class="num">9</span>, -<span class="num">11.2</span>) message <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#ffffff&quot;</span>
@@ -348,11 +352,27 @@ garde()
 <span class="mot">fin</span>
 
 <span class="com"># ---- attendre une flèche (ou espace pour rejouer)</span>
+<span class="com"># touches 1 à 5 : change la vitesse ; renvoie vrai si k en était une</span>
+<span class="mot">fn</span> changer_vitesse(k)
+    <span class="mot">glob</span> vitesse
+    <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">5</span>)
+        <span class="mot">si</span> k == <span class="fon">texte</span>(n)
+            vitesse = n
+            <span class="mot">ret</span> <span class="mot">vrai</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="mot">faux</span>
+<span class="mot">fin</span>
+
 <span class="mot">fn</span> attendre_depart()
     <span class="mot">glob</span> voulu
     k = <span class="txt">&quot;&quot;</span>
     <span class="mot">tq</span> direction(k) == <span class="num">0</span>
         k = touche(<span class="num">1</span>)
+        <span class="mot">si</span> changer_vitesse(k)
+            dessiner()
+            montre()
+        <span class="mot">fin</span>
     <span class="mot">fin</span>
     voulu = direction(k)
 <span class="mot">fin</span>
@@ -369,6 +389,7 @@ musique(<span class="txt">&quot;joyeuse&quot;</span>)
     <span class="mot">tq</span> k != <span class="txt">&quot;&quot;</span>
         d = direction(k)
         <span class="mot">si</span> d &gt; <span class="num">0</span> voulu = d
+        <span class="mot">si</span> changer_vitesse(k) d = <span class="num">0</span>
         k = touche()
     <span class="mot">fin</span>
     tic = tic + <span class="num">1</span>
@@ -425,7 +446,7 @@ musique(<span class="txt">&quot;joyeuse&quot;</span>)
     <span class="mot">fin</span>
     dessiner()
     montre()
-    attends(PAUSE)
+    attends(PAUSES[vitesse])
 <span class="mot">fin</span></pre>
 </section>
 
