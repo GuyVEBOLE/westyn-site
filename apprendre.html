@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apprendre — Westyn</title>
-<meta name="description" content="Apprendre à programmer en français avec Westyn : guide pas à pas pour débuter et fiches de toutes les instructions, chacune avec un exemple et son résultat.">
+<meta name="description" content="Apprendre à programmer en français avec Westyn : guide pas à pas pour débuter, fiches de toutes les instructions, et comment rattraper les erreurs avec essaie.">
 <link rel="canonical" href="https://westyn.fr/apprendre.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Apprendre — Westyn">
-<meta property="og:description" content="Apprendre à programmer en français avec Westyn : guide pas à pas pour débuter et fiches de toutes les instructions, chacune avec un exemple et son résultat.">
+<meta property="og:description" content="Apprendre à programmer en français avec Westyn : guide pas à pas pour débuter, fiches de toutes les instructions, et comment rattraper les erreurs avec essaie.">
 <meta property="og:url" content="https://westyn.fr/apprendre.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,6 +55,81 @@
     <tr><td><code>wy verifie programme.wy</code></td><td>cherche les erreurs sans lancer le programme</td></tr>
     <tr><td><code>wy</code></td><td>la calculatrice : on tape une ligne, Westyn répond</td></tr>
   </table>
+</section>
+<section class="tuto essaie" id="essaie">
+<h2>Rattraper une erreur : <code>essaie</code></h2>
+<p>Certaines instructions peuvent échouer pendant que le programme tourne : convertir en nombre un texte qui n'en est pas un,
+diviser par zéro, demander le 4<sup>e</sup> élément d'une liste qui n'en a que 3, lire un fichier absent, une page Internet
+qui ne répond pas… Normalement, Westyn s'arrête et explique l'erreur. Avec <code>essaie</code>, c'est le programme qui décide quoi faire.</p>
+
+<h3>La forme en bloc</h3>
+<p>Les instructions entre <code>essaie</code> et <code>sinon</code> sont exécutées. Si l'une d'elles échoue, Westyn ne s'arrête pas :
+il saute au bloc <code>sinon</code>, puis continue après <code>fin</code>. Si tout se passe bien, le bloc <code>sinon</code> est ignoré.</p>
+<div class="exemple"><div class="ex-titre">Convertir des textes en nombres</div><pre class="code"><span class="mot">de</span> t [<span class="txt">&quot;12&quot;</span>, <span class="txt">&quot;douze&quot;</span>, <span class="txt">&quot;7&quot;</span>]
+    <span class="mot">essaie</span>
+        n = <span class="fon">entier</span>(t)
+        <span class="fon">affl</span> t, <span class="txt">&quot; -&gt; le double est &quot;</span>, n * <span class="num">2</span>
+    <span class="mot">sinon</span>
+        <span class="fon">affl</span> t, <span class="txt">&quot; n&#x27;est pas un nombre&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">12 -&gt; le double est 24
+douze n&#x27;est pas un nombre
+7 -&gt; le double est 14</pre></div>
+
+<h3>La forme en une ligne</h3>
+<p>Pour une seule instruction : <code>essaie instruction sinon instruction</code>. Très pratique pour donner une valeur de secours.</p>
+<div class="exemple"><div class="ex-titre">Une valeur de secours, une position qui n'existe pas</div><pre class="code">total = <span class="num">0</span>
+n = <span class="num">0</span>
+<span class="mot">essaie</span> moyenne = total / n <span class="mot">sinon</span> moyenne = <span class="num">0.0</span>
+<span class="fon">affl</span> <span class="txt">&quot;moyenne : &quot;</span>, moyenne
+notes = [<span class="num">12</span>, <span class="num">15</span>, <span class="num">9</span>]
+<span class="mot">essaie</span>
+    <span class="fon">affl</span> notes[<span class="num">4</span>]
+<span class="mot">sinon</span>
+    <span class="fon">affl</span> <span class="txt">&quot;il n&#x27;y a que &quot;</span>, <span class="fon">taille</span>(notes), <span class="txt">&quot; notes&quot;</span>
+<span class="mot">fin</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">moyenne : 0
+il n&#x27;y a que 3 notes</pre></div>
+<p>Attention au type : <code>moyenne</code> est un réel (le résultat d'une division), donc la valeur de secours s'écrit <code>0.0</code> et non <code>0</code>.</p>
+
+<h3>Même dans une fonction appelée</h3>
+<p>L'erreur peut se produire au fond d'une fonction : <code>essaie</code> la rattrape quand même, à l'endroit où la fonction a été appelée.</p>
+<div class="exemple"><div class="ex-titre">Une ligne illisible ne bloque pas les autres</div><pre class="code"><span class="mot">fn</span> prix_ttc(texte_prix)
+    <span class="mot">ret</span> reel(texte_prix) * <span class="num">1.2</span>
+<span class="mot">fin</span>
+
+<span class="mot">de</span> saisie [<span class="txt">&quot;10&quot;</span>, <span class="txt">&quot;dix euros&quot;</span>, <span class="txt">&quot;2.5&quot;</span>]
+    <span class="mot">essaie</span>
+        <span class="fon">affl</span> saisie, <span class="txt">&quot; HT = &quot;</span>, prix_ttc(saisie), <span class="txt">&quot; TTC&quot;</span>
+    <span class="mot">sinon</span>
+        <span class="fon">affl</span> <span class="txt">&quot;« &quot;</span>, saisie, <span class="txt">&quot; » : prix illisible, ligne ignorée&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;le programme continue&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">10 HT = 12 TTC
+« dix euros » : prix illisible, ligne ignorée
+2.5 HT = 3 TTC
+le programme continue</pre></div>
+
+<h3>Sans <code>sinon</code> : ignorer l'erreur</h3>
+<p>Sans <code>sinon</code>, une erreur est simplement ignorée et le programme continue. À réserver aux cas où l'échec n'a vraiment aucune importance.</p>
+<div class="exemple"><div class="ex-titre">Un fichier absent, sans conséquence</div><pre class="code"><span class="mot">essaie</span>
+    texte_lu = lis_fichier(<span class="txt">&quot;absent.txt&quot;</span>)
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;toujours là&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">toujours là</pre></div>
+
+<h3>Ce que <code>essaie</code> ne rattrape pas</h3>
+<p>Les erreurs que Westyn trouve <strong>avant</strong> de lancer le programme : une faute de frappe dans un mot, un <code>fin</code> oublié,
+une variable qui change de type (un nombre puis un texte)… Elles s'affichent avant la première ligne exécutée, et il faut les corriger
+dans le programme. <code>essaie</code> sert aux imprévus qui dépendent des données : ce que tape l'utilisateur, le contenu d'un fichier,
+la réponse d'un site Internet.</p>
+<table class="comparaison">
+  <tr><th>Rattrapé par essaie</th><th>Pas rattrapé (corrigez le programme)</th></tr>
+  <tr><td><code>entier("douze")</code>, <code>reel("abc")</code></td><td>un mot mal écrit : <code>afl</code> au lieu de <code>affl</code></td></tr>
+  <tr><td>division par zéro, <code>racine(-1)</code></td><td>un <code>fin</code> qui manque</td></tr>
+  <tr><td><code>notes[4]</code> dans une liste de 3</td><td>une variable qui change de type</td></tr>
+  <tr><td><code>lis_fichier</code> d'un fichier absent</td><td>une fonction appelée avec trop d'arguments</td></tr>
+  <tr><td><code>web</code> sans connexion, <code>json</code> d'une clé absente</td><td>une liste qui mélange nombres et textes</td></tr>
+</table>
+<p>La fiche complète : <a href="reference.html#f-essaie"><code>essaie</code> dans les instructions et commandes</a>, ou <code>wy aide essaie</code> dans le terminal.</p>
 </section>
 
 </main>
