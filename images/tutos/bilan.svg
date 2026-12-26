@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13.6cm" height="12.55cm" viewBox="0 -11.55 13.6 12.55">
+<path fill="#9fa865" d="M1.4 0l1 0l0 -6l-1 0z"/>
+<text x="1.9" y="-6.3" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">12</text>
+<path fill="#bbaf5b" d="M2.8 0l1 0l0 -7.5l-1 0z"/>
+<text x="3.3" y="-7.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">15</text>
+<path fill="none" stroke="red" stroke-width="0.03" stroke-linejoin="round" d="M4.2 -0.2l1 -1M4.2 -1.2l1 1"/>
+<path fill="#79a073" d="M5.6 0l1 0l0 -4l-1 0z"/>
+<text x="6.1" y="-4.3" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">8</text>
+<path fill="none" stroke="red" stroke-width="0.03" stroke-linejoin="round" d="M7 -0.2l1 -1M7 -1.2l1 1"/>
+<path fill="#cdb354" d="M8.4 0l1 0l0 -8.5l-1 0z"/>
+<text x="8.9" y="-8.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">17</text>
+<path fill="#e4b84b" d="M9.8 0l1 0l0 -9.75l-1 0z"/>
+<text x="10.3" y="-10.05" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">19.5</text>
+<path fill="#95a669" d="M11.2 0l1 0l0 -5.5l-1 0z"/>
+<text x="11.7" y="-5.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">11</text>
+<path fill="none" stroke="black" stroke-width="0.03" stroke-linejoin="round" d="M1 0l11.6 0"/>
+</svg>

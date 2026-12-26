@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les fonctions et le programme : glob et essaie — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : modifier une variable du programme dans une fonction avec glob, et rattraper une erreur d&#x27;exécution avec essaie, en français.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-glob-essaie.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Les fonctions et le programme : glob et essaie — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : modifier une variable du programme dans une fonction avec glob, et rattraper une erreur d&#x27;exécution avec essaie, en français.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-glob-essaie.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>Les fonctions et le programme : glob et essaie</h1>
+  <p class="chapeau">Deux mots pour écrire de vraies applications : glob pour qu'une fonction modifie l'état du programme, essaie pour que des données imprévues ne l'arrêtent pas. Niveau : intermédiaire.</p>
+</section>
+<article class="tuto">
+
+<h2>1. Une variable de fonction est locale</h2>
+<p>Dans une fonction, une variable qui <strong>reçoit une valeur en premier</strong> est <strong>locale</strong> : elle n'existe que pendant l'appel.
+Ici, <code>x = 99</code> crée un autre <code>x</code>, propre à la fonction ; celui du programme ne bouge pas.</p>
+<div class="exemple"><pre class="code">x = <span class="num">5</span>
+<span class="mot">fn</span> change()
+    x = <span class="num">99</span>
+<span class="mot">fin</span>
+change()
+<span class="fon">affl</span> x</pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">5</pre></div>
+<p>C'est voulu : une fonction ne modifie pas par accident les variables du programme.</p>
+
+<h2>2. glob : utiliser la variable du programme</h2>
+<p><code>glob compteur</code> relie le <code>compteur</code> de la fonction à celui du programme principal : la fonction peut le modifier, et le changement reste après l'appel.</p>
+<div class="exemple"><pre class="code">compteur = <span class="num">0</span>
+<span class="mot">fn</span> compte()
+    <span class="mot">glob</span> compteur
+    compteur = compteur + <span class="num">1</span>
+<span class="mot">fin</span>
+compte()
+compte()
+<span class="fon">affl</span> compteur</pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">2</pre></div>
+<p>Plusieurs variables sur une ligne : <code>glob a, b</code>. La forme longue <code>global</code> est aussi acceptée.</p>
+
+<h2>3. La règle complète</h2>
+<p>Dans une fonction, une variable est celle du programme principal dans deux cas :</p>
+<ul><li>elle est <strong>lue avant de recevoir une valeur</strong> : <code>total = total + n</code> lit d'abord <code>total</code>, c'est donc celui du programme, même sans <code>glob</code> ;</li>
+<li>elle est déclarée avec <strong><code>glob</code></strong>.</li></ul>
+<p>Sinon, elle est locale. La règle est la même pour <code>wy run</code> et <code>wy build</code>.</p>
+<div class="exemple"><pre class="code">total = <span class="num">0</span>
+<span class="mot">fn</span> ajoute_points(n)
+    total = total + n
+<span class="mot">fin</span>
+ajoute_points(<span class="num">10</span>)
+ajoute_points(<span class="num">5</span>)
+<span class="fon">affl</span> <span class="txt">&quot;total : &quot;</span>, total</pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">total : 15</pre></div>
+
+<h2>4. Quand faut-il glob ?</h2>
+<p>Quand la fonction <strong>commence par donner une valeur</strong> à une variable du programme. C'est le cas typique des jeux : une fonction remet l'état à zéro.
+Sans <code>glob</code>, <code>score = 0</code> créerait un score local, aussitôt perdu.</p>
+<div class="exemple"><pre class="code">score = <span class="num">120</span>
+vies = <span class="num">0</span>
+<span class="mot">fn</span> nouvelle_partie()
+    <span class="mot">glob</span> score, vies
+    score = <span class="num">0</span>
+    vies = <span class="num">3</span>
+<span class="mot">fin</span>
+nouvelle_partie()
+<span class="fon">affl</span> <span class="txt">&quot;score &quot;</span>, score, <span class="txt">&quot;, vies &quot;</span>, vies</pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">score 0, vies 3</pre></div>
+<p><strong>Conseil :</strong> même quand la règle suffirait, écrire <code>glob</code> en tête de fonction rend le programme plus clair :
+on voit d'un coup d'œil quelles variables du programme la fonction modifie.</p>
+
+<h2>5. essaie : une erreur qui n'arrête pas le programme</h2>
+<p>Certaines instructions peuvent échouer pendant que le programme tourne : <code>entier("douze")</code>, une division par zéro, le 4<sup>e</sup> élément
+d'une liste de 3, un fichier absent, un site Internet qui ne répond pas… Normalement Westyn s'arrête et explique l'erreur.
+Avec <code>essaie</code>, si une instruction du bloc échoue, Westyn passe au bloc <code>sinon</code>, puis continue après <code>fin</code>.</p>
+<div class="exemple"><pre class="code"><span class="mot">de</span> t [<span class="txt">&quot;12&quot;</span>, <span class="txt">&quot;douze&quot;</span>, <span class="txt">&quot;7&quot;</span>]
+    <span class="mot">essaie</span>
+        n = <span class="fon">entier</span>(t)
+        <span class="fon">affl</span> t, <span class="txt">&quot; -&gt; le double est &quot;</span>, n * <span class="num">2</span>
+    <span class="mot">sinon</span>
+        <span class="fon">affl</span> t, <span class="txt">&quot; n&#x27;est pas un nombre&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">12 -&gt; le double est 24
+douze n&#x27;est pas un nombre
+7 -&gt; le double est 14</pre></div>
+
+<h2>6. En une ligne : une valeur de secours</h2>
+<p><code>essaie instruction sinon instruction</code> tient sur une ligne. <code>moyenne</code> est un réel (une division), donc la valeur de secours s'écrit <code>0.0</code> : une variable garde son type.</p>
+<div class="exemple"><pre class="code">total = <span class="num">0</span>
+n = <span class="num">0</span>
+<span class="mot">essaie</span> moyenne = total / n <span class="mot">sinon</span> moyenne = <span class="num">0.0</span>
+<span class="fon">affl</span> <span class="txt">&quot;moyenne : &quot;</span>, moyenne
+notes = [<span class="num">12</span>, <span class="num">15</span>, <span class="num">9</span>]
+<span class="mot">essaie</span>
+    <span class="fon">affl</span> notes[<span class="num">4</span>]
+<span class="mot">sinon</span>
+    <span class="fon">affl</span> <span class="txt">&quot;il n&#x27;y a que &quot;</span>, <span class="fon">taille</span>(notes), <span class="txt">&quot; notes&quot;</span>
+<span class="mot">fin</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">moyenne : 0
+il n&#x27;y a que 3 notes</pre></div>
+
+<h2>7. Même au fond d'une fonction</h2>
+<p>Si l'erreur se produit dans une fonction appelée, <code>essaie</code> la rattrape à l'endroit de l'appel.</p>
+<div class="exemple"><pre class="code"><span class="mot">fn</span> prix_ttc(texte_prix)
+    <span class="mot">ret</span> reel(texte_prix) * <span class="num">1.2</span>
+<span class="mot">fin</span>
+
+<span class="mot">de</span> saisie [<span class="txt">&quot;10&quot;</span>, <span class="txt">&quot;dix euros&quot;</span>, <span class="txt">&quot;2.5&quot;</span>]
+    <span class="mot">essaie</span>
+        <span class="fon">affl</span> saisie, <span class="txt">&quot; HT = &quot;</span>, prix_ttc(saisie), <span class="txt">&quot; TTC&quot;</span>
+    <span class="mot">sinon</span>
+        <span class="fon">affl</span> <span class="txt">&quot;« &quot;</span>, saisie, <span class="txt">&quot; » : prix illisible, ligne ignorée&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;le programme continue&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">10 HT = 12 TTC
+« dix euros » : prix illisible, ligne ignorée
+2.5 HT = 3 TTC
+le programme continue</pre></div>
+<p>Sans <code>sinon</code>, l'erreur est simplement ignorée. Et <code>essaie</code> ne rattrape pas les erreurs que Westyn trouve <strong>avant</strong>
+de lancer le programme (mot mal écrit, <code>fin</code> oublié, variable qui change de type) : celles-là, on les corrige.
+Dans le bloc <code>sinon</code>, le message de l'erreur n'est pas accessible.</p>
+
+<h2>8. Les deux ensemble</h2>
+<p>Des notes tapées par des élèves, dont certaines ne sont pas des nombres. La fonction <code>lire</code> met à jour quatre variables du programme
+(<code>glob</code>) et dessine une barre par note ; une saisie illisible est comptée et marquée d'une croix rouge (<code>essaie</code>) au lieu d'arrêter le programme.</p>
+<div class="exemple"><pre class="code"><span class="com"># notes tapées par des élèves : certaines ne sont pas des nombres</span>
+saisies = [<span class="txt">&quot;12&quot;</span>, <span class="txt">&quot;15&quot;</span>, <span class="txt">&quot;douze&quot;</span>, <span class="txt">&quot;8&quot;</span>, <span class="txt">&quot;&quot;</span>, <span class="txt">&quot;17&quot;</span>, <span class="txt">&quot;19.5&quot;</span>, <span class="txt">&quot;11&quot;</span>]
+rang = <span class="num">0</span>
+lues = <span class="num">0</span>
+refus = <span class="num">0</span>
+somme = <span class="num">0.0</span>
+
+<span class="mot">fn</span> lire(saisie)
+    <span class="mot">glob</span> rang, lues, refus, somme
+    rang = rang + <span class="num">1</span>
+    x = rang * <span class="num">1.4</span>
+    <span class="mot">essaie</span>
+        n = reel(saisie)
+        somme = somme + n
+        lues = lues + <span class="num">1</span>
+        h = n / <span class="num">2</span>
+        forme [x, x + <span class="num">1</span>, x + <span class="num">1</span>, x], [<span class="num">0.0</span>, <span class="num">0.0</span>, h, h] couleur <span class="fon">melange</span>(<span class="txt">&quot;#2f8f8f&quot;</span>, <span class="txt">&quot;#e9b949&quot;</span>, n / <span class="num">20</span>)
+        ecris (x + <span class="num">0.5</span>, h + <span class="num">0.3</span>) saisie
+    <span class="mot">sinon</span>
+        refus = refus + <span class="num">1</span>
+        <span class="fon">ligne</span> (x, <span class="num">0.2</span>) a (x + <span class="num">1</span>, <span class="num">1.2</span>) couleur <span class="txt">&quot;rouge&quot;</span>
+        <span class="fon">ligne</span> (x, <span class="num">1.2</span>) a (x + <span class="num">1</span>, <span class="num">0.2</span>) couleur <span class="txt">&quot;rouge&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">de</span> s saisies
+    lire(s)
+<span class="mot">fin</span>
+<span class="fon">ligne</span> (<span class="num">1</span>, <span class="num">0</span>) a (rang * <span class="num">1.4</span> + <span class="num">1.4</span>, <span class="num">0</span>)
+<span class="fon">affl</span> lues, <span class="txt">&quot; notes lues, &quot;</span>, refus, <span class="txt">&quot; refusées&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;moyenne : &quot;</span>, <span class="fon">arrondi</span>(somme / lues, <span class="num">2</span>)</pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">6 notes lues, 2 refusées
+moyenne : 13.75</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/bilan.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+
+<h2>À vous</h2>
+<ul><li>Retirez la ligne <code>glob</code> de <code>lire</code> : le programme marche encore. Pourquoi ? (Relisez la règle du point 3 : chaque variable est lue avant de recevoir une valeur.) Gardez quand même le <code>glob</code> : il dit au lecteur ce que la fonction modifie.</li>
+<li>Refusez aussi les notes hors de 0 à 20 : dans le bloc <code>essaie</code>, <code>verifie</code> peut provoquer l'erreur vous-même.</li>
+<li>Affichez la meilleure et la moins bonne note lues.</li></ul>
+<p>Les fiches : <a href="reference.html#f-glob"><code>glob</code></a> et <a href="reference.html#f-essaie"><code>essaie</code></a>, ou <code>wy aide glob</code> dans le terminal.</p>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
