@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Le tennisman qui rapetisse — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Le tennisman qui rapetisse » (43 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-tennisman_retrecit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Le tennisman qui rapetisse — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Le tennisman qui rapetisse » (43 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-tennisman_retrecit.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#tennisman_retrecit">Galerie</a> ›</p>
+  <h1>Le tennisman qui rapetisse</h1>
+  <p class="chapeau">Le programme complet : 43 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/tennisman_retrecit.jpg"><img class="apercu-prog" src="images/tennisman_retrecit.jpg" alt="Le tennisman qui rapetisse"></a>
+  <p class="actions"><a class="bouton" href="programmes/tennisman_retrecit.wy" download>Télécharger tennisman_retrecit.wy</a>
+  <a class="bouton clair" href="galerie.html#tennisman_retrecit">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run tennisman_retrecit.wy</code> ; pour en faire un programme autonome : <code>wy build tennisman_retrecit.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Le tennisman rapetisse : la même image posée avec image, dans un cadre de plus en plus petit</span>
+fenetre(<span class="num">1100</span>, <span class="num">520</span>)
+TENNISMAN = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 120 160&#x27;&gt;&lt;defs&gt;&lt;linearGradient id=&#x27;m&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#a01e1b&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#e53935&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#a01e1b&#x27;/&gt;&lt;/linearGradient&gt;&lt;radialGradient id=&#x27;p&#x27; cx=&#x27;0.4&#x27; cy=&#x27;0.35&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#ffe0c4&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;/radialGradient&gt;&lt;linearGradient id=&#x27;j&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#f1c7a5&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;152&#x27; rx=&#x27;30&#x27; ry=&#x27;6&#x27; fill=&#x27;rgba(0,0,0,0.25)&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;42&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;61&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;path d=&#x27;M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z&#x27; fill=&#x27;#1d2430&#x27; stroke=&#x27;rgba(0,0,0,0.15)&#x27;/&gt;&lt;rect x=&#x27;26&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;36&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(12 31 52)&#x27;/&gt;&lt;path d=&#x27;M38 46 Q60 38 82 46 L86 92 L34 92 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M52 44 L60 54 L68 44&#x27; fill=&#x27;none&#x27; stroke=&#x27;rgba(255,255,255,0.8)&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;rect x=&#x27;84&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;34&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(-14 89 52)&#x27;/&gt;&lt;g transform=&#x27;translate(96 88) rotate(20)&#x27;&gt;&lt;rect x=&#x27;-2&#x27; y=&#x27;0&#x27; width=&#x27;4&#x27; height=&#x27;22&#x27; rx=&#x27;2&#x27; fill=&#x27;#222&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;10&#x27; ry=&#x27;14&#x27; fill=&#x27;none&#x27; stroke=&#x27;#1e88e5&#x27; stroke-width=&#x27;3&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;8.5&#x27; ry=&#x27;12.5&#x27; fill=&#x27;rgba(255,255,255,0.25)&#x27; stroke=&#x27;#ddd&#x27; stroke-width=&#x27;0.6&#x27; stroke-dasharray=&#x27;1.5 1.5&#x27;/&gt;&lt;/g&gt;&lt;rect x=&#x27;54&#x27; y=&#x27;34&#x27; width=&#x27;12&#x27; height=&#x27;10&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;circle cx=&#x27;60&#x27; cy=&#x27;24&#x27; r=&#x27;15&#x27; fill=&#x27;url(#p)&#x27;/&gt;&lt;path d=&#x27;M45 20 Q47 6 60 7 Q73 6 75 20 Q70 12 60 13 Q50 12 45 20 Z&#x27; fill=&#x27;#141414&#x27;/&gt;&lt;rect x=&#x27;44&#x27; y=&#x27;15&#x27; width=&#x27;32&#x27; height=&#x27;5&#x27; rx=&#x27;2&#x27; fill=&#x27;#ffd54f&#x27;/&gt;&lt;circle cx=&#x27;54&#x27; cy=&#x27;25&#x27; r=&#x27;1.8&#x27; fill=&#x27;#2b2b2b&#x27;/&gt;&lt;circle cx=&#x27;66&#x27; cy=&#x27;25&#x27; r=&#x27;1.8&#x27; fill=&#x27;#2b2b2b&#x27;/&gt;&lt;path d=&#x27;M55 32 Q60 35 65 32&#x27; fill=&#x27;none&#x27; stroke=&#x27;#9a5b45&#x27; stroke-width=&#x27;1.5&#x27;/&gt;&lt;circle cx=&#x27;45&#x27; cy=&#x27;25&#x27; r=&#x27;2.5&#x27; fill=&#x27;#c98b62&#x27;/&gt;&lt;circle cx=&#x27;75&#x27; cy=&#x27;25&#x27; r=&#x27;2.5&#x27; fill=&#x27;#c98b62&#x27;/&gt;&lt;/svg&gt;&quot;</span>
+ecris_fichier(<span class="txt">&quot;tennisman.svg&quot;</span>, TENNISMAN)
+
+<span class="com"># l&#x27;image fait 120 × 160 : pour une largeur l, la hauteur est l × 160 / 120</span>
+tailles = [<span class="num">9.0</span>, <span class="num">7.0</span>, <span class="num">5.5</span>, <span class="num">4.0</span>, <span class="num">3.0</span>, <span class="num">2.0</span>, <span class="num">1.2</span>]
+
+<span class="com"># décor fixe (garde) : sans lui, la page s&#x27;agrandirait pour suivre la taille du joueur</span>
+forme [<span class="num">0</span>, <span class="num">36</span>, <span class="num">36</span>, <span class="num">0</span>], [-<span class="num">1.6</span>, -<span class="num">1.6</span>, <span class="num">13.0</span>, <span class="num">13.0</span>] couleur <span class="txt">&quot;#2e7d5b&quot;</span>
+forme [<span class="num">0</span>, <span class="num">36</span>, <span class="num">36</span>, <span class="num">0</span>], [-<span class="num">1.6</span>, -<span class="num">1.6</span>, <span class="num">0.0</span>, <span class="num">0.0</span>] couleur <span class="txt">&quot;#c8693a&quot;</span>
+<span class="fon">ligne</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">36</span>, <span class="num">0</span>) couleur <span class="txt">&quot;blanc&quot;</span>
+garde()
+
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    <span class="com"># 1. il rapetisse, étape par étape</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(tailles))
+        efface()
+        l = tailles[k]
+        h = l * <span class="num">160</span> / <span class="num">120</span>
+        image (<span class="num">18</span>, h / <span class="num">2</span>) <span class="txt">&quot;tennisman.svg&quot;</span> largeur l hauteur h
+        ecris (<span class="num">18</span>, -<span class="num">1.1</span>) <span class="txt">&quot;étape &quot;</span> + <span class="fon">texte</span>(k) + <span class="txt">&quot; sur &quot;</span> + <span class="fon">texte</span>(<span class="fon">taille</span>(tailles)) + <span class="txt">&quot; : largeur &quot;</span> + <span class="fon">texte</span>(l) + <span class="txt">&quot; cm&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;blanc&quot;</span>
+        montre()
+        attends(<span class="num">0.9</span>)
+    <span class="mot">fin</span>
+    <span class="com"># 2. toutes les étapes côte à côte</span>
+    efface()
+    <span class="com"># largeur totale de la rangée, pour la centrer sur le terrain (36 cm)</span>
+    total = <span class="num">0.0</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(tailles))
+        total = total + tailles[k] / <span class="num">1.3</span> + <span class="num">0.6</span>
+    <span class="mot">fin</span>
+    x = <span class="num">18</span> - (total - <span class="num">0.6</span>) / <span class="num">2</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(tailles))
+        l = tailles[k] / <span class="num">1.3</span>
+        h = l * <span class="num">160</span> / <span class="num">120</span>
+        image (x + l / <span class="num">2</span>, h / <span class="num">2</span>) <span class="txt">&quot;tennisman.svg&quot;</span> largeur l hauteur h
+        ecris (x + l / <span class="num">2</span>, -<span class="num">1.1</span>) <span class="fon">texte</span>(k) <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;blanc&quot;</span>
+        x = x + l + <span class="num">0.6</span>
+    <span class="mot">fin</span>
+    ecris (<span class="num">18</span>, <span class="num">11.8</span>) <span class="txt">&quot;les 7 étapes (réduites) : clique pour recommencer&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;blanc&quot;</span>
+    p = clic()
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
