@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Labyrinthe — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Labyrinthe » (385 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-labyrinthe.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Labyrinthe — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Labyrinthe » (385 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-labyrinthe.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#labyrinthe">Galerie</a> ›</p>
+  <h1>Labyrinthe</h1>
+  <p class="chapeau">Le programme complet : 385 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/labyrinthe.jpg"><img class="apercu-prog" src="images/labyrinthe.jpg" alt="Labyrinthe"></a>
+  <p class="actions"><a class="bouton" href="programmes/labyrinthe.wy" download>Télécharger labyrinthe.wy</a>
+  <a class="bouton clair" href="galerie.html#labyrinthe">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run labyrinthe.wy</code> ; pour en faire un programme autonome : <code>wy build labyrinthe.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Labyrinthe : l&#x27;abeille butine tout le pollen sans se faire piquer par les trois frelons.</span>
+<span class="com"># Flèches du clavier (ou Z Q S D). Une fleur rend les frelons peureux : l&#x27;abeille peut alors les chasser.</span>
+fenetre(<span class="num">620</span>, <span class="num">720</span>)
+
+<span class="com"># vitesse du jeu : temps d&#x27;une étape en secondes (plus grand = plus lent)</span>
+PAUSE = <span class="num">0.17</span>
+
+CARTE = [<span class="txt">&quot;###################&quot;</span>, <span class="txt">&quot;#o.......#.......o#&quot;</span>, <span class="txt">&quot;#.##.###.#.###.##.#&quot;</span>, <span class="txt">&quot;#.................#&quot;</span>, <span class="txt">&quot;#.##.#.#####.#.##.#&quot;</span>, <span class="txt">&quot;#....#...#...#....#&quot;</span>, <span class="txt">&quot;####.###.#.###.####&quot;</span>, <span class="txt">&quot;####.#.......#.####&quot;</span>, <span class="txt">&quot;#......#NNN#......#&quot;</span>, <span class="txt">&quot;####.#.#####.#.####&quot;</span>, <span class="txt">&quot;####.#.#####.#.####&quot;</span>, <span class="txt">&quot;#........#........#&quot;</span>, <span class="txt">&quot;#.##.###.#.###.##.#&quot;</span>, <span class="txt">&quot;#o.#.....A.....#.o#&quot;</span>, <span class="txt">&quot;##.#.#.#####.#.#.##&quot;</span>, <span class="txt">&quot;#....#...#...#....#&quot;</span>, <span class="txt">&quot;#.######.#.######.#&quot;</span>, <span class="txt">&quot;#.................#&quot;</span>, <span class="txt">&quot;###################&quot;</span>]
+H = <span class="fon">taille</span>(CARTE)
+L = <span class="fon">taille</span>(CARTE[<span class="num">1</span>])
+
+<span class="com"># ---- les images : une abeille (tournée selon sa direction) et un frelon (normal, peureux, qui clignote)</span>
+<span class="mot">fn</span> abeille_svg(sens)
+    s = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&lt;g transform=&#x27;&quot;</span> + sens + <span class="txt">&quot;&#x27;&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;ellipse cx=&#x27;40&#x27; cy=&#x27;24&#x27; rx=&#x27;15&#x27; ry=&#x27;19&#x27; fill=&#x27;rgba(225,242,255,0.9)&#x27; stroke=&#x27;#8fb4c8&#x27; stroke-width=&#x27;2&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;ellipse cx=&#x27;58&#x27; cy=&#x27;22&#x27; rx=&#x27;13&#x27; ry=&#x27;17&#x27; fill=&#x27;rgba(225,242,255,0.9)&#x27; stroke=&#x27;#8fb4c8&#x27; stroke-width=&#x27;2&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;path d=&#x27;M16 56 L4 51 L4 61 Z&#x27; fill=&#x27;#2a1f00&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;ellipse cx=&#x27;46&#x27; cy=&#x27;56&#x27; rx=&#x27;32&#x27; ry=&#x27;23&#x27; fill=&#x27;#ffcc33&#x27; stroke=&#x27;#3a2a00&#x27; stroke-width=&#x27;3&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;path d=&#x27;M34 35 Q27 56 34 77&#x27; stroke=&#x27;#2a1f00&#x27; stroke-width=&#x27;8&#x27; fill=&#x27;none&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;path d=&#x27;M52 34 Q45 56 52 78&#x27; stroke=&#x27;#2a1f00&#x27; stroke-width=&#x27;8&#x27; fill=&#x27;none&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;circle cx=&#x27;79&#x27; cy=&#x27;52&#x27; r=&#x27;15&#x27; fill=&#x27;#3a2a00&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;circle cx=&#x27;84&#x27; cy=&#x27;47&#x27; r=&#x27;5&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;circle cx=&#x27;85.5&#x27; cy=&#x27;47&#x27; r=&#x27;2.5&#x27; fill=&#x27;#000&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;path d=&#x27;M80 38 Q84 24 94 21&#x27; stroke=&#x27;#2a1f00&#x27; stroke-width=&#x27;3&#x27; fill=&#x27;none&#x27;/&gt;&quot;</span>
+    <span class="mot">ret</span> s + <span class="txt">&quot;&lt;/g&gt;&lt;/svg&gt;&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> frelon_svg(corps, tete, yeux, colere)
+    s = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 100 100&#x27;&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;ellipse cx=&#x27;26&#x27; cy=&#x27;40&#x27; rx=&#x27;17&#x27; ry=&#x27;11&#x27; fill=&#x27;rgba(230,240,250,0.85)&#x27; stroke=&#x27;#99a&#x27; stroke-width=&#x27;2&#x27; transform=&#x27;rotate(-25 26 40)&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;ellipse cx=&#x27;74&#x27; cy=&#x27;40&#x27; rx=&#x27;17&#x27; ry=&#x27;11&#x27; fill=&#x27;rgba(230,240,250,0.85)&#x27; stroke=&#x27;#99a&#x27; stroke-width=&#x27;2&#x27; transform=&#x27;rotate(25 74 40)&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;ellipse cx=&#x27;50&#x27; cy=&#x27;62&#x27; rx=&#x27;24&#x27; ry=&#x27;31&#x27; fill=&#x27;&quot;</span> + corps + <span class="txt">&quot;&#x27; stroke=&#x27;#2b1500&#x27; stroke-width=&#x27;3&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;path d=&#x27;M28 56 Q50 63 72 56 L73 65 Q50 72 27 65 Z&#x27; fill=&#x27;#2b1500&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;path d=&#x27;M31 75 Q50 82 69 75 L67 83 Q50 89 33 83 Z&#x27; fill=&#x27;#2b1500&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;circle cx=&#x27;50&#x27; cy=&#x27;28&#x27; r=&#x27;19&#x27; fill=&#x27;&quot;</span> + tete + <span class="txt">&quot;&#x27; stroke=&#x27;#2b1500&#x27; stroke-width=&#x27;3&#x27;/&gt;&quot;</span>
+    s = s + <span class="txt">&quot;&lt;circle cx=&#x27;42&#x27; cy=&#x27;27&#x27; r=&#x27;6&#x27; fill=&#x27;&quot;</span> + yeux + <span class="txt">&quot;&#x27;/&gt;&lt;circle cx=&#x27;58&#x27; cy=&#x27;27&#x27; r=&#x27;6&#x27; fill=&#x27;&quot;</span> + yeux + <span class="txt">&quot;&#x27;/&gt;&quot;</span>
+    <span class="mot">si</span> colere
+        s = s + <span class="txt">&quot;&lt;path d=&#x27;M34 17 L47 23 M66 17 L53 23&#x27; stroke=&#x27;#2b1500&#x27; stroke-width=&#x27;4&#x27;/&gt;&quot;</span>
+        s = s + <span class="txt">&quot;&lt;circle cx=&#x27;43&#x27; cy=&#x27;28&#x27; r=&#x27;2.5&#x27; fill=&#x27;#000&#x27;/&gt;&lt;circle cx=&#x27;57&#x27; cy=&#x27;28&#x27; r=&#x27;2.5&#x27; fill=&#x27;#000&#x27;/&gt;&quot;</span>
+    <span class="mot">sinon</span>
+        s = s + <span class="txt">&quot;&lt;path d=&#x27;M40 38 L44 35 L48 38 L52 35 L56 38 L60 35&#x27; stroke=&#x27;#fff&#x27; stroke-width=&#x27;2&#x27; fill=&#x27;none&#x27;/&gt;&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> s + <span class="txt">&quot;&lt;/svg&gt;&quot;</span>
+<span class="mot">fin</span>
+
+ecris_fichier(<span class="txt">&quot;abeille_droite.svg&quot;</span>, abeille_svg(<span class="txt">&quot;&quot;</span>))
+ecris_fichier(<span class="txt">&quot;abeille_gauche.svg&quot;</span>, abeille_svg(<span class="txt">&quot;translate(100 0) scale(-1 1)&quot;</span>))
+ecris_fichier(<span class="txt">&quot;abeille_haut.svg&quot;</span>, abeille_svg(<span class="txt">&quot;rotate(-90 50 50)&quot;</span>))
+ecris_fichier(<span class="txt">&quot;abeille_bas.svg&quot;</span>, abeille_svg(<span class="txt">&quot;rotate(90 50 50)&quot;</span>))
+ecris_fichier(<span class="txt">&quot;frelon.svg&quot;</span>, frelon_svg(<span class="txt">&quot;#e8891c&quot;</span>, <span class="txt">&quot;#5a2d00&quot;</span>, <span class="txt">&quot;#ffeb3b&quot;</span>, <span class="mot">vrai</span>))
+ecris_fichier(<span class="txt">&quot;frelon_peur.svg&quot;</span>, frelon_svg(<span class="txt">&quot;#6f9cff&quot;</span>, <span class="txt">&quot;#2f4fb5&quot;</span>, <span class="txt">&quot;#ffffff&quot;</span>, <span class="mot">faux</span>))
+ecris_fichier(<span class="txt">&quot;frelon_blanc.svg&quot;</span>, frelon_svg(<span class="txt">&quot;#f2f2f2&quot;</span>, <span class="txt">&quot;#b0b0b0&quot;</span>, <span class="txt">&quot;#ff5252&quot;</span>, <span class="mot">faux</span>))
+
+<span class="com"># ---- directions : 1 gauche, 2 droite, 3 haut, 4 bas (0 : aucune)</span>
+DX = [-<span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>]
+DY = [<span class="num">0</span>, <span class="num">0</span>, -<span class="num">1</span>, <span class="num">1</span>]
+NOMS = [<span class="txt">&quot;gauche&quot;</span>, <span class="txt">&quot;droite&quot;</span>, <span class="txt">&quot;haut&quot;</span>, <span class="txt">&quot;bas&quot;</span>]
+OPPOSE = [<span class="num">2</span>, <span class="num">1</span>, <span class="num">4</span>, <span class="num">3</span>]
+
+<span class="mot">fn</span> direction(k)
+    <span class="mot">si</span> k == <span class="txt">&quot;gauche&quot;</span> <span class="mot">ou</span> k == <span class="txt">&quot;q&quot;</span> <span class="mot">ret</span> <span class="num">1</span>
+    <span class="mot">si</span> k == <span class="txt">&quot;droite&quot;</span> <span class="mot">ou</span> k == <span class="txt">&quot;d&quot;</span> <span class="mot">ret</span> <span class="num">2</span>
+    <span class="mot">si</span> k == <span class="txt">&quot;haut&quot;</span> <span class="mot">ou</span> k == <span class="txt">&quot;z&quot;</span> <span class="mot">ret</span> <span class="num">3</span>
+    <span class="mot">si</span> k == <span class="txt">&quot;bas&quot;</span> <span class="mot">ou</span> k == <span class="txt">&quot;s&quot;</span> <span class="mot">ret</span> <span class="num">4</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="com"># vrai si la case (c, r) est fermée ; le nid des frelons (N) est fermé à l&#x27;abeille</span>
+<span class="mot">fn</span> mur(c, r, frelon)
+    <span class="mot">si</span> r &lt; <span class="num">0</span> <span class="mot">ou</span> r &gt;= H <span class="mot">ou</span> c &lt; <span class="num">0</span> <span class="mot">ou</span> c &gt;= L <span class="mot">ret</span> <span class="mot">vrai</span>
+    ch = CARTE[r + <span class="num">1</span>][c + <span class="num">1</span>]
+    <span class="mot">si</span> ch == <span class="txt">&quot;#&quot;</span> <span class="mot">ret</span> <span class="mot">vrai</span>
+    <span class="mot">si</span> ch == <span class="txt">&quot;N&quot;</span> <span class="mot">et</span> <span class="mot">non</span> frelon <span class="mot">ret</span> <span class="mot">vrai</span>
+    <span class="mot">ret</span> <span class="mot">faux</span>
+<span class="mot">fin</span>
+
+<span class="com"># 1 : pollen, 2 : fleur, 0 : rien</span>
+<span class="mot">fn</span> grille_pollen()
+    g = []
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a H)
+        rangee = []
+        <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a L)
+            ch = CARTE[r][c]
+            v = <span class="num">0</span>
+            <span class="mot">si</span> ch == <span class="txt">&quot;.&quot;</span> v = <span class="num">1</span>
+            <span class="mot">si</span> ch == <span class="txt">&quot;o&quot;</span> v = <span class="num">2</span>
+            rangee = <span class="fon">ajoute</span>(rangee, v)
+        <span class="mot">fin</span>
+        g = <span class="fon">ajoute</span>(g, rangee)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> g
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> compter_pollen()
+    n = <span class="num">0</span>
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a H)
+        <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a L)
+            <span class="mot">si</span> pollen[r][c] &gt; <span class="num">0</span> n = n + <span class="num">1</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> n
+<span class="mot">fin</span>
+
+<span class="com"># ---- l&#x27;état du jeu</span>
+pollen = grille_pollen()
+reste = compter_pollen()
+score = <span class="num">0</span>
+vies = <span class="num">3</span>
+niveau = <span class="num">1</span>
+tic = <span class="num">0</span>
+peur = <span class="num">0</span>
+bonus = <span class="num">200</span>
+message = <span class="txt">&quot;&quot;</span>
+bc = <span class="num">9</span>
+br = <span class="num">13</span>
+bd = <span class="num">0</span>
+voulu = <span class="num">0</span>
+fc = [<span class="num">9</span>, <span class="num">8</span>, <span class="num">10</span>]
+fr = [<span class="num">7</span>, <span class="num">8</span>, <span class="num">8</span>]
+fd = [<span class="num">1</span>, <span class="num">3</span>, <span class="num">3</span>]
+attente = [<span class="num">0</span>, <span class="num">15</span>, <span class="num">35</span>]
+effraye = [<span class="mot">faux</span>, <span class="mot">faux</span>, <span class="mot">faux</span>]
+
+<span class="mot">fn</span> placer()
+    <span class="mot">glob</span> bc, br, bd, voulu, fc, fr, fd, attente, effraye, peur
+    bc = <span class="num">9</span>
+    br = <span class="num">13</span>
+    bd = <span class="num">0</span>
+    voulu = <span class="num">0</span>
+    fc = [<span class="num">9</span>, <span class="num">8</span>, <span class="num">10</span>]
+    fr = [<span class="num">7</span>, <span class="num">8</span>, <span class="num">8</span>]
+    fd = [<span class="num">1</span>, <span class="num">3</span>, <span class="num">3</span>]
+    attente = [<span class="num">0</span>, <span class="num">15</span>, <span class="num">35</span>]
+    effraye = [<span class="mot">faux</span>, <span class="mot">faux</span>, <span class="mot">faux</span>]
+    peur = <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---- le décor fixe : fond, bandeau, haies et nid (gardés d&#x27;une image à l&#x27;autre)</span>
+forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">18.5</span>, -<span class="num">18.5</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] couleur <span class="txt">&quot;#13221a&quot;</span>
+forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [<span class="num">0.6</span>, <span class="num">0.6</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] couleur <span class="txt">&quot;#0c1610&quot;</span>
+<span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a H)
+    <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a L)
+        x = (c - <span class="num">1</span>) * <span class="num">1.0</span>
+        y = <span class="num">0.0</span> - (r - <span class="num">1</span>)
+        ch = CARTE[r][c]
+        <span class="mot">si</span> ch == <span class="txt">&quot;#&quot;</span>
+            forme [x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x - <span class="num">0.5</span>], [y - <span class="num">0.5</span>, y - <span class="num">0.5</span>, y + <span class="num">0.5</span>, y + <span class="num">0.5</span>] couleur <span class="txt">&quot;#2f8f46&quot;</span> bord <span class="txt">&quot;#24703a&quot;</span>
+            <span class="fon">point</span> (x - <span class="num">0.15</span>, y + <span class="num">0.15</span>) rayon <span class="num">0.12</span> couleur <span class="txt">&quot;#3fae5a&quot;</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> ch == <span class="txt">&quot;N&quot;</span>
+            forme [x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x - <span class="num">0.5</span>], [y - <span class="num">0.5</span>, y - <span class="num">0.5</span>, y + <span class="num">0.5</span>, y + <span class="num">0.5</span>] couleur <span class="txt">&quot;#4a3412&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">ligne</span> (<span class="num">7.5</span>, -<span class="num">7.5</span>) a (<span class="num">10.5</span>, -<span class="num">7.5</span>) couleur <span class="txt">&quot;#d9a441&quot;</span>
+garde()
+
+<span class="mot">fn</span> fleur(x, y)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">4</span>)
+        <span class="fon">point</span> (x + <span class="num">0.2</span> * <span class="fon">cos</span>(k * <span class="num">72</span>), y + <span class="num">0.2</span> * <span class="fon">sin</span>(k * <span class="num">72</span>)) rayon <span class="num">0.14</span> couleur <span class="txt">&quot;#ff7eb6&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">point</span> (x, y) rayon <span class="num">0.1</span> couleur <span class="txt">&quot;#ffd54f&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> dessiner()
+    efface()
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a H)
+        <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a L)
+            v = pollen[r][c]
+            <span class="mot">si</span> v == <span class="num">1</span> <span class="fon">point</span> (c - <span class="num">1</span>, <span class="num">1</span> - r) rayon <span class="num">0.09</span> couleur <span class="txt">&quot;#ffe082&quot;</span>
+            <span class="mot">si</span> v == <span class="num">2</span> <span class="mot">et</span> <span class="fon">entier</span>(tic / <span class="num">3</span>) % <span class="num">2</span> == <span class="num">0</span> fleur(c - <span class="num">1</span>, <span class="num">1</span> - r)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    sens = <span class="txt">&quot;droite&quot;</span>
+    <span class="mot">si</span> bd &gt; <span class="num">0</span> sens = NOMS[bd]
+    image (bc, <span class="num">0</span> - br) <span class="txt">&quot;abeille_&quot;</span> + sens + <span class="txt">&quot;.svg&quot;</span> largeur <span class="num">1.05</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+        f = <span class="txt">&quot;frelon.svg&quot;</span>
+        <span class="mot">si</span> effraye[i]
+            f = <span class="txt">&quot;frelon_peur.svg&quot;</span>
+            <span class="mot">si</span> peur &lt; <span class="num">16</span> <span class="mot">et</span> tic % <span class="num">2</span> == <span class="num">0</span> f = <span class="txt">&quot;frelon_blanc.svg&quot;</span>
+        <span class="mot">fin</span>
+        image (fc[i], <span class="num">0</span> - fr[i]) f largeur <span class="num">1.0</span>
+    <span class="mot">fin</span>
+    ecris (<span class="num">3.2</span>, <span class="num">1.2</span>) <span class="txt">&quot;Score &quot;</span> + <span class="fon">texte</span>(score) <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#ffe082&quot;</span>
+    ecris (<span class="num">9</span>, <span class="num">1.2</span>) <span class="txt">&quot;Niveau &quot;</span> + <span class="fon">texte</span>(niveau) <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#ffffff&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a vies)
+        image (<span class="num">13.4</span> + k * <span class="num">1.1</span>, <span class="num">1.5</span>) <span class="txt">&quot;abeille_droite.svg&quot;</span> largeur <span class="num">0.85</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> message != <span class="txt">&quot;&quot;</span>
+        forme [<span class="num">2.5</span>, <span class="num">15.5</span>, <span class="num">15.5</span>, <span class="num">2.5</span>], [-<span class="num">11.85</span>, -<span class="num">11.85</span>, -<span class="num">10.15</span>, -<span class="num">10.15</span>] couleur <span class="txt">&quot;#0c1610&quot;</span> bord <span class="txt">&quot;#d9a441&quot;</span>
+        ecris (<span class="num">9</span>, -<span class="num">11.2</span>) message <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#ffffff&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---- les frelons : 1 poursuit l&#x27;abeille, 2 lui coupe la route, 3 la poursuit de loin et rôde de près</span>
+<span class="mot">fn</span> distance2(a, b, c, d)
+    <span class="mot">ret</span> (a - c) * (a - c) + (b - d) * (b - d)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bouger_frelon(i)
+    <span class="mot">glob</span> fc, fr, fd, attente
+    <span class="mot">si</span> attente[i] &gt; <span class="num">0</span>
+        attente[i] = attente[i] - <span class="num">1</span>
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    <span class="com"># dans le nid : vers la sortie (9, 7)</span>
+    <span class="mot">si</span> CARTE[fr[i] + <span class="num">1</span>][fc[i] + <span class="num">1</span>] == <span class="txt">&quot;N&quot;</span>
+        <span class="mot">si</span> fc[i] &lt; <span class="num">9</span>
+            fc[i] = fc[i] + <span class="num">1</span>
+        <span class="mot">sinon</span>
+            <span class="mot">si</span> fc[i] &gt; <span class="num">9</span>
+                fc[i] = fc[i] - <span class="num">1</span>
+            <span class="mot">sinon</span>
+                fr[i] = fr[i] - <span class="num">1</span>
+                fd[i] = <span class="num">3</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    possibles = []
+    <span class="mot">de</span> d <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        <span class="mot">si</span> <span class="mot">non</span> mur(fc[i] + DX[d], fr[i] + DY[d], <span class="mot">faux</span>) <span class="mot">et</span> d != OPPOSE[fd[i]]
+            possibles = <span class="fon">ajoute</span>(possibles, d)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> <span class="fon">taille</span>(possibles) == <span class="num">0</span>
+        possibles = [OPPOSE[fd[i]]]
+    <span class="mot">fin</span>
+    choix = possibles[<span class="num">1</span>]
+    <span class="mot">si</span> effraye[i]
+        choix = possibles[<span class="fon">alea</span>(<span class="num">1</span>, <span class="fon">taille</span>(possibles))]
+    <span class="mot">sinon</span>
+        tx = bc
+        ty = br
+        <span class="mot">si</span> i == <span class="num">2</span> <span class="mot">et</span> bd &gt; <span class="num">0</span>
+            tx = bc + <span class="num">4</span> * DX[bd]
+            ty = br + <span class="num">4</span> * DY[bd]
+        <span class="mot">fin</span>
+        <span class="mot">si</span> i == <span class="num">3</span> <span class="mot">et</span> distance2(fc[i], fr[i], bc, br) &lt; <span class="num">30</span>
+            tx = <span class="num">1</span>
+            ty = <span class="num">17</span>
+        <span class="mot">fin</span>
+        meilleur = <span class="num">100000</span>
+        <span class="mot">de</span> d possibles
+            e = distance2(fc[i] + DX[d], fr[i] + DY[d], tx, ty)
+            <span class="mot">si</span> e &lt; meilleur
+                meilleur = e
+                choix = d
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    fd[i] = choix
+    fc[i] = fc[i] + DX[choix]
+    fr[i] = fr[i] + DY[choix]
+<span class="mot">fin</span>
+
+<span class="com"># vrai si un frelon (pas peureux) touche l&#x27;abeille ; un frelon peureux touché retourne au nid</span>
+<span class="mot">fn</span> collisions()
+    <span class="mot">glob</span> score, bonus, fc, fr, fd, attente, effraye
+    pique = <span class="mot">faux</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+        <span class="mot">si</span> fc[i] == bc <span class="mot">et</span> fr[i] == br
+            <span class="mot">si</span> effraye[i]
+                score = score + bonus
+                bonus = bonus * <span class="num">2</span>
+                effraye[i] = <span class="mot">faux</span>
+                fc[i] = <span class="num">9</span>
+                fr[i] = <span class="num">8</span>
+                fd[i] = <span class="num">3</span>
+                attente[i] = <span class="num">20</span>
+                son(<span class="txt">&quot;boing&quot;</span>)
+            <span class="mot">sinon</span>
+                pique = <span class="mot">vrai</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> pique
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bouger_abeille()
+    <span class="mot">glob</span> bc, br, bd, score, reste, peur, bonus, effraye, pollen
+    <span class="mot">si</span> voulu &gt; <span class="num">0</span> <span class="mot">et</span> <span class="mot">non</span> mur(bc + DX[voulu], br + DY[voulu], <span class="mot">faux</span>)
+        bd = voulu
+    <span class="mot">fin</span>
+    <span class="mot">si</span> bd &gt; <span class="num">0</span> <span class="mot">et</span> <span class="mot">non</span> mur(bc + DX[bd], br + DY[bd], <span class="mot">faux</span>)
+        bc = bc + DX[bd]
+        br = br + DY[bd]
+    <span class="mot">fin</span>
+    v = pollen[br + <span class="num">1</span>][bc + <span class="num">1</span>]
+    <span class="mot">si</span> v &gt; <span class="num">0</span>
+        pollen[br + <span class="num">1</span>][bc + <span class="num">1</span>] = <span class="num">0</span>
+        reste = reste - <span class="num">1</span>
+        score = score + <span class="num">10</span>
+        <span class="mot">si</span> v == <span class="num">2</span>
+            score = score + <span class="num">40</span>
+            peur = <span class="num">55</span>
+            bonus = <span class="num">200</span>
+            <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+                <span class="mot">si</span> CARTE[fr[i] + <span class="num">1</span>][fc[i] + <span class="num">1</span>] != <span class="txt">&quot;N&quot;</span> effraye[i] = <span class="mot">vrai</span>
+            <span class="mot">fin</span>
+            son(<span class="txt">&quot;pop&quot;</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---- attendre une flèche (ou espace pour rejouer)</span>
+<span class="mot">fn</span> attendre_depart()
+    <span class="mot">glob</span> voulu
+    k = <span class="txt">&quot;&quot;</span>
+    <span class="mot">tq</span> direction(k) == <span class="num">0</span>
+        k = touche(<span class="num">1</span>)
+    <span class="mot">fin</span>
+    voulu = direction(k)
+<span class="mot">fin</span>
+
+message = <span class="txt">&quot;Flèches ou Z Q S D : appuie pour commencer&quot;</span>
+dessiner()
+montre()
+attendre_depart()
+message = <span class="txt">&quot;&quot;</span>
+musique(<span class="txt">&quot;joyeuse&quot;</span>)
+
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    k = touche()
+    <span class="mot">tq</span> k != <span class="txt">&quot;&quot;</span>
+        d = direction(k)
+        <span class="mot">si</span> d &gt; <span class="num">0</span> voulu = d
+        k = touche()
+    <span class="mot">fin</span>
+    tic = tic + <span class="num">1</span>
+    bouger_abeille()
+    pique = collisions()
+    <span class="com"># les frelons vont un peu moins vite que l&#x27;abeille (et deux fois moins quand ils ont peur)</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+        lent = tic % (<span class="num">2</span> + niveau) == <span class="num">0</span>
+        <span class="mot">si</span> effraye[i] lent = tic % <span class="num">2</span> == <span class="num">0</span>
+        <span class="mot">si</span> <span class="mot">non</span> lent bouger_frelon(i)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> collisions() pique = <span class="mot">vrai</span>
+    <span class="mot">si</span> peur &gt; <span class="num">0</span>
+        peur = peur - <span class="num">1</span>
+        <span class="mot">si</span> peur == <span class="num">0</span> effraye = [<span class="mot">faux</span>, <span class="mot">faux</span>, <span class="mot">faux</span>]
+    <span class="mot">fin</span>
+    <span class="mot">si</span> pique
+        vies = vies - <span class="num">1</span>
+        musique(<span class="txt">&quot;&quot;</span>)
+        son(<span class="txt">&quot;defaite&quot;</span>)
+        message = <span class="txt">&quot;Piquée ! Il reste &quot;</span> + <span class="fon">texte</span>(vies) + <span class="txt">&quot; abeille(s)&quot;</span>
+        <span class="mot">si</span> vies == <span class="num">0</span> message = <span class="txt">&quot;Partie terminée : &quot;</span> + <span class="fon">texte</span>(score) + <span class="txt">&quot; points&quot;</span>
+        dessiner()
+        montre()
+        attends(<span class="num">2.5</span>)
+        <span class="mot">si</span> vies == <span class="num">0</span>
+            message = <span class="txt">&quot;Partie terminée : &quot;</span> + <span class="fon">texte</span>(score) + <span class="txt">&quot; points. Une flèche pour rejouer&quot;</span>
+            dessiner()
+            montre()
+            attendre_depart()
+            score = <span class="num">0</span>
+            vies = <span class="num">3</span>
+            niveau = <span class="num">1</span>
+            pollen = grille_pollen()
+            reste = compter_pollen()
+        <span class="mot">fin</span>
+        placer()
+        message = <span class="txt">&quot;&quot;</span>
+        musique(<span class="txt">&quot;joyeuse&quot;</span>)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> reste == <span class="num">0</span>
+        musique(<span class="txt">&quot;&quot;</span>)
+        son(<span class="txt">&quot;victoire&quot;</span>)
+        message = <span class="txt">&quot;Bravo ! Niveau &quot;</span> + <span class="fon">texte</span>(niveau) + <span class="txt">&quot; réussi&quot;</span>
+        dessiner()
+        montre()
+        attends(<span class="num">3</span>)
+        niveau = niveau + <span class="num">1</span>
+        pollen = grille_pollen()
+        reste = compter_pollen()
+        placer()
+        message = <span class="txt">&quot;&quot;</span>
+        musique(<span class="txt">&quot;joyeuse&quot;</span>)
+    <span class="mot">fin</span>
+    dessiner()
+    montre()
+    attends(PAUSE)
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

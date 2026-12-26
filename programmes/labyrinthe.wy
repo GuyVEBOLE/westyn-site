@@ -1,0 +1,385 @@
+# Labyrinthe : l'abeille butine tout le pollen sans se faire piquer par les trois frelons.
+# Flèches du clavier (ou Z Q S D). Une fleur rend les frelons peureux : l'abeille peut alors les chasser.
+fenetre(620, 720)
+
+# vitesse du jeu : temps d'une étape en secondes (plus grand = plus lent)
+PAUSE = 0.17
+
+CARTE = ["###################", "#o.......#.......o#", "#.##.###.#.###.##.#", "#.................#", "#.##.#.#####.#.##.#", "#....#...#...#....#", "####.###.#.###.####", "####.#.......#.####", "#......#NNN#......#", "####.#.#####.#.####", "####.#.#####.#.####", "#........#........#", "#.##.###.#.###.##.#", "#o.#.....A.....#.o#", "##.#.#.#####.#.#.##", "#....#...#...#....#", "#.######.#.######.#", "#.................#", "###################"]
+H = taille(CARTE)
+L = taille(CARTE[1])
+
+# ---- les images : une abeille (tournée selon sa direction) et un frelon (normal, peureux, qui clignote)
+fn abeille_svg(sens)
+    s = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g transform='" + sens + "'>"
+    s = s + "<ellipse cx='40' cy='24' rx='15' ry='19' fill='rgba(225,242,255,0.9)' stroke='#8fb4c8' stroke-width='2'/>"
+    s = s + "<ellipse cx='58' cy='22' rx='13' ry='17' fill='rgba(225,242,255,0.9)' stroke='#8fb4c8' stroke-width='2'/>"
+    s = s + "<path d='M16 56 L4 51 L4 61 Z' fill='#2a1f00'/>"
+    s = s + "<ellipse cx='46' cy='56' rx='32' ry='23' fill='#ffcc33' stroke='#3a2a00' stroke-width='3'/>"
+    s = s + "<path d='M34 35 Q27 56 34 77' stroke='#2a1f00' stroke-width='8' fill='none'/>"
+    s = s + "<path d='M52 34 Q45 56 52 78' stroke='#2a1f00' stroke-width='8' fill='none'/>"
+    s = s + "<circle cx='79' cy='52' r='15' fill='#3a2a00'/>"
+    s = s + "<circle cx='84' cy='47' r='5' fill='#fff'/><circle cx='85.5' cy='47' r='2.5' fill='#000'/>"
+    s = s + "<path d='M80 38 Q84 24 94 21' stroke='#2a1f00' stroke-width='3' fill='none'/>"
+    ret s + "</g></svg>"
+fin
+
+fn frelon_svg(corps, tete, yeux, colere)
+    s = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
+    s = s + "<ellipse cx='26' cy='40' rx='17' ry='11' fill='rgba(230,240,250,0.85)' stroke='#99a' stroke-width='2' transform='rotate(-25 26 40)'/>"
+    s = s + "<ellipse cx='74' cy='40' rx='17' ry='11' fill='rgba(230,240,250,0.85)' stroke='#99a' stroke-width='2' transform='rotate(25 74 40)'/>"
+    s = s + "<ellipse cx='50' cy='62' rx='24' ry='31' fill='" + corps + "' stroke='#2b1500' stroke-width='3'/>"
+    s = s + "<path d='M28 56 Q50 63 72 56 L73 65 Q50 72 27 65 Z' fill='#2b1500'/>"
+    s = s + "<path d='M31 75 Q50 82 69 75 L67 83 Q50 89 33 83 Z' fill='#2b1500'/>"
+    s = s + "<circle cx='50' cy='28' r='19' fill='" + tete + "' stroke='#2b1500' stroke-width='3'/>"
+    s = s + "<circle cx='42' cy='27' r='6' fill='" + yeux + "'/><circle cx='58' cy='27' r='6' fill='" + yeux + "'/>"
+    si colere
+        s = s + "<path d='M34 17 L47 23 M66 17 L53 23' stroke='#2b1500' stroke-width='4'/>"
+        s = s + "<circle cx='43' cy='28' r='2.5' fill='#000'/><circle cx='57' cy='28' r='2.5' fill='#000'/>"
+    sinon
+        s = s + "<path d='M40 38 L44 35 L48 38 L52 35 L56 38 L60 35' stroke='#fff' stroke-width='2' fill='none'/>"
+    fin
+    ret s + "</svg>"
+fin
+
+ecris_fichier("abeille_droite.svg", abeille_svg(""))
+ecris_fichier("abeille_gauche.svg", abeille_svg("translate(100 0) scale(-1 1)"))
+ecris_fichier("abeille_haut.svg", abeille_svg("rotate(-90 50 50)"))
+ecris_fichier("abeille_bas.svg", abeille_svg("rotate(90 50 50)"))
+ecris_fichier("frelon.svg", frelon_svg("#e8891c", "#5a2d00", "#ffeb3b", vrai))
+ecris_fichier("frelon_peur.svg", frelon_svg("#6f9cff", "#2f4fb5", "#ffffff", faux))
+ecris_fichier("frelon_blanc.svg", frelon_svg("#f2f2f2", "#b0b0b0", "#ff5252", faux))
+
+# ---- directions : 1 gauche, 2 droite, 3 haut, 4 bas (0 : aucune)
+DX = [-1, 1, 0, 0]
+DY = [0, 0, -1, 1]
+NOMS = ["gauche", "droite", "haut", "bas"]
+OPPOSE = [2, 1, 4, 3]
+
+fn direction(k)
+    si k == "gauche" ou k == "q" ret 1
+    si k == "droite" ou k == "d" ret 2
+    si k == "haut" ou k == "z" ret 3
+    si k == "bas" ou k == "s" ret 4
+    ret 0
+fin
+
+# vrai si la case (c, r) est fermée ; le nid des frelons (N) est fermé à l'abeille
+fn mur(c, r, frelon)
+    si r < 0 ou r >= H ou c < 0 ou c >= L ret vrai
+    ch = CARTE[r + 1][c + 1]
+    si ch == "#" ret vrai
+    si ch == "N" et non frelon ret vrai
+    ret faux
+fin
+
+# 1 : pollen, 2 : fleur, 0 : rien
+fn grille_pollen()
+    g = []
+    de r interv(1 a H)
+        rangee = []
+        de c interv(1 a L)
+            ch = CARTE[r][c]
+            v = 0
+            si ch == "." v = 1
+            si ch == "o" v = 2
+            rangee = ajoute(rangee, v)
+        fin
+        g = ajoute(g, rangee)
+    fin
+    ret g
+fin
+
+fn compter_pollen()
+    n = 0
+    de r interv(1 a H)
+        de c interv(1 a L)
+            si pollen[r][c] > 0 n = n + 1
+        fin
+    fin
+    ret n
+fin
+
+# ---- l'état du jeu
+pollen = grille_pollen()
+reste = compter_pollen()
+score = 0
+vies = 3
+niveau = 1
+tic = 0
+peur = 0
+bonus = 200
+message = ""
+bc = 9
+br = 13
+bd = 0
+voulu = 0
+fc = [9, 8, 10]
+fr = [7, 8, 8]
+fd = [1, 3, 3]
+attente = [0, 15, 35]
+effraye = [faux, faux, faux]
+
+fn placer()
+    glob bc, br, bd, voulu, fc, fr, fd, attente, effraye, peur
+    bc = 9
+    br = 13
+    bd = 0
+    voulu = 0
+    fc = [9, 8, 10]
+    fr = [7, 8, 8]
+    fd = [1, 3, 3]
+    attente = [0, 15, 35]
+    effraye = [faux, faux, faux]
+    peur = 0
+fin
+
+# ---- le décor fixe : fond, bandeau, haies et nid (gardés d'une image à l'autre)
+forme [-0.5, 18.5, 18.5, -0.5], [-18.5, -18.5, 2.4, 2.4] couleur "#13221a"
+forme [-0.5, 18.5, 18.5, -0.5], [0.6, 0.6, 2.4, 2.4] couleur "#0c1610"
+de r interv(1 a H)
+    de c interv(1 a L)
+        x = (c - 1) * 1.0
+        y = 0.0 - (r - 1)
+        ch = CARTE[r][c]
+        si ch == "#"
+            forme [x - 0.5, x + 0.5, x + 0.5, x - 0.5], [y - 0.5, y - 0.5, y + 0.5, y + 0.5] couleur "#2f8f46" bord "#24703a"
+            point (x - 0.15, y + 0.15) rayon 0.12 couleur "#3fae5a"
+        fin
+        si ch == "N"
+            forme [x - 0.5, x + 0.5, x + 0.5, x - 0.5], [y - 0.5, y - 0.5, y + 0.5, y + 0.5] couleur "#4a3412"
+        fin
+    fin
+fin
+ligne (7.5, -7.5) a (10.5, -7.5) couleur "#d9a441"
+garde()
+
+fn fleur(x, y)
+    de k interv(0 a 4)
+        point (x + 0.2 * cos(k * 72), y + 0.2 * sin(k * 72)) rayon 0.14 couleur "#ff7eb6"
+    fin
+    point (x, y) rayon 0.1 couleur "#ffd54f"
+fin
+
+fn dessiner()
+    efface()
+    de r interv(1 a H)
+        de c interv(1 a L)
+            v = pollen[r][c]
+            si v == 1 point (c - 1, 1 - r) rayon 0.09 couleur "#ffe082"
+            si v == 2 et entier(tic / 3) % 2 == 0 fleur(c - 1, 1 - r)
+        fin
+    fin
+    sens = "droite"
+    si bd > 0 sens = NOMS[bd]
+    image (bc, 0 - br) "abeille_" + sens + ".svg" largeur 1.05
+    de i interv(1 a 3)
+        f = "frelon.svg"
+        si effraye[i]
+            f = "frelon_peur.svg"
+            si peur < 16 et tic % 2 == 0 f = "frelon_blanc.svg"
+        fin
+        image (fc[i], 0 - fr[i]) f largeur 1.0
+    fin
+    ecris (3.2, 1.2) "Score " + texte(score) taille 0.6 couleur "#ffe082"
+    ecris (9, 1.2) "Niveau " + texte(niveau) taille 0.6 couleur "#ffffff"
+    de k interv(1 a vies)
+        image (13.4 + k * 1.1, 1.5) "abeille_droite.svg" largeur 0.85
+    fin
+    si message != ""
+        forme [2.5, 15.5, 15.5, 2.5], [-11.85, -11.85, -10.15, -10.15] couleur "#0c1610" bord "#d9a441"
+        ecris (9, -11.2) message taille 0.55 couleur "#ffffff"
+    fin
+fin
+
+# ---- les frelons : 1 poursuit l'abeille, 2 lui coupe la route, 3 la poursuit de loin et rôde de près
+fn distance2(a, b, c, d)
+    ret (a - c) * (a - c) + (b - d) * (b - d)
+fin
+
+fn bouger_frelon(i)
+    glob fc, fr, fd, attente
+    si attente[i] > 0
+        attente[i] = attente[i] - 1
+        ret
+    fin
+    # dans le nid : vers la sortie (9, 7)
+    si CARTE[fr[i] + 1][fc[i] + 1] == "N"
+        si fc[i] < 9
+            fc[i] = fc[i] + 1
+        sinon
+            si fc[i] > 9
+                fc[i] = fc[i] - 1
+            sinon
+                fr[i] = fr[i] - 1
+                fd[i] = 3
+            fin
+        fin
+        ret
+    fin
+    possibles = []
+    de d interv(1 a 4)
+        si non mur(fc[i] + DX[d], fr[i] + DY[d], faux) et d != OPPOSE[fd[i]]
+            possibles = ajoute(possibles, d)
+        fin
+    fin
+    si taille(possibles) == 0
+        possibles = [OPPOSE[fd[i]]]
+    fin
+    choix = possibles[1]
+    si effraye[i]
+        choix = possibles[alea(1, taille(possibles))]
+    sinon
+        tx = bc
+        ty = br
+        si i == 2 et bd > 0
+            tx = bc + 4 * DX[bd]
+            ty = br + 4 * DY[bd]
+        fin
+        si i == 3 et distance2(fc[i], fr[i], bc, br) < 30
+            tx = 1
+            ty = 17
+        fin
+        meilleur = 100000
+        de d possibles
+            e = distance2(fc[i] + DX[d], fr[i] + DY[d], tx, ty)
+            si e < meilleur
+                meilleur = e
+                choix = d
+            fin
+        fin
+    fin
+    fd[i] = choix
+    fc[i] = fc[i] + DX[choix]
+    fr[i] = fr[i] + DY[choix]
+fin
+
+# vrai si un frelon (pas peureux) touche l'abeille ; un frelon peureux touché retourne au nid
+fn collisions()
+    glob score, bonus, fc, fr, fd, attente, effraye
+    pique = faux
+    de i interv(1 a 3)
+        si fc[i] == bc et fr[i] == br
+            si effraye[i]
+                score = score + bonus
+                bonus = bonus * 2
+                effraye[i] = faux
+                fc[i] = 9
+                fr[i] = 8
+                fd[i] = 3
+                attente[i] = 20
+                son("boing")
+            sinon
+                pique = vrai
+            fin
+        fin
+    fin
+    ret pique
+fin
+
+fn bouger_abeille()
+    glob bc, br, bd, score, reste, peur, bonus, effraye, pollen
+    si voulu > 0 et non mur(bc + DX[voulu], br + DY[voulu], faux)
+        bd = voulu
+    fin
+    si bd > 0 et non mur(bc + DX[bd], br + DY[bd], faux)
+        bc = bc + DX[bd]
+        br = br + DY[bd]
+    fin
+    v = pollen[br + 1][bc + 1]
+    si v > 0
+        pollen[br + 1][bc + 1] = 0
+        reste = reste - 1
+        score = score + 10
+        si v == 2
+            score = score + 40
+            peur = 55
+            bonus = 200
+            de i interv(1 a 3)
+                si CARTE[fr[i] + 1][fc[i] + 1] != "N" effraye[i] = vrai
+            fin
+            son("pop")
+        fin
+    fin
+fin
+
+# ---- attendre une flèche (ou espace pour rejouer)
+fn attendre_depart()
+    glob voulu
+    k = ""
+    tq direction(k) == 0
+        k = touche(1)
+    fin
+    voulu = direction(k)
+fin
+
+message = "Flèches ou Z Q S D : appuie pour commencer"
+dessiner()
+montre()
+attendre_depart()
+message = ""
+musique("joyeuse")
+
+tq vrai
+    k = touche()
+    tq k != ""
+        d = direction(k)
+        si d > 0 voulu = d
+        k = touche()
+    fin
+    tic = tic + 1
+    bouger_abeille()
+    pique = collisions()
+    # les frelons vont un peu moins vite que l'abeille (et deux fois moins quand ils ont peur)
+    de i interv(1 a 3)
+        lent = tic % (2 + niveau) == 0
+        si effraye[i] lent = tic % 2 == 0
+        si non lent bouger_frelon(i)
+    fin
+    si collisions() pique = vrai
+    si peur > 0
+        peur = peur - 1
+        si peur == 0 effraye = [faux, faux, faux]
+    fin
+    si pique
+        vies = vies - 1
+        musique("")
+        son("defaite")
+        message = "Piquée ! Il reste " + texte(vies) + " abeille(s)"
+        si vies == 0 message = "Partie terminée : " + texte(score) + " points"
+        dessiner()
+        montre()
+        attends(2.5)
+        si vies == 0
+            message = "Partie terminée : " + texte(score) + " points. Une flèche pour rejouer"
+            dessiner()
+            montre()
+            attendre_depart()
+            score = 0
+            vies = 3
+            niveau = 1
+            pollen = grille_pollen()
+            reste = compter_pollen()
+        fin
+        placer()
+        message = ""
+        musique("joyeuse")
+    fin
+    si reste == 0
+        musique("")
+        son("victoire")
+        message = "Bravo ! Niveau " + texte(niveau) + " réussi"
+        dessiner()
+        montre()
+        attends(3)
+        niveau = niveau + 1
+        pollen = grille_pollen()
+        reste = compter_pollen()
+        placer()
+        message = ""
+        musique("joyeuse")
+    fin
+    dessiner()
+    montre()
+    attends(PAUSE)
+fin
