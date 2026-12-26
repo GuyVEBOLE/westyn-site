@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : La fleur qui s'ouvre — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « La fleur qui s&#x27;ouvre » (78 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-fleur-ouverture.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : La fleur qui s&#x27;ouvre — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « La fleur qui s&#x27;ouvre » (78 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-fleur-ouverture.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#fleur-ouverture">Galerie</a> ›</p>
+  <h1>La fleur qui s&#x27;ouvre</h1>
+  <p class="chapeau">Le programme complet : 78 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/fleur-ouverture.jpg"><img class="apercu-prog" src="images/fleur-ouverture.jpg" alt="La fleur qui s&#x27;ouvre"></a>
+  <p class="actions"><a class="bouton" href="programmes/fleur-ouverture.wy" download>Télécharger fleur-ouverture.wy</a>
+  <a class="bouton clair" href="galerie.html#fleur-ouverture">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run fleur-ouverture.wy</code> ; pour en faire un programme autonome : <code>wy build fleur-ouverture.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># UNE FLEUR QUI S&#x27;OUVRE — animation dans un widget</span>
+<span class="com"># Les pétales partent fermés (en bouton, pointés vers le haut), s&#x27;ouvrent et grandissent,</span>
+<span class="com"># et les graines du cœur apparaissent. Tige et feuilles ne sont dessinées qu&#x27;une fois (garde).</span>
+<span class="com"># Lancer :  wy run exemples/fleur-ouverture.wy   (ou wy build, puis l&#x27;exécutable)</span>
+
+<span class="mot">fn</span> petale(cx, cy, ang, L, W, clair, fonce)        <span class="com"># même pétale que exemples/fleur.wy</span>
+    <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">7</span>)
+        k = <span class="num">1</span> - n / <span class="num">10.0</span>
+        xs = []
+        ys = []
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">47</span>)
+            s = i * <span class="num">7.5</span>
+            u = (<span class="num">1</span> - <span class="fon">cos</span>(s)) / <span class="num">2</span>
+            lx = L * k * u
+            ly = W * k / <span class="num">2</span> * <span class="fon">sin</span>(s) * (<span class="num">0.3</span> + <span class="num">0.7</span> * u)
+            xs = <span class="fon">ajoute</span>(xs, cx + lx * <span class="fon">cos</span>(ang) - ly * <span class="fon">sin</span>(ang))
+            ys = <span class="fon">ajoute</span>(ys, cy + lx * <span class="fon">sin</span>(ang) + ly * <span class="fon">cos</span>(ang))
+        <span class="mot">fin</span>
+        <span class="mot">si</span> n == <span class="num">0</span>
+            forme xs, ys couleur clair bord fonce
+        <span class="mot">sinon</span>
+            forme xs, ys couleur <span class="fon">melange</span>(clair, fonce, n / <span class="num">8.0</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># couronne ouverte à la fraction e (0 : bouton fermé, 1 : fleur ouverte)</span>
+<span class="mot">fn</span> couronne(e, n, decalage, depart, L, W, clair, fonce)
+    <span class="mot">de</span> p <span class="fon">interv</span>(<span class="num">1</span> a n)
+        d = p * <span class="num">360.0</span> / n + decalage - <span class="num">90</span>        <span class="com"># écart avec le haut, de -180 à 180</span>
+        <span class="mot">si</span> d &gt; <span class="num">180</span>
+            d = d - <span class="num">360</span>
+        <span class="mot">fin</span>
+        a = <span class="num">90</span> + d * e                           <span class="com"># fermée (e = 0) : tous les pétales vers le haut</span>
+        petale(depart * <span class="fon">cos</span>(a), depart * <span class="fon">sin</span>(a), a, L * (<span class="num">0.35</span> + <span class="num">0.65</span> * e), W * (<span class="num">0.5</span> + <span class="num">0.5</span> * e), clair, fonce)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+fenetre(<span class="num">520</span>, <span class="num">640</span>)
+
+<span class="com"># ---------- ce qui ne bouge pas : la tige et les feuilles ----------</span>
+xs = []
+ys = []
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">60</span>)
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">1.2</span> * <span class="fon">sin</span>(i / <span class="num">60.0</span> * <span class="num">140</span>) - <span class="num">0.1</span>)
+    ys = <span class="fon">ajoute</span>(ys, <span class="num">0.0</span> - i / <span class="num">5.0</span>)
+<span class="mot">fin</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">60</span> a <span class="num">0</span>)
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">1.2</span> * <span class="fon">sin</span>(i / <span class="num">60.0</span> * <span class="num">140</span>) + <span class="num">0.1</span>)
+    ys = <span class="fon">ajoute</span>(ys, <span class="num">0.0</span> - i / <span class="num">5.0</span>)
+<span class="mot">fin</span>
+forme xs, ys couleur rgb(<span class="num">50</span>, <span class="num">120</span>, <span class="num">50</span>) bord rgb(<span class="num">20</span>, <span class="num">70</span>, <span class="num">30</span>)
+petale(<span class="num">1.2</span> * <span class="fon">sin</span>(<span class="num">0.45</span> * <span class="num">140</span>), -<span class="num">5.4</span>, <span class="num">205.0</span>, <span class="num">5.0</span>, <span class="num">2.4</span>, rgb(<span class="num">120</span>, <span class="num">200</span>, <span class="num">90</span>), rgb(<span class="num">20</span>, <span class="num">80</span>, <span class="num">30</span>))
+petale(<span class="num">1.2</span> * <span class="fon">sin</span>(<span class="num">0.7</span> * <span class="num">140</span>), -<span class="num">8.4</span>, -<span class="num">20.0</span>, <span class="num">4.2</span>, <span class="num">2.0</span>, rgb(<span class="num">120</span>, <span class="num">200</span>, <span class="num">90</span>), rgb(<span class="num">20</span>, <span class="num">80</span>, <span class="num">30</span>))
+<span class="com"># un cadre invisible : la page garde la même taille pendant toute l&#x27;animation</span>
+<span class="fon">point</span> (-<span class="num">6.5</span>, <span class="num">6.5</span>) couleur <span class="txt">&quot;blanc&quot;</span>
+<span class="fon">point</span> (<span class="num">6.5</span>, -<span class="num">12.5</span>) couleur <span class="txt">&quot;blanc&quot;</span>
+garde()
+
+<span class="com"># ---------- l&#x27;ouverture : 40 images ----------</span>
+PHI = solutions(<span class="txt">&quot;x² = x + 1&quot;</span>)[<span class="num">2</span>]
+ANGLE_OR = <span class="num">360</span> / (PHI * PHI)
+IMAGES = <span class="num">40</span>
+<span class="mot">de</span> etape <span class="fon">interv</span>(<span class="num">1</span> a IMAGES)
+    efface()
+    e = etape / IMAGES
+    e = e * e * (<span class="num">3</span> - <span class="num">2</span> * e)                      <span class="com"># démarrage et arrivée en douceur</span>
+    couronne(e, <span class="num">12</span>, <span class="num">0.0</span>, <span class="num">0.9</span>, <span class="num">5.2</span>, <span class="num">2.5</span>, rgb(<span class="num">255</span>, <span class="num">210</span>, <span class="num">228</span>), rgb(<span class="num">150</span>, <span class="num">30</span>, <span class="num">90</span>))
+    couronne(e, <span class="num">9</span>, <span class="num">20.0</span>, <span class="num">0.8</span>, <span class="num">3.9</span>, <span class="num">2.1</span>, rgb(<span class="num">250</span>, <span class="num">125</span>, <span class="num">178</span>), rgb(<span class="num">140</span>, <span class="num">10</span>, <span class="num">70</span>))
+    couronne(e, <span class="num">7</span>, <span class="num">8.0</span>, <span class="num">0.7</span>, <span class="num">2.5</span>, <span class="num">1.5</span>, rgb(<span class="num">230</span>, <span class="num">60</span>, <span class="num">120</span>), rgb(<span class="num">110</span>, <span class="num">0</span>, <span class="num">50</span>))
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">entier</span>(<span class="num">450</span> * e))
+        r = <span class="num">0.058</span> * racine(i)
+        <span class="fon">point</span> (r * <span class="fon">cos</span>(i * ANGLE_OR), r * <span class="fon">sin</span>(i * ANGLE_OR)) rayon <span class="num">0.065</span> couleur <span class="fon">melange</span>(<span class="txt">&quot;#ffe13c&quot;</span>, <span class="txt">&quot;#823c0a&quot;</span>, i / <span class="num">450</span>)
+    <span class="mot">fin</span>
+    montre()
+    attends(<span class="num">0.1</span>)
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;Fleur ouverte en &quot;</span>, IMAGES, <span class="txt">&quot; images&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

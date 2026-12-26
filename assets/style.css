@@ -89,7 +89,7 @@ pre.res { background: var(--nuit); color: #e8eef5; border-radius: 6px; padding: 
 
 .galerie { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; padding: 16px 0; }
 .galerie figure { margin: 0; background: #fff; border: 1px solid var(--ligne); border-radius: 10px; overflow: hidden; scroll-margin-top: 80px; }
-.galerie img { display: block; width: 100%; height: 420px; object-fit: contain; background: #fff; border-bottom: 1px solid var(--ligne); }
+.galerie img, .galerie video { display: block; width: 100%; height: 420px; object-fit: contain; background: #fff; border-bottom: 1px solid var(--ligne); }
 .galerie figure.large { grid-column: 1 / -1; }
 .galerie figure.large img { height: auto; max-height: 560px; }
 .galerie figcaption { padding: 16px 20px; color: var(--gris); font-size: 0.95rem; }
@@ -106,7 +106,7 @@ pre.res { background: var(--nuit); color: #e8eef5; border-radius: 6px; padding: 
   .hero { padding-top: 36px; }
   .hero-logo { max-width: 260px; }
   .atouts, .apercu .vignettes { grid-template-columns: 1fr 1fr; }
-  .galerie img { height: auto; max-height: 420px; }
+  .galerie img, .galerie video { height: auto; max-height: 420px; }
 }
 .duo > div, .hero-texte { min-width: 0; }
 @media (max-width: 560px) {

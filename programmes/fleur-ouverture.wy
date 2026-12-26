@@ -1,0 +1,78 @@
+# UNE FLEUR QUI S'OUVRE — animation dans un widget
+# Les pétales partent fermés (en bouton, pointés vers le haut), s'ouvrent et grandissent,
+# et les graines du cœur apparaissent. Tige et feuilles ne sont dessinées qu'une fois (garde).
+# Lancer :  wy run exemples/fleur-ouverture.wy   (ou wy build, puis l'exécutable)
+
+fn petale(cx, cy, ang, L, W, clair, fonce)        # même pétale que exemples/fleur.wy
+    de n interv(0 a 7)
+        k = 1 - n / 10.0
+        xs = []
+        ys = []
+        de i interv(0 a 47)
+            s = i * 7.5
+            u = (1 - cos(s)) / 2
+            lx = L * k * u
+            ly = W * k / 2 * sin(s) * (0.3 + 0.7 * u)
+            xs = ajoute(xs, cx + lx * cos(ang) - ly * sin(ang))
+            ys = ajoute(ys, cy + lx * sin(ang) + ly * cos(ang))
+        fin
+        si n == 0
+            forme xs, ys couleur clair bord fonce
+        sinon
+            forme xs, ys couleur melange(clair, fonce, n / 8.0)
+        fin
+    fin
+fin
+
+# couronne ouverte à la fraction e (0 : bouton fermé, 1 : fleur ouverte)
+fn couronne(e, n, decalage, depart, L, W, clair, fonce)
+    de p interv(1 a n)
+        d = p * 360.0 / n + decalage - 90        # écart avec le haut, de -180 à 180
+        si d > 180
+            d = d - 360
+        fin
+        a = 90 + d * e                           # fermée (e = 0) : tous les pétales vers le haut
+        petale(depart * cos(a), depart * sin(a), a, L * (0.35 + 0.65 * e), W * (0.5 + 0.5 * e), clair, fonce)
+    fin
+fin
+
+fenetre(520, 640)
+
+# ---------- ce qui ne bouge pas : la tige et les feuilles ----------
+xs = []
+ys = []
+de i interv(0 a 60)
+    xs = ajoute(xs, 1.2 * sin(i / 60.0 * 140) - 0.1)
+    ys = ajoute(ys, 0.0 - i / 5.0)
+fin
+de i interv(60 a 0)
+    xs = ajoute(xs, 1.2 * sin(i / 60.0 * 140) + 0.1)
+    ys = ajoute(ys, 0.0 - i / 5.0)
+fin
+forme xs, ys couleur rgb(50, 120, 50) bord rgb(20, 70, 30)
+petale(1.2 * sin(0.45 * 140), -5.4, 205.0, 5.0, 2.4, rgb(120, 200, 90), rgb(20, 80, 30))
+petale(1.2 * sin(0.7 * 140), -8.4, -20.0, 4.2, 2.0, rgb(120, 200, 90), rgb(20, 80, 30))
+# un cadre invisible : la page garde la même taille pendant toute l'animation
+point (-6.5, 6.5) couleur "blanc"
+point (6.5, -12.5) couleur "blanc"
+garde()
+
+# ---------- l'ouverture : 40 images ----------
+PHI = solutions("x² = x + 1")[2]
+ANGLE_OR = 360 / (PHI * PHI)
+IMAGES = 40
+de etape interv(1 a IMAGES)
+    efface()
+    e = etape / IMAGES
+    e = e * e * (3 - 2 * e)                      # démarrage et arrivée en douceur
+    couronne(e, 12, 0.0, 0.9, 5.2, 2.5, rgb(255, 210, 228), rgb(150, 30, 90))
+    couronne(e, 9, 20.0, 0.8, 3.9, 2.1, rgb(250, 125, 178), rgb(140, 10, 70))
+    couronne(e, 7, 8.0, 0.7, 2.5, 1.5, rgb(230, 60, 120), rgb(110, 0, 50))
+    de i interv(1 a entier(450 * e))
+        r = 0.058 * racine(i)
+        point (r * cos(i * ANGLE_OR), r * sin(i * ANGLE_OR)) rayon 0.065 couleur melange("#ffe13c", "#823c0a", i / 450)
+    fin
+    montre()
+    attends(0.1)
+fin
+affl "Fleur ouverte en ", IMAGES, " images"
