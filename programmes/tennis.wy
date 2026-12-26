@@ -1,0 +1,512 @@
+# TENNIS — un set contre l'ordinateur, à la souris.
+# Clic dans ta moitié du court : ton joueur y court. Clic dans la moitié adverse : tu vises cet endroit.
+# Ton joueur frappe tout seul quand la balle passe à sa portée (après le rebond).
+# Les deux joueurs sont des images (instruction image) : le programme écrit leurs fichiers SVG au départ.
+# Lancer : wy run exemples/tennis.wy     Arrêter : fermer la fenêtre.
+
+fenetre(480, 940)
+
+# ------------------------------------------------------------------ les joueurs (images SVG)
+SVG_TENNIS_TOI = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'><defs><linearGradient id='m' x1='0' x2='1'><stop offset='0' stop-color='#124a94'/><stop offset='0.5' stop-color='#1e6fd9'/><stop offset='1' stop-color='#124a94'/></linearGradient><radialGradient id='p' cx='0.4' cy='0.35'><stop offset='0' stop-color='#ffe0c4'/><stop offset='1' stop-color='#e0a27c'/></radialGradient><linearGradient id='j' x1='0' x2='1'><stop offset='0' stop-color='#e0a27c'/><stop offset='0.5' stop-color='#f1c7a5'/><stop offset='1' stop-color='#e0a27c'/></linearGradient></defs><ellipse cx='60' cy='152' rx='30' ry='6' fill='rgba(0,0,0,0.25)'/><rect x='46' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='63' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='42' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='61' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='46' y='132' width='11' height='6' fill='#fff'/><rect x='63' y='132' width='11' height='6' fill='#fff'/><path d='M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z' fill='#f4f6f8' stroke='rgba(0,0,0,0.15)'/><rect x='26' y='52' width='10' height='36' rx='5' fill='url(#j)' transform='rotate(12 31 52)'/><path d='M38 46 Q60 38 82 46 L86 92 L34 92 Z' fill='url(#m)'/><path d='M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z' fill='url(#m)'/><text x='60' y='76' font-family='sans-serif' font-size='18' font-weight='bold' text-anchor='middle' fill='rgba(255,255,255,0.85)'>W</text><rect x='84' y='52' width='10' height='34' rx='5' fill='url(#j)' transform='rotate(-14 89 52)'/><g transform='translate(96 88) rotate(20)'><rect x='-2' y='0' width='4' height='22' rx='2' fill='#222'/><ellipse cx='0' cy='-13' rx='10' ry='14' fill='none' stroke='#e53935' stroke-width='3'/><ellipse cx='0' cy='-13' rx='8.5' ry='12.5' fill='rgba(255,255,255,0.25)' stroke='#ddd' stroke-width='0.6' stroke-dasharray='1.5 1.5'/></g><rect x='54' y='34' width='12' height='10' fill='url(#j)'/><circle cx='60' cy='24' r='15' fill='url(#p)'/><path d='M45 26 Q44 8 60 8 Q76 8 75 26 Q75 34 60 35 Q45 34 45 26 Z' fill='#3b2a1e'/><rect x='44' y='17' width='32' height='5' rx='2' fill='#ffffff'/></svg>"
+SVG_TENNIS_TOI_FRAPPE = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'><defs><linearGradient id='m' x1='0' x2='1'><stop offset='0' stop-color='#124a94'/><stop offset='0.5' stop-color='#1e6fd9'/><stop offset='1' stop-color='#124a94'/></linearGradient><radialGradient id='p' cx='0.4' cy='0.35'><stop offset='0' stop-color='#ffe0c4'/><stop offset='1' stop-color='#e0a27c'/></radialGradient><linearGradient id='j' x1='0' x2='1'><stop offset='0' stop-color='#e0a27c'/><stop offset='0.5' stop-color='#f1c7a5'/><stop offset='1' stop-color='#e0a27c'/></linearGradient></defs><ellipse cx='60' cy='152' rx='30' ry='6' fill='rgba(0,0,0,0.25)'/><rect x='46' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='63' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='42' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='61' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='46' y='132' width='11' height='6' fill='#fff'/><rect x='63' y='132' width='11' height='6' fill='#fff'/><path d='M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z' fill='#f4f6f8' stroke='rgba(0,0,0,0.15)'/><rect x='26' y='52' width='10' height='36' rx='5' fill='url(#j)' transform='rotate(12 31 52)'/><path d='M38 46 Q60 38 82 46 L86 92 L34 92 Z' fill='url(#m)'/><path d='M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z' fill='url(#m)'/><text x='60' y='76' font-family='sans-serif' font-size='18' font-weight='bold' text-anchor='middle' fill='rgba(255,255,255,0.85)'>W</text><rect x='84' y='30' width='10' height='30' rx='5' fill='url(#j)' transform='rotate(-35 89 54)'/><g transform='translate(100 26) rotate(40)'><rect x='-2' y='0' width='4' height='22' rx='2' fill='#222'/><ellipse cx='0' cy='-13' rx='10' ry='14' fill='none' stroke='#e53935' stroke-width='3'/><ellipse cx='0' cy='-13' rx='8.5' ry='12.5' fill='rgba(255,255,255,0.25)' stroke='#ddd' stroke-width='0.6' stroke-dasharray='1.5 1.5'/></g><rect x='54' y='34' width='12' height='10' fill='url(#j)'/><circle cx='60' cy='24' r='15' fill='url(#p)'/><path d='M45 26 Q44 8 60 8 Q76 8 75 26 Q75 34 60 35 Q45 34 45 26 Z' fill='#3b2a1e'/><rect x='44' y='17' width='32' height='5' rx='2' fill='#ffffff'/></svg>"
+SVG_TENNIS_CPU = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'><defs><linearGradient id='m' x1='0' x2='1'><stop offset='0' stop-color='#a01e1b'/><stop offset='0.5' stop-color='#e53935'/><stop offset='1' stop-color='#a01e1b'/></linearGradient><radialGradient id='p' cx='0.4' cy='0.35'><stop offset='0' stop-color='#ffe0c4'/><stop offset='1' stop-color='#c98b62'/></radialGradient><linearGradient id='j' x1='0' x2='1'><stop offset='0' stop-color='#c98b62'/><stop offset='0.5' stop-color='#f1c7a5'/><stop offset='1' stop-color='#c98b62'/></linearGradient></defs><ellipse cx='60' cy='152' rx='30' ry='6' fill='rgba(0,0,0,0.25)'/><rect x='46' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='63' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='42' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='61' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='46' y='132' width='11' height='6' fill='#fff'/><rect x='63' y='132' width='11' height='6' fill='#fff'/><path d='M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z' fill='#1d2430' stroke='rgba(0,0,0,0.15)'/><rect x='26' y='52' width='10' height='36' rx='5' fill='url(#j)' transform='rotate(12 31 52)'/><path d='M38 46 Q60 38 82 46 L86 92 L34 92 Z' fill='url(#m)'/><path d='M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z' fill='url(#m)'/><path d='M52 44 L60 54 L68 44' fill='none' stroke='rgba(255,255,255,0.8)' stroke-width='2'/><rect x='84' y='52' width='10' height='34' rx='5' fill='url(#j)' transform='rotate(-14 89 52)'/><g transform='translate(96 88) rotate(20)'><rect x='-2' y='0' width='4' height='22' rx='2' fill='#222'/><ellipse cx='0' cy='-13' rx='10' ry='14' fill='none' stroke='#1e88e5' stroke-width='3'/><ellipse cx='0' cy='-13' rx='8.5' ry='12.5' fill='rgba(255,255,255,0.25)' stroke='#ddd' stroke-width='0.6' stroke-dasharray='1.5 1.5'/></g><rect x='54' y='34' width='12' height='10' fill='url(#j)'/><circle cx='60' cy='24' r='15' fill='url(#p)'/><path d='M45 20 Q47 6 60 7 Q73 6 75 20 Q70 12 60 13 Q50 12 45 20 Z' fill='#141414'/><rect x='44' y='15' width='32' height='5' rx='2' fill='#ffd54f'/><circle cx='54' cy='25' r='1.8' fill='#2b2b2b'/><circle cx='66' cy='25' r='1.8' fill='#2b2b2b'/><path d='M55 32 Q60 35 65 32' fill='none' stroke='#9a5b45' stroke-width='1.5'/><circle cx='45' cy='25' r='2.5' fill='#c98b62'/><circle cx='75' cy='25' r='2.5' fill='#c98b62'/></svg>"
+SVG_TENNIS_CPU_FRAPPE = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 160'><defs><linearGradient id='m' x1='0' x2='1'><stop offset='0' stop-color='#a01e1b'/><stop offset='0.5' stop-color='#e53935'/><stop offset='1' stop-color='#a01e1b'/></linearGradient><radialGradient id='p' cx='0.4' cy='0.35'><stop offset='0' stop-color='#ffe0c4'/><stop offset='1' stop-color='#c98b62'/></radialGradient><linearGradient id='j' x1='0' x2='1'><stop offset='0' stop-color='#c98b62'/><stop offset='0.5' stop-color='#f1c7a5'/><stop offset='1' stop-color='#c98b62'/></linearGradient></defs><ellipse cx='60' cy='152' rx='30' ry='6' fill='rgba(0,0,0,0.25)'/><rect x='46' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='63' y='104' width='11' height='40' rx='5' fill='url(#j)'/><rect x='42' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='61' y='140' width='17' height='9' rx='4' fill='#fafafa' stroke='#bbb'/><rect x='46' y='132' width='11' height='6' fill='#fff'/><rect x='63' y='132' width='11' height='6' fill='#fff'/><path d='M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z' fill='#1d2430' stroke='rgba(0,0,0,0.15)'/><rect x='26' y='52' width='10' height='36' rx='5' fill='url(#j)' transform='rotate(12 31 52)'/><path d='M38 46 Q60 38 82 46 L86 92 L34 92 Z' fill='url(#m)'/><path d='M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z' fill='url(#m)'/><path d='M52 44 L60 54 L68 44' fill='none' stroke='rgba(255,255,255,0.8)' stroke-width='2'/><rect x='84' y='30' width='10' height='30' rx='5' fill='url(#j)' transform='rotate(-35 89 54)'/><g transform='translate(100 26) rotate(40)'><rect x='-2' y='0' width='4' height='22' rx='2' fill='#222'/><ellipse cx='0' cy='-13' rx='10' ry='14' fill='none' stroke='#1e88e5' stroke-width='3'/><ellipse cx='0' cy='-13' rx='8.5' ry='12.5' fill='rgba(255,255,255,0.25)' stroke='#ddd' stroke-width='0.6' stroke-dasharray='1.5 1.5'/></g><rect x='54' y='34' width='12' height='10' fill='url(#j)'/><circle cx='60' cy='24' r='15' fill='url(#p)'/><path d='M45 20 Q47 6 60 7 Q73 6 75 20 Q70 12 60 13 Q50 12 45 20 Z' fill='#141414'/><rect x='44' y='15' width='32' height='5' rx='2' fill='#ffd54f'/><circle cx='54' cy='25' r='1.8' fill='#2b2b2b'/><circle cx='66' cy='25' r='1.8' fill='#2b2b2b'/><path d='M55 32 Q60 35 65 32' fill='none' stroke='#9a5b45' stroke-width='1.5'/><circle cx='45' cy='25' r='2.5' fill='#c98b62'/><circle cx='75' cy='25' r='2.5' fill='#c98b62'/></svg>"
+
+ecris_fichier("tennis_toi.svg", SVG_TENNIS_TOI)
+ecris_fichier("tennis_toi_frappe.svg", SVG_TENNIS_TOI_FRAPPE)
+ecris_fichier("tennis_cpu.svg", SVG_TENNIS_CPU)
+ecris_fichier("tennis_cpu_frappe.svg", SVG_TENNIS_CPU_FRAPPE)
+
+# ------------------------------------------------------------------ le court (en mètres = cm du dessin)
+LX = 4.115            # demi-largeur du simple
+LD = 5.485            # demi-largeur du double
+LY = 11.885           # demi-longueur
+SERVICE = 6.4
+DT = 0.04             # durée d'une image de l'animation (s)
+G = 7.0               # pesanteur (réglée pour le jeu)
+PORTEE = 1.35         # distance à laquelle un joueur peut frapper
+NOM_CPU = "Max Ventura"
+
+fn rect(x1, y1, x2, y2, c)
+    forme [x1, x2, x2, x1], [y1, y1, y2, y2] couleur c
+fin
+
+fn trait(x1, y1, x2, y2, e, c)
+    rect(min(x1, x2) - e / 2, min(y1, y2) - e / 2, max(x1, x2) + e / 2, max(y1, y2) + e / 2, c)
+fin
+
+fn court()
+    rect(-7.6, -13.9, 7.6, 17.7, "#1b5e20")
+    rect(-6.9, -13.3, 6.9, 13.3, "#2e7d6b")
+    rect(0 - LD, 0 - LY, LD, LY, "#3d8ad1")
+    de b interv(1 a 8)                            # reflets de la surface
+        y = 0 - LY + b * 2.6
+        rect(0 - LD, y, LD, y + 0.08, "#4a95da")
+    fin
+    e = 0.07
+    trait(0 - LD, 0 - LY, LD, 0 - LY, e, "white")
+    trait(0 - LD, LY, LD, LY, e, "white")
+    trait(0 - LD, 0 - LY, 0 - LD, LY, e, "white")
+    trait(LD, 0 - LY, LD, LY, e, "white")
+    trait(0 - LX, 0 - LY, 0 - LX, LY, e, "white")
+    trait(LX, 0 - LY, LX, LY, e, "white")
+    trait(0 - LX, SERVICE, LX, SERVICE, e, "white")
+    trait(0 - LX, 0 - SERVICE, LX, 0 - SERVICE, e, "white")
+    trait(0.0, 0 - SERVICE, 0.0, SERVICE, e, "white")
+    trait(0.0, 0 - LY, 0.0, 0.3 - LY, e, "white")
+    trait(0.0, LY - 0.3, 0.0, LY, e, "white")
+    # le filet
+    rect(-5.9, -0.12, 5.9, 0.12, "#202020")
+    de k interv(0 a 59)
+        x = -5.9 + k * 0.2
+        trait(x, -0.12, x, 0.12, 0.015, "#7a7a7a")
+    fin
+    rect(-5.9, 0.08, 5.9, 0.16, "white")
+    point (-5.95, 0.0) rayon 0.15 couleur "#555555"
+    point (5.95, 0.0) rayon 0.15 couleur "#555555"
+    ecris (0.0, -13.65) "clic dans ta moitié : courir · clic chez l'adversaire : viser" taille 0.32 couleur "#c8e6c9"
+fin
+
+# ------------------------------------------------------------------ état du jeu
+fn hasard(a, b)
+    ret a + (b - a) * alea(0, 1000) / 1000.0
+fin
+
+tx = 0.0              # toi
+ty = -12.3
+cx = 0.0              # destination choisie au clic
+cy = -12.3
+ax = 0.0              # endroit visé (chez l'adversaire)
+ay = 9.0
+vise = faux
+ox = 0.0              # l'ordinateur
+oy = 12.3
+bx = 0.0              # la balle : position, hauteur, vitesses
+by = 0.0
+bz = 1.0
+vx = 0.0
+vy = 0.0
+vz = 0.0
+rebonds = 0
+frappeur = "toi"
+filet = faux          # le coup de l'ordinateur finira dans le filet
+phase = "service"     # service, jeu, point, fin
+attente = 0.0
+message = ""
+pose_toi = 0.0        # temps restant de l'image « frappe »
+pose_cpu = 0.0
+points = [0, 0]       # [toi, ordinateur]
+jeux = [0, 0]
+serveur = 1           # 1 : toi, 2 : l'ordinateur
+jeu_decisif = faux
+
+fn nom(i)
+    si i == 1
+        ret "Toi"
+    fin
+    ret NOM_CPU
+fin
+
+fn score_jeu(a, b)                    # le score du jeu en cours, vu du joueur a
+    si jeu_decisif
+        ret texte(a)
+    fin
+    si a >= 3 et b >= 3
+        si a == b
+            ret "40"
+        sinon si a > b
+            ret "AV"
+        fin
+        ret "40"
+    fin
+    ret ["0", "15", "30", "40"][min(a, 3) + 1]
+fin
+
+fn placer_service()
+    glob tx
+    glob ty
+    glob cx
+    glob cy
+    glob ox
+    glob oy
+    glob bx
+    glob by
+    glob bz
+    glob vx
+    glob vy
+    glob vz
+    glob rebonds
+    glob phase
+    glob attente
+    cote = 1.6
+    si (points[1] + points[2]) % 2 == 1
+        cote = -1.6
+    fin
+    si serveur == 1
+        tx = cote
+        ty = -12.4
+        ox = 0 - cote * 1.4
+        oy = 12.2
+        bx = tx + 0.5
+        by = ty + 0.3
+    sinon
+        ox = 0 - cote
+        oy = 12.4
+        tx = cote * 1.4
+        ty = -12.2
+        bx = ox - 0.5
+        by = oy - 0.3
+    fin
+    cx = tx
+    cy = ty
+    bz = 1.8
+    vx = 0.0
+    vy = 0.0
+    vz = 0.0
+    rebonds = 0
+    phase = "service"
+    attente = 1.2
+fin
+
+fn lancer(x0, y0, x1, y1, vitesse, qui)    # coup de (x0, y0) vers (x1, y1)
+    glob bx
+    glob by
+    glob bz
+    glob vx
+    glob vy
+    glob vz
+    glob rebonds
+    glob frappeur
+    d = racine((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0))
+    t = d / vitesse
+    # assez haut pour passer le filet : à la fraction f du trajet, la hauteur vaut
+    # 1 × (1 - f) + G t² / 2 × f (1 - f) ; on ralentit le coup s'il le faut
+    f = abs(y0) / (abs(y0) + abs(y1))
+    besoin = (1.25 - (1 - f)) / (f * (1 - f))
+    si G * t * t / 2 < besoin
+        t = racine(2 * besoin / G)
+    fin
+    bx = x0
+    by = y0
+    bz = 1.0
+    vx = (x1 - x0) / t
+    vy = (y1 - y0) / t
+    vz = (G * t * t / 2 - bz) / t
+    rebonds = 0
+    frappeur = qui
+fin
+
+fn coup_toi(service)
+    glob pose_toi
+    glob phase
+    glob filet
+    filet = faux
+    x = ax
+    y = ay
+    si non vise
+        x = hasard(-3.0, 3.0)
+        y = hasard(7.0, 10.5)
+    fin
+    si service
+        y = hasard(3.5, 5.8)
+        x = 0 - tx / abs(tx) * hasard(1.0, 3.2)
+    fin
+    # petite imprécision, plus forte si on frappe en courant
+    e = 0.35
+    si racine((cx - tx) * (cx - tx) + (cy - ty) * (cy - ty)) > 0.3
+        e = 0.8
+    fin
+    lancer(tx, ty + 0.4, x + hasard(0 - e, e), y + hasard(0 - e, e), hasard(16.0, 19.0), "toi")
+    pose_toi = 0.25
+    phase = "jeu"
+fin
+
+fn coup_cpu(service)
+    glob pose_cpu
+    glob phase
+    glob filet
+    # l'ordinateur vise loin de toi ; parfois il se trompe
+    x = hasard(1.2, 3.6)
+    si tx > 0
+        x = 0 - x
+    fin
+    y = 0 - hasard(7.0, 10.8)
+    filet = faux
+    r = alea(1, 100)
+    si service
+        y = 0 - hasard(3.5, 5.8)
+        x = 0 - ox / abs(ox) * hasard(1.0, 3.2)
+    sinon si r <= 6
+        x = x * 1.35                  # trop large
+    sinon si r <= 10
+        y = 0 - 12.9                  # trop long
+    sinon si r <= 14
+        filet = vrai
+    fin
+    lancer(ox, oy - 0.4, x, y, hasard(15.0, 18.5), "cpu")
+    pose_cpu = 0.25
+    phase = "jeu"
+fin
+
+fn marquer(i, pourquoi)               # point pour le joueur i
+    glob points
+    glob jeux
+    glob serveur
+    glob jeu_decisif
+    glob phase
+    glob attente
+    glob message
+    autre = 3 - i
+    points[i] = points[i] + 1
+    message = pourquoi
+    gagne = faux
+    si jeu_decisif
+        gagne = points[i] >= 7 et points[i] - points[autre] >= 2
+    sinon
+        gagne = points[i] >= 4 et points[i] - points[autre] >= 2
+    fin
+    si gagne
+        jeux[i] = jeux[i] + 1
+        points = [0, 0]
+        message = "Jeu " + nom(i)
+        serveur = 3 - serveur
+        si jeu_decisif ou (jeux[i] >= 6 et jeux[i] - jeux[autre] >= 2)
+            phase = "fin"
+            si i == 1
+                message = "Victoire ! " + texte(jeux[1]) + "-" + texte(jeux[2])
+            sinon
+                message = NOM_CPU + " gagne " + texte(jeux[2]) + "-" + texte(jeux[1])
+            fin
+            ret
+        fin
+        jeu_decisif = jeux[1] == 6 et jeux[2] == 6
+        si jeu_decisif
+            message = "6-6 : jeu décisif"
+        fin
+    fin
+    phase = "point"
+    attente = 1.4
+fin
+
+fn dedans_chez(qui, x, y)             # la balle tombe-t-elle dans la moitié de qui ?
+    si abs(x) > LX
+        ret faux
+    fin
+    si qui == "cpu"
+        ret y > 0 et y <= LY
+    fin
+    ret y < 0 et y >= 0 - LY
+fin
+
+fn avancer(x, y, xc, yc, v)           # un pas de (x, y) vers (xc, yc) à la vitesse v
+    d = racine((xc - x) * (xc - x) + (yc - y) * (yc - y))
+    si d <= v * DT
+        ret [xc, yc]
+    fin
+    ret [x + (xc - x) / d * v * DT, y + (yc - y) / d * v * DT]
+fin
+
+fn bouger()
+    glob tx
+    glob ty
+    glob ox
+    glob oy
+    p = avancer(tx, ty, cx, cy, 8.5)
+    tx = p[1]
+    ty = p[2]
+    # l'ordinateur va vers l'endroit où la balle sera frappable, sinon revient au centre
+    gx = 0.0
+    gy = 12.2
+    si phase == "jeu" et frappeur == "toi"
+        t = 0.0
+        si vz > 0 ou bz > 0.05
+            t = (vz + racine(vz * vz + 2 * G * bz)) / G     # temps avant le rebond
+        fin
+        gx = bx + vx * (t + 0.35)
+        gy = min(by + vy * (t + 0.35), 12.4)
+        gy = max(gy, 1.5)
+    fin
+    p = avancer(ox, oy, gx, gy, 7.2)
+    ox = p[1]
+    oy = p[2]
+fin
+
+fn balle()
+    glob bx
+    glob by
+    glob bz
+    glob vx
+    glob vy
+    glob vz
+    glob rebonds
+    vieux_y = by
+    bx = bx + vx * DT
+    by = by + vy * DT
+    vz = vz - G * DT
+    bz = bz + vz * DT
+    # le filet
+    si (vieux_y > 0) != (by > 0) et (filet ou bz < 0.5)
+        si frappeur == "toi"
+            marquer(2, "Filet !")
+        sinon
+            marquer(1, "Filet !")
+        fin
+        vx = 0.0
+        vy = 0.0
+        ret
+    fin
+    si bz <= 0
+        bz = 0.0
+        rebonds = rebonds + 1
+        si rebonds == 1
+            receveur = "cpu"
+            si frappeur == "cpu"
+                receveur = "toi"
+            fin
+            si non dedans_chez(receveur, bx, by)
+                si frappeur == "toi"
+                    marquer(2, "Faute !")
+                sinon
+                    marquer(1, "Faute de " + NOM_CPU + " !")
+                fin
+                ret
+            fin
+            vz = 0 - vz * 0.62
+            vx = vx * 0.8
+            vy = vy * 0.8
+        sinon
+            si frappeur == "toi"
+                marquer(1, "Point gagnant !")
+            sinon
+                marquer(2, "Point pour " + NOM_CPU)
+            fin
+        fin
+    fin
+fin
+
+fn frappes()
+    si phase != "jeu" ou rebonds != 1
+        ret
+    fin
+    si frappeur == "cpu"
+        si racine((bx - tx) * (bx - tx) + (by - ty) * (by - ty)) < PORTEE et bz < 2.4
+            coup_toi(faux)
+        fin
+    sinon
+        si racine((bx - ox) * (bx - ox) + (by - oy) * (by - oy)) < PORTEE et bz < 2.4
+            coup_cpu(faux)
+        fin
+    fin
+fin
+
+# ------------------------------------------------------------------ dessin
+fn tableau()
+    rect(-6.9, 14.9, 6.9, 17.6, "#0d2b14")
+    rect(-6.9, 14.9, 6.9, 14.98, "#e9b949")
+    lignes_noms = [nom(2), "Toi"]
+    lignes_j = [jeux[2], jeux[1]]
+    lignes_p = [score_jeu(points[2], points[1]), score_jeu(points[1], points[2])]
+    de k interv(1 a 2)
+        y = 16.65 - (k - 1) * 1.2
+        si (k == 1 et serveur == 2) ou (k == 2 et serveur == 1)
+            point (-6.3, y + 0.15) rayon 0.13 couleur "#d4e157"
+        fin
+        ecris (-3.6, y) lignes_noms[k] taille 0.55 couleur "white"
+        rect(1.5, y - 0.3, 3.1, y + 0.75, "#1f4a2b")
+        ecris (2.3, y) texte(lignes_j[k]) taille 0.6 couleur "white"
+        rect(3.5, y - 0.3, 5.9, y + 0.75, "#e9b949")
+        ecris (4.7, y) lignes_p[k] taille 0.6 couleur "#0d2b14"
+    fin
+fin
+
+fn dessiner()
+    efface()
+    tableau()
+    si vise
+        cercle (ax, ay) rayon 0.45 couleur "#ffeb3b"
+        ligne (ax - 0.6, ay) a (ax + 0.6, ay) couleur "#ffeb3b"
+        ligne (ax, ay - 0.6) a (ax, ay + 0.6) couleur "#ffeb3b"
+    fin
+    # l'ordinateur (en haut, plus petit : il est plus loin)
+    f = "tennis_cpu.svg"
+    si pose_cpu > 0
+        f = "tennis_cpu_frappe.svg"
+    fin
+    image (ox, oy + 0.95) f largeur 2.1 hauteur 2.8
+    # la balle : ombre au sol, balle plus haut selon sa hauteur
+    si abs(bx) < 7.3 et by > -13.6 et by + bz * 0.55 < 13.7     # hors du cadre : on ne la dessine plus
+        point (bx, by) rayon 0.16 couleur "#1d3557"
+        point (bx, by + bz * 0.55) rayon 0.19 + bz * 0.02 couleur "#d4e157"
+    fin
+    # toi (en bas)
+    f = "tennis_toi.svg"
+    si pose_toi > 0
+        f = "tennis_toi_frappe.svg"
+    fin
+    image (tx, ty + 1.15) f largeur 2.6 hauteur 3.4
+    si message != ""
+        rect(-5.2, -3.0, 5.2, -1.4, "#0d2b14")
+        ecris (0.0, -2.45) message taille 0.6 couleur "#e9b949"
+    fin
+    si phase == "fin"
+        ecris (0.0, -4.0) "clique pour rejouer" taille 0.45 couleur "white"
+    sinon si phase == "service" et serveur == 1
+        ecris (0.0, -4.0) "à toi de servir : clique" taille 0.45 couleur "white"
+    fin
+fin
+
+# ------------------------------------------------------------------ partie
+court()
+garde()
+placer_service()
+affl "Tennis : fermez la fenêtre pour arrêter."
+tq vrai
+    dessiner()
+    p = clic(0.03)
+    si taille(p) == 2
+        si phase == "fin"
+            points = [0, 0]
+            jeux = [0, 0]
+            serveur = 1
+            jeu_decisif = faux
+            message = ""
+            vise = faux
+            placer_service()
+        sinon si phase == "service" et serveur == 1
+            si p[2] > 0
+                ax = p[1]
+                ay = p[2]
+                vise = vrai
+            fin
+            message = ""
+            coup_toi(vrai)
+        sinon si p[2] < -0.5
+            cx = max(-7.0, min(7.0, p[1]))
+            cy = max(-13.2, p[2])
+        sinon si p[2] > 0.5 et p[2] < 13.5
+            ax = p[1]
+            ay = p[2]
+            vise = vrai
+        fin
+    fin
+    pose_toi = pose_toi - DT
+    pose_cpu = pose_cpu - DT
+    si phase == "jeu"
+        balle()
+        frappes()
+        bouger()
+    sinon si phase == "point"
+        attente = attente - DT
+        bouger()
+        si attente <= 0
+            message = ""
+            placer_service()
+        fin
+    sinon si phase == "service" et serveur == 2
+        attente = attente - DT
+        si attente <= 0
+            message = ""
+            coup_cpu(vrai)
+        fin
+    fin
+fin

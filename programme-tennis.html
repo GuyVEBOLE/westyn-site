@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Tennis — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Tennis » (512 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-tennis.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Tennis — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Tennis » (512 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-tennis.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#tennis">Galerie</a> ›</p>
+  <h1>Tennis</h1>
+  <p class="chapeau">Le programme complet : 512 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/tennis.jpg"><img class="apercu-prog" src="images/tennis.jpg" alt="Tennis"></a>
+  <p class="actions"><a class="bouton" href="programmes/tennis.wy" download>Télécharger tennis.wy</a>
+  <a class="bouton clair" href="galerie.html#tennis">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run tennis.wy</code> ; pour en faire un programme autonome : <code>wy build tennis.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># TENNIS — un set contre l&#x27;ordinateur, à la souris.</span>
+<span class="com"># Clic dans ta moitié du court : ton joueur y court. Clic dans la moitié adverse : tu vises cet endroit.</span>
+<span class="com"># Ton joueur frappe tout seul quand la balle passe à sa portée (après le rebond).</span>
+<span class="com"># Les deux joueurs sont des images (instruction image) : le programme écrit leurs fichiers SVG au départ.</span>
+<span class="com"># Lancer : wy run exemples/tennis.wy     Arrêter : fermer la fenêtre.</span>
+
+fenetre(<span class="num">480</span>, <span class="num">940</span>)
+
+<span class="com"># ------------------------------------------------------------------ les joueurs (images SVG)</span>
+SVG_TENNIS_TOI = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 120 160&#x27;&gt;&lt;defs&gt;&lt;linearGradient id=&#x27;m&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#124a94&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#1e6fd9&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#124a94&#x27;/&gt;&lt;/linearGradient&gt;&lt;radialGradient id=&#x27;p&#x27; cx=&#x27;0.4&#x27; cy=&#x27;0.35&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#ffe0c4&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#e0a27c&#x27;/&gt;&lt;/radialGradient&gt;&lt;linearGradient id=&#x27;j&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#e0a27c&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#f1c7a5&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#e0a27c&#x27;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;152&#x27; rx=&#x27;30&#x27; ry=&#x27;6&#x27; fill=&#x27;rgba(0,0,0,0.25)&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;42&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;61&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;path d=&#x27;M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z&#x27; fill=&#x27;#f4f6f8&#x27; stroke=&#x27;rgba(0,0,0,0.15)&#x27;/&gt;&lt;rect x=&#x27;26&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;36&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(12 31 52)&#x27;/&gt;&lt;path d=&#x27;M38 46 Q60 38 82 46 L86 92 L34 92 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;text x=&#x27;60&#x27; y=&#x27;76&#x27; font-family=&#x27;sans-serif&#x27; font-size=&#x27;18&#x27; font-weight=&#x27;bold&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;rgba(255,255,255,0.85)&#x27;&gt;W&lt;/text&gt;&lt;rect x=&#x27;84&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;34&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(-14 89 52)&#x27;/&gt;&lt;g transform=&#x27;translate(96 88) rotate(20)&#x27;&gt;&lt;rect x=&#x27;-2&#x27; y=&#x27;0&#x27; width=&#x27;4&#x27; height=&#x27;22&#x27; rx=&#x27;2&#x27; fill=&#x27;#222&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;10&#x27; ry=&#x27;14&#x27; fill=&#x27;none&#x27; stroke=&#x27;#e53935&#x27; stroke-width=&#x27;3&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;8.5&#x27; ry=&#x27;12.5&#x27; fill=&#x27;rgba(255,255,255,0.25)&#x27; stroke=&#x27;#ddd&#x27; stroke-width=&#x27;0.6&#x27; stroke-dasharray=&#x27;1.5 1.5&#x27;/&gt;&lt;/g&gt;&lt;rect x=&#x27;54&#x27; y=&#x27;34&#x27; width=&#x27;12&#x27; height=&#x27;10&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;circle cx=&#x27;60&#x27; cy=&#x27;24&#x27; r=&#x27;15&#x27; fill=&#x27;url(#p)&#x27;/&gt;&lt;path d=&#x27;M45 26 Q44 8 60 8 Q76 8 75 26 Q75 34 60 35 Q45 34 45 26 Z&#x27; fill=&#x27;#3b2a1e&#x27;/&gt;&lt;rect x=&#x27;44&#x27; y=&#x27;17&#x27; width=&#x27;32&#x27; height=&#x27;5&#x27; rx=&#x27;2&#x27; fill=&#x27;#ffffff&#x27;/&gt;&lt;/svg&gt;&quot;</span>
+SVG_TENNIS_TOI_FRAPPE = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 120 160&#x27;&gt;&lt;defs&gt;&lt;linearGradient id=&#x27;m&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#124a94&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#1e6fd9&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#124a94&#x27;/&gt;&lt;/linearGradient&gt;&lt;radialGradient id=&#x27;p&#x27; cx=&#x27;0.4&#x27; cy=&#x27;0.35&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#ffe0c4&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#e0a27c&#x27;/&gt;&lt;/radialGradient&gt;&lt;linearGradient id=&#x27;j&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#e0a27c&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#f1c7a5&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#e0a27c&#x27;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;152&#x27; rx=&#x27;30&#x27; ry=&#x27;6&#x27; fill=&#x27;rgba(0,0,0,0.25)&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;42&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;61&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;path d=&#x27;M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z&#x27; fill=&#x27;#f4f6f8&#x27; stroke=&#x27;rgba(0,0,0,0.15)&#x27;/&gt;&lt;rect x=&#x27;26&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;36&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(12 31 52)&#x27;/&gt;&lt;path d=&#x27;M38 46 Q60 38 82 46 L86 92 L34 92 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;text x=&#x27;60&#x27; y=&#x27;76&#x27; font-family=&#x27;sans-serif&#x27; font-size=&#x27;18&#x27; font-weight=&#x27;bold&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;rgba(255,255,255,0.85)&#x27;&gt;W&lt;/text&gt;&lt;rect x=&#x27;84&#x27; y=&#x27;30&#x27; width=&#x27;10&#x27; height=&#x27;30&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(-35 89 54)&#x27;/&gt;&lt;g transform=&#x27;translate(100 26) rotate(40)&#x27;&gt;&lt;rect x=&#x27;-2&#x27; y=&#x27;0&#x27; width=&#x27;4&#x27; height=&#x27;22&#x27; rx=&#x27;2&#x27; fill=&#x27;#222&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;10&#x27; ry=&#x27;14&#x27; fill=&#x27;none&#x27; stroke=&#x27;#e53935&#x27; stroke-width=&#x27;3&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;8.5&#x27; ry=&#x27;12.5&#x27; fill=&#x27;rgba(255,255,255,0.25)&#x27; stroke=&#x27;#ddd&#x27; stroke-width=&#x27;0.6&#x27; stroke-dasharray=&#x27;1.5 1.5&#x27;/&gt;&lt;/g&gt;&lt;rect x=&#x27;54&#x27; y=&#x27;34&#x27; width=&#x27;12&#x27; height=&#x27;10&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;circle cx=&#x27;60&#x27; cy=&#x27;24&#x27; r=&#x27;15&#x27; fill=&#x27;url(#p)&#x27;/&gt;&lt;path d=&#x27;M45 26 Q44 8 60 8 Q76 8 75 26 Q75 34 60 35 Q45 34 45 26 Z&#x27; fill=&#x27;#3b2a1e&#x27;/&gt;&lt;rect x=&#x27;44&#x27; y=&#x27;17&#x27; width=&#x27;32&#x27; height=&#x27;5&#x27; rx=&#x27;2&#x27; fill=&#x27;#ffffff&#x27;/&gt;&lt;/svg&gt;&quot;</span>
+SVG_TENNIS_CPU = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 120 160&#x27;&gt;&lt;defs&gt;&lt;linearGradient id=&#x27;m&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#a01e1b&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#e53935&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#a01e1b&#x27;/&gt;&lt;/linearGradient&gt;&lt;radialGradient id=&#x27;p&#x27; cx=&#x27;0.4&#x27; cy=&#x27;0.35&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#ffe0c4&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;/radialGradient&gt;&lt;linearGradient id=&#x27;j&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#f1c7a5&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;152&#x27; rx=&#x27;30&#x27; ry=&#x27;6&#x27; fill=&#x27;rgba(0,0,0,0.25)&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;42&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;61&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;path d=&#x27;M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z&#x27; fill=&#x27;#1d2430&#x27; stroke=&#x27;rgba(0,0,0,0.15)&#x27;/&gt;&lt;rect x=&#x27;26&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;36&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(12 31 52)&#x27;/&gt;&lt;path d=&#x27;M38 46 Q60 38 82 46 L86 92 L34 92 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M52 44 L60 54 L68 44&#x27; fill=&#x27;none&#x27; stroke=&#x27;rgba(255,255,255,0.8)&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;rect x=&#x27;84&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;34&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(-14 89 52)&#x27;/&gt;&lt;g transform=&#x27;translate(96 88) rotate(20)&#x27;&gt;&lt;rect x=&#x27;-2&#x27; y=&#x27;0&#x27; width=&#x27;4&#x27; height=&#x27;22&#x27; rx=&#x27;2&#x27; fill=&#x27;#222&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;10&#x27; ry=&#x27;14&#x27; fill=&#x27;none&#x27; stroke=&#x27;#1e88e5&#x27; stroke-width=&#x27;3&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;8.5&#x27; ry=&#x27;12.5&#x27; fill=&#x27;rgba(255,255,255,0.25)&#x27; stroke=&#x27;#ddd&#x27; stroke-width=&#x27;0.6&#x27; stroke-dasharray=&#x27;1.5 1.5&#x27;/&gt;&lt;/g&gt;&lt;rect x=&#x27;54&#x27; y=&#x27;34&#x27; width=&#x27;12&#x27; height=&#x27;10&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;circle cx=&#x27;60&#x27; cy=&#x27;24&#x27; r=&#x27;15&#x27; fill=&#x27;url(#p)&#x27;/&gt;&lt;path d=&#x27;M45 20 Q47 6 60 7 Q73 6 75 20 Q70 12 60 13 Q50 12 45 20 Z&#x27; fill=&#x27;#141414&#x27;/&gt;&lt;rect x=&#x27;44&#x27; y=&#x27;15&#x27; width=&#x27;32&#x27; height=&#x27;5&#x27; rx=&#x27;2&#x27; fill=&#x27;#ffd54f&#x27;/&gt;&lt;circle cx=&#x27;54&#x27; cy=&#x27;25&#x27; r=&#x27;1.8&#x27; fill=&#x27;#2b2b2b&#x27;/&gt;&lt;circle cx=&#x27;66&#x27; cy=&#x27;25&#x27; r=&#x27;1.8&#x27; fill=&#x27;#2b2b2b&#x27;/&gt;&lt;path d=&#x27;M55 32 Q60 35 65 32&#x27; fill=&#x27;none&#x27; stroke=&#x27;#9a5b45&#x27; stroke-width=&#x27;1.5&#x27;/&gt;&lt;circle cx=&#x27;45&#x27; cy=&#x27;25&#x27; r=&#x27;2.5&#x27; fill=&#x27;#c98b62&#x27;/&gt;&lt;circle cx=&#x27;75&#x27; cy=&#x27;25&#x27; r=&#x27;2.5&#x27; fill=&#x27;#c98b62&#x27;/&gt;&lt;/svg&gt;&quot;</span>
+SVG_TENNIS_CPU_FRAPPE = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 120 160&#x27;&gt;&lt;defs&gt;&lt;linearGradient id=&#x27;m&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#a01e1b&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#e53935&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#a01e1b&#x27;/&gt;&lt;/linearGradient&gt;&lt;radialGradient id=&#x27;p&#x27; cx=&#x27;0.4&#x27; cy=&#x27;0.35&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#ffe0c4&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;/radialGradient&gt;&lt;linearGradient id=&#x27;j&#x27; x1=&#x27;0&#x27; x2=&#x27;1&#x27;&gt;&lt;stop offset=&#x27;0&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;stop offset=&#x27;0.5&#x27; stop-color=&#x27;#f1c7a5&#x27;/&gt;&lt;stop offset=&#x27;1&#x27; stop-color=&#x27;#c98b62&#x27;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;ellipse cx=&#x27;60&#x27; cy=&#x27;152&#x27; rx=&#x27;30&#x27; ry=&#x27;6&#x27; fill=&#x27;rgba(0,0,0,0.25)&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;104&#x27; width=&#x27;11&#x27; height=&#x27;40&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;rect x=&#x27;42&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;61&#x27; y=&#x27;140&#x27; width=&#x27;17&#x27; height=&#x27;9&#x27; rx=&#x27;4&#x27; fill=&#x27;#fafafa&#x27; stroke=&#x27;#bbb&#x27;/&gt;&lt;rect x=&#x27;46&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;rect x=&#x27;63&#x27; y=&#x27;132&#x27; width=&#x27;11&#x27; height=&#x27;6&#x27; fill=&#x27;#fff&#x27;/&gt;&lt;path d=&#x27;M40 88 L80 88 L82 114 L62 114 L60 104 L58 114 L38 114 Z&#x27; fill=&#x27;#1d2430&#x27; stroke=&#x27;rgba(0,0,0,0.15)&#x27;/&gt;&lt;rect x=&#x27;26&#x27; y=&#x27;52&#x27; width=&#x27;10&#x27; height=&#x27;36&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(12 31 52)&#x27;/&gt;&lt;path d=&#x27;M38 46 Q60 38 82 46 L86 92 L34 92 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M38 46 L30 60 L38 64 Z M82 46 L90 60 L82 64 Z&#x27; fill=&#x27;url(#m)&#x27;/&gt;&lt;path d=&#x27;M52 44 L60 54 L68 44&#x27; fill=&#x27;none&#x27; stroke=&#x27;rgba(255,255,255,0.8)&#x27; stroke-width=&#x27;2&#x27;/&gt;&lt;rect x=&#x27;84&#x27; y=&#x27;30&#x27; width=&#x27;10&#x27; height=&#x27;30&#x27; rx=&#x27;5&#x27; fill=&#x27;url(#j)&#x27; transform=&#x27;rotate(-35 89 54)&#x27;/&gt;&lt;g transform=&#x27;translate(100 26) rotate(40)&#x27;&gt;&lt;rect x=&#x27;-2&#x27; y=&#x27;0&#x27; width=&#x27;4&#x27; height=&#x27;22&#x27; rx=&#x27;2&#x27; fill=&#x27;#222&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;10&#x27; ry=&#x27;14&#x27; fill=&#x27;none&#x27; stroke=&#x27;#1e88e5&#x27; stroke-width=&#x27;3&#x27;/&gt;&lt;ellipse cx=&#x27;0&#x27; cy=&#x27;-13&#x27; rx=&#x27;8.5&#x27; ry=&#x27;12.5&#x27; fill=&#x27;rgba(255,255,255,0.25)&#x27; stroke=&#x27;#ddd&#x27; stroke-width=&#x27;0.6&#x27; stroke-dasharray=&#x27;1.5 1.5&#x27;/&gt;&lt;/g&gt;&lt;rect x=&#x27;54&#x27; y=&#x27;34&#x27; width=&#x27;12&#x27; height=&#x27;10&#x27; fill=&#x27;url(#j)&#x27;/&gt;&lt;circle cx=&#x27;60&#x27; cy=&#x27;24&#x27; r=&#x27;15&#x27; fill=&#x27;url(#p)&#x27;/&gt;&lt;path d=&#x27;M45 20 Q47 6 60 7 Q73 6 75 20 Q70 12 60 13 Q50 12 45 20 Z&#x27; fill=&#x27;#141414&#x27;/&gt;&lt;rect x=&#x27;44&#x27; y=&#x27;15&#x27; width=&#x27;32&#x27; height=&#x27;5&#x27; rx=&#x27;2&#x27; fill=&#x27;#ffd54f&#x27;/&gt;&lt;circle cx=&#x27;54&#x27; cy=&#x27;25&#x27; r=&#x27;1.8&#x27; fill=&#x27;#2b2b2b&#x27;/&gt;&lt;circle cx=&#x27;66&#x27; cy=&#x27;25&#x27; r=&#x27;1.8&#x27; fill=&#x27;#2b2b2b&#x27;/&gt;&lt;path d=&#x27;M55 32 Q60 35 65 32&#x27; fill=&#x27;none&#x27; stroke=&#x27;#9a5b45&#x27; stroke-width=&#x27;1.5&#x27;/&gt;&lt;circle cx=&#x27;45&#x27; cy=&#x27;25&#x27; r=&#x27;2.5&#x27; fill=&#x27;#c98b62&#x27;/&gt;&lt;circle cx=&#x27;75&#x27; cy=&#x27;25&#x27; r=&#x27;2.5&#x27; fill=&#x27;#c98b62&#x27;/&gt;&lt;/svg&gt;&quot;</span>
+
+ecris_fichier(<span class="txt">&quot;tennis_toi.svg&quot;</span>, SVG_TENNIS_TOI)
+ecris_fichier(<span class="txt">&quot;tennis_toi_frappe.svg&quot;</span>, SVG_TENNIS_TOI_FRAPPE)
+ecris_fichier(<span class="txt">&quot;tennis_cpu.svg&quot;</span>, SVG_TENNIS_CPU)
+ecris_fichier(<span class="txt">&quot;tennis_cpu_frappe.svg&quot;</span>, SVG_TENNIS_CPU_FRAPPE)
+
+<span class="com"># ------------------------------------------------------------------ le court (en mètres = cm du dessin)</span>
+LX = <span class="num">4.115</span>            <span class="com"># demi-largeur du simple</span>
+LD = <span class="num">5.485</span>            <span class="com"># demi-largeur du double</span>
+LY = <span class="num">11.885</span>           <span class="com"># demi-longueur</span>
+SERVICE = <span class="num">6.4</span>
+DT = <span class="num">0.04</span>             <span class="com"># durée d&#x27;une image de l&#x27;animation (s)</span>
+G = <span class="num">7.0</span>               <span class="com"># pesanteur (réglée pour le jeu)</span>
+PORTEE = <span class="num">1.35</span>         <span class="com"># distance à laquelle un joueur peut frapper</span>
+NOM_CPU = <span class="txt">&quot;Max Ventura&quot;</span>
+
+<span class="mot">fn</span> rect(x1, y1, x2, y2, c)
+    forme [x1, x2, x2, x1], [y1, y1, y2, y2] couleur c
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> trait(x1, y1, x2, y2, e, c)
+    rect(<span class="fon">min</span>(x1, x2) - e / <span class="num">2</span>, <span class="fon">min</span>(y1, y2) - e / <span class="num">2</span>, <span class="fon">max</span>(x1, x2) + e / <span class="num">2</span>, <span class="fon">max</span>(y1, y2) + e / <span class="num">2</span>, c)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> court()
+    rect(-<span class="num">7.6</span>, -<span class="num">13.9</span>, <span class="num">7.6</span>, <span class="num">17.7</span>, <span class="txt">&quot;#1b5e20&quot;</span>)
+    rect(-<span class="num">6.9</span>, -<span class="num">13.3</span>, <span class="num">6.9</span>, <span class="num">13.3</span>, <span class="txt">&quot;#2e7d6b&quot;</span>)
+    rect(<span class="num">0</span> - LD, <span class="num">0</span> - LY, LD, LY, <span class="txt">&quot;#3d8ad1&quot;</span>)
+    <span class="mot">de</span> b <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">8</span>)                            <span class="com"># reflets de la surface</span>
+        y = <span class="num">0</span> - LY + b * <span class="num">2.6</span>
+        rect(<span class="num">0</span> - LD, y, LD, y + <span class="num">0.08</span>, <span class="txt">&quot;#4a95da&quot;</span>)
+    <span class="mot">fin</span>
+    e = <span class="num">0.07</span>
+    trait(<span class="num">0</span> - LD, <span class="num">0</span> - LY, LD, <span class="num">0</span> - LY, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0</span> - LD, LY, LD, LY, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0</span> - LD, <span class="num">0</span> - LY, <span class="num">0</span> - LD, LY, e, <span class="txt">&quot;white&quot;</span>)
+    trait(LD, <span class="num">0</span> - LY, LD, LY, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0</span> - LX, <span class="num">0</span> - LY, <span class="num">0</span> - LX, LY, e, <span class="txt">&quot;white&quot;</span>)
+    trait(LX, <span class="num">0</span> - LY, LX, LY, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0</span> - LX, SERVICE, LX, SERVICE, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0</span> - LX, <span class="num">0</span> - SERVICE, LX, <span class="num">0</span> - SERVICE, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0.0</span>, <span class="num">0</span> - SERVICE, <span class="num">0.0</span>, SERVICE, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0.0</span>, <span class="num">0</span> - LY, <span class="num">0.0</span>, <span class="num">0.3</span> - LY, e, <span class="txt">&quot;white&quot;</span>)
+    trait(<span class="num">0.0</span>, LY - <span class="num">0.3</span>, <span class="num">0.0</span>, LY, e, <span class="txt">&quot;white&quot;</span>)
+    <span class="com"># le filet</span>
+    rect(-<span class="num">5.9</span>, -<span class="num">0.12</span>, <span class="num">5.9</span>, <span class="num">0.12</span>, <span class="txt">&quot;#202020&quot;</span>)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">59</span>)
+        x = -<span class="num">5.9</span> + k * <span class="num">0.2</span>
+        trait(x, -<span class="num">0.12</span>, x, <span class="num">0.12</span>, <span class="num">0.015</span>, <span class="txt">&quot;#7a7a7a&quot;</span>)
+    <span class="mot">fin</span>
+    rect(-<span class="num">5.9</span>, <span class="num">0.08</span>, <span class="num">5.9</span>, <span class="num">0.16</span>, <span class="txt">&quot;white&quot;</span>)
+    <span class="fon">point</span> (-<span class="num">5.95</span>, <span class="num">0.0</span>) rayon <span class="num">0.15</span> couleur <span class="txt">&quot;#555555&quot;</span>
+    <span class="fon">point</span> (<span class="num">5.95</span>, <span class="num">0.0</span>) rayon <span class="num">0.15</span> couleur <span class="txt">&quot;#555555&quot;</span>
+    ecris (<span class="num">0.0</span>, -<span class="num">13.65</span>) <span class="txt">&quot;clic dans ta moitié : courir · clic chez l&#x27;adversaire : viser&quot;</span> <span class="fon">taille</span> <span class="num">0.32</span> couleur <span class="txt">&quot;#c8e6c9&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ état du jeu</span>
+<span class="mot">fn</span> hasard(a, b)
+    <span class="mot">ret</span> a + (b - a) * <span class="fon">alea</span>(<span class="num">0</span>, <span class="num">1000</span>) / <span class="num">1000.0</span>
+<span class="mot">fin</span>
+
+tx = <span class="num">0.0</span>              <span class="com"># toi</span>
+ty = -<span class="num">12.3</span>
+cx = <span class="num">0.0</span>              <span class="com"># destination choisie au clic</span>
+cy = -<span class="num">12.3</span>
+ax = <span class="num">0.0</span>              <span class="com"># endroit visé (chez l&#x27;adversaire)</span>
+ay = <span class="num">9.0</span>
+vise = <span class="mot">faux</span>
+ox = <span class="num">0.0</span>              <span class="com"># l&#x27;ordinateur</span>
+oy = <span class="num">12.3</span>
+bx = <span class="num">0.0</span>              <span class="com"># la balle : position, hauteur, vitesses</span>
+by = <span class="num">0.0</span>
+bz = <span class="num">1.0</span>
+vx = <span class="num">0.0</span>
+vy = <span class="num">0.0</span>
+vz = <span class="num">0.0</span>
+rebonds = <span class="num">0</span>
+frappeur = <span class="txt">&quot;toi&quot;</span>
+filet = <span class="mot">faux</span>          <span class="com"># le coup de l&#x27;ordinateur finira dans le filet</span>
+phase = <span class="txt">&quot;service&quot;</span>     <span class="com"># service, jeu, point, fin</span>
+attente = <span class="num">0.0</span>
+message = <span class="txt">&quot;&quot;</span>
+pose_toi = <span class="num">0.0</span>        <span class="com"># temps restant de l&#x27;image « frappe »</span>
+pose_cpu = <span class="num">0.0</span>
+points = [<span class="num">0</span>, <span class="num">0</span>]       <span class="com"># [toi, ordinateur]</span>
+jeux = [<span class="num">0</span>, <span class="num">0</span>]
+serveur = <span class="num">1</span>           <span class="com"># 1 : toi, 2 : l&#x27;ordinateur</span>
+jeu_decisif = <span class="mot">faux</span>
+
+<span class="mot">fn</span> nom(i)
+    <span class="mot">si</span> i == <span class="num">1</span>
+        <span class="mot">ret</span> <span class="txt">&quot;Toi&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> NOM_CPU
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> score_jeu(a, b)                    <span class="com"># le score du jeu en cours, vu du joueur a</span>
+    <span class="mot">si</span> jeu_decisif
+        <span class="mot">ret</span> <span class="fon">texte</span>(a)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> a &gt;= <span class="num">3</span> <span class="mot">et</span> b &gt;= <span class="num">3</span>
+        <span class="mot">si</span> a == b
+            <span class="mot">ret</span> <span class="txt">&quot;40&quot;</span>
+        <span class="mot">sinon</span> <span class="mot">si</span> a &gt; b
+            <span class="mot">ret</span> <span class="txt">&quot;AV&quot;</span>
+        <span class="mot">fin</span>
+        <span class="mot">ret</span> <span class="txt">&quot;40&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> [<span class="txt">&quot;0&quot;</span>, <span class="txt">&quot;15&quot;</span>, <span class="txt">&quot;30&quot;</span>, <span class="txt">&quot;40&quot;</span>][<span class="fon">min</span>(a, <span class="num">3</span>) + <span class="num">1</span>]
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> placer_service()
+    <span class="mot">glob</span> tx
+    <span class="mot">glob</span> ty
+    <span class="mot">glob</span> cx
+    <span class="mot">glob</span> cy
+    <span class="mot">glob</span> ox
+    <span class="mot">glob</span> oy
+    <span class="mot">glob</span> bx
+    <span class="mot">glob</span> by
+    <span class="mot">glob</span> bz
+    <span class="mot">glob</span> vx
+    <span class="mot">glob</span> vy
+    <span class="mot">glob</span> vz
+    <span class="mot">glob</span> rebonds
+    <span class="mot">glob</span> phase
+    <span class="mot">glob</span> attente
+    cote = <span class="num">1.6</span>
+    <span class="mot">si</span> (points[<span class="num">1</span>] + points[<span class="num">2</span>]) % <span class="num">2</span> == <span class="num">1</span>
+        cote = -<span class="num">1.6</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> serveur == <span class="num">1</span>
+        tx = cote
+        ty = -<span class="num">12.4</span>
+        ox = <span class="num">0</span> - cote * <span class="num">1.4</span>
+        oy = <span class="num">12.2</span>
+        bx = tx + <span class="num">0.5</span>
+        by = ty + <span class="num">0.3</span>
+    <span class="mot">sinon</span>
+        ox = <span class="num">0</span> - cote
+        oy = <span class="num">12.4</span>
+        tx = cote * <span class="num">1.4</span>
+        ty = -<span class="num">12.2</span>
+        bx = ox - <span class="num">0.5</span>
+        by = oy - <span class="num">0.3</span>
+    <span class="mot">fin</span>
+    cx = tx
+    cy = ty
+    bz = <span class="num">1.8</span>
+    vx = <span class="num">0.0</span>
+    vy = <span class="num">0.0</span>
+    vz = <span class="num">0.0</span>
+    rebonds = <span class="num">0</span>
+    phase = <span class="txt">&quot;service&quot;</span>
+    attente = <span class="num">1.2</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> lancer(x0, y0, x1, y1, vitesse, qui)    <span class="com"># coup de (x0, y0) vers (x1, y1)</span>
+    <span class="mot">glob</span> bx
+    <span class="mot">glob</span> by
+    <span class="mot">glob</span> bz
+    <span class="mot">glob</span> vx
+    <span class="mot">glob</span> vy
+    <span class="mot">glob</span> vz
+    <span class="mot">glob</span> rebonds
+    <span class="mot">glob</span> frappeur
+    d = racine((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0))
+    t = d / vitesse
+    <span class="com"># assez haut pour passer le filet : à la fraction f du trajet, la hauteur vaut</span>
+    <span class="com"># 1 × (1 - f) + G t² / 2 × f (1 - f) ; on ralentit le coup s&#x27;il le faut</span>
+    f = abs(y0) / (abs(y0) + abs(y1))
+    besoin = (<span class="num">1.25</span> - (<span class="num">1</span> - f)) / (f * (<span class="num">1</span> - f))
+    <span class="mot">si</span> G * t * t / <span class="num">2</span> &lt; besoin
+        t = racine(<span class="num">2</span> * besoin / G)
+    <span class="mot">fin</span>
+    bx = x0
+    by = y0
+    bz = <span class="num">1.0</span>
+    vx = (x1 - x0) / t
+    vy = (y1 - y0) / t
+    vz = (G * t * t / <span class="num">2</span> - bz) / t
+    rebonds = <span class="num">0</span>
+    frappeur = qui
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> coup_toi(service)
+    <span class="mot">glob</span> pose_toi
+    <span class="mot">glob</span> phase
+    <span class="mot">glob</span> filet
+    filet = <span class="mot">faux</span>
+    x = ax
+    y = ay
+    <span class="mot">si</span> <span class="mot">non</span> vise
+        x = hasard(-<span class="num">3.0</span>, <span class="num">3.0</span>)
+        y = hasard(<span class="num">7.0</span>, <span class="num">10.5</span>)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> service
+        y = hasard(<span class="num">3.5</span>, <span class="num">5.8</span>)
+        x = <span class="num">0</span> - tx / abs(tx) * hasard(<span class="num">1.0</span>, <span class="num">3.2</span>)
+    <span class="mot">fin</span>
+    <span class="com"># petite imprécision, plus forte si on frappe en courant</span>
+    e = <span class="num">0.35</span>
+    <span class="mot">si</span> racine((cx - tx) * (cx - tx) + (cy - ty) * (cy - ty)) &gt; <span class="num">0.3</span>
+        e = <span class="num">0.8</span>
+    <span class="mot">fin</span>
+    lancer(tx, ty + <span class="num">0.4</span>, x + hasard(<span class="num">0</span> - e, e), y + hasard(<span class="num">0</span> - e, e), hasard(<span class="num">16.0</span>, <span class="num">19.0</span>), <span class="txt">&quot;toi&quot;</span>)
+    pose_toi = <span class="num">0.25</span>
+    phase = <span class="txt">&quot;jeu&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> coup_cpu(service)
+    <span class="mot">glob</span> pose_cpu
+    <span class="mot">glob</span> phase
+    <span class="mot">glob</span> filet
+    <span class="com"># l&#x27;ordinateur vise loin de toi ; parfois il se trompe</span>
+    x = hasard(<span class="num">1.2</span>, <span class="num">3.6</span>)
+    <span class="mot">si</span> tx &gt; <span class="num">0</span>
+        x = <span class="num">0</span> - x
+    <span class="mot">fin</span>
+    y = <span class="num">0</span> - hasard(<span class="num">7.0</span>, <span class="num">10.8</span>)
+    filet = <span class="mot">faux</span>
+    r = <span class="fon">alea</span>(<span class="num">1</span>, <span class="num">100</span>)
+    <span class="mot">si</span> service
+        y = <span class="num">0</span> - hasard(<span class="num">3.5</span>, <span class="num">5.8</span>)
+        x = <span class="num">0</span> - ox / abs(ox) * hasard(<span class="num">1.0</span>, <span class="num">3.2</span>)
+    <span class="mot">sinon</span> <span class="mot">si</span> r &lt;= <span class="num">6</span>
+        x = x * <span class="num">1.35</span>                  <span class="com"># trop large</span>
+    <span class="mot">sinon</span> <span class="mot">si</span> r &lt;= <span class="num">10</span>
+        y = <span class="num">0</span> - <span class="num">12.9</span>                  <span class="com"># trop long</span>
+    <span class="mot">sinon</span> <span class="mot">si</span> r &lt;= <span class="num">14</span>
+        filet = <span class="mot">vrai</span>
+    <span class="mot">fin</span>
+    lancer(ox, oy - <span class="num">0.4</span>, x, y, hasard(<span class="num">15.0</span>, <span class="num">18.5</span>), <span class="txt">&quot;cpu&quot;</span>)
+    pose_cpu = <span class="num">0.25</span>
+    phase = <span class="txt">&quot;jeu&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> marquer(i, pourquoi)               <span class="com"># point pour le joueur i</span>
+    <span class="mot">glob</span> points
+    <span class="mot">glob</span> jeux
+    <span class="mot">glob</span> serveur
+    <span class="mot">glob</span> jeu_decisif
+    <span class="mot">glob</span> phase
+    <span class="mot">glob</span> attente
+    <span class="mot">glob</span> message
+    autre = <span class="num">3</span> - i
+    points[i] = points[i] + <span class="num">1</span>
+    message = pourquoi
+    gagne = <span class="mot">faux</span>
+    <span class="mot">si</span> jeu_decisif
+        gagne = points[i] &gt;= <span class="num">7</span> <span class="mot">et</span> points[i] - points[autre] &gt;= <span class="num">2</span>
+    <span class="mot">sinon</span>
+        gagne = points[i] &gt;= <span class="num">4</span> <span class="mot">et</span> points[i] - points[autre] &gt;= <span class="num">2</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> gagne
+        jeux[i] = jeux[i] + <span class="num">1</span>
+        points = [<span class="num">0</span>, <span class="num">0</span>]
+        message = <span class="txt">&quot;Jeu &quot;</span> + nom(i)
+        serveur = <span class="num">3</span> - serveur
+        <span class="mot">si</span> jeu_decisif <span class="mot">ou</span> (jeux[i] &gt;= <span class="num">6</span> <span class="mot">et</span> jeux[i] - jeux[autre] &gt;= <span class="num">2</span>)
+            phase = <span class="txt">&quot;fin&quot;</span>
+            <span class="mot">si</span> i == <span class="num">1</span>
+                message = <span class="txt">&quot;Victoire ! &quot;</span> + <span class="fon">texte</span>(jeux[<span class="num">1</span>]) + <span class="txt">&quot;-&quot;</span> + <span class="fon">texte</span>(jeux[<span class="num">2</span>])
+            <span class="mot">sinon</span>
+                message = NOM_CPU + <span class="txt">&quot; gagne &quot;</span> + <span class="fon">texte</span>(jeux[<span class="num">2</span>]) + <span class="txt">&quot;-&quot;</span> + <span class="fon">texte</span>(jeux[<span class="num">1</span>])
+            <span class="mot">fin</span>
+            <span class="mot">ret</span>
+        <span class="mot">fin</span>
+        jeu_decisif = jeux[<span class="num">1</span>] == <span class="num">6</span> <span class="mot">et</span> jeux[<span class="num">2</span>] == <span class="num">6</span>
+        <span class="mot">si</span> jeu_decisif
+            message = <span class="txt">&quot;6-6 : jeu décisif&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    phase = <span class="txt">&quot;point&quot;</span>
+    attente = <span class="num">1.4</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> dedans_chez(qui, x, y)             <span class="com"># la balle tombe-t-elle dans la moitié de qui ?</span>
+    <span class="mot">si</span> abs(x) &gt; LX
+        <span class="mot">ret</span> <span class="mot">faux</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> qui == <span class="txt">&quot;cpu&quot;</span>
+        <span class="mot">ret</span> y &gt; <span class="num">0</span> <span class="mot">et</span> y &lt;= LY
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> y &lt; <span class="num">0</span> <span class="mot">et</span> y &gt;= <span class="num">0</span> - LY
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> avancer(x, y, xc, yc, v)           <span class="com"># un pas de (x, y) vers (xc, yc) à la vitesse v</span>
+    d = racine((xc - x) * (xc - x) + (yc - y) * (yc - y))
+    <span class="mot">si</span> d &lt;= v * DT
+        <span class="mot">ret</span> [xc, yc]
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> [x + (xc - x) / d * v * DT, y + (yc - y) / d * v * DT]
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bouger()
+    <span class="mot">glob</span> tx
+    <span class="mot">glob</span> ty
+    <span class="mot">glob</span> ox
+    <span class="mot">glob</span> oy
+    p = avancer(tx, ty, cx, cy, <span class="num">8.5</span>)
+    tx = p[<span class="num">1</span>]
+    ty = p[<span class="num">2</span>]
+    <span class="com"># l&#x27;ordinateur va vers l&#x27;endroit où la balle sera frappable, sinon revient au centre</span>
+    gx = <span class="num">0.0</span>
+    gy = <span class="num">12.2</span>
+    <span class="mot">si</span> phase == <span class="txt">&quot;jeu&quot;</span> <span class="mot">et</span> frappeur == <span class="txt">&quot;toi&quot;</span>
+        t = <span class="num">0.0</span>
+        <span class="mot">si</span> vz &gt; <span class="num">0</span> <span class="mot">ou</span> bz &gt; <span class="num">0.05</span>
+            t = (vz + racine(vz * vz + <span class="num">2</span> * G * bz)) / G     <span class="com"># temps avant le rebond</span>
+        <span class="mot">fin</span>
+        gx = bx + vx * (t + <span class="num">0.35</span>)
+        gy = <span class="fon">min</span>(by + vy * (t + <span class="num">0.35</span>), <span class="num">12.4</span>)
+        gy = <span class="fon">max</span>(gy, <span class="num">1.5</span>)
+    <span class="mot">fin</span>
+    p = avancer(ox, oy, gx, gy, <span class="num">7.2</span>)
+    ox = p[<span class="num">1</span>]
+    oy = p[<span class="num">2</span>]
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> balle()
+    <span class="mot">glob</span> bx
+    <span class="mot">glob</span> by
+    <span class="mot">glob</span> bz
+    <span class="mot">glob</span> vx
+    <span class="mot">glob</span> vy
+    <span class="mot">glob</span> vz
+    <span class="mot">glob</span> rebonds
+    vieux_y = by
+    bx = bx + vx * DT
+    by = by + vy * DT
+    vz = vz - G * DT
+    bz = bz + vz * DT
+    <span class="com"># le filet</span>
+    <span class="mot">si</span> (vieux_y &gt; <span class="num">0</span>) != (by &gt; <span class="num">0</span>) <span class="mot">et</span> (filet <span class="mot">ou</span> bz &lt; <span class="num">0.5</span>)
+        <span class="mot">si</span> frappeur == <span class="txt">&quot;toi&quot;</span>
+            marquer(<span class="num">2</span>, <span class="txt">&quot;Filet !&quot;</span>)
+        <span class="mot">sinon</span>
+            marquer(<span class="num">1</span>, <span class="txt">&quot;Filet !&quot;</span>)
+        <span class="mot">fin</span>
+        vx = <span class="num">0.0</span>
+        vy = <span class="num">0.0</span>
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> bz &lt;= <span class="num">0</span>
+        bz = <span class="num">0.0</span>
+        rebonds = rebonds + <span class="num">1</span>
+        <span class="mot">si</span> rebonds == <span class="num">1</span>
+            receveur = <span class="txt">&quot;cpu&quot;</span>
+            <span class="mot">si</span> frappeur == <span class="txt">&quot;cpu&quot;</span>
+                receveur = <span class="txt">&quot;toi&quot;</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> <span class="mot">non</span> dedans_chez(receveur, bx, by)
+                <span class="mot">si</span> frappeur == <span class="txt">&quot;toi&quot;</span>
+                    marquer(<span class="num">2</span>, <span class="txt">&quot;Faute !&quot;</span>)
+                <span class="mot">sinon</span>
+                    marquer(<span class="num">1</span>, <span class="txt">&quot;Faute de &quot;</span> + NOM_CPU + <span class="txt">&quot; !&quot;</span>)
+                <span class="mot">fin</span>
+                <span class="mot">ret</span>
+            <span class="mot">fin</span>
+            vz = <span class="num">0</span> - vz * <span class="num">0.62</span>
+            vx = vx * <span class="num">0.8</span>
+            vy = vy * <span class="num">0.8</span>
+        <span class="mot">sinon</span>
+            <span class="mot">si</span> frappeur == <span class="txt">&quot;toi&quot;</span>
+                marquer(<span class="num">1</span>, <span class="txt">&quot;Point gagnant !&quot;</span>)
+            <span class="mot">sinon</span>
+                marquer(<span class="num">2</span>, <span class="txt">&quot;Point pour &quot;</span> + NOM_CPU)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> frappes()
+    <span class="mot">si</span> phase != <span class="txt">&quot;jeu&quot;</span> <span class="mot">ou</span> rebonds != <span class="num">1</span>
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> frappeur == <span class="txt">&quot;cpu&quot;</span>
+        <span class="mot">si</span> racine((bx - tx) * (bx - tx) + (by - ty) * (by - ty)) &lt; PORTEE <span class="mot">et</span> bz &lt; <span class="num">2.4</span>
+            coup_toi(<span class="mot">faux</span>)
+        <span class="mot">fin</span>
+    <span class="mot">sinon</span>
+        <span class="mot">si</span> racine((bx - ox) * (bx - ox) + (by - oy) * (by - oy)) &lt; PORTEE <span class="mot">et</span> bz &lt; <span class="num">2.4</span>
+            coup_cpu(<span class="mot">faux</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ dessin</span>
+<span class="mot">fn</span> tableau()
+    rect(-<span class="num">6.9</span>, <span class="num">14.9</span>, <span class="num">6.9</span>, <span class="num">17.6</span>, <span class="txt">&quot;#0d2b14&quot;</span>)
+    rect(-<span class="num">6.9</span>, <span class="num">14.9</span>, <span class="num">6.9</span>, <span class="num">14.98</span>, <span class="txt">&quot;#e9b949&quot;</span>)
+    lignes_noms = [nom(<span class="num">2</span>), <span class="txt">&quot;Toi&quot;</span>]
+    lignes_j = [jeux[<span class="num">2</span>], jeux[<span class="num">1</span>]]
+    lignes_p = [score_jeu(points[<span class="num">2</span>], points[<span class="num">1</span>]), score_jeu(points[<span class="num">1</span>], points[<span class="num">2</span>])]
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">2</span>)
+        y = <span class="num">16.65</span> - (k - <span class="num">1</span>) * <span class="num">1.2</span>
+        <span class="mot">si</span> (k == <span class="num">1</span> <span class="mot">et</span> serveur == <span class="num">2</span>) <span class="mot">ou</span> (k == <span class="num">2</span> <span class="mot">et</span> serveur == <span class="num">1</span>)
+            <span class="fon">point</span> (-<span class="num">6.3</span>, y + <span class="num">0.15</span>) rayon <span class="num">0.13</span> couleur <span class="txt">&quot;#d4e157&quot;</span>
+        <span class="mot">fin</span>
+        ecris (-<span class="num">3.6</span>, y) lignes_noms[k] <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;white&quot;</span>
+        rect(<span class="num">1.5</span>, y - <span class="num">0.3</span>, <span class="num">3.1</span>, y + <span class="num">0.75</span>, <span class="txt">&quot;#1f4a2b&quot;</span>)
+        ecris (<span class="num">2.3</span>, y) <span class="fon">texte</span>(lignes_j[k]) <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;white&quot;</span>
+        rect(<span class="num">3.5</span>, y - <span class="num">0.3</span>, <span class="num">5.9</span>, y + <span class="num">0.75</span>, <span class="txt">&quot;#e9b949&quot;</span>)
+        ecris (<span class="num">4.7</span>, y) lignes_p[k] <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#0d2b14&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> dessiner()
+    efface()
+    tableau()
+    <span class="mot">si</span> vise
+        <span class="fon">cercle</span> (ax, ay) rayon <span class="num">0.45</span> couleur <span class="txt">&quot;#ffeb3b&quot;</span>
+        <span class="fon">ligne</span> (ax - <span class="num">0.6</span>, ay) a (ax + <span class="num">0.6</span>, ay) couleur <span class="txt">&quot;#ffeb3b&quot;</span>
+        <span class="fon">ligne</span> (ax, ay - <span class="num">0.6</span>) a (ax, ay + <span class="num">0.6</span>) couleur <span class="txt">&quot;#ffeb3b&quot;</span>
+    <span class="mot">fin</span>
+    <span class="com"># l&#x27;ordinateur (en haut, plus petit : il est plus loin)</span>
+    f = <span class="txt">&quot;tennis_cpu.svg&quot;</span>
+    <span class="mot">si</span> pose_cpu &gt; <span class="num">0</span>
+        f = <span class="txt">&quot;tennis_cpu_frappe.svg&quot;</span>
+    <span class="mot">fin</span>
+    image (ox, oy + <span class="num">0.95</span>) f largeur <span class="num">2.1</span> hauteur <span class="num">2.8</span>
+    <span class="com"># la balle : ombre au sol, balle plus haut selon sa hauteur</span>
+    <span class="mot">si</span> abs(bx) &lt; <span class="num">7.3</span> <span class="mot">et</span> by &gt; -<span class="num">13.6</span> <span class="mot">et</span> by + bz * <span class="num">0.55</span> &lt; <span class="num">13.7</span>     <span class="com"># hors du cadre : on ne la dessine plus</span>
+        <span class="fon">point</span> (bx, by) rayon <span class="num">0.16</span> couleur <span class="txt">&quot;#1d3557&quot;</span>
+        <span class="fon">point</span> (bx, by + bz * <span class="num">0.55</span>) rayon <span class="num">0.19</span> + bz * <span class="num">0.02</span> couleur <span class="txt">&quot;#d4e157&quot;</span>
+    <span class="mot">fin</span>
+    <span class="com"># toi (en bas)</span>
+    f = <span class="txt">&quot;tennis_toi.svg&quot;</span>
+    <span class="mot">si</span> pose_toi &gt; <span class="num">0</span>
+        f = <span class="txt">&quot;tennis_toi_frappe.svg&quot;</span>
+    <span class="mot">fin</span>
+    image (tx, ty + <span class="num">1.15</span>) f largeur <span class="num">2.6</span> hauteur <span class="num">3.4</span>
+    <span class="mot">si</span> message != <span class="txt">&quot;&quot;</span>
+        rect(-<span class="num">5.2</span>, -<span class="num">3.0</span>, <span class="num">5.2</span>, -<span class="num">1.4</span>, <span class="txt">&quot;#0d2b14&quot;</span>)
+        ecris (<span class="num">0.0</span>, -<span class="num">2.45</span>) message <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#e9b949&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> phase == <span class="txt">&quot;fin&quot;</span>
+        ecris (<span class="num">0.0</span>, -<span class="num">4.0</span>) <span class="txt">&quot;clique pour rejouer&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;white&quot;</span>
+    <span class="mot">sinon</span> <span class="mot">si</span> phase == <span class="txt">&quot;service&quot;</span> <span class="mot">et</span> serveur == <span class="num">1</span>
+        ecris (<span class="num">0.0</span>, -<span class="num">4.0</span>) <span class="txt">&quot;à toi de servir : clique&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;white&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ partie</span>
+court()
+garde()
+placer_service()
+<span class="fon">affl</span> <span class="txt">&quot;Tennis : fermez la fenêtre pour arrêter.&quot;</span>
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    dessiner()
+    p = clic(<span class="num">0.03</span>)
+    <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
+        <span class="mot">si</span> phase == <span class="txt">&quot;fin&quot;</span>
+            points = [<span class="num">0</span>, <span class="num">0</span>]
+            jeux = [<span class="num">0</span>, <span class="num">0</span>]
+            serveur = <span class="num">1</span>
+            jeu_decisif = <span class="mot">faux</span>
+            message = <span class="txt">&quot;&quot;</span>
+            vise = <span class="mot">faux</span>
+            placer_service()
+        <span class="mot">sinon</span> <span class="mot">si</span> phase == <span class="txt">&quot;service&quot;</span> <span class="mot">et</span> serveur == <span class="num">1</span>
+            <span class="mot">si</span> p[<span class="num">2</span>] &gt; <span class="num">0</span>
+                ax = p[<span class="num">1</span>]
+                ay = p[<span class="num">2</span>]
+                vise = <span class="mot">vrai</span>
+            <span class="mot">fin</span>
+            message = <span class="txt">&quot;&quot;</span>
+            coup_toi(<span class="mot">vrai</span>)
+        <span class="mot">sinon</span> <span class="mot">si</span> p[<span class="num">2</span>] &lt; -<span class="num">0.5</span>
+            cx = <span class="fon">max</span>(-<span class="num">7.0</span>, <span class="fon">min</span>(<span class="num">7.0</span>, p[<span class="num">1</span>]))
+            cy = <span class="fon">max</span>(-<span class="num">13.2</span>, p[<span class="num">2</span>])
+        <span class="mot">sinon</span> <span class="mot">si</span> p[<span class="num">2</span>] &gt; <span class="num">0.5</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt; <span class="num">13.5</span>
+            ax = p[<span class="num">1</span>]
+            ay = p[<span class="num">2</span>]
+            vise = <span class="mot">vrai</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    pose_toi = pose_toi - DT
+    pose_cpu = pose_cpu - DT
+    <span class="mot">si</span> phase == <span class="txt">&quot;jeu&quot;</span>
+        balle()
+        frappes()
+        bouger()
+    <span class="mot">sinon</span> <span class="mot">si</span> phase == <span class="txt">&quot;point&quot;</span>
+        attente = attente - DT
+        bouger()
+        <span class="mot">si</span> attente &lt;= <span class="num">0</span>
+            message = <span class="txt">&quot;&quot;</span>
+            placer_service()
+        <span class="mot">fin</span>
+    <span class="mot">sinon</span> <span class="mot">si</span> phase == <span class="txt">&quot;service&quot;</span> <span class="mot">et</span> serveur == <span class="num">2</span>
+        attente = attente - DT
+        <span class="mot">si</span> attente &lt;= <span class="num">0</span>
+            message = <span class="txt">&quot;&quot;</span>
+            coup_cpu(<span class="mot">vrai</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
