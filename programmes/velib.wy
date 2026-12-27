@@ -1,0 +1,106 @@
+# Les Vélib' de Paris en direct : chaque station sur la carte, colorée selon les vélos disponibles.
+# Données ouvertes de Vélib' Métropole (format GBFS), gratuites et sans compte :
+# station_information donne la position et la capacité, station_status les vélos en ce moment.
+
+base = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/"
+
+# Carte : 1 cm pour 1 km, centrée sur Notre-Dame.
+# Un degré de latitude fait 111,2 km ; un degré de longitude, 111,2 km × cos(latitude).
+lat0 = 48.853
+lon0 = 2.3499
+fn carte_x(lon)
+    ret (lon - lon0) * 111.2 * cos(lat0)
+fin
+fn carte_y(lat)
+    ret (lat - lat0) * 111.2
+fin
+
+fn repere(nom, lat, lon)
+    x = carte_x(lon)
+    y = carte_y(lat)
+    # une étiquette blanche sous le nom, pour le lire au milieu des stations
+    l = taille(nom) * 0.15 + 0.2
+    forme [x - l, x + l, x + l, x - l], [y + 0.25, y + 0.25, y + 0.95, y + 0.95] couleur "blanc" bord "#1f3b73"
+    cercle (x, y) rayon 0.2 couleur "#1f3b73"
+    ecris (x, y + 0.4) nom taille 0.5 couleur "#1f3b73"
+fin
+
+fn carte(infos, etats)
+    # Les deux listes sont dans le même ordre : on le vérifie sur l'identifiant de chaque station.
+    velos = 0
+    mecaniques = 0
+    electriques = 0
+    vides = 0
+    pleines = 0
+    stations = 0
+    de i interv(1 a taille(infos))
+        info = infos[i]
+        etat = etats[i]
+        si json(info, "station_id") != json(etat, "station_id")
+            affl "Les deux listes ne sont pas dans le même ordre."
+            ret 0
+        fin
+        x = carte_x(reel(json(info, "lon")))
+        y = carte_y(reel(json(info, "lat")))
+        capacite = entier(json(info, "capacity"))
+        n = entier(json(etat, "num_bikes_available"))
+        si json(etat, "is_installed") == "1"
+            stations = stations + 1
+            velos = velos + n
+            mecaniques = mecaniques + entier(json(etat, "num_bikes_available_types.1.mechanical"))
+            electriques = electriques + entier(json(etat, "num_bikes_available_types.2.ebike"))
+            c = "#2ca02c"
+            si n == 0
+                vides = vides + 1
+                c = "#d62728"
+            sinon
+                si capacite > 0
+                    c = melange("#ff9f1c", "#2ca02c", n / capacite * 2)
+                fin
+            fin
+            si entier(json(etat, "num_docks_available")) == 0
+                pleines = pleines + 1
+            fin
+            point (x, y) rayon 0.05 + racine(capacite) * 0.011 couleur c
+        sinon
+            point (x, y) rayon 0.04 couleur "gris"
+        fin
+    fin
+
+    repere("Tour Eiffel", 48.8584, 2.2945)
+    repere("Notre-Dame", 48.853, 2.3499)
+    repere("Sacré-Cœur", 48.8867, 2.3431)
+    repere("La Défense", 48.8918, 2.2361)
+    repere("Gare de Lyon", 48.8443, 2.3744)
+    repere("Stade de France", 48.9245, 2.3602)
+
+    s = maintenant()
+    heure = texte(entier(s / 3600)) + " h " + texte(entier((s % 3600) / 60))
+    ecris (0, 14.2) "Vélib' en direct, " + heure taille 0.9
+    ecris (0, 13.1) texte(velos) + " vélos disponibles dans " + texte(stations) + " stations : " + texte(mecaniques) + " mécaniques, " + texte(electriques) + " électriques" taille 0.5
+
+    # Légende
+    point (-9, -13.6) rayon 0.2 couleur "#2ca02c"
+    ecris (-6.3, -13.8) "à moitié pleine ou plus" taille 0.45
+    point (-2, -13.6) rayon 0.2 couleur "#ff9f1c"
+    ecris (0, -13.8) "peu de vélos" taille 0.45
+    point (3, -13.6) rayon 0.2 couleur "#d62728"
+    ecris (5.6, -13.8) "vide : " + texte(vides) + " stations" taille 0.45
+    ecris (0, -15) "Source : Vélib' Métropole, données ouvertes en temps réel (GBFS)" taille 0.4 couleur "gris"
+
+    affl velos, " vélos disponibles (", mecaniques, " mécaniques, ", electriques, " électriques)"
+    affl stations, " stations en service : ", vides, " vides, ", pleines, " pleines (plus une place pour rendre un vélo)"
+    ret 1
+fin
+
+lu = 0
+essaie
+    infos = json_liste(web(base + "station_information.json"), "data.stations")
+    etats = json_liste(web(base + "station_status.json"), "data.stations")
+    lu = 1
+sinon
+    affl "Impossible de lire les données Vélib' : pas de connexion à Internet ?"
+fin
+si lu == 1
+    carte(infos, etats)
+fin

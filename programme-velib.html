@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Les Vélib' de Paris en direct — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Les Vélib&#x27; de Paris en direct » (106 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-velib.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Les Vélib&#x27; de Paris en direct — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Les Vélib&#x27; de Paris en direct » (106 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-velib.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=5682e61a95">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#velib">Galerie</a> ›</p>
+  <h1>Les Vélib&#x27; de Paris en direct</h1>
+  <p class="chapeau">Le programme complet : 106 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Les Vélib&#x27; de Paris en direct"></a>
+  <p class="actions"><a class="bouton" href="programmes/velib.wy" download>Télécharger velib.wy</a>
+  <a class="bouton clair" href="galerie.html#velib">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run velib.wy</code> ; pour en faire un programme autonome : <code>wy build velib.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Les Vélib&#x27; de Paris en direct : chaque station sur la carte, colorée selon les vélos disponibles.</span>
+<span class="com"># Données ouvertes de Vélib&#x27; Métropole (format GBFS), gratuites et sans compte :</span>
+<span class="com"># station_information donne la position et la capacité, station_status les vélos en ce moment.</span>
+
+base = <span class="txt">&quot;https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/&quot;</span>
+
+<span class="com"># Carte : 1 cm pour 1 km, centrée sur Notre-Dame.</span>
+<span class="com"># Un degré de latitude fait 111,2 km ; un degré de longitude, 111,2 km × cos(latitude).</span>
+lat0 = <span class="num">48.853</span>
+lon0 = <span class="num">2.3499</span>
+<span class="mot">fn</span> carte_x(lon)
+    <span class="mot">ret</span> (lon - lon0) * <span class="num">111.2</span> * <span class="fon">cos</span>(lat0)
+<span class="mot">fin</span>
+<span class="mot">fn</span> carte_y(lat)
+    <span class="mot">ret</span> (lat - lat0) * <span class="num">111.2</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> repere(nom, lat, lon)
+    x = carte_x(lon)
+    y = carte_y(lat)
+    <span class="com"># une étiquette blanche sous le nom, pour le lire au milieu des stations</span>
+    l = <span class="fon">taille</span>(nom) * <span class="num">0.15</span> + <span class="num">0.2</span>
+    forme [x - l, x + l, x + l, x - l], [y + <span class="num">0.25</span>, y + <span class="num">0.25</span>, y + <span class="num">0.95</span>, y + <span class="num">0.95</span>] couleur <span class="txt">&quot;blanc&quot;</span> bord <span class="txt">&quot;#1f3b73&quot;</span>
+    <span class="fon">cercle</span> (x, y) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    ecris (x, y + <span class="num">0.4</span>) nom <span class="fon">taille</span> <span class="num">0.5</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> carte(infos, etats)
+    <span class="com"># Les deux listes sont dans le même ordre : on le vérifie sur l&#x27;identifiant de chaque station.</span>
+    velos = <span class="num">0</span>
+    mecaniques = <span class="num">0</span>
+    electriques = <span class="num">0</span>
+    vides = <span class="num">0</span>
+    pleines = <span class="num">0</span>
+    stations = <span class="num">0</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(infos))
+        info = infos[i]
+        etat = etats[i]
+        <span class="mot">si</span> json(info, <span class="txt">&quot;station_id&quot;</span>) != json(etat, <span class="txt">&quot;station_id&quot;</span>)
+            <span class="fon">affl</span> <span class="txt">&quot;Les deux listes ne sont pas dans le même ordre.&quot;</span>
+            <span class="mot">ret</span> <span class="num">0</span>
+        <span class="mot">fin</span>
+        x = carte_x(reel(json(info, <span class="txt">&quot;lon&quot;</span>)))
+        y = carte_y(reel(json(info, <span class="txt">&quot;lat&quot;</span>)))
+        capacite = <span class="fon">entier</span>(json(info, <span class="txt">&quot;capacity&quot;</span>))
+        n = <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available&quot;</span>))
+        <span class="mot">si</span> json(etat, <span class="txt">&quot;is_installed&quot;</span>) == <span class="txt">&quot;1&quot;</span>
+            stations = stations + <span class="num">1</span>
+            velos = velos + n
+            mecaniques = mecaniques + <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available_types.1.mechanical&quot;</span>))
+            electriques = electriques + <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available_types.2.ebike&quot;</span>))
+            c = <span class="txt">&quot;#2ca02c&quot;</span>
+            <span class="mot">si</span> n == <span class="num">0</span>
+                vides = vides + <span class="num">1</span>
+                c = <span class="txt">&quot;#d62728&quot;</span>
+            <span class="mot">sinon</span>
+                <span class="mot">si</span> capacite &gt; <span class="num">0</span>
+                    c = <span class="fon">melange</span>(<span class="txt">&quot;#ff9f1c&quot;</span>, <span class="txt">&quot;#2ca02c&quot;</span>, n / capacite * <span class="num">2</span>)
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_docks_available&quot;</span>)) == <span class="num">0</span>
+                pleines = pleines + <span class="num">1</span>
+            <span class="mot">fin</span>
+            <span class="fon">point</span> (x, y) rayon <span class="num">0.05</span> + racine(capacite) * <span class="num">0.011</span> couleur c
+        <span class="mot">sinon</span>
+            <span class="fon">point</span> (x, y) rayon <span class="num">0.04</span> couleur <span class="txt">&quot;gris&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+
+    repere(<span class="txt">&quot;Tour Eiffel&quot;</span>, <span class="num">48.8584</span>, <span class="num">2.2945</span>)
+    repere(<span class="txt">&quot;Notre-Dame&quot;</span>, <span class="num">48.853</span>, <span class="num">2.3499</span>)
+    repere(<span class="txt">&quot;Sacré-Cœur&quot;</span>, <span class="num">48.8867</span>, <span class="num">2.3431</span>)
+    repere(<span class="txt">&quot;La Défense&quot;</span>, <span class="num">48.8918</span>, <span class="num">2.2361</span>)
+    repere(<span class="txt">&quot;Gare de Lyon&quot;</span>, <span class="num">48.8443</span>, <span class="num">2.3744</span>)
+    repere(<span class="txt">&quot;Stade de France&quot;</span>, <span class="num">48.9245</span>, <span class="num">2.3602</span>)
+
+    s = maintenant()
+    heure = <span class="fon">texte</span>(<span class="fon">entier</span>(s / <span class="num">3600</span>)) + <span class="txt">&quot; h &quot;</span> + <span class="fon">texte</span>(<span class="fon">entier</span>((s % <span class="num">3600</span>) / <span class="num">60</span>))
+    ecris (<span class="num">0</span>, <span class="num">14.2</span>) <span class="txt">&quot;Vélib&#x27; en direct, &quot;</span> + heure <span class="fon">taille</span> <span class="num">0.9</span>
+    ecris (<span class="num">0</span>, <span class="num">13.1</span>) <span class="fon">texte</span>(velos) + <span class="txt">&quot; vélos disponibles dans &quot;</span> + <span class="fon">texte</span>(stations) + <span class="txt">&quot; stations : &quot;</span> + <span class="fon">texte</span>(mecaniques) + <span class="txt">&quot; mécaniques, &quot;</span> + <span class="fon">texte</span>(electriques) + <span class="txt">&quot; électriques&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span>
+
+    <span class="com"># Légende</span>
+    <span class="fon">point</span> (-<span class="num">9</span>, -<span class="num">13.6</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#2ca02c&quot;</span>
+    ecris (-<span class="num">6.3</span>, -<span class="num">13.8</span>) <span class="txt">&quot;à moitié pleine ou plus&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span>
+    <span class="fon">point</span> (-<span class="num">2</span>, -<span class="num">13.6</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#ff9f1c&quot;</span>
+    ecris (<span class="num">0</span>, -<span class="num">13.8</span>) <span class="txt">&quot;peu de vélos&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span>
+    <span class="fon">point</span> (<span class="num">3</span>, -<span class="num">13.6</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#d62728&quot;</span>
+    ecris (<span class="num">5.6</span>, -<span class="num">13.8</span>) <span class="txt">&quot;vide : &quot;</span> + <span class="fon">texte</span>(vides) + <span class="txt">&quot; stations&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span>
+    ecris (<span class="num">0</span>, -<span class="num">15</span>) <span class="txt">&quot;Source : Vélib&#x27; Métropole, données ouvertes en temps réel (GBFS)&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;gris&quot;</span>
+
+    <span class="fon">affl</span> velos, <span class="txt">&quot; vélos disponibles (&quot;</span>, mecaniques, <span class="txt">&quot; mécaniques, &quot;</span>, electriques, <span class="txt">&quot; électriques)&quot;</span>
+    <span class="fon">affl</span> stations, <span class="txt">&quot; stations en service : &quot;</span>, vides, <span class="txt">&quot; vides, &quot;</span>, pleines, <span class="txt">&quot; pleines (plus une place pour rendre un vélo)&quot;</span>
+    <span class="mot">ret</span> <span class="num">1</span>
+<span class="mot">fin</span>
+
+lu = <span class="num">0</span>
+<span class="mot">essaie</span>
+    infos = json_liste(web(base + <span class="txt">&quot;station_information.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
+    etats = json_liste(web(base + <span class="txt">&quot;station_status.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
+    lu = <span class="num">1</span>
+<span class="mot">sinon</span>
+    <span class="fon">affl</span> <span class="txt">&quot;Impossible de lire les données Vélib&#x27; : pas de connexion à Internet ?&quot;</span>
+<span class="mot">fin</span>
+<span class="mot">si</span> lu == <span class="num">1</span>
+    carte(infos, etats)
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
