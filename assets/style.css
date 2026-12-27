@@ -50,6 +50,9 @@ h1, h2, h3 { color: var(--nuit); line-height: 1.2; }
 .auteur strong { color: var(--encre, #12305a); }
 .chapeau { font-size: 1.15rem; color: var(--gris); max-width: 46em; }
 .boutons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.badge-store { margin: 28px 0; }
+.badge-store a { display: inline-block; border-radius: 8px; }
+.badge-store img { display: block; width: 220px; height: auto; }
 .bouton {
   display: inline-block; padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: 600;
   background: var(--nuit); color: #fff; border: 2px solid var(--nuit);
