@@ -150,19 +150,21 @@ fn carte(lieu, lon0, lat0, infos, etats)
         fin
     fin
 
-    # Le fond : trois disques de plus en plus clairs, à 250 m, 500 m et 1 km de l'adresse
-    fn disque(r, c)
-        lx = [0.0]
-        ly = [0.0]
-        de a interv(0 a 355 pas 5)
-            lx = ajoute(lx, r * cos(a))
-            ly = ajoute(ly, r * sin(a))
-        fin
-        forme morceau(lx, 2, taille(lx)), morceau(ly, 2, taille(ly)) couleur c bord "#d5dde8"
+    # Le fond : le Plan IGN en filigrane. Le service WMS de l'IGN renvoie l'image d'un rectangle
+    # de latitudes et longitudes : on lui demande exactement le carré de la carte (1,05 km de chaque côté).
+    # Dans ce rectangle, l'image est proportionnelle aux longitudes et aux latitudes, comme notre carte.
+    dlat = 1.05 / 111.2
+    dlon = 1.05 / (111.2 * cos(lat0))
+    fond = "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:4326&FORMAT=image/jpeg&WIDTH=1000&HEIGHT=1000&BBOX="
+    fond = fond + texte(lat0 - dlat) + "," + texte(lon0 - dlon) + "," + texte(lat0 + dlat) + "," + texte(lon0 + dlon)
+    essaie
+        image (0, 0) fond largeur 1.05 * 2 * ECHELLE opacite 0.4
+    sinon
+        affl "(plan IGN indisponible : la carte est dessinée sans fond)"
     fin
-    disque(10.0, "#f4f7fb")
-    disque(5.0, "#eaf0f7")
-    disque(2.5, "#dfe8f2")
+    de r [2.5, 5.0, 10.0]
+        cercle (0, 0) rayon r couleur "#1f3b73"
+    fin
     # le nord
     forme [9.3, 9.6, 9.9], [9.3, 10.2, 9.3] couleur "#1f3b73"
     ecris (9.6, 10.4) "N" taille 0.4 couleur "#1f3b73"
@@ -235,7 +237,8 @@ fn carte(lieu, lon0, lat0, infos, etats)
     ecris (21.3, -4.45) "· places libres" taille 0.3 couleur "#5a6475"
 
     s = maintenant()
-    heure = texte(entier(s / 3600)) + " h " + texte(entier((s % 3600) / 60))
+    mn = entier((s % 3600) / 60)
+    heure = texte(entier(s / 3600)) + " h " + morceau("0", 1, 1 - entier(mn / 10)) + texte(mn)
     ecris (6.3, 12.4) "Vélib' autour de " + lieu taille 0.7 couleur "#1f3b73"
     ecris (6.3, 11.4) "en direct, " + heure + " : le nombre de vélos est écrit dans chaque station" taille 0.4 couleur "#5a6475"
     point (-8, -11.2) rayon 0.25 couleur "#2ca02c"
@@ -247,7 +250,7 @@ fn carte(lieu, lon0, lat0, infos, etats)
     point (5, -11.2) rayon 0.2 couleur "#1f3b73"
     cercle (5, -11.2) rayon 0.33 couleur "#1f3b73"
     ecris (6.8, -11.35) "l'adresse" taille 0.38
-    ecris (6.3, -12.4) "Sources : Vélib' Métropole (données ouvertes GBFS), Géoplateforme de l'IGN. Distances à vol d'oiseau." taille 0.3 couleur "gris"
+    ecris (6.3, -12.4) "Sources : Vélib' Métropole (données ouvertes GBFS) ; adresse et fond Plan IGN : Géoplateforme de l'IGN. Distances à vol d'oiseau." taille 0.3 couleur "gris"
     ret 1
 fin
 

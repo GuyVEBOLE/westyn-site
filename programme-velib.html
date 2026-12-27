@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programme : Comment marche une application Vélib' ? — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (282 lignes), en français, à lire, copier ou télécharger.">
+<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (285 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-velib.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Programme : Comment marche une application Vélib&#x27; ? — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (282 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (285 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-velib.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#velib">Galerie</a> ›</p>
   <h1>Comment marche une application Vélib&#x27; ?</h1>
-  <p class="chapeau">Le programme complet : 282 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <p class="chapeau">Le programme complet : 285 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
   <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?"></a>
@@ -194,19 +194,21 @@ MARCHE = <span class="num">75</span>          <span class="com"># mètres parcou
         <span class="mot">fin</span>
     <span class="mot">fin</span>
 
-    <span class="com"># Le fond : trois disques de plus en plus clairs, à 250 m, 500 m et 1 km de l&#x27;adresse</span>
-    <span class="mot">fn</span> disque(r, c)
-        lx = [<span class="num">0.0</span>]
-        ly = [<span class="num">0.0</span>]
-        <span class="mot">de</span> a <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">355</span> pas <span class="num">5</span>)
-            lx = <span class="fon">ajoute</span>(lx, r * <span class="fon">cos</span>(a))
-            ly = <span class="fon">ajoute</span>(ly, r * <span class="fon">sin</span>(a))
-        <span class="mot">fin</span>
-        forme morceau(lx, <span class="num">2</span>, <span class="fon">taille</span>(lx)), morceau(ly, <span class="num">2</span>, <span class="fon">taille</span>(ly)) couleur c bord <span class="txt">&quot;#d5dde8&quot;</span>
+    <span class="com"># Le fond : le Plan IGN en filigrane. Le service WMS de l&#x27;IGN renvoie l&#x27;image d&#x27;un rectangle</span>
+    <span class="com"># de latitudes et longitudes : on lui demande exactement le carré de la carte (1,05 km de chaque côté).</span>
+    <span class="com"># Dans ce rectangle, l&#x27;image est proportionnelle aux longitudes et aux latitudes, comme notre carte.</span>
+    dlat = <span class="num">1.05</span> / <span class="num">111.2</span>
+    dlon = <span class="num">1.05</span> / (<span class="num">111.2</span> * <span class="fon">cos</span>(lat0))
+    fond = <span class="txt">&quot;https://data.geopf.fr/wms-r?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&amp;STYLES=&amp;CRS=EPSG:4326&amp;FORMAT=image/jpeg&amp;WIDTH=1000&amp;HEIGHT=1000&amp;BBOX=&quot;</span>
+    fond = fond + <span class="fon">texte</span>(lat0 - dlat) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lon0 - dlon) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lat0 + dlat) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lon0 + dlon)
+    <span class="mot">essaie</span>
+        image (<span class="num">0</span>, <span class="num">0</span>) fond largeur <span class="num">1.05</span> * <span class="num">2</span> * ECHELLE opacite <span class="num">0.4</span>
+    <span class="mot">sinon</span>
+        <span class="fon">affl</span> <span class="txt">&quot;(plan IGN indisponible : la carte est dessinée sans fond)&quot;</span>
     <span class="mot">fin</span>
-    disque(<span class="num">10.0</span>, <span class="txt">&quot;#f4f7fb&quot;</span>)
-    disque(<span class="num">5.0</span>, <span class="txt">&quot;#eaf0f7&quot;</span>)
-    disque(<span class="num">2.5</span>, <span class="txt">&quot;#dfe8f2&quot;</span>)
+    <span class="mot">de</span> r [<span class="num">2.5</span>, <span class="num">5.0</span>, <span class="num">10.0</span>]
+        <span class="fon">cercle</span> (<span class="num">0</span>, <span class="num">0</span>) rayon r couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    <span class="mot">fin</span>
     <span class="com"># le nord</span>
     forme [<span class="num">9.3</span>, <span class="num">9.6</span>, <span class="num">9.9</span>], [<span class="num">9.3</span>, <span class="num">10.2</span>, <span class="num">9.3</span>] couleur <span class="txt">&quot;#1f3b73&quot;</span>
     ecris (<span class="num">9.6</span>, <span class="num">10.4</span>) <span class="txt">&quot;N&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
@@ -279,7 +281,8 @@ MARCHE = <span class="num">75</span>          <span class="com"># mètres parcou
     ecris (<span class="num">21.3</span>, -<span class="num">4.45</span>) <span class="txt">&quot;· places libres&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> couleur <span class="txt">&quot;#5a6475&quot;</span>
 
     s = maintenant()
-    heure = <span class="fon">texte</span>(<span class="fon">entier</span>(s / <span class="num">3600</span>)) + <span class="txt">&quot; h &quot;</span> + <span class="fon">texte</span>(<span class="fon">entier</span>((s % <span class="num">3600</span>) / <span class="num">60</span>))
+    mn = <span class="fon">entier</span>((s % <span class="num">3600</span>) / <span class="num">60</span>)
+    heure = <span class="fon">texte</span>(<span class="fon">entier</span>(s / <span class="num">3600</span>)) + <span class="txt">&quot; h &quot;</span> + morceau(<span class="txt">&quot;0&quot;</span>, <span class="num">1</span>, <span class="num">1</span> - <span class="fon">entier</span>(mn / <span class="num">10</span>)) + <span class="fon">texte</span>(mn)
     ecris (<span class="num">6.3</span>, <span class="num">12.4</span>) <span class="txt">&quot;Vélib&#x27; autour de &quot;</span> + lieu <span class="fon">taille</span> <span class="num">0.7</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
     ecris (<span class="num">6.3</span>, <span class="num">11.4</span>) <span class="txt">&quot;en direct, &quot;</span> + heure + <span class="txt">&quot; : le nombre de vélos est écrit dans chaque station&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#5a6475&quot;</span>
     <span class="fon">point</span> (-<span class="num">8</span>, -<span class="num">11.2</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;#2ca02c&quot;</span>
@@ -291,7 +294,7 @@ MARCHE = <span class="num">75</span>          <span class="com"># mètres parcou
     <span class="fon">point</span> (<span class="num">5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
     <span class="fon">cercle</span> (<span class="num">5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.33</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
     ecris (<span class="num">6.8</span>, -<span class="num">11.35</span>) <span class="txt">&quot;l&#x27;adresse&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
-    ecris (<span class="num">6.3</span>, -<span class="num">12.4</span>) <span class="txt">&quot;Sources : Vélib&#x27; Métropole (données ouvertes GBFS), Géoplateforme de l&#x27;IGN. Distances à vol d&#x27;oiseau.&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> couleur <span class="txt">&quot;gris&quot;</span>
+    ecris (<span class="num">6.3</span>, -<span class="num">12.4</span>) <span class="txt">&quot;Sources : Vélib&#x27; Métropole (données ouvertes GBFS) ; adresse et fond Plan IGN : Géoplateforme de l&#x27;IGN. Distances à vol d&#x27;oiseau.&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> couleur <span class="txt">&quot;gris&quot;</span>
     <span class="mot">ret</span> <span class="num">1</span>
 <span class="mot">fin</span>
 
