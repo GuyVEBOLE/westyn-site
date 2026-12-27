@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Le double pendule — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Le double pendule » (67 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-double_pendule.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Le double pendule — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Le double pendule » (67 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-double_pendule.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#double_pendule">Galerie</a> ›</p>
+  <h1>Le double pendule</h1>
+  <p class="chapeau">Le programme complet : 67 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/double_pendule.jpg"><img class="apercu-prog" src="images/double_pendule.jpg" alt="Le double pendule"></a>
+  <p class="actions"><a class="bouton" href="programmes/double_pendule.wy" download>Télécharger double_pendule.wy</a>
+  <a class="bouton clair" href="galerie.html#double_pendule">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run double_pendule.wy</code> ; pour en faire un programme autonome : <code>wy build double_pendule.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Double pendule : deux départs qui ne diffèrent que d&#x27;un millième de radian</span>
+<span class="com"># Équations de Lagrange (masses et longueurs égales à 1, g = 9,81), intégrées par Runge-Kutta 4,</span>
+<span class="com"># pas de temps 0,001 s pendant 20 s. On trace le bout du second bras pour chaque départ.</span>
+G = <span class="num">9.81</span>
+<span class="mot">fn</span> s(a)
+    <span class="mot">ret</span> <span class="fon">sin</span>(a * <span class="num">180</span> / pi)
+<span class="mot">fin</span>
+<span class="mot">fn</span> c(a)
+    <span class="mot">ret</span> <span class="fon">cos</span>(a * <span class="num">180</span> / pi)
+<span class="mot">fin</span>
+<span class="com"># v = [θ1, ω1, θ2, ω2]</span>
+<span class="mot">fn</span> derivee(v)
+    d = v[<span class="num">1</span>] - v[<span class="num">3</span>]
+    den = <span class="num">3</span> - c(<span class="num">2</span> * d)
+    a1 = (-<span class="num">3</span> * G * s(v[<span class="num">1</span>]) - G * s(v[<span class="num">1</span>] - <span class="num">2</span> * v[<span class="num">3</span>]) - <span class="num">2</span> * s(d) * (v[<span class="num">4</span>] * v[<span class="num">4</span>] + v[<span class="num">2</span>] * v[<span class="num">2</span>] * c(d))) / den
+    a2 = <span class="num">2</span> * s(d) * (<span class="num">2</span> * v[<span class="num">2</span>] * v[<span class="num">2</span>] + <span class="num">2</span> * G * c(v[<span class="num">1</span>]) + v[<span class="num">4</span>] * v[<span class="num">4</span>] * c(d)) / den
+    <span class="mot">ret</span> [v[<span class="num">2</span>], a1, v[<span class="num">4</span>], a2]
+<span class="mot">fin</span>
+<span class="mot">fn</span> pousse(v, k, h)
+    <span class="mot">ret</span> [v[<span class="num">1</span>] + h * k[<span class="num">1</span>], v[<span class="num">2</span>] + h * k[<span class="num">2</span>], v[<span class="num">3</span>] + h * k[<span class="num">3</span>], v[<span class="num">4</span>] + h * k[<span class="num">4</span>]]
+<span class="mot">fin</span>
+<span class="mot">fn</span> rk4(v, h)
+    k1 = derivee(v)
+    k2 = derivee(pousse(v, k1, h / <span class="num">2</span>))
+    k3 = derivee(pousse(v, k2, h / <span class="num">2</span>))
+    k4 = derivee(pousse(v, k3, h))
+    <span class="mot">ret</span> [v[<span class="num">1</span>] + h / <span class="num">6</span> * (k1[<span class="num">1</span>] + <span class="num">2</span> * k2[<span class="num">1</span>] + <span class="num">2</span> * k3[<span class="num">1</span>] + k4[<span class="num">1</span>]), v[<span class="num">2</span>] + h / <span class="num">6</span> * (k1[<span class="num">2</span>] + <span class="num">2</span> * k2[<span class="num">2</span>] + <span class="num">2</span> * k3[<span class="num">2</span>] + k4[<span class="num">2</span>]), v[<span class="num">3</span>] + h / <span class="num">6</span> * (k1[<span class="num">3</span>] + <span class="num">2</span> * k2[<span class="num">3</span>] + <span class="num">2</span> * k3[<span class="num">3</span>] + k4[<span class="num">3</span>]), v[<span class="num">4</span>] + h / <span class="num">6</span> * (k1[<span class="num">4</span>] + <span class="num">2</span> * k2[<span class="num">4</span>] + <span class="num">2</span> * k3[<span class="num">4</span>] + k4[<span class="num">4</span>])]
+<span class="mot">fin</span>
+<span class="mot">fn</span> energie(v)
+    <span class="mot">ret</span> v[<span class="num">2</span>] * v[<span class="num">2</span>] + <span class="num">0.5</span> * v[<span class="num">4</span>] * v[<span class="num">4</span>] + v[<span class="num">2</span>] * v[<span class="num">4</span>] * c(v[<span class="num">1</span>] - v[<span class="num">3</span>]) - <span class="num">2</span> * G * c(v[<span class="num">1</span>]) - G * c(v[<span class="num">3</span>])
+<span class="mot">fin</span>
+forme [-<span class="num">12</span>, <span class="num">12</span>, <span class="num">12</span>, -<span class="num">12</span>], [-<span class="num">12</span>, -<span class="num">12</span>, <span class="num">9</span>, <span class="num">9</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+ECH = <span class="num">4.0</span>
+h = <span class="num">0.001</span>
+a = [<span class="num">2.0</span>, <span class="num">0.0</span>, <span class="num">2.0</span>, <span class="num">0.0</span>]
+b = [<span class="num">2.001</span>, <span class="num">0.0</span>, <span class="num">2.0</span>, <span class="num">0.0</span>]
+xa = ECH * (s(a[<span class="num">1</span>]) + s(a[<span class="num">3</span>]))
+ya = -ECH * (c(a[<span class="num">1</span>]) + c(a[<span class="num">3</span>]))
+xb = xa
+yb = ya
+ecart = -<span class="num">1.0</span>
+e0 = energie(a)
+n = <span class="num">0</span>
+<span class="mot">de</span> t <span class="fon">interv</span>(h a <span class="num">20</span> pas h)
+    a = rk4(a, h)
+    b = rk4(b, h)
+    n = n + <span class="num">1</span>
+    <span class="mot">si</span> n % <span class="num">5</span> == <span class="num">0</span>
+        x1 = ECH * (s(a[<span class="num">1</span>]) + s(a[<span class="num">3</span>]))
+        y1 = -ECH * (c(a[<span class="num">1</span>]) + c(a[<span class="num">3</span>]))
+        x2 = ECH * (s(b[<span class="num">1</span>]) + s(b[<span class="num">3</span>]))
+        y2 = -ECH * (c(b[<span class="num">1</span>]) + c(b[<span class="num">3</span>]))
+        <span class="fon">ligne</span> (xa, ya) a (x1, y1) couleur <span class="txt">&quot;#2ec4b6&quot;</span>
+        <span class="fon">ligne</span> (xb, yb) a (x2, y2) couleur <span class="txt">&quot;#ff5d8f&quot;</span>
+        <span class="mot">si</span> ecart &lt; <span class="num">0</span> <span class="mot">et</span> (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) &gt; <span class="num">0.25</span>
+            ecart = t
+        <span class="mot">fin</span>
+        xa = x1
+        ya = y1
+        xb = x2
+        yb = y2
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="fon">point</span> (<span class="num">0</span>, <span class="num">0</span>) rayon <span class="num">0.12</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">0</span>, -<span class="num">9.6</span>, <span class="txt">&quot;Départs : θ1 = 2 rad et θ1 = 2,001 rad. &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; pas de Runge-Kutta 4 pour chacun.&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">0</span>, -<span class="num">10.4</span>, <span class="txt">&quot;Les deux trajectoires s&#x27;écartent de plus de 0,5 (à l&#x27;échelle des bras) après &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(ecart, <span class="num">2</span>)) + <span class="txt">&quot; s.&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">0</span>, -<span class="num">11.2</span>, <span class="txt">&quot;Contrôle : l&#x27;énergie passe de &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(e0, <span class="num">6</span>)) + <span class="txt">&quot; à &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(energie(a), <span class="num">6</span>)) + <span class="txt">&quot; en 20 s (écart &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(abs(energie(a) - e0) * <span class="num">1000000000</span>, <span class="num">0</span>)) + <span class="txt">&quot; milliardièmes).&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

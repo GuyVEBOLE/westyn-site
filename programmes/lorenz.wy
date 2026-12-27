@@ -1,0 +1,33 @@
+# Attracteur de Lorenz : dx/dt = σ(y − x), dy/dt = x(ρ − z) − y, dz/dt = xy − βz
+# σ = 10, ρ = 28, β = 8/3 ; intégration par Runge-Kutta d'ordre 4, pas de temps 0,002
+SIGMA = 10.0
+RHO = 28.0
+BETA = 8.0 / 3.0
+fn champ(v)
+    ret [SIGMA * (v[2] - v[1]), v[1] * (RHO - v[3]) - v[2], v[1] * v[2] - BETA * v[3]]
+fin
+fn plus(v, k, h)
+    ret [v[1] + h * k[1], v[2] + h * k[2], v[3] + h * k[3]]
+fin
+forme [-16, 16, 16, -16], [-12, -12, 12, 12] couleur "#0b1020"
+h = 0.002
+v = [1.0, 1.0, 1.0]
+px = 0.0
+py = 0.0
+n = 0
+de t interv(0 a 60 pas h)
+    k1 = champ(v)
+    k2 = champ(plus(v, k1, h / 2))
+    k3 = champ(plus(v, k2, h / 2))
+    k4 = champ(plus(v, k3, h))
+    v = [v[1] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]), v[2] + h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]), v[3] + h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3])]
+    x = v[1] * 0.5
+    y = (v[3] - 25) * 0.42
+    si t > 1
+        ligne (px, py) a (x, y) couleur melange("#2ec4b6", "#ff5d8f", (v[3] - 5) / 40)
+        n = n + 1
+    fin
+    px = x
+    py = y
+fin
+ecris -9, -11, "Lorenz, Runge-Kutta 4 : " + texte(n) + " segments" couleur "#cfd8e3"

@@ -66,6 +66,34 @@
     <a href="images/papillon.jpg"><img src="images/papillon.jpg" alt="Le papillon de Temple Fay" loading="lazy"></a>
     <figcaption><strong>Le papillon de Temple Fay</strong>La courbe r = e^cos(t) − 2·cos(4t) − sin⁵(t/12), découverte en 1989 : il faut 12 tours complets, 4 320 degrés, pour qu&#x27;elle se referme. Avec de t interv(0 a 4320 pas 0.1), Westyn la trace en 43 200 segments, colorés du turquoise au rose avec melange. Le pas fin est indispensable : les boucles des ailes sont presque superposées, et un pas grossier les écrase en zigzags.<span class="lignes">22 lignes de Westyn · <a href="programme-papillon.html">Voir le programme</a></span></figcaption>
   </figure>
+  <figure id="lorenz" class="large">
+    <a href="images/lorenz.jpg"><img src="images/lorenz.jpg" alt="L&#x27;attracteur de Lorenz" loading="lazy"></a>
+    <figcaption><strong>L&#x27;attracteur de Lorenz</strong>Le système de Lorenz (σ = 10, ρ = 28, β = 8/3), intégré par la méthode de Runge-Kutta d&#x27;ordre 4 avec un pas de temps de 0,002 : de t interv(0 a 60 pas h). La trajectoire, 29 500 segments colorés selon l&#x27;altitude z, tourne autour de deux points sans jamais repasser par le même chemin.<span class="lignes">33 lignes de Westyn · <a href="programme-lorenz.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="bifurcation" class="large">
+    <a href="images/bifurcation.jpg"><img src="images/bifurcation.jpg" alt="Bifurcation de la suite logistique" loading="lazy"></a>
+    <figcaption><strong>Bifurcation de la suite logistique</strong>Pour chaque r de 2,8 à 4 par pas de 0,002, la suite x ↦ r·x·(1 − x) est itérée 400 fois, puis ses 80 valeurs suivantes sont placées : 48 080 points. La période double à r = 3, puis à 3,449, et ainsi de suite jusqu&#x27;au chaos vers 3,570 ; la bande sombre vers 3,828 est la fenêtre de période 3.<span class="lignes">29 lignes de Westyn · <a href="programme-bifurcation.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="newton">
+    <a href="images/newton.jpg"><img src="images/newton.jpg" alt="Fractale de Newton" loading="lazy"></a>
+    <figcaption><strong>Fractale de Newton</strong>La méthode de Newton z ↦ z − (z³ − 1)/(3z²), lancée depuis 66 000 points du plan complexe, nombres complexes calculés à la main. Chaque point prend la couleur de la racine atteinte (1, j ou j²), plus sombre quand il a fallu plus d&#x27;itérations : les frontières entre bassins sont fractales. Avec wy build, le calcul prend 0,025 seconde ; wy run met 1,9 seconde.<span class="lignes">62 lignes de Westyn · <a href="programme-newton.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="double_pendule">
+    <a href="images/double_pendule.jpg"><img src="images/double_pendule.jpg" alt="Le double pendule" loading="lazy"></a>
+    <figcaption><strong>Le double pendule</strong>Deux doubles pendules lâchés de 2 rad et de 2,001 rad, intégrés par Runge-Kutta 4 (20 000 pas de 0,001 s pour chacun, équations de Lagrange). Les deux trajectoires du bout du bras s&#x27;écartent nettement après 5,25 s : c&#x27;est le chaos. Le programme contrôle lui-même son calcul : l&#x27;énergie ne varie que de 27 milliardièmes en 20 s.<span class="lignes">67 lignes de Westyn · <a href="programme-double_pendule.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="fourier" class="large">
+    <a href="images/fourier.jpg"><img src="images/fourier.jpg" alt="Fourier et le phénomène de Gibbs" loading="lazy"></a>
+    <figcaption><strong>Fourier et le phénomène de Gibbs</strong>Le signal carré reconstruit avec 1, 2, 5 puis 50 harmoniques impaires. Plus il y en a, plus la somme colle au carré, sauf près des sauts : le programme mesure un dépassement de 8,95 % du saut avec 50 harmoniques, la valeur théorique du phénomène de Gibbs.<span class="lignes">40 lignes de Westyn · <a href="programme-fourier.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="chaleur">
+    <a href="images/chaleur.jpg"><img src="images/chaleur.jpg" alt="L&#x27;équation de la chaleur" loading="lazy"></a>
+    <figcaption><strong>L&#x27;équation de la chaleur</strong>Différences finies sur une barre de 101 points, schéma explicite stable (dt = 0,4·dx²), 5 000 pas de temps. Les courbes montrent le profil à 8 instants ; les points blancs sont la solution exacte, que le programme calcule aussi : le plus grand écart est 0,00052. Avec wy build, le calcul prend 0,009 seconde ; wy run met 1,5 seconde.<span class="lignes">53 lignes de Westyn · <a href="programme-chaleur.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="monte_carlo" class="large">
+    <a href="images/monte_carlo.jpg"><img src="images/monte_carlo.jpg" alt="π par Monte-Carlo" loading="lazy"></a>
+    <figcaption><strong>π par Monte-Carlo</strong>Un million de points tirés au hasard dans un carré : la proportion tombée dans le quart de disque tend vers π/4. À droite, l&#x27;estimation selon le nombre de tirages, en échelle logarithmique, entre les bornes π ± 1,64/√n. Dans ce tirage, π ≈ 3,141804 après un million de points.<span class="lignes">85 lignes de Westyn · <a href="programme-monte_carlo.html">Voir le programme</a></span></figcaption>
+  </figure>
   <figure id="kaleidoscope">
     <video poster="images/kaleidoscope.jpg" autoplay muted loop playsinline controls aria-label="Kaléidoscope"><source src="images/kaleidoscope.webm" type="video/webm"><source src="images/kaleidoscope.mp4" type="video/mp4"></video>
     <figcaption><strong>Kaléidoscope</strong>Un motif dessiné dans un secteur de 30°, recopié 12 fois en miroir ; chaque couleur est fabriquée avec rgb(rouge, vert, bleu). Les couleurs et les formes changent à chaque image, et le bas affiche la recette de la couleur principale.<span class="lignes">86 lignes de Westyn · <a href="programme-kaleidoscope.html">Voir le programme</a></span></figcaption>

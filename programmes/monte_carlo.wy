@@ -1,0 +1,85 @@
+# Méthode de Monte-Carlo : estimer π en tirant des points au hasard dans un carré
+# La proportion de points dans le quart de disque tend vers π/4.
+# À droite, l'estimation après n tirages (n de 10 à 1 000 000, échelle logarithmique),
+# entre les bornes π ± 1,64/√n : l'écart type théorique, qui diminue comme 1/√n.
+forme [-14, 14, 14, -14], [-8.5, -8.5, 8.5, 8.5] couleur "#0b1020"
+TOTAL = 1000000
+M = 1000000
+# carré de gauche : de (-13, -6) à (-1, 6)
+ligne (-13, -6) a (-1, -6) couleur "#3a4560"
+ligne (-1, -6) a (-1, 6) couleur "#3a4560"
+ligne (-1, 6) a (-13, 6) couleur "#3a4560"
+ligne (-13, 6) a (-13, -6) couleur "#3a4560"
+de a interv(0 a 90 pas 0.5)
+    si a > 0
+        ligne (-13 + 12 * cos(a - 0.5), -6 + 12 * sin(a - 0.5)) a (-13 + 12 * cos(a), -6 + 12 * sin(a)) couleur "#55607a"
+    fin
+fin
+# axes de droite : x = log10(n) de 1 à 6 → de 1 à 13 ; y = estimation de 2,9 à 3,4
+fn gx(n)
+    ret 1 + (ln(n) / ln(10) - 1) / 5 * 12
+fin
+fn gy(v)
+    ret (v - 3.15) * 24
+fin
+ligne (1, gy(pi)) a (13, gy(pi)) couleur "#55607a"
+ecris 13.6, gy(pi) - 0.15, "π" taille 0.45 couleur "#cfd8e3"
+ecris 0.3, gy(3.4) - 0.15, "3,4" taille 0.35 couleur "#cfd8e3"
+ecris 0.3, gy(2.9) - 0.15, "2,9" taille 0.35 couleur "#cfd8e3"
+de e interv(1 a 6)
+    ecris gx(puissance(10, e)), -7.2, "10^" + texte(e) taille 0.35 couleur "#cfd8e3"
+fin
+dedans = 0
+px = 0.0
+py = 0.0
+bx = 0.0
+by1 = 0.0
+by2 = 0.0
+prochain = 10.0
+de n interv(1 a TOTAL)
+    x = alea(0, M) / M
+    y = alea(0, M) / M
+    si x * x + y * y <= 1
+        dedans = dedans + 1
+        si n <= 4000
+            point (-13 + 12 * x, -6 + 12 * y) rayon 0.05 couleur "#2ec4b6"
+        fin
+    sinon
+        si n <= 4000
+            point (-13 + 12 * x, -6 + 12 * y) rayon 0.05 couleur "#ff5d8f"
+        fin
+    fin
+    si n >= prochain
+        est = 4.0 * dedans / n
+        g = gx(n)
+        v = est
+        si v > 3.4
+            v = 3.4
+        fin
+        si v < 2.9
+            v = 2.9
+        fin
+        b1 = pi + 1.64 / racine(n)
+        b2 = pi - 1.64 / racine(n)
+        si b1 > 3.4
+            b1 = 3.4
+        fin
+        si b2 < 2.9
+            b2 = 2.9
+        fin
+        si n > 10
+            ligne (px, py) a (g, gy(v)) couleur "#ffbf69"
+            ligne (bx, by1) a (g, gy(b1)) couleur "#3a86ff"
+            ligne (bx, by2) a (g, gy(b2)) couleur "#3a86ff"
+        fin
+        px = g
+        py = gy(v)
+        bx = g
+        by1 = gy(b1)
+        by2 = gy(b2)
+        prochain = prochain * 1.02
+    fin
+fin
+ecris -7, 6.8, "4 000 premiers points" taille 0.45 couleur "#cfd8e3"
+ecris 7, 6.8, "estimation de π selon le nombre de tirages" taille 0.45 couleur "#cfd8e3"
+ecris 0, -8, "Après " + texte(TOTAL) + " tirages : π ≈ " + texte(4.0 * dedans / TOTAL) + " (écart " + texte(arrondi(abs(4.0 * dedans / TOTAL - pi), 5)) + ")" taille 0.45 couleur "#cfd8e3"

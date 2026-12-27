@@ -1,0 +1,53 @@
+# Équation de la chaleur ∂u/∂t = ∂²u/∂x² sur une barre [0, 1], bouts maintenus à 0
+# Schéma explicite aux différences finies : 101 points, dx = 0,01, dt = 0,4·dx² (stable car ≤ 0,5·dx²).
+# Départ : u(x, 0) = sin(πx) + 0,5·sin(5πx). Solution exacte connue :
+# u(x, t) = e^(−π²t)·sin(πx) + 0,5·e^(−25π²t)·sin(5πx), qui sert de contrôle.
+forme [-13, 13, 13, -13], [-8.5, -8.5, 8.5, 8.5] couleur "#0b1020"
+N = 100
+dx = 1.0 / N
+dt = 0.4 * dx * dx
+fn exacte(x, t)
+    ret exp(-pi * pi * t) * sin(180 * x) + 0.5 * exp(-25 * pi * pi * t) * sin(900 * x)
+fin
+fn gx(i)
+    ret i * 22.0 / N - 11
+fin
+fn gy(v)
+    ret v * 7 - 4.8
+fin
+u = []
+de i interv(0 a N)
+    u = ajoute(u, exacte(i * dx, 0))
+fin
+w = u
+INSTANTS = [0.0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2]
+pas_faits = 0
+erreur = 0.0
+de q interv(1 a taille(INSTANTS))
+    # avancer jusqu'à l'instant voulu
+    tq pas_faits * dt < INSTANTS[q] - dt / 2
+        de i interv(2 a N)
+            w[i] = u[i] + dt / (dx * dx) * (u[i + 1] - 2 * u[i] + u[i - 1])
+        fin
+        u = w
+        pas_faits = pas_faits + 1
+    fin
+    t = pas_faits * dt
+    c = melange("#ff5d8f", "#2ec4b6", (q - 1) / (taille(INSTANTS) - 1))
+    de i interv(1 a N)
+        ligne (gx(i - 1), gy(u[i])) a (gx(i), gy(u[i + 1])) couleur c
+    fin
+    de i interv(0 a N pas 5)
+        point (gx(i), gy(exacte(i * dx, t))) rayon 0.06 couleur "#cfd8e3"
+    fin
+    de i interv(0 a N)
+        e = abs(u[i + 1] - exacte(i * dx, t))
+        si e > erreur
+            erreur = e
+        fin
+    fin
+    ecris -10.5 + (q - 1) * 3, -6.8, "t = " + texte(INSTANTS[q]) taille 0.38 couleur c
+fin
+ligne (-11, gy(0)) a (11, gy(0)) couleur "#3a4560"
+ecris 0, 7.4, "Chaleur : " + texte(pas_faits) + " pas de temps ; points blancs = solution exacte" taille 0.45 couleur "#cfd8e3"
+ecris 0, -7.8, "plus grand écart avec la solution exacte : " + texte(arrondi(erreur, 5)) + ", pour un profil de départ qui monte à 1,5" taille 0.4 couleur "#cfd8e3"

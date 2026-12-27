@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : L'équation de la chaleur — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « L&#x27;équation de la chaleur » (53 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-chaleur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : L&#x27;équation de la chaleur — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « L&#x27;équation de la chaleur » (53 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-chaleur.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#chaleur">Galerie</a> ›</p>
+  <h1>L&#x27;équation de la chaleur</h1>
+  <p class="chapeau">Le programme complet : 53 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/chaleur.jpg"><img class="apercu-prog" src="images/chaleur.jpg" alt="L&#x27;équation de la chaleur"></a>
+  <p class="actions"><a class="bouton" href="programmes/chaleur.wy" download>Télécharger chaleur.wy</a>
+  <a class="bouton clair" href="galerie.html#chaleur">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run chaleur.wy</code> ; pour en faire un programme autonome : <code>wy build chaleur.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Équation de la chaleur ∂u/∂t = ∂²u/∂x² sur une barre [0, 1], bouts maintenus à 0</span>
+<span class="com"># Schéma explicite aux différences finies : 101 points, dx = 0,01, dt = 0,4·dx² (stable car ≤ 0,5·dx²).</span>
+<span class="com"># Départ : u(x, 0) = sin(πx) + 0,5·sin(5πx). Solution exacte connue :</span>
+<span class="com"># u(x, t) = e^(−π²t)·sin(πx) + 0,5·e^(−25π²t)·sin(5πx), qui sert de contrôle.</span>
+forme [-<span class="num">13</span>, <span class="num">13</span>, <span class="num">13</span>, -<span class="num">13</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+N = <span class="num">100</span>
+dx = <span class="num">1.0</span> / N
+dt = <span class="num">0.4</span> * dx * dx
+<span class="mot">fn</span> exacte(x, t)
+    <span class="mot">ret</span> exp(-pi * pi * t) * <span class="fon">sin</span>(<span class="num">180</span> * x) + <span class="num">0.5</span> * exp(-<span class="num">25</span> * pi * pi * t) * <span class="fon">sin</span>(<span class="num">900</span> * x)
+<span class="mot">fin</span>
+<span class="mot">fn</span> gx(i)
+    <span class="mot">ret</span> i * <span class="num">22.0</span> / N - <span class="num">11</span>
+<span class="mot">fin</span>
+<span class="mot">fn</span> gy(v)
+    <span class="mot">ret</span> v * <span class="num">7</span> - <span class="num">4.8</span>
+<span class="mot">fin</span>
+u = []
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a N)
+    u = <span class="fon">ajoute</span>(u, exacte(i * dx, <span class="num">0</span>))
+<span class="mot">fin</span>
+w = u
+INSTANTS = [<span class="num">0.0</span>, <span class="num">0.002</span>, <span class="num">0.005</span>, <span class="num">0.01</span>, <span class="num">0.02</span>, <span class="num">0.05</span>, <span class="num">0.1</span>, <span class="num">0.2</span>]
+pas_faits = <span class="num">0</span>
+erreur = <span class="num">0.0</span>
+<span class="mot">de</span> q <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(INSTANTS))
+    <span class="com"># avancer jusqu&#x27;à l&#x27;instant voulu</span>
+    <span class="mot">tq</span> pas_faits * dt &lt; INSTANTS[q] - dt / <span class="num">2</span>
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a N)
+            w[i] = u[i] + dt / (dx * dx) * (u[i + <span class="num">1</span>] - <span class="num">2</span> * u[i] + u[i - <span class="num">1</span>])
+        <span class="mot">fin</span>
+        u = w
+        pas_faits = pas_faits + <span class="num">1</span>
+    <span class="mot">fin</span>
+    t = pas_faits * dt
+    c = <span class="fon">melange</span>(<span class="txt">&quot;#ff5d8f&quot;</span>, <span class="txt">&quot;#2ec4b6&quot;</span>, (q - <span class="num">1</span>) / (<span class="fon">taille</span>(INSTANTS) - <span class="num">1</span>))
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a N)
+        <span class="fon">ligne</span> (gx(i - <span class="num">1</span>), gy(u[i])) a (gx(i), gy(u[i + <span class="num">1</span>])) couleur c
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a N pas <span class="num">5</span>)
+        <span class="fon">point</span> (gx(i), gy(exacte(i * dx, t))) rayon <span class="num">0.06</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a N)
+        e = abs(u[i + <span class="num">1</span>] - exacte(i * dx, t))
+        <span class="mot">si</span> e &gt; erreur
+            erreur = e
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    ecris -<span class="num">10.5</span> + (q - <span class="num">1</span>) * <span class="num">3</span>, -<span class="num">6.8</span>, <span class="txt">&quot;t = &quot;</span> + <span class="fon">texte</span>(INSTANTS[q]) <span class="fon">taille</span> <span class="num">0.38</span> couleur c
+<span class="mot">fin</span>
+<span class="fon">ligne</span> (-<span class="num">11</span>, gy(<span class="num">0</span>)) a (<span class="num">11</span>, gy(<span class="num">0</span>)) couleur <span class="txt">&quot;#3a4560&quot;</span>
+ecris <span class="num">0</span>, <span class="num">7.4</span>, <span class="txt">&quot;Chaleur : &quot;</span> + <span class="fon">texte</span>(pas_faits) + <span class="txt">&quot; pas de temps ; points blancs = solution exacte&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">0</span>, -<span class="num">7.8</span>, <span class="txt">&quot;plus grand écart avec la solution exacte : &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(erreur, <span class="num">5</span>)) + <span class="txt">&quot;, pour un profil de départ qui monte à 1,5&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

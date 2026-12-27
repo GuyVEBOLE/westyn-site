@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Fractale de Newton — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Fractale de Newton » (62 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-newton.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Fractale de Newton — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Fractale de Newton » (62 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-newton.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#newton">Galerie</a> ›</p>
+  <h1>Fractale de Newton</h1>
+  <p class="chapeau">Le programme complet : 62 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/newton.jpg"><img class="apercu-prog" src="images/newton.jpg" alt="Fractale de Newton"></a>
+  <p class="actions"><a class="bouton" href="programmes/newton.wy" download>Télécharger newton.wy</a>
+  <a class="bouton clair" href="galerie.html#newton">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run newton.wy</code> ; pour en faire un programme autonome : <code>wy build newton.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Fractale de Newton : la méthode de Newton appliquée à z³ = 1 dans le plan complexe</span>
+<span class="com"># Chaque case part d&#x27;un point z, itère z ↦ z − (z³ − 1) / (3z²) et prend la couleur</span>
+<span class="com"># de la racine atteinte (1, j ou j²), plus sombre quand il a fallu beaucoup d&#x27;itérations.</span>
+COULEURS = [<span class="txt">&quot;#2ec4b6&quot;</span>, <span class="txt">&quot;#ffbf69&quot;</span>, <span class="txt">&quot;#ff5d8f&quot;</span>]
+RX = [<span class="num">1.0</span>, -<span class="num">0.5</span>, -<span class="num">0.5</span>]
+RY = [<span class="num">0.0</span>, <span class="num">0.8660254037844386</span>, -<span class="num">0.8660254037844386</span>]
+L = <span class="num">300</span>
+H = <span class="num">220</span>
+X0 = -<span class="num">1.6</span>
+Y0 = -<span class="num">1.1</span>
+D = <span class="num">3.2</span> / L
+ECH = <span class="num">7.0</span> / <span class="num">1.1</span>
+<span class="mot">fn</span> couleur_de(a, b)
+    x = a
+    y = b
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">40</span>)
+        x2 = x * x - y * y
+        y2 = <span class="num">2</span> * x * y
+        fx = x2 * x - y2 * y - <span class="num">1</span>
+        fy = x2 * y + y2 * x
+        dx = <span class="num">3</span> * x2
+        dy = <span class="num">3</span> * y2
+        m = dx * dx + dy * dy
+        <span class="mot">si</span> m &lt; <span class="num">0.000000000001</span>
+            <span class="mot">ret</span> <span class="txt">&quot;#0b1020&quot;</span>
+        <span class="mot">fin</span>
+        x = x - (fx * dx + fy * dy) / m
+        y = y - (fy * dx - fx * dy) / m
+        <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+            <span class="mot">si</span> (x - RX[r]) * (x - RX[r]) + (y - RY[r]) * (y - RY[r]) &lt; <span class="num">0.000001</span>
+                <span class="mot">ret</span> <span class="fon">melange</span>(COULEURS[r], <span class="txt">&quot;#0b1020&quot;</span>, k / <span class="num">22</span>)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="txt">&quot;#0b1020&quot;</span>
+<span class="mot">fin</span>
+cases = <span class="num">0</span>
+formes = <span class="num">0</span>
+<span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">0</span> a H - <span class="num">1</span>)
+    b = Y0 + (j + <span class="num">0.5</span>) * D
+    debut = <span class="num">0</span>
+    c0 = couleur_de(X0 + <span class="num">0.5</span> * D, b)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a L)
+        <span class="mot">si</span> i &lt; L
+            c = couleur_de(X0 + (i + <span class="num">0.5</span>) * D, b)
+        <span class="mot">sinon</span>
+            c = <span class="txt">&quot;&quot;</span>
+        <span class="mot">fin</span>
+        cases = cases + <span class="num">1</span>
+        <span class="mot">si</span> c != c0
+            xa = (X0 + debut * D) * ECH
+            xb = (X0 + i * D) * ECH + <span class="num">0.01</span>
+            ya = (Y0 + j * D) * ECH
+            yb = ya + D * ECH * <span class="num">1.15</span>
+            forme [xa, xb, xb, xa], [ya, ya, yb, yb] couleur c0
+            formes = formes + <span class="num">1</span>
+            debut = i
+            c0 = c
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+ecris <span class="num">0</span>, -<span class="num">7.9</span>, <span class="txt">&quot;Newton sur z³ = 1 : &quot;</span> + <span class="fon">texte</span>(cases) + <span class="txt">&quot; points de départ, &quot;</span> + <span class="fon">texte</span>(formes) + <span class="txt">&quot; bandes&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

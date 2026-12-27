@@ -1,0 +1,67 @@
+# Double pendule : deux départs qui ne diffèrent que d'un millième de radian
+# Équations de Lagrange (masses et longueurs égales à 1, g = 9,81), intégrées par Runge-Kutta 4,
+# pas de temps 0,001 s pendant 20 s. On trace le bout du second bras pour chaque départ.
+G = 9.81
+fn s(a)
+    ret sin(a * 180 / pi)
+fin
+fn c(a)
+    ret cos(a * 180 / pi)
+fin
+# v = [θ1, ω1, θ2, ω2]
+fn derivee(v)
+    d = v[1] - v[3]
+    den = 3 - c(2 * d)
+    a1 = (-3 * G * s(v[1]) - G * s(v[1] - 2 * v[3]) - 2 * s(d) * (v[4] * v[4] + v[2] * v[2] * c(d))) / den
+    a2 = 2 * s(d) * (2 * v[2] * v[2] + 2 * G * c(v[1]) + v[4] * v[4] * c(d)) / den
+    ret [v[2], a1, v[4], a2]
+fin
+fn pousse(v, k, h)
+    ret [v[1] + h * k[1], v[2] + h * k[2], v[3] + h * k[3], v[4] + h * k[4]]
+fin
+fn rk4(v, h)
+    k1 = derivee(v)
+    k2 = derivee(pousse(v, k1, h / 2))
+    k3 = derivee(pousse(v, k2, h / 2))
+    k4 = derivee(pousse(v, k3, h))
+    ret [v[1] + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]), v[2] + h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]), v[3] + h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]), v[4] + h / 6 * (k1[4] + 2 * k2[4] + 2 * k3[4] + k4[4])]
+fin
+fn energie(v)
+    ret v[2] * v[2] + 0.5 * v[4] * v[4] + v[2] * v[4] * c(v[1] - v[3]) - 2 * G * c(v[1]) - G * c(v[3])
+fin
+forme [-12, 12, 12, -12], [-12, -12, 9, 9] couleur "#0b1020"
+ECH = 4.0
+h = 0.001
+a = [2.0, 0.0, 2.0, 0.0]
+b = [2.001, 0.0, 2.0, 0.0]
+xa = ECH * (s(a[1]) + s(a[3]))
+ya = -ECH * (c(a[1]) + c(a[3]))
+xb = xa
+yb = ya
+ecart = -1.0
+e0 = energie(a)
+n = 0
+de t interv(h a 20 pas h)
+    a = rk4(a, h)
+    b = rk4(b, h)
+    n = n + 1
+    si n % 5 == 0
+        x1 = ECH * (s(a[1]) + s(a[3]))
+        y1 = -ECH * (c(a[1]) + c(a[3]))
+        x2 = ECH * (s(b[1]) + s(b[3]))
+        y2 = -ECH * (c(b[1]) + c(b[3]))
+        ligne (xa, ya) a (x1, y1) couleur "#2ec4b6"
+        ligne (xb, yb) a (x2, y2) couleur "#ff5d8f"
+        si ecart < 0 et (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) > 0.25
+            ecart = t
+        fin
+        xa = x1
+        ya = y1
+        xb = x2
+        yb = y2
+    fin
+fin
+point (0, 0) rayon 0.12 couleur "#cfd8e3"
+ecris 0, -9.6, "Départs : θ1 = 2 rad et θ1 = 2,001 rad. " + texte(n) + " pas de Runge-Kutta 4 pour chacun." taille 0.4 couleur "#cfd8e3"
+ecris 0, -10.4, "Les deux trajectoires s'écartent de plus de 0,5 (à l'échelle des bras) après " + texte(arrondi(ecart, 2)) + " s." taille 0.4 couleur "#cfd8e3"
+ecris 0, -11.2, "Contrôle : l'énergie passe de " + texte(arrondi(e0, 6)) + " à " + texte(arrondi(energie(a), 6)) + " en 20 s (écart " + texte(arrondi(abs(energie(a) - e0) * 1000000000, 0)) + " milliardièmes)." taille 0.4 couleur "#cfd8e3"

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : π par Monte-Carlo — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « π par Monte-Carlo » (85 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-monte_carlo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : π par Monte-Carlo — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « π par Monte-Carlo » (85 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-monte_carlo.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#monte_carlo">Galerie</a> ›</p>
+  <h1>π par Monte-Carlo</h1>
+  <p class="chapeau">Le programme complet : 85 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/monte_carlo.jpg"><img class="apercu-prog" src="images/monte_carlo.jpg" alt="π par Monte-Carlo"></a>
+  <p class="actions"><a class="bouton" href="programmes/monte_carlo.wy" download>Télécharger monte_carlo.wy</a>
+  <a class="bouton clair" href="galerie.html#monte_carlo">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run monte_carlo.wy</code> ; pour en faire un programme autonome : <code>wy build monte_carlo.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Méthode de Monte-Carlo : estimer π en tirant des points au hasard dans un carré</span>
+<span class="com"># La proportion de points dans le quart de disque tend vers π/4.</span>
+<span class="com"># À droite, l&#x27;estimation après n tirages (n de 10 à 1 000 000, échelle logarithmique),</span>
+<span class="com"># entre les bornes π ± 1,64/√n : l&#x27;écart type théorique, qui diminue comme 1/√n.</span>
+forme [-<span class="num">14</span>, <span class="num">14</span>, <span class="num">14</span>, -<span class="num">14</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+TOTAL = <span class="num">1000000</span>
+M = <span class="num">1000000</span>
+<span class="com"># carré de gauche : de (-13, -6) à (-1, 6)</span>
+<span class="fon">ligne</span> (-<span class="num">13</span>, -<span class="num">6</span>) a (-<span class="num">1</span>, -<span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">1</span>, -<span class="num">6</span>) a (-<span class="num">1</span>, <span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">1</span>, <span class="num">6</span>) a (-<span class="num">13</span>, <span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">13</span>, <span class="num">6</span>) a (-<span class="num">13</span>, -<span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
+<span class="mot">de</span> a <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">90</span> pas <span class="num">0.5</span>)
+    <span class="mot">si</span> a &gt; <span class="num">0</span>
+        <span class="fon">ligne</span> (-<span class="num">13</span> + <span class="num">12</span> * <span class="fon">cos</span>(a - <span class="num">0.5</span>), -<span class="num">6</span> + <span class="num">12</span> * <span class="fon">sin</span>(a - <span class="num">0.5</span>)) a (-<span class="num">13</span> + <span class="num">12</span> * <span class="fon">cos</span>(a), -<span class="num">6</span> + <span class="num">12</span> * <span class="fon">sin</span>(a)) couleur <span class="txt">&quot;#55607a&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="com"># axes de droite : x = log10(n) de 1 à 6 → de 1 à 13 ; y = estimation de 2,9 à 3,4</span>
+<span class="mot">fn</span> gx(n)
+    <span class="mot">ret</span> <span class="num">1</span> + (ln(n) / ln(<span class="num">10</span>) - <span class="num">1</span>) / <span class="num">5</span> * <span class="num">12</span>
+<span class="mot">fin</span>
+<span class="mot">fn</span> gy(v)
+    <span class="mot">ret</span> (v - <span class="num">3.15</span>) * <span class="num">24</span>
+<span class="mot">fin</span>
+<span class="fon">ligne</span> (<span class="num">1</span>, gy(pi)) a (<span class="num">13</span>, gy(pi)) couleur <span class="txt">&quot;#55607a&quot;</span>
+ecris <span class="num">13.6</span>, gy(pi) - <span class="num">0.15</span>, <span class="txt">&quot;π&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">0.3</span>, gy(<span class="num">3.4</span>) - <span class="num">0.15</span>, <span class="txt">&quot;3,4&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">0.3</span>, gy(<span class="num">2.9</span>) - <span class="num">0.15</span>, <span class="txt">&quot;2,9&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="mot">de</span> e <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">6</span>)
+    ecris gx(puissance(<span class="num">10</span>, e)), -<span class="num">7.2</span>, <span class="txt">&quot;10^&quot;</span> + <span class="fon">texte</span>(e) <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="mot">fin</span>
+dedans = <span class="num">0</span>
+px = <span class="num">0.0</span>
+py = <span class="num">0.0</span>
+bx = <span class="num">0.0</span>
+by1 = <span class="num">0.0</span>
+by2 = <span class="num">0.0</span>
+prochain = <span class="num">10.0</span>
+<span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">1</span> a TOTAL)
+    x = <span class="fon">alea</span>(<span class="num">0</span>, M) / M
+    y = <span class="fon">alea</span>(<span class="num">0</span>, M) / M
+    <span class="mot">si</span> x * x + y * y &lt;= <span class="num">1</span>
+        dedans = dedans + <span class="num">1</span>
+        <span class="mot">si</span> n &lt;= <span class="num">4000</span>
+            <span class="fon">point</span> (-<span class="num">13</span> + <span class="num">12</span> * x, -<span class="num">6</span> + <span class="num">12</span> * y) rayon <span class="num">0.05</span> couleur <span class="txt">&quot;#2ec4b6&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">sinon</span>
+        <span class="mot">si</span> n &lt;= <span class="num">4000</span>
+            <span class="fon">point</span> (-<span class="num">13</span> + <span class="num">12</span> * x, -<span class="num">6</span> + <span class="num">12</span> * y) rayon <span class="num">0.05</span> couleur <span class="txt">&quot;#ff5d8f&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> n &gt;= prochain
+        est = <span class="num">4.0</span> * dedans / n
+        g = gx(n)
+        v = est
+        <span class="mot">si</span> v &gt; <span class="num">3.4</span>
+            v = <span class="num">3.4</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> v &lt; <span class="num">2.9</span>
+            v = <span class="num">2.9</span>
+        <span class="mot">fin</span>
+        b1 = pi + <span class="num">1.64</span> / racine(n)
+        b2 = pi - <span class="num">1.64</span> / racine(n)
+        <span class="mot">si</span> b1 &gt; <span class="num">3.4</span>
+            b1 = <span class="num">3.4</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> b2 &lt; <span class="num">2.9</span>
+            b2 = <span class="num">2.9</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> n &gt; <span class="num">10</span>
+            <span class="fon">ligne</span> (px, py) a (g, gy(v)) couleur <span class="txt">&quot;#ffbf69&quot;</span>
+            <span class="fon">ligne</span> (bx, by1) a (g, gy(b1)) couleur <span class="txt">&quot;#3a86ff&quot;</span>
+            <span class="fon">ligne</span> (bx, by2) a (g, gy(b2)) couleur <span class="txt">&quot;#3a86ff&quot;</span>
+        <span class="mot">fin</span>
+        px = g
+        py = gy(v)
+        bx = g
+        by1 = gy(b1)
+        by2 = gy(b2)
+        prochain = prochain * <span class="num">1.02</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+ecris -<span class="num">7</span>, <span class="num">6.8</span>, <span class="txt">&quot;4 000 premiers points&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">7</span>, <span class="num">6.8</span>, <span class="txt">&quot;estimation de π selon le nombre de tirages&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+ecris <span class="num">0</span>, -<span class="num">8</span>, <span class="txt">&quot;Après &quot;</span> + <span class="fon">texte</span>(TOTAL) + <span class="txt">&quot; tirages : π ≈ &quot;</span> + <span class="fon">texte</span>(<span class="num">4.0</span> * dedans / TOTAL) + <span class="txt">&quot; (écart &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(abs(<span class="num">4.0</span> * dedans / TOTAL - pi), <span class="num">5</span>)) + <span class="txt">&quot;)&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

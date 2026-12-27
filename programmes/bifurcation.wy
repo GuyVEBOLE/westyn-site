@@ -1,0 +1,29 @@
+# Diagramme de bifurcation de la suite logistique x ↦ r·x·(1 − x)
+# Pour chaque r de 2,8 à 4 (pas 0,002) : 400 itérations pour oublier le départ,
+# puis les 80 valeurs suivantes, placées en points : la période double, double encore… puis le chaos.
+forme [-13, 13, 13, -13], [-9.5, -9.5, 9.5, 9.5] couleur "#0b1020"
+nb = 0
+de r interv(2.8 a 4 pas 0.002)
+    x = 0.5
+    de i interv(1 a 400)
+        x = r * x * (1 - x)
+    fin
+    gx = (r - 2.8) / 1.2 * 22 - 11
+    c = melange("#2ec4b6", "#ff5d8f", (r - 2.8) / 1.2)
+    de i interv(1 a 80)
+        x = r * x * (1 - x)
+        point (gx, x * 15 - 7.5) rayon 0.02 couleur c
+        nb = nb + 1
+    fin
+fin
+# repères : doublements de période, début du chaos, fenêtre de période 3
+REPERES = [3.0, 3.44949, 3.56995, 3.8284]
+NOMS = ["3 : période 2", "3,449 : 4", "3,570 : chaos", "3,828 : période 3"]
+de k interv(1 a 4)
+    gx = (REPERES[k] - 2.8) / 1.2 * 22 - 11
+    ligne (gx, -8) a (gx, 7.8) couleur "#3a4560"
+    ecris gx, -8.6 - (k % 2) * 0.5, NOMS[k] taille 0.35 couleur "#cfd8e3"
+fin
+ecris -11, -8.6, "r = 2,8" taille 0.35 couleur "#cfd8e3"
+ecris 11, -8.6, "r = 4" taille 0.35 couleur "#cfd8e3"
+ecris 0, 8.4, "Suite logistique x ↦ r·x·(1 − x) : " + texte(nb) + " points" taille 0.5 couleur "#cfd8e3"
