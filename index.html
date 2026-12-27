@@ -51,6 +51,35 @@
   </figure>
 </section>
 
+<section class="comparer">
+  <h2>Le même dessin : 1 ligne en Westyn, 8 en Python</h2>
+  <div class="duo">
+    <div>
+      <h3>Westyn</h3>
+      <pre class="code"><span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">5</span>) <span class="fon">cercle</span> <span class="num">0</span>, <span class="num">0</span>, k</pre>
+      <div class="res-titre">Le dessin obtenu</div>
+      <img class="rosace" src="images/cercles-westyn.svg" alt="Cinq cercles concentriques dessinés par Westyn">
+    </div>
+    <div>
+      <h3>Python (avec turtle)</h3>
+      <pre class="code">import turtle
+
+t = turtle.Turtle()
+for k in range(1, 6):
+    t.penup()
+    t.goto(0, -k * 20)
+    t.pendown()
+    t.circle(k * 20)
+turtle.done()</pre>
+      <div class="res-titre">Le dessin obtenu</div>
+      <img class="rosace" src="images/cercles-python.png" alt="Cinq cercles concentriques dessinés par Python avec turtle">
+    </div>
+  </div>
+  <p class="petit">« de k interv(1 a 5) » se lit « de k allant de 1 à 5 ». En Python, il faut importer le module de dessin, créer la tortue,
+  lever le crayon, la déplacer au bas de chaque cercle puis le reposer, car <code>circle</code> part du bord du cercle et non de son centre.
+  Les deux images sont les résultats réels des deux programmes : turtle, le module de dessin fourni avec Python, trace des cercles à facettes et laisse sa flèche.</p>
+</section>
+
 <section class="duo">
   <div>
     <h2>Un programme se lit comme une phrase</h2>

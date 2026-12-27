@@ -163,3 +163,9 @@ table.empreintes { border-collapse: collapse; width: 100%; background: #fff; bor
 table.empreintes th, table.empreintes td { padding: 8px 10px; border-bottom: 1px solid var(--ligne); text-align: left; vertical-align: top; }
 table.empreintes th { background: var(--nuit); color: #fff; }
 code.empreinte { font-size: 0.78rem; word-break: break-all; }
+/* accueil : comparaison Westyn / Python */
+.comparer { padding: 8px 0 8px; }
+.comparer h2 { font-size: 1.5rem; }
+.comparer h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.comparer .duo { padding-top: 8px; }
+.comparer .petit { font-size: 0.92rem; color: #5a6475; max-width: 860px; }
