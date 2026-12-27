@@ -37,22 +37,23 @@
 <section class="cartes">
   <article class="carte">
     <h2>Windows</h2>
-    <p>Pour Windows 10 ou 11 (64 bits). Un installeur, sans droits administrateur : il installe la commande <code>wy</code>, les exemples, les guides et l'extension pour VS Code.</p>
-    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.0.0-Setup.exe" download>Télécharger l'installeur (4,8 Mo)</a></p>
-    <p class="petit">L'installeur n'est pas encore signé : Windows peut afficher « Windows a protégé votre ordinateur ». Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</p>
+    <p>Pour Windows 10 ou 11 (64 bits), sans droits administrateur. Le plus simple est le Microsoft Store : la commande <code>wy</code> s'installe sans avertissement de Windows.</p>
+    <p class="boutons"><a class="bouton" href="https://apps.microsoft.com/detail/9NNHB56NW83S?hl=fr-FR&amp;gl=FR">Obtenir sur le Microsoft Store</a> <a class="bouton clair" href="telechargement/Westyn-1.0.0-Setup.exe" download>Télécharger l'installeur (4,8&nbsp;Mo)</a></p>
+    <p class="petit">L'installeur ajoute les exemples et le guide au menu Démarrer, et l'extension pour VS Code. Choisissez l'un ou l'autre : inutile d'installer les deux.</p>
+    <p class="petit">L'installeur n'est pas encore signé : Windows peut afficher «&nbsp;Windows a protégé votre ordinateur&nbsp;». Cliquez sur «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;».</p>
     <p class="petit">Sans installation (clé USB, PC partagé) : <a href="telechargement/Westyn-1.0.0-windows-x64.zip" download>version portable</a> (3,4 Mo), à décompresser.</p>
   </article>
   <article class="carte">
     <h2>Linux</h2>
     <p>Pour Linux 64 bits (x64). Une archive à décompresser : la commande <code>wy</code>, les exemples, le guide, l'extension pour VS Code et la licence. Construite sur Ubuntu 22.04, elle convient aux distributions de la même époque ou plus récentes.</p>
-    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.0.0-linux-x64.tar.gz" download>Télécharger l'archive (3,2 Mo)</a></p>
+    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.0.0-linux-x64.tar.gz" download>Télécharger l'archive (3,2&nbsp;Mo)</a></p>
     <p class="petit">Dans un terminal, depuis le dossier du téléchargement :</p><pre class="code">tar xzf Westyn-1.0.0-linux-x64.tar.gz -C ~
 echo 'export PATH="$HOME/Westyn-1.0.0-linux-x64/bin:$PATH"' &gt;&gt; ~/.bashrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
   </article>
   <article class="carte">
     <h2>macOS</h2>
     <p>Pour les Mac à puce Apple (M1 et suivantes). Une archive à décompresser, avec le même contenu que pour Linux. Les Mac à processeur Intel ne sont pas pris en charge pour l'instant.</p>
-    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.0.0-macos-arm64.tar.gz" download>Télécharger l'archive (2,4 Mo)</a></p>
+    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.0.0-macos-arm64.tar.gz" download>Télécharger l'archive (2,4&nbsp;Mo)</a></p>
     <p class="petit">Dans le Terminal, depuis le dossier Téléchargements (la deuxième ligne lève le blocage de macOS sur les programmes non signés) :</p><pre class="code">tar xzf Westyn-1.0.0-macos-arm64.tar.gz -C ~
 xattr -dr com.apple.quarantine ~/Westyn-1.0.0-macos-arm64
 echo 'export PATH="$HOME/Westyn-1.0.0-macos-arm64/bin:$PATH"' &gt;&gt; ~/.zshrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
@@ -61,7 +62,7 @@ echo 'export PATH="$HOME/Westyn-1.0.0-macos-arm64/bin:$PATH"' &gt;&gt; ~/.zshrc<
     <h2>Extension pour VS Code</h2>
     <p>Pour écrire vos programmes dans VS Code : couleurs, erreurs soulignées pendant la frappe avec correctifs en un clic, aide au survol, lancement (F5), exécutable (Ctrl+F5) et explication pas à pas (F6). Gratuite et hors ligne.</p>
     <p class="boutons"><a class="bouton clair" href="https://marketplace.visualstudio.com/items?itemName=westyn.westyn">Voir l'extension</a></p>
-    <p class="petit">Ou, dans VS Code : Extensions (Ctrl+Maj+X), chercher « Westyn ». L'installeur Windows l'installe déjà ; elle a besoin de Westyn installé.</p>
+    <p class="petit">Ou, dans VS Code : Extensions (Ctrl+Maj+X), chercher « Westyn ». L'installeur Windows du site l'installe déjà, pas la version du Microsoft Store ; elle a besoin de Westyn installé.</p>
   </article>
   <article class="carte">
     <h2>Pour apprendre</h2>
