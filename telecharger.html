@@ -31,32 +31,32 @@
 
 <section class="titre-page">
   <h1>Télécharger Westyn</h1>
-  <p class="chapeau">Westyn 1.0.0, pour Windows, Linux et macOS.</p>
+  <p class="chapeau">Westyn 1.1.0, pour Windows, Linux et macOS.</p>
   <p>En installant Westyn, vous acceptez sa licence d'utilisation, résumée dans les <a href="mentions-legales.html">mentions légales</a> et jointe à chaque paquet.</p>
 </section>
 <section class="cartes">
   <article class="carte">
     <h2>Windows</h2>
     <p>Pour Windows 10 ou 11 (64 bits), sans droits administrateur. Le plus simple est le Microsoft Store : la commande <code>wy</code> s'installe sans avertissement de Windows.</p>
-    <p class="boutons"><a class="bouton" href="https://apps.microsoft.com/detail/9NNHB56NW83S?hl=fr-FR&amp;gl=FR">Obtenir sur le Microsoft Store</a> <a class="bouton clair" href="telechargement/Westyn-1.0.0-Setup.exe" download>Télécharger l'installeur (4,8&nbsp;Mo)</a></p>
-    <p class="petit">L'installeur ajoute les exemples et le guide au menu Démarrer, et l'extension pour VS Code. Choisissez l'un ou l'autre : inutile d'installer les deux.</p>
+    <p class="boutons"><a class="bouton" href="https://apps.microsoft.com/detail/9NNHB56NW83S?hl=fr-FR&amp;gl=FR">Obtenir sur le Microsoft Store</a> <a class="bouton clair" href="telechargement/Westyn-1.1.0-Setup.exe" download>Télécharger l'installeur (5,0&nbsp;Mo)</a></p>
+    <p class="petit">L'installeur ajoute les exemples et le guide au menu Démarrer, et l'extension pour VS Code. Choisissez l'un ou l'autre : inutile d'installer les deux. Le Store propose encore la 1.0.0 : il passera tout seul à la 1.1.0 quand Microsoft l'aura validée.</p>
     <p class="petit">L'installeur n'est pas encore signé : Windows peut afficher «&nbsp;Windows a protégé votre ordinateur&nbsp;». Cliquez sur «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;».</p>
-    <p class="petit">Sans installation (clé USB, PC partagé) : <a href="telechargement/Westyn-1.0.0-windows-x64.zip" download>version portable</a> (3,4 Mo), à décompresser.</p>
+    <p class="petit">Sans installation (clé USB, PC partagé) : <a href="telechargement/Westyn-1.1.0-windows-x64.zip" download>version portable</a> (3,6 Mo), à décompresser.</p>
   </article>
   <article class="carte">
     <h2>Linux</h2>
     <p>Pour Linux 64 bits (x64). Une archive à décompresser : la commande <code>wy</code>, les exemples, le guide, l'extension pour VS Code et la licence. Construite sur Ubuntu 22.04, elle convient aux distributions de la même époque ou plus récentes.</p>
-    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.0.0-linux-x64.tar.gz" download>Télécharger l'archive (3,2&nbsp;Mo)</a></p>
-    <p class="petit">Dans un terminal, depuis le dossier du téléchargement :</p><pre class="code">tar xzf Westyn-1.0.0-linux-x64.tar.gz -C ~
-echo 'export PATH="$HOME/Westyn-1.0.0-linux-x64/bin:$PATH"' &gt;&gt; ~/.bashrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
+    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.1.0-linux-x64.tar.gz" download>Télécharger l'archive (3,4&nbsp;Mo)</a></p>
+    <p class="petit">Dans un terminal, depuis le dossier du téléchargement :</p><pre class="code">tar xzf Westyn-1.1.0-linux-x64.tar.gz -C ~
+echo 'export PATH="$HOME/Westyn-1.1.0-linux-x64/bin:$PATH"' &gt;&gt; ~/.bashrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
   </article>
   <article class="carte">
     <h2>macOS</h2>
     <p>Pour les Mac à puce Apple (M1 et suivantes). Une archive à décompresser, avec le même contenu que pour Linux. Les Mac à processeur Intel ne sont pas pris en charge pour l'instant.</p>
-    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.0.0-macos-arm64.tar.gz" download>Télécharger l'archive (2,4&nbsp;Mo)</a></p>
-    <p class="petit">Dans le Terminal, depuis le dossier Téléchargements (la deuxième ligne lève le blocage de macOS sur les programmes non signés) :</p><pre class="code">tar xzf Westyn-1.0.0-macos-arm64.tar.gz -C ~
-xattr -dr com.apple.quarantine ~/Westyn-1.0.0-macos-arm64
-echo 'export PATH="$HOME/Westyn-1.0.0-macos-arm64/bin:$PATH"' &gt;&gt; ~/.zshrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
+    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.1.0-macos-arm64.tar.gz" download>Télécharger l'archive (2,5&nbsp;Mo)</a></p>
+    <p class="petit">Dans le Terminal, depuis le dossier Téléchargements (la deuxième ligne lève le blocage de macOS sur les programmes non signés) :</p><pre class="code">tar xzf Westyn-1.1.0-macos-arm64.tar.gz -C ~
+xattr -dr com.apple.quarantine ~/Westyn-1.1.0-macos-arm64
+echo 'export PATH="$HOME/Westyn-1.1.0-macos-arm64/bin:$PATH"' &gt;&gt; ~/.zshrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
   </article>
   <article class="carte">
     <h2>Extension pour VS Code</h2>
@@ -75,12 +75,12 @@ echo 'export PATH="$HOME/Westyn-1.0.0-macos-arm64/bin:$PATH"' &gt;&gt; ~/.zshrc<
   <p>Chaque fichier a une empreinte SHA-256 : si celle de votre fichier est identique, il est bien celui publié ici, sans modification.</p>
   <table class="empreintes">
   <tr><th>Fichier</th><th>Taille</th><th>SHA-256</th></tr>
-  <tr><td><code>Westyn-1.0.0-Setup.exe</code></td><td>4,8 Mo</td><td><code class="empreinte">fddb17cae5441464f11a42f19c6925b35e5cd86f909c05e0b71e54f69fdb6172</code></td></tr>
-<tr><td><code>Westyn-1.0.0-windows-x64.zip</code></td><td>3,4 Mo</td><td><code class="empreinte">5a4f4800b9dd3345a8c45142bd05db4ccf20bd0630acfd1f73ab7a6b4e08150b</code></td></tr>
-<tr><td><code>Westyn-1.0.0-linux-x64.tar.gz</code></td><td>3,2 Mo</td><td><code class="empreinte">8b6e7050a4ccac0e098f767612255af2356ad5068e07e497b61ca6f69ea5d489</code></td></tr>
-<tr><td><code>Westyn-1.0.0-macos-arm64.tar.gz</code></td><td>2,4 Mo</td><td><code class="empreinte">39d01b1a609bbca3f6b43043ec0923209e9dc4657d90f0a7856b8fbe975092ad</code></td></tr>
+  <tr><td><code>Westyn-1.1.0-Setup.exe</code></td><td>5,0 Mo</td><td><code class="empreinte">12ea0606b6285de8a46a47806ff66007ca7a97e844a7a884142751f18ed78a89</code></td></tr>
+<tr><td><code>Westyn-1.1.0-windows-x64.zip</code></td><td>3,6 Mo</td><td><code class="empreinte">1c602458a346b098631e2c6599a1b03436bb9c35b7cc74b77b3719a722a39131</code></td></tr>
+<tr><td><code>Westyn-1.1.0-linux-x64.tar.gz</code></td><td>3,4 Mo</td><td><code class="empreinte">c5f6aeb6fd48325f4195b457631073ba375f041ec7cd178adcbf2f1adb02ffaf</code></td></tr>
+<tr><td><code>Westyn-1.1.0-macos-arm64.tar.gz</code></td><td>2,5 Mo</td><td><code class="empreinte">07ecf9de06163370f3f2ecc561bd319459a479550ce1ae7fb679fe03fe7101dc</code></td></tr>
 </table>
-  <p>Pour calculer l'empreinte : sous Windows, <code>certutil -hashfile Westyn-1.0.0-Setup.exe SHA256</code> ;
+  <p>Pour calculer l'empreinte : sous Windows, <code>certutil -hashfile Westyn-1.1.0-Setup.exe SHA256</code> ;
   sous Linux, <code>sha256sum</code> suivi du nom du fichier ; sur Mac, <code>shasum -a 256</code> suivi du nom du fichier.</p>
 </section>
 

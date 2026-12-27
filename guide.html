@@ -76,7 +76,7 @@ document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeE
   <h1>Guide de programmation<br>en <span class="w">Westyn</span></h1>
   <p class="sous">Commandes, instructions et paramètres</p>
   <p class="auteur">Langage créé par <b>Guy VEBOLE</b></p>
-  <p class="ver">Westyn 1.0.0 — créé par Guy VEBOLE · tous les exemples de ce guide ont été exécutés avec cette version</p>
+  <p class="ver">Westyn 1.1.0 — créé par Guy VEBOLE · tous les exemples de ce guide ont été exécutés avec cette version</p>
   <div class="ex-couv"><div class="ex"><pre class="code"><span class="fon">aff</span> <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">9</span>) <span class="fon">sep</span> <span class="txt">&quot;-&quot;</span></pre><div class="res-titre">Résultat</div><pre class="res">1-2-3-4-5-6-7-8-9</pre></div></div>
   <h2 class="som">Sommaire</h2>
   <ol class="sommaire">
@@ -541,7 +541,7 @@ k = 3 : [-0.3027756377319946, 3.302775637731995]</pre></div><p>L'explication est
 <li>Effacer l'écran : <code>nettoie</code> (ou <code>cls</code>) ; les variables et fonctions déjà tapées restent.</li>
 <li>Sortir : <code>quitter</code>, ou Ctrl+Z puis Entrée (Windows), Ctrl+D (Linux, macOS).</li>
 </ul>
-<p>Depuis PowerShell, une ligne peut être envoyée directement : <code>'de k interv(1 a 4) cercle 0, 0, 2 * k' | wy</code>.</p><div class="ex"><div class="res-titre">Session (texte tapé après <code>wy&gt;</code>)</div><pre class="res">Westyn 1.0.0 — mode interactif. Tape une instruction, ou un fichier à lancer (test.wy) ; « aide » pour le lexique, « cercle /? » pour un mot ; « nettoie » pour effacer l&#x27;écran ; « quitter » pour sortir.
+<p>Depuis PowerShell, une ligne peut être envoyée directement : <code>'de k interv(1 a 4) cercle 0, 0, 2 * k' | wy</code>.</p><div class="ex"><div class="res-titre">Session (texte tapé après <code>wy&gt;</code>)</div><pre class="res">Westyn 1.1.0 — mode interactif. Tape une instruction, ou un fichier à lancer (test.wy) ; « aide » pour le lexique, « cercle /? » pour un mot ; « nettoie » pour effacer l&#x27;écran ; « quitter » pour sortir.
 wy&gt; x = 2
 wy&gt; x * 21
 42
@@ -559,7 +559,6 @@ wy&gt; quitter</pre></div><h2>13. Messages d'erreur fréquents</h2><p>Les erreur
 <ul>
 <li>Pas de notation <code>1e3</code> (écrire <code>1000</code> ou <code>1_000</code>).</li>
 <li>Listes : un seul type d'éléments par liste (écrire <code>[0.0, 2.5]</code>, pas <code>[0, 2.5]</code>). Une liste vide <code>[]</code> dont le type ne peut pas être deviné est refusée : la commencer avec un premier élément.</li>
-<li><code>ajoute</code> renvoie une nouvelle liste (la recopie) : construire une très longue liste élément par élément est lent (100 000 éléments : environ 50 s avec <code>wy run</code>, 11 s avec <code>wy build</code>).</li>
 <li>Dessin : pas de texte incliné ; <code>cercle</code> trace un contour (pour un disque plein : <code>point (x, y) rayon r</code>).</li>
 <li>Un programme tient dans un seul fichier : pas encore de modules (<code>importe</code>), ni de concurrence, ni de <code>wy fmt</code>.</li>
 <li>Sous Windows, <code>wy build</code> a besoin de l'éditeur de liens de Microsoft (Visual Studio Build Tools) sur l'ordinateur qui fabrique l'exécutable ; l'exécutable produit, lui, fonctionne seul.</li>
