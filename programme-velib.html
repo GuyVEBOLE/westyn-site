@@ -421,8 +421,8 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
 
 <span class="com"># ------------------------------------------------------------------ le clavier de la tablette</span>
 <span class="com"># Toucher le champ de l&#x27;adresse fait monter un clavier AZERTY en bas de l&#x27;écran, comme sur une vraie</span>
-<span class="com"># tablette. Le clavier de l&#x27;ordinateur marche aussi : lettres, chiffres, Espace, Entrée pour chercher,</span>
-<span class="com"># Échap pour annuler, flèche gauche pour effacer la dernière lettre.</span>
+<span class="com"># tablette. Le clavier de l&#x27;ordinateur marche aussi : lettres, chiffres, Espace, Retour arrière</span>
+<span class="com"># (ou flèche gauche) pour effacer la dernière lettre, Entrée pour chercher, Échap pour annuler.</span>
 X1 = <span class="num">22.1</span>                    <span class="com"># le panneau de droite (mêmes valeurs que dans carte)</span>
 X2 = <span class="num">35.4</span>
 RANGEES = [<span class="txt">&quot;1234567890&quot;</span>, <span class="txt">&quot;azertyuiop&quot;</span>, <span class="txt">&quot;qsdfghjklm&quot;</span>, <span class="txt">&quot;wxcvbn&#x27;-&quot;</span>]
@@ -569,61 +569,61 @@ lu = <span class="num">0</span>
                 clavier(saisie, message)
             <span class="mot">fin</span>
         <span class="mot">sinon</span>
-            <span class="com"># le clavier : chaque toucher (ou touche de l&#x27;ordinateur) change la saisie</span>
-            k = <span class="txt">&quot;&quot;</span>
+            <span class="com"># le clavier : on prend le toucher et toutes les touches de l&#x27;ordinateur en attente,</span>
+            <span class="com"># dans l&#x27;ordre, puis on redessine une seule fois (la saisie suit même si on tape vite)</span>
+            ks = [<span class="txt">&quot;&quot;</span>]
             p = clic(<span class="num">0.3</span>)
             <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
-                k = touche_ecran(p[<span class="num">1</span>], p[<span class="num">2</span>])
+                ks = <span class="fon">ajoute</span>(ks, touche_ecran(p[<span class="num">1</span>], p[<span class="num">2</span>]))
             <span class="mot">fin</span>
-            <span class="mot">si</span> k == <span class="txt">&quot;&quot;</span>
-                k = touche()
+            k = touche()
+            <span class="mot">tq</span> k != <span class="txt">&quot;&quot;</span>
                 <span class="mot">si</span> k == <span class="txt">&quot;entree&quot;</span>
                     k = <span class="txt">&quot;chercher&quot;</span>
                 <span class="mot">fin</span>
                 <span class="mot">si</span> k == <span class="txt">&quot;echap&quot;</span>
                     k = <span class="txt">&quot;annuler&quot;</span>
                 <span class="mot">fin</span>
-                <span class="mot">si</span> k == <span class="txt">&quot;gauche&quot;</span>
+                <span class="mot">si</span> k == <span class="txt">&quot;retour&quot;</span> <span class="mot">ou</span> k == <span class="txt">&quot;gauche&quot;</span>
                     k = <span class="txt">&quot;effacer&quot;</span>
                 <span class="mot">fin</span>
+                ks = <span class="fon">ajoute</span>(ks, k)
+                k = touche()
             <span class="mot">fin</span>
-            change = <span class="num">1</span>
-            <span class="mot">si</span> k == <span class="txt">&quot;&quot;</span>
-                change = <span class="num">0</span>
-            <span class="mot">sinon</span>
-                <span class="mot">si</span> k == <span class="txt">&quot;espace&quot;</span>
-                    saisie = saisie + <span class="txt">&quot; &quot;</span>
-                <span class="mot">sinon</span>
+            change = <span class="num">0</span>
+            <span class="mot">de</span> k morceau(ks, <span class="num">2</span>, <span class="fon">taille</span>(ks))
+                <span class="mot">si</span> k != <span class="txt">&quot;&quot;</span> <span class="mot">et</span> tape == <span class="num">1</span>
+                    change = <span class="num">1</span>
+                    <span class="mot">si</span> k == <span class="txt">&quot;espace&quot;</span>
+                        saisie = saisie + <span class="txt">&quot; &quot;</span>
+                    <span class="mot">fin</span>
                     <span class="mot">si</span> k == <span class="txt">&quot;effacer&quot;</span>
                         saisie = morceau(saisie, <span class="num">1</span>, <span class="fon">taille</span>(saisie) - <span class="num">1</span>)
-                    <span class="mot">sinon</span>
-                        <span class="mot">si</span> k == <span class="txt">&quot;annuler&quot;</span>
-                            tape = <span class="num">0</span>
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> k == <span class="txt">&quot;annuler&quot;</span>
+                        tape = <span class="num">0</span>
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> <span class="fon">taille</span>(k) == <span class="num">1</span>
+                        saisie = saisie + k
+                        message = <span class="txt">&quot;&quot;</span>
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> k == <span class="txt">&quot;chercher&quot;</span>
+                        <span class="mot">si</span> saisie == <span class="txt">&quot;&quot;</span>
+                            message = <span class="txt">&quot;Tapez d&#x27;abord une adresse ou un lieu.&quot;</span>
                         <span class="mot">sinon</span>
-                            <span class="mot">si</span> k == <span class="txt">&quot;chercher&quot;</span>
-                                <span class="mot">si</span> saisie == <span class="txt">&quot;&quot;</span>
-                                    message = <span class="txt">&quot;Tapez d&#x27;abord une adresse ou un lieu.&quot;</span>
+                            <span class="mot">essaie</span>
+                                t = trouver(saisie)
+                                <span class="mot">si</span> <span class="fon">taille</span>(t) == <span class="num">0</span>
+                                    message = <span class="txt">&quot;« &quot;</span> + saisie + <span class="txt">&quot; » : introuvable à Paris et autour.&quot;</span>
                                 <span class="mot">sinon</span>
-                                    <span class="mot">essaie</span>
-                                        t = trouver(saisie)
-                                        <span class="mot">si</span> <span class="fon">taille</span>(t) == <span class="num">0</span>
-                                            message = <span class="txt">&quot;« &quot;</span> + saisie + <span class="txt">&quot; » : introuvable à Paris et autour.&quot;</span>
-                                        <span class="mot">sinon</span>
-                                            lieu = t[<span class="num">1</span>]
-                                            lon = reel(t[<span class="num">2</span>])
-                                            lat = reel(t[<span class="num">3</span>])
-                                            etats = json_liste(web(base + <span class="txt">&quot;station_status.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
-                                            tape = <span class="num">0</span>
-                                        <span class="mot">fin</span>
-                                    <span class="mot">sinon</span>
-                                        message = <span class="txt">&quot;Pas de réponse : pas de connexion à Internet ?&quot;</span>
-                                    <span class="mot">fin</span>
+                                    lieu = t[<span class="num">1</span>]
+                                    lon = reel(t[<span class="num">2</span>])
+                                    lat = reel(t[<span class="num">3</span>])
+                                    etats = json_liste(web(base + <span class="txt">&quot;station_status.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
+                                    tape = <span class="num">0</span>
                                 <span class="mot">fin</span>
                             <span class="mot">sinon</span>
-                                <span class="mot">si</span> <span class="fon">taille</span>(k) == <span class="num">1</span>
-                                    saisie = saisie + k
-                                    message = <span class="txt">&quot;&quot;</span>
-                                <span class="mot">fin</span>
+                                message = <span class="txt">&quot;Pas de réponse : pas de connexion à Internet ?&quot;</span>
                             <span class="mot">fin</span>
                         <span class="mot">fin</span>
                     <span class="mot">fin</span>

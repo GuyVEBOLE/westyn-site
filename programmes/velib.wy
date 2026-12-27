@@ -377,8 +377,8 @@ fin
 
 # ------------------------------------------------------------------ le clavier de la tablette
 # Toucher le champ de l'adresse fait monter un clavier AZERTY en bas de l'écran, comme sur une vraie
-# tablette. Le clavier de l'ordinateur marche aussi : lettres, chiffres, Espace, Entrée pour chercher,
-# Échap pour annuler, flèche gauche pour effacer la dernière lettre.
+# tablette. Le clavier de l'ordinateur marche aussi : lettres, chiffres, Espace, Retour arrière
+# (ou flèche gauche) pour effacer la dernière lettre, Entrée pour chercher, Échap pour annuler.
 X1 = 22.1                    # le panneau de droite (mêmes valeurs que dans carte)
 X2 = 35.4
 RANGEES = ["1234567890", "azertyuiop", "qsdfghjklm", "wxcvbn'-"]
@@ -525,61 +525,61 @@ si lu == 3
                 clavier(saisie, message)
             fin
         sinon
-            # le clavier : chaque toucher (ou touche de l'ordinateur) change la saisie
-            k = ""
+            # le clavier : on prend le toucher et toutes les touches de l'ordinateur en attente,
+            # dans l'ordre, puis on redessine une seule fois (la saisie suit même si on tape vite)
+            ks = [""]
             p = clic(0.3)
             si taille(p) == 2
-                k = touche_ecran(p[1], p[2])
+                ks = ajoute(ks, touche_ecran(p[1], p[2]))
             fin
-            si k == ""
-                k = touche()
+            k = touche()
+            tq k != ""
                 si k == "entree"
                     k = "chercher"
                 fin
                 si k == "echap"
                     k = "annuler"
                 fin
-                si k == "gauche"
+                si k == "retour" ou k == "gauche"
                     k = "effacer"
                 fin
+                ks = ajoute(ks, k)
+                k = touche()
             fin
-            change = 1
-            si k == ""
-                change = 0
-            sinon
-                si k == "espace"
-                    saisie = saisie + " "
-                sinon
+            change = 0
+            de k morceau(ks, 2, taille(ks))
+                si k != "" et tape == 1
+                    change = 1
+                    si k == "espace"
+                        saisie = saisie + " "
+                    fin
                     si k == "effacer"
                         saisie = morceau(saisie, 1, taille(saisie) - 1)
-                    sinon
-                        si k == "annuler"
-                            tape = 0
+                    fin
+                    si k == "annuler"
+                        tape = 0
+                    fin
+                    si taille(k) == 1
+                        saisie = saisie + k
+                        message = ""
+                    fin
+                    si k == "chercher"
+                        si saisie == ""
+                            message = "Tapez d'abord une adresse ou un lieu."
                         sinon
-                            si k == "chercher"
-                                si saisie == ""
-                                    message = "Tapez d'abord une adresse ou un lieu."
+                            essaie
+                                t = trouver(saisie)
+                                si taille(t) == 0
+                                    message = "« " + saisie + " » : introuvable à Paris et autour."
                                 sinon
-                                    essaie
-                                        t = trouver(saisie)
-                                        si taille(t) == 0
-                                            message = "« " + saisie + " » : introuvable à Paris et autour."
-                                        sinon
-                                            lieu = t[1]
-                                            lon = reel(t[2])
-                                            lat = reel(t[3])
-                                            etats = json_liste(web(base + "station_status.json"), "data.stations")
-                                            tape = 0
-                                        fin
-                                    sinon
-                                        message = "Pas de réponse : pas de connexion à Internet ?"
-                                    fin
+                                    lieu = t[1]
+                                    lon = reel(t[2])
+                                    lat = reel(t[3])
+                                    etats = json_liste(web(base + "station_status.json"), "data.stations")
+                                    tape = 0
                                 fin
                             sinon
-                                si taille(k) == 1
-                                    saisie = saisie + k
-                                    message = ""
-                                fin
+                                message = "Pas de réponse : pas de connexion à Internet ?"
                             fin
                         fin
                     fin
