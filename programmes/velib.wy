@@ -1,6 +1,9 @@
-# Où trouver un Vélib' près de chez moi ? Le programme demande une adresse, la situe avec le service
-# d'adresses de l'IGN, puis lit les stations Vélib' en direct et montre les plus proches :
-# dans le terminal (vélos mécaniques, électriques, places libres) et sur une carte à 1 km autour.
+# Comment marche une application Vélib' ? Ce programme en refait les cinq étapes :
+#   1. trouver l'adresse tapée (géocodage, avec le service d'adresses de l'IGN) ;
+#   2. lire les stations en direct (deux fichiers de données ouvertes de Vélib' Métropole) ;
+#   3. calculer la distance de chaque station à partir des latitudes et longitudes (cos) ;
+#   4. classer les stations de la plus proche à la plus lointaine ;
+#   5. dessiner la carte, et donner les vélos mécaniques, électriques et les places libres.
 # Données ouvertes, gratuites et sans compte :
 #   - Géoplateforme de l'IGN : https://data.geopf.fr/geocodage
 #   - Vélib' Métropole (format GBFS) : station_information (position, capacité)
@@ -110,46 +113,131 @@ fn carte(lieu, lon0, lat0, infos, etats)
         affl "   ", pluriel(velos[i], "vélo"), " : ", pluriel(meca[i], "mécanique"), ", ", pluriel(elec[i], "électrique"), " ; ", pluriel(places[i], "place"), " libre", morceau("s", 1, places[i] - 1)
     fin
 
-    # La carte : des cercles à 250 m, 500 m et 1 km autour de l'adresse
-    de r [2.5, 5.0, 10.0]
-        cercle (0, 0) rayon r couleur "#c8cdd6"
-    fin
-    ecris (0, -2.95) "250 m" taille 0.35 couleur "gris"
-    ecris (0, -5.45) "500 m" taille 0.35 couleur "gris"
-    ecris (0, 10.1) "1 km" taille 0.35 couleur "gris"
-
-    # chaque station : un disque avec son nombre de vélos ; les 10 plus proches ont leur numéro
-    de i interv(2 a n + 1)
-        point (xs[i], ys[i]) rayon 0.42 couleur couleur_station(velos[i], capa[i])
-        ecris (xs[i], ys[i] - 0.15) texte(velos[i]) taille 0.4 couleur "blanc"
-        si prise[i] > 0
-            point (xs[i] + 0.42, ys[i] + 0.42) rayon 0.22 couleur "#1f3b73"
-            ecris (xs[i] + 0.42, ys[i] + 0.33) texte(prise[i]) taille 0.25 couleur "blanc"
+    # Les disques posés à moins de 0,95 cm l'un de l'autre se chevauchent : on les écarte un peu,
+    # 40 fois de suite, sans toucher au point de l'adresse. La vraie position reste marquée.
+    px = xs
+    py = ys
+    de passe interv(1 a 40)
+        de i interv(2 a n + 1)
+            d = racine(px[i] * px[i] + py[i] * py[i])
+            si d < 1.0
+                si d < 0.01
+                    px[i] = 0.01
+                    d = 0.01
+                fin
+                px[i] = px[i] / d * 1.0
+                py[i] = py[i] / d * 1.0
+            fin
+            de j interv(2 a n + 1)
+                si j > i
+                    dx = px[j] - px[i]
+                    dy = py[j] - py[i]
+                    d = racine(dx * dx + dy * dy)
+                    si d < 0.95
+                        si d < 0.01
+                            dx = 0.01
+                            dy = 0.0
+                            d = 0.01
+                        fin
+                        e = (0.95 - d) / 2
+                        px[i] = px[i] - dx / d * e
+                        py[i] = py[i] - dy / d * e
+                        px[j] = px[j] + dx / d * e
+                        py[j] = py[j] + dy / d * e
+                    fin
+                fin
+            fin
         fin
     fin
-    point (0, 0) rayon 0.3 couleur "#1f3b73"
-    cercle (0, 0) rayon 0.5 couleur "#1f3b73"
 
-    # à droite : la liste des 10 plus proches
-    y = 9.5
-    ecris (16.5, y + 0.6) "Les plus proches" taille 0.55 couleur "#1f3b73"
+    # Le fond : trois disques de plus en plus clairs, à 250 m, 500 m et 1 km de l'adresse
+    fn disque(r, c)
+        lx = [0.0]
+        ly = [0.0]
+        de a interv(0 a 355 pas 5)
+            lx = ajoute(lx, r * cos(a))
+            ly = ajoute(ly, r * sin(a))
+        fin
+        forme morceau(lx, 2, taille(lx)), morceau(ly, 2, taille(ly)) couleur c bord "#d5dde8"
+    fin
+    disque(10.0, "#f4f7fb")
+    disque(5.0, "#eaf0f7")
+    disque(2.5, "#dfe8f2")
+    # le nord
+    forme [9.3, 9.6, 9.9], [9.3, 10.2, 9.3] couleur "#1f3b73"
+    ecris (9.6, 10.4) "N" taille 0.4 couleur "#1f3b73"
+
+    # chaque station : un disque détouré de blanc avec son nombre de vélos ;
+    # un trait fin la relie à sa vraie position si on a dû l'écarter
+    de i interv(2 a n + 1)
+        si abs(px[i] - xs[i]) + abs(py[i] - ys[i]) > 0.05
+            ligne (xs[i], ys[i]) a (px[i], py[i]) couleur "#9aa6b8"
+            point (xs[i], ys[i]) rayon 0.06 couleur "#9aa6b8"
+        fin
+    fin
+    de i interv(2 a n + 1)
+        point (px[i], py[i]) rayon 0.48 couleur "blanc"
+        point (px[i], py[i]) rayon 0.41 couleur couleur_station(velos[i], capa[i])
+        ecris (px[i], py[i] - 0.15) texte(velos[i]) taille 0.4 couleur "blanc"
+    fin
+    de i interv(2 a n + 1)
+        si prise[i] > 0
+            point (px[i] + 0.4, py[i] + 0.4) rayon 0.25 couleur "blanc"
+            point (px[i] + 0.4, py[i] + 0.4) rayon 0.2 couleur "#1f3b73"
+            ecris (px[i] + 0.4, py[i] + 0.32) texte(prise[i]) taille 0.23 couleur "blanc"
+        fin
+    fin
+    # les distances des cercles, par-dessus les stations
+    fn etiquette(y, t)
+        forme [-0.6, 0.6, 0.6, -0.6], [y - 0.1, y - 0.1, y + 0.38, y + 0.38] couleur "blanc" bord "#d5dde8"
+        ecris (0, y) t taille 0.33 couleur "#5a6475"
+    fin
+    etiquette(-2.65, "250 m")
+    etiquette(-5.15, "500 m")
+    etiquette(-10.15, "1 km")
+    point (0, 0) rayon 0.55 couleur "blanc"
+    cercle (0, 0) rayon 0.45 couleur "#1f3b73"
+    point (0, 0) rayon 0.28 couleur "#1f3b73"
+
+    # à droite : la liste des 10 plus proches, avec une barre des vélos (mécaniques, puis électriques)
+    MECA = "#4c78a8"
+    ELEC = "#f2b701"
+    forme [11.0, 23.6, 23.6, 11.0], [10.2, 10.2, -5.0, -5.0] couleur "blanc" bord "#d5dde8"
+    ecris (17.3, 9.25) "Les 10 plus proches" taille 0.55 couleur "#1f3b73"
+    y = 9.4
     de k interv(2 a taille(ordre))
         i = ordre[k]
         y = y - 1.25
-        point (11.6, y + 0.15) rayon 0.22 couleur "#1f3b73"
-        ecris (11.6, y + 0.06) texte(k - 1) taille 0.25 couleur "blanc"
+        point (11.65, y + 0.12) rayon 0.24 couleur "#1f3b73"
+        ecris (11.65, y + 0.03) texte(k - 1) taille 0.25 couleur "blanc"
         nom = noms[i]
-        si taille(nom) > 34
-            nom = morceau(nom, 1, 33) + "…"
+        si taille(nom) > 38
+            nom = morceau(nom, 1, 37) + "…"
         fin
-        ecris (16.5, y + 0.05) nom taille 0.38
-        ecris (16.5, y - 0.45) texte(arrondi(dist[i] * 1000)) + " m — " + texte(meca[i]) + " méca., " + texte(elec[i]) + " élec., " + pluriel(places[i], "place") + " libre" + morceau("s", 1, places[i] - 1) taille 0.3 couleur "gris"
+        ecris (17.3, y + 0.02) nom taille 0.36
+        # la barre : 0,1 cm par vélo, au plus 5 cm
+        lm = min(meca[i] * 0.1, 5.0)
+        le = min(elec[i] * 0.1, 5.0 - lm)
+        x0 = 12.3
+        si lm > 0
+            forme [x0, x0 + lm, x0 + lm, x0], [y - 0.55, y - 0.55, y - 0.3, y - 0.3] couleur MECA
+        fin
+        si le > 0
+            forme [x0 + lm, x0 + lm + le, x0 + lm + le, x0 + lm], [y - 0.55, y - 0.55, y - 0.3, y - 0.3] couleur ELEC
+        fin
+        info = texte(arrondi(dist[i] * 1000)) + " m · " + texte(meca[i]) + " + " + texte(elec[i]) + " · " + pluriel(places[i], "place")
+        ecris (x0 + lm + le + 0.3 + taille(info) * 0.075, y - 0.55) info taille 0.28 couleur "#5a6475"
     fin
+    forme [12.3, 12.7, 12.7, 12.3], [-4.45, -4.45, -4.2, -4.2] couleur MECA
+    ecris (14.05, -4.45) "mécaniques" taille 0.3
+    forme [16.0, 16.4, 16.4, 16.0], [-4.45, -4.45, -4.2, -4.2] couleur ELEC
+    ecris (17.7, -4.45) "électriques" taille 0.3
+    ecris (21.3, -4.45) "· places libres" taille 0.3 couleur "#5a6475"
 
     s = maintenant()
     heure = texte(entier(s / 3600)) + " h " + texte(entier((s % 3600) / 60))
-    ecris (4, 12.4) "Vélib' autour de " + lieu taille 0.7
-    ecris (4, 11.4) "en direct, " + heure + " : le nombre de vélos est écrit dans chaque station" taille 0.4 couleur "gris"
+    ecris (6.3, 12.4) "Vélib' autour de " + lieu taille 0.7 couleur "#1f3b73"
+    ecris (6.3, 11.4) "en direct, " + heure + " : le nombre de vélos est écrit dans chaque station" taille 0.4 couleur "#5a6475"
     point (-8, -11.2) rayon 0.25 couleur "#2ca02c"
     ecris (-5.7, -11.35) "à moitié pleine ou plus" taille 0.38
     point (-2.5, -11.2) rayon 0.25 couleur "#ff9f1c"
@@ -159,7 +247,7 @@ fn carte(lieu, lon0, lat0, infos, etats)
     point (5, -11.2) rayon 0.2 couleur "#1f3b73"
     cercle (5, -11.2) rayon 0.33 couleur "#1f3b73"
     ecris (6.8, -11.35) "l'adresse" taille 0.38
-    ecris (4, -12.4) "Sources : Vélib' Métropole (données ouvertes GBFS), Géoplateforme de l'IGN. Distances à vol d'oiseau." taille 0.3 couleur "gris"
+    ecris (6.3, -12.4) "Sources : Vélib' Métropole (données ouvertes GBFS), Géoplateforme de l'IGN. Distances à vol d'oiseau." taille 0.3 couleur "gris"
     ret 1
 fin
 
