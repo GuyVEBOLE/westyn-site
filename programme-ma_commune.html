@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programme : Ma commune en carte — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Ma commune en carte » (329 lignes), en français, à lire, copier ou télécharger.">
+<meta name="description" content="Le programme Westyn complet de « Ma commune en carte » (330 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-ma_commune.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Programme : Ma commune en carte — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Ma commune en carte » (329 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:description" content="Le programme Westyn complet de « Ma commune en carte » (330 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-ma_commune.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#ma_commune">Galerie</a> ›</p>
   <h1>Ma commune en carte</h1>
-  <p class="chapeau">Le programme complet : 329 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <p class="chapeau">Le programme complet : 330 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
   <a href="images/ma_commune.jpg"><img class="apercu-prog" src="images/ma_commune.jpg" alt="Ma commune en carte"></a>
@@ -138,9 +138,10 @@ NOMS_CLASSES = [<span class="txt">&quot;moins de 50&quot;</span>, <span class="t
             nom = morceau(saisie, <span class="num">1</span>, <span class="fon">taille</span>(saisie) - <span class="fon">taille</span>(dernier) - <span class="num">1</span>)
         <span class="mot">fin</span>
     <span class="mot">fin</span>
-    u = API + <span class="txt">&quot;communes?fields=nom,code,codeDepartement&amp;boost=population&amp;limit=1&amp;nom=&quot;</span> + nom
+    <span class="com"># encode_url : un &amp; ou un # tapé dans le nom ne peut pas couper la requête</span>
+    u = API + <span class="txt">&quot;communes?fields=nom,code,codeDepartement&amp;boost=population&amp;limit=1&amp;nom=&quot;</span> + encode_url(nom)
     <span class="mot">si</span> dep != <span class="txt">&quot;&quot;</span>
-        u = u + <span class="txt">&quot;&amp;codeDepartement=&quot;</span> + dep
+        u = u + <span class="txt">&quot;&amp;codeDepartement=&quot;</span> + encode_url(dep)
     <span class="mot">fin</span>
     <span class="mot">ret</span> web(u)
 <span class="mot">fin</span>

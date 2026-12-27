@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programme : Comment marche une application Vélib' ? — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (597 lignes), en français, à lire, copier ou télécharger.">
+<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (598 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-velib.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Programme : Comment marche une application Vélib&#x27; ? — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (597 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (598 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-velib.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#velib">Galerie</a> ›</p>
   <h1>Comment marche une application Vélib&#x27; ?</h1>
-  <p class="chapeau">Le programme complet : 597 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <p class="chapeau">Le programme complet : 598 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
   <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?"></a>
@@ -500,7 +500,8 @@ X0 = <span class="num">3.5</span>                     <span class="com"># bord g
     <span class="com"># Cherche une adresse ou un lieu connu (gare, monument…) avec le service de l&#x27;IGN, en favorisant</span>
     <span class="com"># Paris, et garde la première réponse à moins de 15 km de Notre-Dame (la zone des Vélib&#x27;).</span>
     <span class="com"># Renvoie [nom, longitude, latitude] en textes, ou [] si rien n&#x27;est trouvé dans cette zone.</span>
-    r = web(<span class="txt">&quot;https://data.geopf.fr/geocodage/search?index=address,poi&amp;limit=10&amp;lat=48.853&amp;lon=2.3499&amp;q=&quot;</span> + adresse)
+    <span class="com"># encode_url : un &amp; ou un # tapé dans l&#x27;adresse ne peut pas couper la requête</span>
+    r = web(<span class="txt">&quot;https://data.geopf.fr/geocodage/search?index=address,poi&amp;limit=10&amp;lat=48.853&amp;lon=2.3499&amp;q=&quot;</span> + encode_url(adresse))
     <span class="mot">de</span> f json_liste(r, <span class="txt">&quot;features&quot;</span>)
         lon = reel(json(f, <span class="txt">&quot;geometry.coordinates.1&quot;</span>))
         lat = reel(json(f, <span class="txt">&quot;geometry.coordinates.2&quot;</span>))

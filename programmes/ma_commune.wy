@@ -94,9 +94,10 @@ fn chercher(saisie)
             nom = morceau(saisie, 1, taille(saisie) - taille(dernier) - 1)
         fin
     fin
-    u = API + "communes?fields=nom,code,codeDepartement&boost=population&limit=1&nom=" + nom
+    # encode_url : un & ou un # tapé dans le nom ne peut pas couper la requête
+    u = API + "communes?fields=nom,code,codeDepartement&boost=population&limit=1&nom=" + encode_url(nom)
     si dep != ""
-        u = u + "&codeDepartement=" + dep
+        u = u + "&codeDepartement=" + encode_url(dep)
     fin
     ret web(u)
 fin

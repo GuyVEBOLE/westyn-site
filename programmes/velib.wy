@@ -456,7 +456,8 @@ fn trouver(adresse)
     # Cherche une adresse ou un lieu connu (gare, monument…) avec le service de l'IGN, en favorisant
     # Paris, et garde la première réponse à moins de 15 km de Notre-Dame (la zone des Vélib').
     # Renvoie [nom, longitude, latitude] en textes, ou [] si rien n'est trouvé dans cette zone.
-    r = web("https://data.geopf.fr/geocodage/search?index=address,poi&limit=10&lat=48.853&lon=2.3499&q=" + adresse)
+    # encode_url : un & ou un # tapé dans l'adresse ne peut pas couper la requête
+    r = web("https://data.geopf.fr/geocodage/search?index=address,poi&limit=10&lat=48.853&lon=2.3499&q=" + encode_url(adresse))
     de f json_liste(r, "features")
         lon = reel(json(f, "geometry.coordinates.1"))
         lat = reel(json(f, "geometry.coordinates.2"))
