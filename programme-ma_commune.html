@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programme : Ma commune en carte — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Ma commune en carte » (330 lignes), en français, à lire, copier ou télécharger.">
+<meta name="description" content="Le programme Westyn complet de « Ma commune en carte » (502 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-ma_commune.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Programme : Ma commune en carte — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Ma commune en carte » (330 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:description" content="Le programme Westyn complet de « Ma commune en carte » (502 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-ma_commune.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#ma_commune">Galerie</a> ›</p>
   <h1>Ma commune en carte</h1>
-  <p class="chapeau">Le programme complet : 330 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <p class="chapeau">Le programme complet : 502 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
   <a href="images/ma_commune.jpg"><img class="apercu-prog" src="images/ma_commune.jpg" alt="Ma commune en carte"></a>
@@ -42,9 +42,10 @@
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run ma_commune.wy</code> ; pour en faire un programme autonome : <code>wy build ma_commune.wy</code>.
   Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
-  <pre class="code"><span class="com"># Ma commune en carte : on tape le nom d&#x27;une commune, Westyn dessine toutes les communes de son</span>
-<span class="com"># département, colorées selon leur densité de population, et situe la commune parmi elles.</span>
-<span class="com"># Ensuite, toucher une autre commune sur la carte l&#x27;affiche à son tour. Fermer la fenêtre arrête.</span>
+  <pre class="code"><span class="com"># Ma commune en carte : toutes les communes d&#x27;un département, colorées selon leur densité de</span>
+<span class="com"># population, et la commune choisie située parmi elles. La carte s&#x27;ouvre sur Versailles.</span>
+<span class="com"># Toucher une autre commune sur la carte l&#x27;affiche ; toucher le champ de recherche fait monter un</span>
+<span class="com"># clavier pour taper n&#x27;importe quelle commune de France. Fermer la fenêtre arrête le programme.</span>
 <span class="com">#   1. trouver la commune (API Géo de l&#x27;État, sans compte ni clé : https://geo.api.gouv.fr) ;</span>
 <span class="com">#   2. lire les communes du département, avec leur population, leur surface et leur contour ;</span>
 <span class="com">#   3. calculer la densité (habitants par km²) et le rang de chaque commune ;</span>
@@ -87,8 +88,11 @@ NOMS_CLASSES = [<span class="txt">&quot;moins de 50&quot;</span>, <span class="t
     <span class="mot">ret</span> r
 <span class="mot">fin</span>
 
-<span class="mot">fn</span> ieme(n)
+<span class="mot">fn</span> ieme(n, dep)                       <span class="com"># une commune : 1re ; un arrondissement de Paris : 1er</span>
     <span class="mot">si</span> n == <span class="num">1</span>
+        <span class="mot">si</span> dep == <span class="txt">&quot;75&quot;</span>
+            <span class="mot">ret</span> <span class="txt">&quot;1er&quot;</span>
+        <span class="mot">fin</span>
         <span class="mot">ret</span> <span class="txt">&quot;1re&quot;</span>
     <span class="mot">fin</span>
     <span class="mot">ret</span> <span class="fon">texte</span>(n) + <span class="txt">&quot;e&quot;</span>
@@ -100,6 +104,11 @@ NOMS_CLASSES = [<span class="txt">&quot;moins de 50&quot;</span>, <span class="t
 
 <span class="mot">fn</span> droite(x, y, t, h, c)
     ecris (x, y) t <span class="fon">taille</span> h couleur c aligne <span class="txt">&quot;droite&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bandeau(x, haut, t, fond, c)        <span class="com"># une ligne d&#x27;information sous le champ de recherche</span>
+    forme [x, x + <span class="num">13.2</span>, x + <span class="num">13.2</span>, x], [haut + <span class="num">0.98</span>, haut + <span class="num">0.98</span>, haut + <span class="num">1.58</span>, haut + <span class="num">1.58</span>] couleur fond bord c
+    gauche(x + <span class="num">0.3</span>, haut + <span class="num">1.17</span>, t, <span class="num">0.3</span>, c)
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> couper(t, n)
@@ -146,136 +155,235 @@ NOMS_CLASSES = [<span class="txt">&quot;moins de 50&quot;</span>, <span class="t
     <span class="mot">ret</span> web(u)
 <span class="mot">fin</span>
 
-<span class="com"># ------------------------------------------------------------------ 2. lire le département</span>
-saisie = <span class="fon">lis</span>(<span class="txt">&quot;Commune (exemples : Versailles, Lille, Saint-Denis 93) [Versailles] : &quot;</span>)
-<span class="mot">si</span> saisie == <span class="txt">&quot;&quot;</span>
-    saisie = <span class="txt">&quot;Versailles&quot;</span>
-<span class="mot">fin</span>
-lu = <span class="num">0</span>
-<span class="mot">essaie</span>
-    rep = chercher(saisie)
-    trouvees = json_liste(rep, <span class="txt">&quot;&quot;</span>)
-    lu = <span class="num">1</span>
-<span class="mot">sinon</span>
-    <span class="fon">affl</span> <span class="txt">&quot;Pas de réponse de geo.api.gouv.fr : pas de connexion à Internet ?&quot;</span>
-<span class="mot">fin</span>
-<span class="mot">si</span> lu == <span class="num">1</span> <span class="mot">et</span> <span class="fon">taille</span>(trouvees) == <span class="num">0</span>
-    <span class="fon">affl</span> <span class="txt">&quot;Aucune commune ne s&#x27;appelle « &quot;</span>, saisie, <span class="txt">&quot; ».&quot;</span>
-    lu = <span class="num">0</span>
+<span class="com"># ------------------------------------------------------------------ le clavier</span>
+<span class="com"># Toucher le champ de recherche fait monter un clavier AZERTY dessiné. Le clavier de l&#x27;ordinateur</span>
+<span class="com"># marche aussi : Entrée pour chercher, Retour arrière pour effacer, Échap pour annuler. Les accents</span>
+<span class="com"># sont inutiles : « saint etienne » trouve Saint-Étienne.</span>
+RANGEES = [<span class="txt">&quot;1234567890&quot;</span>, <span class="txt">&quot;azertyuiop&quot;</span>, <span class="txt">&quot;qsdfghjklm&quot;</span>, <span class="txt">&quot;wxcvbn&#x27;-&quot;</span>]
+PAS = <span class="num">2.9</span>                              <span class="com"># une touche tous les 2,9 cm, dix par rangée</span>
+
+<span class="mot">fn</span> y_rangee(r, bas)                    <span class="com"># milieu de la rangée r (1 en haut, 5 en bas)</span>
+    <span class="mot">ret</span> bas + <span class="num">7.0</span> - (r - <span class="num">1</span>) * <span class="num">1.55</span>
 <span class="mot">fin</span>
 
-<span class="mot">si</span> lu == <span class="num">1</span>
-    code0 = json(trouvees[<span class="num">1</span>], <span class="txt">&quot;code&quot;</span>)
-    dep = json(trouvees[<span class="num">1</span>], <span class="txt">&quot;codeDepartement&quot;</span>)
-    nom_dep = json(web(API + <span class="txt">&quot;departements/&quot;</span> + dep), <span class="txt">&quot;nom&quot;</span>)
-    u = API + <span class="txt">&quot;departements/&quot;</span> + dep + <span class="txt">&quot;/communes?fields=nom,code,population,surface,contour&quot;</span>
-    <span class="mot">si</span> dep == <span class="txt">&quot;75&quot;</span>
-        u = API + <span class="txt">&quot;communes?codeDepartement=75&amp;type=arrondissement-municipal&amp;fields=nom,code,population,surface,contour&quot;</span>
+<span class="mot">fn</span> touche_ecran(x, y, x0, bas)         <span class="com"># la touche dessinée sous le doigt, ou &quot;&quot;</span>
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">5</span>)
+        <span class="mot">si</span> abs(y - y_rangee(r, bas)) &lt;= <span class="num">0.7</span> <span class="mot">et</span> x &gt;= x0 <span class="mot">et</span> x &lt; x0 + <span class="num">10</span> * PAS
+            s = <span class="fon">entier</span>((x - x0) / PAS) + <span class="num">1</span>
+            <span class="mot">si</span> r &lt;= <span class="num">3</span>
+                <span class="mot">ret</span> morceau(RANGEES[r], s, s)
+            <span class="mot">fin</span>
+            <span class="mot">si</span> r == <span class="num">4</span>
+                <span class="mot">si</span> s &lt;= <span class="num">8</span>
+                    <span class="mot">ret</span> morceau(RANGEES[<span class="num">4</span>], s, s)
+                <span class="mot">fin</span>
+                <span class="mot">ret</span> <span class="txt">&quot;retour&quot;</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> s &lt;= <span class="num">2</span>
+                <span class="mot">ret</span> <span class="txt">&quot;echap&quot;</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> s &lt;= <span class="num">8</span>
+                <span class="mot">ret</span> <span class="txt">&quot;espace&quot;</span>
+            <span class="mot">fin</span>
+            <span class="mot">ret</span> <span class="txt">&quot;entree&quot;</span>
+        <span class="mot">fin</span>
     <span class="mot">fin</span>
-    communes = json_liste(web(u), <span class="txt">&quot;&quot;</span>)
-    n = <span class="fon">taille</span>(communes)
+    <span class="mot">ret</span> <span class="txt">&quot;&quot;</span>
+<span class="mot">fin</span>
 
-    <span class="com"># Pour chaque commune : nom, code, population, densité ; ses points vont à la suite dans xs, ys</span>
-    <span class="com"># (lon, lat), et debut / fin_ disent où commence et finit chacun de ses contours.</span>
-    noms = [<span class="txt">&quot;&quot;</span>]
-    codes = [<span class="txt">&quot;&quot;</span>]
-    pops = [<span class="num">0</span>]
-    dens = [<span class="num">0.0</span>]
-    xs = [<span class="num">0.0</span>]
-    ys = [<span class="num">0.0</span>]
-    debut = [<span class="num">0</span>]
-    fin_ = [<span class="num">0</span>]
-    qui = [<span class="num">0</span>]                          <span class="com"># à quelle commune appartient chaque contour</span>
-    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)
-        cm = communes[i]
-        noms = <span class="fon">ajoute</span>(noms, json(cm, <span class="txt">&quot;nom&quot;</span>))
-        codes = <span class="fon">ajoute</span>(codes, json(cm, <span class="txt">&quot;code&quot;</span>))
-        pop = <span class="num">0</span>
+<span class="mot">fn</span> bouton(s1, s2, r, t, fond, c, x0, bas)     <span class="com"># une touche, de la case s1 à la case s2</span>
+    y = y_rangee(r, bas)
+    xa = x0 + (s1 - <span class="num">1</span>) * PAS
+    xb = x0 + s2 * PAS - <span class="num">0.3</span>
+    forme [xa, xb, xb, xa], [y - <span class="num">0.6</span>, y - <span class="num">0.6</span>, y + <span class="num">0.6</span>, y + <span class="num">0.6</span>] couleur fond bord <span class="txt">&quot;#aab3c0&quot;</span>
+    ecris ((xa + xb) / <span class="num">2</span>, y - <span class="num">0.18</span>) t <span class="fon">taille</span> <span class="num">0.5</span> couleur c
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> clavier(x0, bas)
+    forme [x0 - <span class="num">0.5</span>, x0 + <span class="num">10</span> * PAS + <span class="num">0.2</span>, x0 + <span class="num">10</span> * PAS + <span class="num">0.2</span>, x0 - <span class="num">0.5</span>], [bas, bas, bas + <span class="num">7.9</span>, bas + <span class="num">7.9</span>] couleur <span class="txt">&quot;#d1d6de&quot;</span> bord <span class="txt">&quot;#aab3c0&quot;</span>
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(RANGEES[r]))
+            bouton(k, k, r, morceau(RANGEES[r], k, k), <span class="txt">&quot;#ffffff&quot;</span>, <span class="txt">&quot;#1d2330&quot;</span>, x0, bas)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    bouton(<span class="num">9</span>, <span class="num">10</span>, <span class="num">4</span>, <span class="txt">&quot;effacer&quot;</span>, <span class="txt">&quot;#aeb6c2&quot;</span>, <span class="txt">&quot;#1d2330&quot;</span>, x0, bas)
+    bouton(<span class="num">1</span>, <span class="num">2</span>, <span class="num">5</span>, <span class="txt">&quot;Annuler&quot;</span>, <span class="txt">&quot;#aeb6c2&quot;</span>, <span class="txt">&quot;#1d2330&quot;</span>, x0, bas)
+    bouton(<span class="num">3</span>, <span class="num">8</span>, <span class="num">5</span>, <span class="txt">&quot;espace&quot;</span>, <span class="txt">&quot;#ffffff&quot;</span>, GRIS, x0, bas)
+    bouton(<span class="num">9</span>, <span class="num">10</span>, <span class="num">5</span>, <span class="txt">&quot;Rechercher&quot;</span>, BLEU, <span class="txt">&quot;#ffffff&quot;</span>, x0, bas)
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ l&#x27;application</span>
+demande = <span class="txt">&quot;Versailles&quot;</span>                 <span class="com"># la commune à chercher (&quot;&quot; : rien à chercher)</span>
+charge = <span class="txt">&quot;&quot;</span>                            <span class="com"># le département déjà lu</span>
+tape = <span class="num">0</span>                               <span class="com"># 1 : le clavier est ouvert</span>
+saisie = <span class="txt">&quot;&quot;</span>
+message = <span class="txt">&quot;&quot;</span>
+bavard = <span class="num">0</span>                             <span class="com"># 1 : écrire aussi la commune dans le terminal</span>
+marche = <span class="mot">vrai</span>
+X = <span class="num">0.0</span>                                <span class="com"># bord gauche du panneau de droite</span>
+haut = <span class="num">0.0</span>                             <span class="com"># hauteur de la carte</span>
+fenetre(<span class="num">1300</span>, <span class="num">900</span>)
+<span class="mot">tq</span> marche
+    <span class="mot">si</span> demande != <span class="txt">&quot;&quot;</span>
+        <span class="mot">si</span> charge != <span class="txt">&quot;&quot;</span>                <span class="com"># dire tout de suite que la recherche est partie</span>
+            bandeau(X, haut, <span class="txt">&quot;Recherche de « &quot;</span> + couper(demande, <span class="num">30</span>) + <span class="txt">&quot; »…&quot;</span>, <span class="txt">&quot;#e8eefb&quot;</span>, BLEU)
+            montre()
+            attends(<span class="num">0.3</span>)               <span class="com"># le temps que la fenêtre affiche le message</span>
+        <span class="mot">fin</span>
+        <span class="com"># ---------------------------------------------------- 1. trouver la commune</span>
+        ok = <span class="num">0</span>
         <span class="mot">essaie</span>
-            pop = <span class="fon">entier</span>(json(cm, <span class="txt">&quot;population&quot;</span>))
+            trouvees = json_liste(chercher(demande), <span class="txt">&quot;&quot;</span>)
+            ok = <span class="num">1</span>
         <span class="mot">sinon</span>
-            pop = <span class="num">0</span>
+            message = <span class="txt">&quot;Pas de réponse de geo.api.gouv.fr : pas de connexion à Internet ?&quot;</span>
         <span class="mot">fin</span>
-        pops = <span class="fon">ajoute</span>(pops, pop)
-        km2 = reel(json(cm, <span class="txt">&quot;surface&quot;</span>)) / <span class="num">100</span>     <span class="com"># la surface est donnée en hectares</span>
-        dens = <span class="fon">ajoute</span>(dens, pop / <span class="fon">max</span>(km2, <span class="num">0.01</span>))
-        <span class="com"># un Polygon a un contour extérieur ; un MultiPolygon en a un par morceau</span>
-        anneaux = [json(cm, <span class="txt">&quot;contour.coordinates.1&quot;</span>)]
-        <span class="mot">si</span> json(cm, <span class="txt">&quot;contour.type&quot;</span>) == <span class="txt">&quot;MultiPolygon&quot;</span>
-            anneaux = [<span class="txt">&quot;&quot;</span>]
-            <span class="mot">de</span> m json_liste(cm, <span class="txt">&quot;contour.coordinates&quot;</span>)
-                anneaux = <span class="fon">ajoute</span>(anneaux, json(m, <span class="txt">&quot;1&quot;</span>))
+        <span class="mot">si</span> ok == <span class="num">1</span> <span class="mot">et</span> <span class="fon">taille</span>(trouvees) == <span class="num">0</span>
+            message = <span class="txt">&quot;Aucune commune ne s&#x27;appelle « &quot;</span> + couper(demande, <span class="num">30</span>) + <span class="txt">&quot; ».&quot;</span>
+            ok = <span class="num">0</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> ok == <span class="num">1</span>
+            code0 = json(trouvees[<span class="num">1</span>], <span class="txt">&quot;code&quot;</span>)
+            dep0 = json(trouvees[<span class="num">1</span>], <span class="txt">&quot;codeDepartement&quot;</span>)
+            <span class="mot">si</span> dep0 != charge
+                <span class="com"># -------------------------------------------- 2. lire le département</span>
+                ok = <span class="num">0</span>
+                <span class="mot">essaie</span>
+                    nom0 = json(web(API + <span class="txt">&quot;departements/&quot;</span> + dep0), <span class="txt">&quot;nom&quot;</span>)
+                    u = API + <span class="txt">&quot;departements/&quot;</span> + dep0 + <span class="txt">&quot;/communes?fields=nom,code,population,surface,contour&quot;</span>
+                    <span class="mot">si</span> dep0 == <span class="txt">&quot;75&quot;</span>
+                        u = API + <span class="txt">&quot;communes?codeDepartement=75&amp;type=arrondissement-municipal&amp;fields=nom,code,population,surface,contour&quot;</span>
+                    <span class="mot">fin</span>
+                    communes = json_liste(web(u), <span class="txt">&quot;&quot;</span>)
+                    ok = <span class="num">1</span>
+                <span class="mot">sinon</span>
+                    message = <span class="txt">&quot;Impossible de lire les communes de ce département.&quot;</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> ok == <span class="num">1</span>
+                    dep = dep0
+                    nom_dep = nom0
+                    charge = dep0
+                    n = <span class="fon">taille</span>(communes)
+                    <span class="com"># Pour chaque commune : nom, code, population, densité ; ses points vont à la suite dans xs, ys</span>
+                    <span class="com"># (lon, lat), et debut / fin_ disent où commence et finit chacun de ses contours.</span>
+                    noms = [<span class="txt">&quot;&quot;</span>]
+                    codes = [<span class="txt">&quot;&quot;</span>]
+                    pops = [<span class="num">0</span>]
+                    dens = [<span class="num">0.0</span>]
+                    xs = [<span class="num">0.0</span>]
+                    ys = [<span class="num">0.0</span>]
+                    debut = [<span class="num">0</span>]
+                    fin_ = [<span class="num">0</span>]
+                    qui = [<span class="num">0</span>]                          <span class="com"># à quelle commune appartient chaque contour</span>
+                    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)
+                        cm = communes[i]
+                        noms = <span class="fon">ajoute</span>(noms, json(cm, <span class="txt">&quot;nom&quot;</span>))
+                        codes = <span class="fon">ajoute</span>(codes, json(cm, <span class="txt">&quot;code&quot;</span>))
+                        pop = <span class="num">0</span>
+                        <span class="mot">essaie</span>
+                            pop = <span class="fon">entier</span>(json(cm, <span class="txt">&quot;population&quot;</span>))
+                        <span class="mot">sinon</span>
+                            pop = <span class="num">0</span>
+                        <span class="mot">fin</span>
+                        pops = <span class="fon">ajoute</span>(pops, pop)
+                        km2 = reel(json(cm, <span class="txt">&quot;surface&quot;</span>)) / <span class="num">100</span>     <span class="com"># la surface est donnée en hectares</span>
+                        dens = <span class="fon">ajoute</span>(dens, pop / <span class="fon">max</span>(km2, <span class="num">0.01</span>))
+                        <span class="com"># un Polygon a un contour extérieur ; un MultiPolygon en a un par morceau</span>
+                        anneaux = [json(cm, <span class="txt">&quot;contour.coordinates.1&quot;</span>)]
+                        <span class="mot">si</span> json(cm, <span class="txt">&quot;contour.type&quot;</span>) == <span class="txt">&quot;MultiPolygon&quot;</span>
+                            anneaux = [<span class="txt">&quot;&quot;</span>]
+                            <span class="mot">de</span> m json_liste(cm, <span class="txt">&quot;contour.coordinates&quot;</span>)
+                                anneaux = <span class="fon">ajoute</span>(anneaux, json(m, <span class="txt">&quot;1&quot;</span>))
+                            <span class="mot">fin</span>
+                            anneaux = morceau(anneaux, <span class="num">2</span>, <span class="fon">taille</span>(anneaux))
+                        <span class="mot">fin</span>
+                        <span class="mot">de</span> an anneaux
+                            pts = json_liste(an, <span class="txt">&quot;&quot;</span>)
+                            saut = <span class="fon">max</span>(<span class="num">1</span>, <span class="fon">entier</span>(<span class="fon">taille</span>(pts) / MAXPTS))
+                            debut = <span class="fon">ajoute</span>(debut, <span class="fon">taille</span>(xs) + <span class="num">1</span>)
+                            <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(pts) pas saut)
+                                xs = <span class="fon">ajoute</span>(xs, reel(json(pts[k], <span class="txt">&quot;1&quot;</span>)))
+                                ys = <span class="fon">ajoute</span>(ys, reel(json(pts[k], <span class="txt">&quot;2&quot;</span>)))
+                            <span class="mot">fin</span>
+                            fin_ = <span class="fon">ajoute</span>(fin_, <span class="fon">taille</span>(xs))
+                            qui = <span class="fon">ajoute</span>(qui, i + <span class="num">1</span>)
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+
+                    <span class="com"># la carte : longitude × cos(latitude), pour que les distances soient justes dans les deux sens</span>
+                    x0 = <span class="fon">min</span>(morceau(xs, <span class="num">2</span>, <span class="fon">taille</span>(xs)))
+                    x1 = <span class="fon">max</span>(morceau(xs, <span class="num">2</span>, <span class="fon">taille</span>(xs)))
+                    y0 = <span class="fon">min</span>(morceau(ys, <span class="num">2</span>, <span class="fon">taille</span>(ys)))
+                    y1 = <span class="fon">max</span>(morceau(ys, <span class="num">2</span>, <span class="fon">taille</span>(ys)))
+                    k_lon = <span class="fon">cos</span>((y0 + y1) / <span class="num">2</span>)
+                    ech = LARGEUR / <span class="fon">max</span>((x1 - x0) * k_lon, y1 - y0)
+                    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(xs))
+                        xs[j] = (xs[j] - x0) * k_lon * ech
+                        ys[j] = (ys[j] - y0) * ech
+                    <span class="mot">fin</span>
+                    larg = (x1 - x0) * k_lon * ech
+                    haut = (y1 - y0) * ech
+
+                    <span class="com"># 3. les rangs : par population et par densité (1 = la plus peuplée, la plus dense)</span>
+                    rang_pop = [<span class="num">0</span>]
+                    rang_dens = [<span class="num">0</span>]
+                    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
+                        ra = <span class="num">1</span>
+                        rb = <span class="num">1</span>
+                        <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
+                            <span class="mot">si</span> pops[j] &gt; pops[i]
+                                ra = ra + <span class="num">1</span>
+                            <span class="mot">fin</span>
+                            <span class="mot">si</span> dens[j] &gt; dens[i]
+                                rb = rb + <span class="num">1</span>
+                            <span class="mot">fin</span>
+                        <span class="mot">fin</span>
+                        rang_pop = <span class="fon">ajoute</span>(rang_pop, ra)
+                        rang_dens = <span class="fon">ajoute</span>(rang_dens, rb)
+                    <span class="mot">fin</span>
+                    nb_classe = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]
+                    total = <span class="num">0</span>
+                    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
+                        nb_classe[classe(dens[i])] = nb_classe[classe(dens[i])] + <span class="num">1</span>
+                        total = total + pops[i]
+                    <span class="mot">fin</span>
+                    unite = <span class="txt">&quot;commune&quot;</span>                  <span class="com"># Paris : les arrondissements</span>
+                    <span class="mot">si</span> dep == <span class="txt">&quot;75&quot;</span>
+                        unite = <span class="txt">&quot;arrondissement&quot;</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
             <span class="mot">fin</span>
-            anneaux = morceau(anneaux, <span class="num">2</span>, <span class="fon">taille</span>(anneaux))
         <span class="mot">fin</span>
-        <span class="mot">de</span> an anneaux
-            pts = json_liste(an, <span class="txt">&quot;&quot;</span>)
-            saut = <span class="fon">max</span>(<span class="num">1</span>, <span class="fon">entier</span>(<span class="fon">taille</span>(pts) / MAXPTS))
-            debut = <span class="fon">ajoute</span>(debut, <span class="fon">taille</span>(xs) + <span class="num">1</span>)
-            <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(pts) pas saut)
-                xs = <span class="fon">ajoute</span>(xs, reel(json(pts[k], <span class="txt">&quot;1&quot;</span>)))
-                ys = <span class="fon">ajoute</span>(ys, reel(json(pts[k], <span class="txt">&quot;2&quot;</span>)))
+        <span class="mot">si</span> ok == <span class="num">1</span>
+            choix = position(codes, code0)
+            <span class="mot">si</span> choix == <span class="num">0</span>              <span class="com"># Paris : on montre le 1er arrondissement</span>
+                choix = <span class="num">2</span>
             <span class="mot">fin</span>
-            fin_ = <span class="fon">ajoute</span>(fin_, <span class="fon">taille</span>(xs))
-            qui = <span class="fon">ajoute</span>(qui, i + <span class="num">1</span>)
+            tape = <span class="num">0</span>
+            bavard = <span class="num">1</span>
         <span class="mot">fin</span>
+        demande = <span class="txt">&quot;&quot;</span>
     <span class="mot">fin</span>
 
-    <span class="com"># la carte : longitude × cos(latitude), pour que les distances soient justes dans les deux sens</span>
-    x0 = <span class="fon">min</span>(morceau(xs, <span class="num">2</span>, <span class="fon">taille</span>(xs)))
-    x1 = <span class="fon">max</span>(morceau(xs, <span class="num">2</span>, <span class="fon">taille</span>(xs)))
-    y0 = <span class="fon">min</span>(morceau(ys, <span class="num">2</span>, <span class="fon">taille</span>(ys)))
-    y1 = <span class="fon">max</span>(morceau(ys, <span class="num">2</span>, <span class="fon">taille</span>(ys)))
-    k_lon = <span class="fon">cos</span>((y0 + y1) / <span class="num">2</span>)
-    ech = LARGEUR / <span class="fon">max</span>((x1 - x0) * k_lon, y1 - y0)
-    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(xs))
-        xs[j] = (xs[j] - x0) * k_lon * ech
-        ys[j] = (ys[j] - y0) * ech
-    <span class="mot">fin</span>
-    larg = (x1 - x0) * k_lon * ech
-    haut = (y1 - y0) * ech
-
-    <span class="com"># 3. les rangs : par population et par densité (1 = la plus peuplée, la plus dense)</span>
-    rang_pop = [<span class="num">0</span>]
-    rang_dens = [<span class="num">0</span>]
-    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
-        ra = <span class="num">1</span>
-        rb = <span class="num">1</span>
-        <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
-            <span class="mot">si</span> pops[j] &gt; pops[i]
-                ra = ra + <span class="num">1</span>
-            <span class="mot">fin</span>
-            <span class="mot">si</span> dens[j] &gt; dens[i]
-                rb = rb + <span class="num">1</span>
-            <span class="mot">fin</span>
-        <span class="mot">fin</span>
-        rang_pop = <span class="fon">ajoute</span>(rang_pop, ra)
-        rang_dens = <span class="fon">ajoute</span>(rang_dens, rb)
-    <span class="mot">fin</span>
-    nb_classe = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]
-    total = <span class="num">0</span>
-    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
-        nb_classe[classe(dens[i])] = nb_classe[classe(dens[i])] + <span class="num">1</span>
-        total = total + pops[i]
-    <span class="mot">fin</span>
-    unite = <span class="txt">&quot;commune&quot;</span>                  <span class="com"># Paris : les arrondissements</span>
-    <span class="mot">si</span> dep == <span class="txt">&quot;75&quot;</span>
-        unite = <span class="txt">&quot;arrondissement&quot;</span>
-    <span class="mot">fin</span>
-    choix = position(codes, code0)
-    <span class="mot">si</span> choix == <span class="num">0</span>                      <span class="com"># Paris : on montre le 1er arrondissement</span>
-        choix = <span class="num">2</span>
-    <span class="mot">fin</span>
-
-    <span class="com"># ------------------------------------------------------------ 4. dessiner, puis toucher une commune</span>
-    fenetre(<span class="num">1300</span>, <span class="num">860</span>)
-    <span class="mot">tq</span> <span class="mot">vrai</span>
+    <span class="mot">si</span> charge == <span class="txt">&quot;&quot;</span>                    <span class="com"># rien à dessiner : on s&#x27;arrête en disant pourquoi</span>
+        <span class="fon">affl</span> message
+        marche = <span class="mot">faux</span>
+    <span class="mot">sinon</span>
+        <span class="com"># ---------------------------------------------------- 4. dessiner</span>
         i = choix
-        <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
-        <span class="fon">affl</span> noms[i], <span class="txt">&quot; (&quot;</span>, nom_dep, <span class="txt">&quot;) : &quot;</span>, milliers(pops[i]), <span class="txt">&quot; habitants, &quot;</span>, <span class="fon">arrondi</span>(dens[i]), <span class="txt">&quot; habitants par km²&quot;</span>
-        <span class="fon">affl</span> <span class="txt">&quot;   rang par population : &quot;</span>, ieme(rang_pop[i]), <span class="txt">&quot; sur &quot;</span>, n, <span class="txt">&quot; &quot;</span>, unite, <span class="txt">&quot;s ; par densité : &quot;</span>, ieme(rang_dens[i]), <span class="txt">&quot; sur &quot;</span>, n
+        <span class="mot">si</span> bavard == <span class="num">1</span>
+            <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+            <span class="fon">affl</span> noms[i], <span class="txt">&quot; (&quot;</span>, nom_dep, <span class="txt">&quot;) : &quot;</span>, milliers(pops[i]), <span class="txt">&quot; habitants, &quot;</span>, <span class="fon">arrondi</span>(dens[i]), <span class="txt">&quot; habitants par km²&quot;</span>
+            <span class="fon">affl</span> <span class="txt">&quot;   rang par population : &quot;</span>, ieme(rang_pop[i], dep), <span class="txt">&quot; sur &quot;</span>, n, <span class="txt">&quot; &quot;</span>, unite, <span class="txt">&quot;s ; par densité : &quot;</span>, ieme(rang_dens[i], dep), <span class="txt">&quot; sur &quot;</span>, n
+            bavard = <span class="num">0</span>
+        <span class="mot">fin</span>
 
         efface()
+        <span class="com"># un fond toujours de la même taille : ouvrir le clavier ne fait pas bouger la carte</span>
+        X = <span class="fon">max</span>(larg, <span class="num">16.0</span>) + <span class="num">1.6</span>
+        bas = <span class="fon">min</span>(-<span class="num">0.6</span>, haut - <span class="num">20.5</span>)
+        xc = (X + <span class="num">13.2</span> - <span class="num">10</span> * PAS) / <span class="num">2</span> + <span class="num">0.15</span>
+        forme [-<span class="num">1.0</span>, X + <span class="num">13.7</span>, X + <span class="num">13.7</span>, -<span class="num">1.0</span>], [bas - <span class="num">0.4</span>, bas - <span class="num">0.4</span>, haut + <span class="num">3.1</span>, haut + <span class="num">3.1</span>] couleur <span class="txt">&quot;#ffffff&quot;</span>
         <span class="com"># le cadre de la carte</span>
         forme [-<span class="num">0.6</span>, larg + <span class="num">0.6</span>, larg + <span class="num">0.6</span>, -<span class="num">0.6</span>], [-<span class="num">0.6</span>, -<span class="num">0.6</span>, haut + <span class="num">0.6</span>, haut + <span class="num">0.6</span>] couleur <span class="txt">&quot;#f7f9fc&quot;</span> bord TRAIT
         <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(debut))
@@ -302,15 +410,28 @@ lu = <span class="num">0</span>
         ecris (cx, cy + <span class="num">0.4</span>) noms[i] <span class="fon">taille</span> <span class="num">0.36</span> couleur <span class="txt">&quot;#1d2330&quot;</span>
 
         <span class="com"># le panneau de droite</span>
-        X = <span class="fon">max</span>(larg, <span class="num">16.0</span>) + <span class="num">1.6</span>
-        gauche(X, haut + <span class="num">0.1</span>, noms[i], <span class="num">0.9</span>, BLEU)
+        <span class="com"># le champ de recherche</span>
+        <span class="mot">si</span> tape == <span class="num">1</span>
+            forme [X, X + <span class="num">13.2</span>, X + <span class="num">13.2</span>, X], [haut + <span class="num">1.7</span>, haut + <span class="num">1.7</span>, haut + <span class="num">2.8</span>, haut + <span class="num">2.8</span>] couleur <span class="txt">&quot;#ffffff&quot;</span> bord BLEU
+            <span class="mot">si</span> saisie == <span class="txt">&quot;&quot;</span>
+                gauche(X + <span class="num">0.4</span>, haut + <span class="num">2.1</span>, <span class="txt">&quot;Tapez une commune (Lille, Saint-Denis 93…)&quot;</span>, <span class="num">0.36</span>, <span class="txt">&quot;#8a93a3&quot;</span>)
+            <span class="mot">sinon</span>
+                gauche(X + <span class="num">0.4</span>, haut + <span class="num">2.1</span>, morceau(saisie, <span class="fon">max</span>(<span class="num">1</span>, <span class="fon">taille</span>(saisie) - <span class="num">44</span>), <span class="fon">taille</span>(saisie)) + <span class="txt">&quot;|&quot;</span>, <span class="num">0.4</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+            <span class="mot">fin</span>
+        <span class="mot">sinon</span>
+            forme [X, X + <span class="num">13.2</span>, X + <span class="num">13.2</span>, X], [haut + <span class="num">1.7</span>, haut + <span class="num">1.7</span>, haut + <span class="num">2.8</span>, haut + <span class="num">2.8</span>] couleur <span class="txt">&quot;#eef2f7&quot;</span> bord TRAIT
+            <span class="fon">cercle</span> (X + <span class="num">0.55</span>, haut + <span class="num">2.3</span>) rayon <span class="num">0.2</span> couleur GRIS                <span class="com"># loupe</span>
+            <span class="fon">ligne</span> (X + <span class="num">0.69</span>, haut + <span class="num">2.16</span>) a (X + <span class="num">0.9</span>, haut + <span class="num">1.95</span>) couleur GRIS
+            gauche(X + <span class="num">1.2</span>, haut + <span class="num">2.12</span>, <span class="txt">&quot;Touchez ici pour chercher une autre commune&quot;</span>, <span class="num">0.36</span>, GRIS)
+        <span class="mot">fin</span>
+        gauche(X, haut + <span class="num">0.1</span>, noms[i], <span class="fon">min</span>(<span class="num">0.9</span>, <span class="num">13.0</span> / (<span class="fon">taille</span>(noms[i]) * <span class="num">0.55</span>)), BLEU)
         gauche(X, haut - <span class="num">0.9</span>, nom_dep + <span class="txt">&quot; (&quot;</span> + dep + <span class="txt">&quot;)&quot;</span>, <span class="num">0.42</span>, GRIS)
         gauche(X, haut - <span class="num">2.2</span>, milliers(pops[i]) + <span class="txt">&quot; habitants&quot;</span>, <span class="num">0.55</span>, <span class="txt">&quot;#1d2330&quot;</span>)
         gauche(X, haut - <span class="num">3.0</span>, <span class="fon">texte</span>(<span class="fon">arrondi</span>(dens[i])) + <span class="txt">&quot; habitants par km²&quot;</span>, <span class="num">0.42</span>, <span class="txt">&quot;#1d2330&quot;</span>)
         <span class="mot">si</span> dep == <span class="txt">&quot;75&quot;</span>
-            gauche(X, haut - <span class="num">3.8</span>, ieme(rang_pop[i]) + <span class="txt">&quot; plus peuplé et &quot;</span> + ieme(rang_dens[i]) + <span class="txt">&quot; plus dense, sur &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; arrondissements&quot;</span>, <span class="num">0.34</span>, GRIS)
+            gauche(X, haut - <span class="num">3.8</span>, ieme(rang_pop[i], dep) + <span class="txt">&quot; plus peuplé et &quot;</span> + ieme(rang_dens[i], dep) + <span class="txt">&quot; plus dense, sur &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; arrondissements&quot;</span>, <span class="num">0.34</span>, GRIS)
         <span class="mot">sinon</span>
-            gauche(X, haut - <span class="num">3.8</span>, ieme(rang_pop[i]) + <span class="txt">&quot; plus peuplée et &quot;</span> + ieme(rang_dens[i]) + <span class="txt">&quot; plus dense, sur &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; communes&quot;</span>, <span class="num">0.34</span>, GRIS)
+            gauche(X, haut - <span class="num">3.8</span>, ieme(rang_pop[i], dep) + <span class="txt">&quot; plus peuplée et &quot;</span> + ieme(rang_dens[i], dep) + <span class="txt">&quot; plus dense, sur &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; communes&quot;</span>, <span class="num">0.34</span>, GRIS)
         <span class="mot">fin</span>
 
         <span class="com"># les 10 plus peuplées, avec une barre à l&#x27;échelle de la première</span>
@@ -351,23 +472,74 @@ lu = <span class="num">0</span>
         <span class="mot">fin</span>
         gauche(X, y - <span class="num">1.6</span>, <span class="txt">&quot;Département : &quot;</span> + milliers(total) + <span class="txt">&quot; habitants.&quot;</span>, <span class="num">0.28</span>, GRIS)
         gauche(X, y - <span class="num">2.1</span>, <span class="txt">&quot;Données : API Géo (geo.api.gouv.fr), populations légales de l&#x27;Insee.&quot;</span>, <span class="num">0.24</span>, <span class="txt">&quot;#8a93a3&quot;</span>)
+        <span class="mot">si</span> message != <span class="txt">&quot;&quot;</span>
+            bandeau(X, haut, message, <span class="txt">&quot;#fdecec&quot;</span>, ROUGE)
+        <span class="mot">fin</span>
+        <span class="mot">si</span> tape == <span class="num">1</span>
+            clavier(xc, bas)
+        <span class="mot">fin</span>
 
-        <span class="com"># toucher une commune : celle dont un contour contient le point (règle du rayon :</span>
-        <span class="com"># une demi-droite partie du point coupe le contour un nombre impair de fois s&#x27;il est dedans)</span>
-        p = clic()
-        <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(debut))
-            dedans = <span class="mot">faux</span>
-            j = fin_[c]
-            <span class="mot">de</span> k <span class="fon">interv</span>(debut[c] a fin_[c])
-                <span class="mot">si</span> (ys[k] &gt; p[<span class="num">2</span>]) != (ys[j] &gt; p[<span class="num">2</span>])
-                    <span class="mot">si</span> p[<span class="num">1</span>] &lt; xs[k] + (p[<span class="num">2</span>] - ys[k]) * (xs[j] - xs[k]) / (ys[j] - ys[k])
-                        dedans = <span class="mot">non</span> dedans
+        <span class="mot">si</span> tape == <span class="num">1</span>
+            <span class="com"># ------------------------------------------------ le clavier est ouvert : on attend une</span>
+            <span class="com"># touche, puis on prend toutes celles en attente avant de redessiner une seule fois</span>
+            ks = [<span class="txt">&quot;&quot;</span>]
+            <span class="mot">tq</span> <span class="fon">taille</span>(ks) == <span class="num">1</span>
+                p = clic(<span class="num">0.3</span>)
+                <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
+                    car = touche_ecran(p[<span class="num">1</span>], p[<span class="num">2</span>], xc, bas)
+                    <span class="mot">si</span> car != <span class="txt">&quot;&quot;</span>
+                        ks = <span class="fon">ajoute</span>(ks, car)
                     <span class="mot">fin</span>
                 <span class="mot">fin</span>
-                j = k
+                car = touche()
+                <span class="mot">tq</span> car != <span class="txt">&quot;&quot;</span>
+                    ks = <span class="fon">ajoute</span>(ks, car)
+                    car = touche()
+                <span class="mot">fin</span>
             <span class="mot">fin</span>
-            <span class="mot">si</span> dedans
-                choix = qui[c]
+            <span class="mot">de</span> car morceau(ks, <span class="num">2</span>, <span class="fon">taille</span>(ks))
+                <span class="mot">si</span> tape == <span class="num">1</span> <span class="mot">et</span> demande == <span class="txt">&quot;&quot;</span>
+                    message = <span class="txt">&quot;&quot;</span>
+                    <span class="mot">si</span> car == <span class="txt">&quot;espace&quot;</span>
+                        saisie = saisie + <span class="txt">&quot; &quot;</span>
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> car == <span class="txt">&quot;retour&quot;</span> <span class="mot">ou</span> car == <span class="txt">&quot;gauche&quot;</span>
+                        saisie = morceau(saisie, <span class="num">1</span>, <span class="fon">taille</span>(saisie) - <span class="num">1</span>)
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> car == <span class="txt">&quot;echap&quot;</span>
+                        tape = <span class="num">0</span>
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> car == <span class="txt">&quot;entree&quot;</span>
+                        demande = saisie
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> <span class="fon">taille</span>(car) == <span class="num">1</span>
+                        saisie = saisie + car
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">sinon</span>
+            p = clic()
+            <span class="mot">si</span> p[<span class="num">1</span>] &gt;= X <span class="mot">et</span> p[<span class="num">1</span>] &lt;= X + <span class="num">13.2</span> <span class="mot">et</span> p[<span class="num">2</span>] &gt;= haut + <span class="num">1.7</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= haut + <span class="num">2.8</span>
+                tape = <span class="num">1</span>
+                saisie = <span class="txt">&quot;&quot;</span>
+            <span class="mot">fin</span>
+            <span class="com"># toucher une commune : celle dont un contour contient le point (règle du rayon :</span>
+            <span class="com"># une demi-droite partie du point coupe le contour un nombre impair de fois s&#x27;il est dedans)</span>
+            <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(debut))
+                dedans = <span class="mot">faux</span>
+                j = fin_[c]
+                <span class="mot">de</span> k <span class="fon">interv</span>(debut[c] a fin_[c])
+                    <span class="mot">si</span> (ys[k] &gt; p[<span class="num">2</span>]) != (ys[j] &gt; p[<span class="num">2</span>])
+                        <span class="mot">si</span> p[<span class="num">1</span>] &lt; xs[k] + (p[<span class="num">2</span>] - ys[k]) * (xs[j] - xs[k]) / (ys[j] - ys[k])
+                            dedans = <span class="mot">non</span> dedans
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+                    j = k
+                <span class="mot">fin</span>
+                <span class="mot">si</span> dedans
+                    choix = qui[c]
+                    bavard = <span class="num">1</span>
+                <span class="mot">fin</span>
             <span class="mot">fin</span>
         <span class="mot">fin</span>
     <span class="mot">fin</span>

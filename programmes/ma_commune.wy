@@ -1,6 +1,7 @@
-# Ma commune en carte : on tape le nom d'une commune, Westyn dessine toutes les communes de son
-# département, colorées selon leur densité de population, et situe la commune parmi elles.
-# Ensuite, toucher une autre commune sur la carte l'affiche à son tour. Fermer la fenêtre arrête.
+# Ma commune en carte : toutes les communes d'un département, colorées selon leur densité de
+# population, et la commune choisie située parmi elles. La carte s'ouvre sur Versailles.
+# Toucher une autre commune sur la carte l'affiche ; toucher le champ de recherche fait monter un
+# clavier pour taper n'importe quelle commune de France. Fermer la fenêtre arrête le programme.
 #   1. trouver la commune (API Géo de l'État, sans compte ni clé : https://geo.api.gouv.fr) ;
 #   2. lire les communes du département, avec leur population, leur surface et leur contour ;
 #   3. calculer la densité (habitants par km²) et le rang de chaque commune ;
@@ -43,8 +44,11 @@ fn milliers(n)                         # 84095 -> "84 095"
     ret r
 fin
 
-fn ieme(n)
+fn ieme(n, dep)                       # une commune : 1re ; un arrondissement de Paris : 1er
     si n == 1
+        si dep == "75"
+            ret "1er"
+        fin
         ret "1re"
     fin
     ret texte(n) + "e"
@@ -56,6 +60,11 @@ fin
 
 fn droite(x, y, t, h, c)
     ecris (x, y) t taille h couleur c aligne "droite"
+fin
+
+fn bandeau(x, haut, t, fond, c)        # une ligne d'information sous le champ de recherche
+    forme [x, x + 13.2, x + 13.2, x], [haut + 0.98, haut + 0.98, haut + 1.58, haut + 1.58] couleur fond bord c
+    gauche(x + 0.3, haut + 1.17, t, 0.3, c)
 fin
 
 fn couper(t, n)
@@ -102,136 +111,235 @@ fn chercher(saisie)
     ret web(u)
 fin
 
-# ------------------------------------------------------------------ 2. lire le département
-saisie = lis("Commune (exemples : Versailles, Lille, Saint-Denis 93) [Versailles] : ")
-si saisie == ""
-    saisie = "Versailles"
-fin
-lu = 0
-essaie
-    rep = chercher(saisie)
-    trouvees = json_liste(rep, "")
-    lu = 1
-sinon
-    affl "Pas de réponse de geo.api.gouv.fr : pas de connexion à Internet ?"
-fin
-si lu == 1 et taille(trouvees) == 0
-    affl "Aucune commune ne s'appelle « ", saisie, " »."
-    lu = 0
+# ------------------------------------------------------------------ le clavier
+# Toucher le champ de recherche fait monter un clavier AZERTY dessiné. Le clavier de l'ordinateur
+# marche aussi : Entrée pour chercher, Retour arrière pour effacer, Échap pour annuler. Les accents
+# sont inutiles : « saint etienne » trouve Saint-Étienne.
+RANGEES = ["1234567890", "azertyuiop", "qsdfghjklm", "wxcvbn'-"]
+PAS = 2.9                              # une touche tous les 2,9 cm, dix par rangée
+
+fn y_rangee(r, bas)                    # milieu de la rangée r (1 en haut, 5 en bas)
+    ret bas + 7.0 - (r - 1) * 1.55
 fin
 
-si lu == 1
-    code0 = json(trouvees[1], "code")
-    dep = json(trouvees[1], "codeDepartement")
-    nom_dep = json(web(API + "departements/" + dep), "nom")
-    u = API + "departements/" + dep + "/communes?fields=nom,code,population,surface,contour"
-    si dep == "75"
-        u = API + "communes?codeDepartement=75&type=arrondissement-municipal&fields=nom,code,population,surface,contour"
+fn touche_ecran(x, y, x0, bas)         # la touche dessinée sous le doigt, ou ""
+    de r interv(1 a 5)
+        si abs(y - y_rangee(r, bas)) <= 0.7 et x >= x0 et x < x0 + 10 * PAS
+            s = entier((x - x0) / PAS) + 1
+            si r <= 3
+                ret morceau(RANGEES[r], s, s)
+            fin
+            si r == 4
+                si s <= 8
+                    ret morceau(RANGEES[4], s, s)
+                fin
+                ret "retour"
+            fin
+            si s <= 2
+                ret "echap"
+            fin
+            si s <= 8
+                ret "espace"
+            fin
+            ret "entree"
+        fin
     fin
-    communes = json_liste(web(u), "")
-    n = taille(communes)
+    ret ""
+fin
 
-    # Pour chaque commune : nom, code, population, densité ; ses points vont à la suite dans xs, ys
-    # (lon, lat), et debut / fin_ disent où commence et finit chacun de ses contours.
-    noms = [""]
-    codes = [""]
-    pops = [0]
-    dens = [0.0]
-    xs = [0.0]
-    ys = [0.0]
-    debut = [0]
-    fin_ = [0]
-    qui = [0]                          # à quelle commune appartient chaque contour
-    de i interv(1 a n)
-        cm = communes[i]
-        noms = ajoute(noms, json(cm, "nom"))
-        codes = ajoute(codes, json(cm, "code"))
-        pop = 0
+fn bouton(s1, s2, r, t, fond, c, x0, bas)     # une touche, de la case s1 à la case s2
+    y = y_rangee(r, bas)
+    xa = x0 + (s1 - 1) * PAS
+    xb = x0 + s2 * PAS - 0.3
+    forme [xa, xb, xb, xa], [y - 0.6, y - 0.6, y + 0.6, y + 0.6] couleur fond bord "#aab3c0"
+    ecris ((xa + xb) / 2, y - 0.18) t taille 0.5 couleur c
+fin
+
+fn clavier(x0, bas)
+    forme [x0 - 0.5, x0 + 10 * PAS + 0.2, x0 + 10 * PAS + 0.2, x0 - 0.5], [bas, bas, bas + 7.9, bas + 7.9] couleur "#d1d6de" bord "#aab3c0"
+    de r interv(1 a 4)
+        de k interv(1 a taille(RANGEES[r]))
+            bouton(k, k, r, morceau(RANGEES[r], k, k), "#ffffff", "#1d2330", x0, bas)
+        fin
+    fin
+    bouton(9, 10, 4, "effacer", "#aeb6c2", "#1d2330", x0, bas)
+    bouton(1, 2, 5, "Annuler", "#aeb6c2", "#1d2330", x0, bas)
+    bouton(3, 8, 5, "espace", "#ffffff", GRIS, x0, bas)
+    bouton(9, 10, 5, "Rechercher", BLEU, "#ffffff", x0, bas)
+fin
+
+# ------------------------------------------------------------------ l'application
+demande = "Versailles"                 # la commune à chercher ("" : rien à chercher)
+charge = ""                            # le département déjà lu
+tape = 0                               # 1 : le clavier est ouvert
+saisie = ""
+message = ""
+bavard = 0                             # 1 : écrire aussi la commune dans le terminal
+marche = vrai
+X = 0.0                                # bord gauche du panneau de droite
+haut = 0.0                             # hauteur de la carte
+fenetre(1300, 900)
+tq marche
+    si demande != ""
+        si charge != ""                # dire tout de suite que la recherche est partie
+            bandeau(X, haut, "Recherche de « " + couper(demande, 30) + " »…", "#e8eefb", BLEU)
+            montre()
+            attends(0.3)               # le temps que la fenêtre affiche le message
+        fin
+        # ---------------------------------------------------- 1. trouver la commune
+        ok = 0
         essaie
-            pop = entier(json(cm, "population"))
+            trouvees = json_liste(chercher(demande), "")
+            ok = 1
         sinon
-            pop = 0
+            message = "Pas de réponse de geo.api.gouv.fr : pas de connexion à Internet ?"
         fin
-        pops = ajoute(pops, pop)
-        km2 = reel(json(cm, "surface")) / 100     # la surface est donnée en hectares
-        dens = ajoute(dens, pop / max(km2, 0.01))
-        # un Polygon a un contour extérieur ; un MultiPolygon en a un par morceau
-        anneaux = [json(cm, "contour.coordinates.1")]
-        si json(cm, "contour.type") == "MultiPolygon"
-            anneaux = [""]
-            de m json_liste(cm, "contour.coordinates")
-                anneaux = ajoute(anneaux, json(m, "1"))
+        si ok == 1 et taille(trouvees) == 0
+            message = "Aucune commune ne s'appelle « " + couper(demande, 30) + " »."
+            ok = 0
+        fin
+        si ok == 1
+            code0 = json(trouvees[1], "code")
+            dep0 = json(trouvees[1], "codeDepartement")
+            si dep0 != charge
+                # -------------------------------------------- 2. lire le département
+                ok = 0
+                essaie
+                    nom0 = json(web(API + "departements/" + dep0), "nom")
+                    u = API + "departements/" + dep0 + "/communes?fields=nom,code,population,surface,contour"
+                    si dep0 == "75"
+                        u = API + "communes?codeDepartement=75&type=arrondissement-municipal&fields=nom,code,population,surface,contour"
+                    fin
+                    communes = json_liste(web(u), "")
+                    ok = 1
+                sinon
+                    message = "Impossible de lire les communes de ce département."
+                fin
+                si ok == 1
+                    dep = dep0
+                    nom_dep = nom0
+                    charge = dep0
+                    n = taille(communes)
+                    # Pour chaque commune : nom, code, population, densité ; ses points vont à la suite dans xs, ys
+                    # (lon, lat), et debut / fin_ disent où commence et finit chacun de ses contours.
+                    noms = [""]
+                    codes = [""]
+                    pops = [0]
+                    dens = [0.0]
+                    xs = [0.0]
+                    ys = [0.0]
+                    debut = [0]
+                    fin_ = [0]
+                    qui = [0]                          # à quelle commune appartient chaque contour
+                    de i interv(1 a n)
+                        cm = communes[i]
+                        noms = ajoute(noms, json(cm, "nom"))
+                        codes = ajoute(codes, json(cm, "code"))
+                        pop = 0
+                        essaie
+                            pop = entier(json(cm, "population"))
+                        sinon
+                            pop = 0
+                        fin
+                        pops = ajoute(pops, pop)
+                        km2 = reel(json(cm, "surface")) / 100     # la surface est donnée en hectares
+                        dens = ajoute(dens, pop / max(km2, 0.01))
+                        # un Polygon a un contour extérieur ; un MultiPolygon en a un par morceau
+                        anneaux = [json(cm, "contour.coordinates.1")]
+                        si json(cm, "contour.type") == "MultiPolygon"
+                            anneaux = [""]
+                            de m json_liste(cm, "contour.coordinates")
+                                anneaux = ajoute(anneaux, json(m, "1"))
+                            fin
+                            anneaux = morceau(anneaux, 2, taille(anneaux))
+                        fin
+                        de an anneaux
+                            pts = json_liste(an, "")
+                            saut = max(1, entier(taille(pts) / MAXPTS))
+                            debut = ajoute(debut, taille(xs) + 1)
+                            de k interv(1 a taille(pts) pas saut)
+                                xs = ajoute(xs, reel(json(pts[k], "1")))
+                                ys = ajoute(ys, reel(json(pts[k], "2")))
+                            fin
+                            fin_ = ajoute(fin_, taille(xs))
+                            qui = ajoute(qui, i + 1)
+                        fin
+                    fin
+
+                    # la carte : longitude × cos(latitude), pour que les distances soient justes dans les deux sens
+                    x0 = min(morceau(xs, 2, taille(xs)))
+                    x1 = max(morceau(xs, 2, taille(xs)))
+                    y0 = min(morceau(ys, 2, taille(ys)))
+                    y1 = max(morceau(ys, 2, taille(ys)))
+                    k_lon = cos((y0 + y1) / 2)
+                    ech = LARGEUR / max((x1 - x0) * k_lon, y1 - y0)
+                    de j interv(2 a taille(xs))
+                        xs[j] = (xs[j] - x0) * k_lon * ech
+                        ys[j] = (ys[j] - y0) * ech
+                    fin
+                    larg = (x1 - x0) * k_lon * ech
+                    haut = (y1 - y0) * ech
+
+                    # 3. les rangs : par population et par densité (1 = la plus peuplée, la plus dense)
+                    rang_pop = [0]
+                    rang_dens = [0]
+                    de i interv(2 a n + 1)
+                        ra = 1
+                        rb = 1
+                        de j interv(2 a n + 1)
+                            si pops[j] > pops[i]
+                                ra = ra + 1
+                            fin
+                            si dens[j] > dens[i]
+                                rb = rb + 1
+                            fin
+                        fin
+                        rang_pop = ajoute(rang_pop, ra)
+                        rang_dens = ajoute(rang_dens, rb)
+                    fin
+                    nb_classe = [0, 0, 0, 0, 0, 0]
+                    total = 0
+                    de i interv(2 a n + 1)
+                        nb_classe[classe(dens[i])] = nb_classe[classe(dens[i])] + 1
+                        total = total + pops[i]
+                    fin
+                    unite = "commune"                  # Paris : les arrondissements
+                    si dep == "75"
+                        unite = "arrondissement"
+                    fin
+                fin
             fin
-            anneaux = morceau(anneaux, 2, taille(anneaux))
         fin
-        de an anneaux
-            pts = json_liste(an, "")
-            saut = max(1, entier(taille(pts) / MAXPTS))
-            debut = ajoute(debut, taille(xs) + 1)
-            de k interv(1 a taille(pts) pas saut)
-                xs = ajoute(xs, reel(json(pts[k], "1")))
-                ys = ajoute(ys, reel(json(pts[k], "2")))
+        si ok == 1
+            choix = position(codes, code0)
+            si choix == 0              # Paris : on montre le 1er arrondissement
+                choix = 2
             fin
-            fin_ = ajoute(fin_, taille(xs))
-            qui = ajoute(qui, i + 1)
+            tape = 0
+            bavard = 1
         fin
+        demande = ""
     fin
 
-    # la carte : longitude × cos(latitude), pour que les distances soient justes dans les deux sens
-    x0 = min(morceau(xs, 2, taille(xs)))
-    x1 = max(morceau(xs, 2, taille(xs)))
-    y0 = min(morceau(ys, 2, taille(ys)))
-    y1 = max(morceau(ys, 2, taille(ys)))
-    k_lon = cos((y0 + y1) / 2)
-    ech = LARGEUR / max((x1 - x0) * k_lon, y1 - y0)
-    de j interv(2 a taille(xs))
-        xs[j] = (xs[j] - x0) * k_lon * ech
-        ys[j] = (ys[j] - y0) * ech
-    fin
-    larg = (x1 - x0) * k_lon * ech
-    haut = (y1 - y0) * ech
-
-    # 3. les rangs : par population et par densité (1 = la plus peuplée, la plus dense)
-    rang_pop = [0]
-    rang_dens = [0]
-    de i interv(2 a n + 1)
-        ra = 1
-        rb = 1
-        de j interv(2 a n + 1)
-            si pops[j] > pops[i]
-                ra = ra + 1
-            fin
-            si dens[j] > dens[i]
-                rb = rb + 1
-            fin
-        fin
-        rang_pop = ajoute(rang_pop, ra)
-        rang_dens = ajoute(rang_dens, rb)
-    fin
-    nb_classe = [0, 0, 0, 0, 0, 0]
-    total = 0
-    de i interv(2 a n + 1)
-        nb_classe[classe(dens[i])] = nb_classe[classe(dens[i])] + 1
-        total = total + pops[i]
-    fin
-    unite = "commune"                  # Paris : les arrondissements
-    si dep == "75"
-        unite = "arrondissement"
-    fin
-    choix = position(codes, code0)
-    si choix == 0                      # Paris : on montre le 1er arrondissement
-        choix = 2
-    fin
-
-    # ------------------------------------------------------------ 4. dessiner, puis toucher une commune
-    fenetre(1300, 860)
-    tq vrai
+    si charge == ""                    # rien à dessiner : on s'arrête en disant pourquoi
+        affl message
+        marche = faux
+    sinon
+        # ---------------------------------------------------- 4. dessiner
         i = choix
-        affl ""
-        affl noms[i], " (", nom_dep, ") : ", milliers(pops[i]), " habitants, ", arrondi(dens[i]), " habitants par km²"
-        affl "   rang par population : ", ieme(rang_pop[i]), " sur ", n, " ", unite, "s ; par densité : ", ieme(rang_dens[i]), " sur ", n
+        si bavard == 1
+            affl ""
+            affl noms[i], " (", nom_dep, ") : ", milliers(pops[i]), " habitants, ", arrondi(dens[i]), " habitants par km²"
+            affl "   rang par population : ", ieme(rang_pop[i], dep), " sur ", n, " ", unite, "s ; par densité : ", ieme(rang_dens[i], dep), " sur ", n
+            bavard = 0
+        fin
 
         efface()
+        # un fond toujours de la même taille : ouvrir le clavier ne fait pas bouger la carte
+        X = max(larg, 16.0) + 1.6
+        bas = min(-0.6, haut - 20.5)
+        xc = (X + 13.2 - 10 * PAS) / 2 + 0.15
+        forme [-1.0, X + 13.7, X + 13.7, -1.0], [bas - 0.4, bas - 0.4, haut + 3.1, haut + 3.1] couleur "#ffffff"
         # le cadre de la carte
         forme [-0.6, larg + 0.6, larg + 0.6, -0.6], [-0.6, -0.6, haut + 0.6, haut + 0.6] couleur "#f7f9fc" bord TRAIT
         de c interv(2 a taille(debut))
@@ -258,15 +366,28 @@ si lu == 1
         ecris (cx, cy + 0.4) noms[i] taille 0.36 couleur "#1d2330"
 
         # le panneau de droite
-        X = max(larg, 16.0) + 1.6
-        gauche(X, haut + 0.1, noms[i], 0.9, BLEU)
+        # le champ de recherche
+        si tape == 1
+            forme [X, X + 13.2, X + 13.2, X], [haut + 1.7, haut + 1.7, haut + 2.8, haut + 2.8] couleur "#ffffff" bord BLEU
+            si saisie == ""
+                gauche(X + 0.4, haut + 2.1, "Tapez une commune (Lille, Saint-Denis 93…)", 0.36, "#8a93a3")
+            sinon
+                gauche(X + 0.4, haut + 2.1, morceau(saisie, max(1, taille(saisie) - 44), taille(saisie)) + "|", 0.4, "#1d2330")
+            fin
+        sinon
+            forme [X, X + 13.2, X + 13.2, X], [haut + 1.7, haut + 1.7, haut + 2.8, haut + 2.8] couleur "#eef2f7" bord TRAIT
+            cercle (X + 0.55, haut + 2.3) rayon 0.2 couleur GRIS                # loupe
+            ligne (X + 0.69, haut + 2.16) a (X + 0.9, haut + 1.95) couleur GRIS
+            gauche(X + 1.2, haut + 2.12, "Touchez ici pour chercher une autre commune", 0.36, GRIS)
+        fin
+        gauche(X, haut + 0.1, noms[i], min(0.9, 13.0 / (taille(noms[i]) * 0.55)), BLEU)
         gauche(X, haut - 0.9, nom_dep + " (" + dep + ")", 0.42, GRIS)
         gauche(X, haut - 2.2, milliers(pops[i]) + " habitants", 0.55, "#1d2330")
         gauche(X, haut - 3.0, texte(arrondi(dens[i])) + " habitants par km²", 0.42, "#1d2330")
         si dep == "75"
-            gauche(X, haut - 3.8, ieme(rang_pop[i]) + " plus peuplé et " + ieme(rang_dens[i]) + " plus dense, sur " + texte(n) + " arrondissements", 0.34, GRIS)
+            gauche(X, haut - 3.8, ieme(rang_pop[i], dep) + " plus peuplé et " + ieme(rang_dens[i], dep) + " plus dense, sur " + texte(n) + " arrondissements", 0.34, GRIS)
         sinon
-            gauche(X, haut - 3.8, ieme(rang_pop[i]) + " plus peuplée et " + ieme(rang_dens[i]) + " plus dense, sur " + texte(n) + " communes", 0.34, GRIS)
+            gauche(X, haut - 3.8, ieme(rang_pop[i], dep) + " plus peuplée et " + ieme(rang_dens[i], dep) + " plus dense, sur " + texte(n) + " communes", 0.34, GRIS)
         fin
 
         # les 10 plus peuplées, avec une barre à l'échelle de la première
@@ -307,23 +428,74 @@ si lu == 1
         fin
         gauche(X, y - 1.6, "Département : " + milliers(total) + " habitants.", 0.28, GRIS)
         gauche(X, y - 2.1, "Données : API Géo (geo.api.gouv.fr), populations légales de l'Insee.", 0.24, "#8a93a3")
+        si message != ""
+            bandeau(X, haut, message, "#fdecec", ROUGE)
+        fin
+        si tape == 1
+            clavier(xc, bas)
+        fin
 
-        # toucher une commune : celle dont un contour contient le point (règle du rayon :
-        # une demi-droite partie du point coupe le contour un nombre impair de fois s'il est dedans)
-        p = clic()
-        de c interv(2 a taille(debut))
-            dedans = faux
-            j = fin_[c]
-            de k interv(debut[c] a fin_[c])
-                si (ys[k] > p[2]) != (ys[j] > p[2])
-                    si p[1] < xs[k] + (p[2] - ys[k]) * (xs[j] - xs[k]) / (ys[j] - ys[k])
-                        dedans = non dedans
+        si tape == 1
+            # ------------------------------------------------ le clavier est ouvert : on attend une
+            # touche, puis on prend toutes celles en attente avant de redessiner une seule fois
+            ks = [""]
+            tq taille(ks) == 1
+                p = clic(0.3)
+                si taille(p) == 2
+                    car = touche_ecran(p[1], p[2], xc, bas)
+                    si car != ""
+                        ks = ajoute(ks, car)
                     fin
                 fin
-                j = k
+                car = touche()
+                tq car != ""
+                    ks = ajoute(ks, car)
+                    car = touche()
+                fin
             fin
-            si dedans
-                choix = qui[c]
+            de car morceau(ks, 2, taille(ks))
+                si tape == 1 et demande == ""
+                    message = ""
+                    si car == "espace"
+                        saisie = saisie + " "
+                    fin
+                    si car == "retour" ou car == "gauche"
+                        saisie = morceau(saisie, 1, taille(saisie) - 1)
+                    fin
+                    si car == "echap"
+                        tape = 0
+                    fin
+                    si car == "entree"
+                        demande = saisie
+                    fin
+                    si taille(car) == 1
+                        saisie = saisie + car
+                    fin
+                fin
+            fin
+        sinon
+            p = clic()
+            si p[1] >= X et p[1] <= X + 13.2 et p[2] >= haut + 1.7 et p[2] <= haut + 2.8
+                tape = 1
+                saisie = ""
+            fin
+            # toucher une commune : celle dont un contour contient le point (règle du rayon :
+            # une demi-droite partie du point coupe le contour un nombre impair de fois s'il est dedans)
+            de c interv(2 a taille(debut))
+                dedans = faux
+                j = fin_[c]
+                de k interv(debut[c] a fin_[c])
+                    si (ys[k] > p[2]) != (ys[j] > p[2])
+                        si p[1] < xs[k] + (p[2] - ys[k]) * (xs[j] - xs[k]) / (ys[j] - ys[k])
+                            dedans = non dedans
+                        fin
+                    fin
+                    j = k
+                fin
+                si dedans
+                    choix = qui[c]
+                    bavard = 1
+                fin
             fin
         fin
     fin
