@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programme : Comment marche une application Vélib' ? — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (394 lignes), en français, à lire, copier ou télécharger.">
+<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (597 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-velib.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Programme : Comment marche une application Vélib&#x27; ? — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (394 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (597 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-velib.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#velib">Galerie</a> ›</p>
   <h1>Comment marche une application Vélib&#x27; ?</h1>
-  <p class="chapeau">Le programme complet : 394 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <p class="chapeau">Le programme complet : 597 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
   <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?"></a>
@@ -48,6 +48,8 @@
 <span class="com">#   3. calculer la distance de chaque station à partir des latitudes et longitudes (cos) ;</span>
 <span class="com">#   4. classer les stations de la plus proche à la plus lointaine ;</span>
 <span class="com">#   5. dessiner la carte, et donner les vélos mécaniques, électriques et les places libres.</span>
+<span class="com"># Le tout dans l&#x27;écran d&#x27;une tablette dessinée : toucher le champ de l&#x27;adresse fait monter un clavier</span>
+<span class="com"># pour en taper une autre (adresse, gare, monument…) ; la carte se met à jour toute seule chaque minute.</span>
 <span class="com"># Données ouvertes, gratuites et sans compte :</span>
 <span class="com">#   - Géoplateforme de l&#x27;IGN : https://data.geopf.fr/geocodage</span>
 <span class="com">#   - Vélib&#x27; Métropole (format GBFS) : station_information (position, capacité)</span>
@@ -173,7 +175,7 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     <span class="mot">ret</span> <span class="fon">max</span>(m, <span class="num">1</span>)
 <span class="mot">fin</span>
 
-<span class="mot">fn</span> carte(lieu, lon0, lat0, infos, etats)
+<span class="mot">fn</span> carte(lieu, lon0, lat0, infos, etats, bavard)        <span class="com"># bavard = 1 : aussi la liste dans le terminal</span>
     <span class="com"># Distances en km : un degré de latitude fait 111,2 km, un degré de longitude 111,2 km × cos(latitude).</span>
     noms = [<span class="txt">&quot;&quot;</span>]
     xs = [<span class="num">0.0</span>]
@@ -208,7 +210,9 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     <span class="mot">fin</span>
     n = <span class="fon">taille</span>(noms) - <span class="num">1</span>      <span class="com"># l&#x27;élément 1 sert seulement à fixer le type de chaque liste</span>
     <span class="mot">si</span> n == <span class="num">0</span>
-        <span class="fon">affl</span> <span class="txt">&quot;Aucune station Vélib&#x27; à moins de 1 km de &quot;</span>, lieu, <span class="txt">&quot;.&quot;</span>
+        <span class="mot">si</span> bavard == <span class="num">1</span>
+            <span class="fon">affl</span> <span class="txt">&quot;Aucune station Vélib&#x27; à moins de 1 km de &quot;</span>, lieu, <span class="txt">&quot;.&quot;</span>
+        <span class="mot">fin</span>
         <span class="mot">ret</span> <span class="num">0</span>
     <span class="mot">fin</span>
 
@@ -235,14 +239,16 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
         ordre = <span class="fon">ajoute</span>(ordre, m)
     <span class="mot">fin</span>
 
-    <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
-    <span class="fon">affl</span> <span class="txt">&quot;Stations les plus proches de &quot;</span>, lieu, <span class="txt">&quot; :&quot;</span>
-    <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
-    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
-        i = ordre[k]
-        m = <span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)
-        <span class="fon">affl</span> k - <span class="num">1</span>, <span class="txt">&quot;. &quot;</span>, noms[i], <span class="txt">&quot; : &quot;</span>, m, <span class="txt">&quot; m (&quot;</span>, minutes(m), <span class="txt">&quot; min à pied)&quot;</span>
-        <span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, pluriel(velos[i], <span class="txt">&quot;vélo&quot;</span>), <span class="txt">&quot; : &quot;</span>, pluriel(meca[i], <span class="txt">&quot;mécanique&quot;</span>), <span class="txt">&quot;, &quot;</span>, pluriel(elec[i], <span class="txt">&quot;électrique&quot;</span>), <span class="txt">&quot; ; &quot;</span>, pluriel(places[i], <span class="txt">&quot;place&quot;</span>), <span class="txt">&quot; libre&quot;</span>, morceau(<span class="txt">&quot;s&quot;</span>, <span class="num">1</span>, places[i] - <span class="num">1</span>)
+    <span class="mot">si</span> bavard == <span class="num">1</span>
+        <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+        <span class="fon">affl</span> <span class="txt">&quot;Stations les plus proches de &quot;</span>, lieu, <span class="txt">&quot; :&quot;</span>
+        <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
+            i = ordre[k]
+            m = <span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)
+            <span class="fon">affl</span> k - <span class="num">1</span>, <span class="txt">&quot;. &quot;</span>, noms[i], <span class="txt">&quot; : &quot;</span>, m, <span class="txt">&quot; m (&quot;</span>, minutes(m), <span class="txt">&quot; min à pied)&quot;</span>
+            <span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, pluriel(velos[i], <span class="txt">&quot;vélo&quot;</span>), <span class="txt">&quot; : &quot;</span>, pluriel(meca[i], <span class="txt">&quot;mécanique&quot;</span>), <span class="txt">&quot;, &quot;</span>, pluriel(elec[i], <span class="txt">&quot;électrique&quot;</span>), <span class="txt">&quot; ; &quot;</span>, pluriel(places[i], <span class="txt">&quot;place&quot;</span>), <span class="txt">&quot; libre&quot;</span>, morceau(<span class="txt">&quot;s&quot;</span>, <span class="num">1</span>, places[i] - <span class="num">1</span>)
+        <span class="mot">fin</span>
     <span class="mot">fin</span>
 
     <span class="com"># Les disques posés à moins de 0,95 cm l&#x27;un de l&#x27;autre se chevauchent : on les écarte un peu,</span>
@@ -309,7 +315,9 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     <span class="mot">essaie</span>
         image (CX, CY) fond largeur <span class="num">2</span> * cote opacite <span class="num">0.45</span>
     <span class="mot">sinon</span>
-        <span class="fon">affl</span> <span class="txt">&quot;(plan IGN indisponible : la carte est dessinée sans fond)&quot;</span>
+        <span class="mot">si</span> bavard == <span class="num">1</span>
+            <span class="fon">affl</span> <span class="txt">&quot;(plan IGN indisponible : la carte est dessinée sans fond)&quot;</span>
+        <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="mot">de</span> r [<span class="num">0.25</span>, <span class="num">0.5</span>, <span class="num">1.0</span>]
         <span class="fon">cercle</span> (CX, CY) rayon r * ECHELLE couleur BLEU
@@ -355,10 +363,14 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     X1 = <span class="num">22.1</span>
     X2 = <span class="num">35.4</span>
     coque(X1, <span class="num">0.53</span>, X2, <span class="num">20.27</span>, <span class="num">0.3</span>, BLANC)
-    coque(X1 + <span class="num">0.4</span>, <span class="num">18.75</span>, X2 - <span class="num">0.4</span>, <span class="num">19.85</span>, <span class="num">0.55</span>, FOND)          <span class="com"># le champ de l&#x27;adresse</span>
+    <span class="com"># le champ de l&#x27;adresse (le toucher pour en taper une autre) et le bouton Actualiser</span>
+    coque(X1 + <span class="num">0.4</span>, <span class="num">18.75</span>, X2 - <span class="num">3.1</span>, <span class="num">19.85</span>, <span class="num">0.55</span>, FOND)
     <span class="fon">cercle</span> (X1 + <span class="num">0.95</span>, <span class="num">19.33</span>) rayon <span class="num">0.2</span> couleur GRIS                <span class="com"># loupe</span>
     <span class="fon">ligne</span> (X1 + <span class="num">1.09</span>, <span class="num">19.19</span>) a (X1 + <span class="num">1.3</span>, <span class="num">18.98</span>) couleur GRIS
-    gauche(X1 + <span class="num">1.6</span>, <span class="num">19.15</span>, couper(lieu, <span class="num">46</span>), <span class="num">0.38</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+    gauche(X1 + <span class="num">1.6</span>, <span class="num">19.2</span>, couper(lieu, <span class="num">36</span>), <span class="num">0.36</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+    gauche(X1 + <span class="num">1.6</span>, <span class="num">18.88</span>, <span class="txt">&quot;toucher pour changer d&#x27;adresse&quot;</span>, <span class="num">0.22</span>, <span class="txt">&quot;#8a93a3&quot;</span>)
+    coque(X2 - <span class="num">2.9</span>, <span class="num">18.75</span>, X2 - <span class="num">0.4</span>, <span class="num">19.85</span>, <span class="num">0.55</span>, BLEU)
+    ecris (X2 - <span class="num">1.65</span>, <span class="num">19.18</span>) <span class="txt">&quot;Actualiser&quot;</span> <span class="fon">taille</span> <span class="num">0.32</span> couleur BLANC
     gauche(X1 + <span class="num">0.5</span>, <span class="num">17.75</span>, <span class="txt">&quot;Les 10 stations les plus proches&quot;</span>, <span class="num">0.45</span>, BLEU)
     y = <span class="num">17.2</span>
     <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
@@ -407,33 +419,224 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     <span class="mot">ret</span> <span class="num">1</span>
 <span class="mot">fin</span>
 
-adresse = <span class="txt">&quot;&quot;</span>
-<span class="mot">essaie</span>
-    adresse = <span class="fon">lis</span> <span class="txt">&quot;Adresse ou lieu à Paris (exemple : 10 rue de Rivoli Paris) : &quot;</span>
-<span class="mot">sinon</span>
-    adresse = <span class="txt">&quot;&quot;</span>
-<span class="mot">fin</span>
-<span class="mot">si</span> adresse == <span class="txt">&quot;&quot;</span>
-    adresse = <span class="txt">&quot;Place de la Concorde Paris&quot;</span>
+<span class="com"># ------------------------------------------------------------------ le clavier de la tablette</span>
+<span class="com"># Toucher le champ de l&#x27;adresse fait monter un clavier AZERTY en bas de l&#x27;écran, comme sur une vraie</span>
+<span class="com"># tablette. Le clavier de l&#x27;ordinateur marche aussi : lettres, chiffres, Espace, Entrée pour chercher,</span>
+<span class="com"># Échap pour annuler, flèche gauche pour effacer la dernière lettre.</span>
+X1 = <span class="num">22.1</span>                    <span class="com"># le panneau de droite (mêmes valeurs que dans carte)</span>
+X2 = <span class="num">35.4</span>
+RANGEES = [<span class="txt">&quot;1234567890&quot;</span>, <span class="txt">&quot;azertyuiop&quot;</span>, <span class="txt">&quot;qsdfghjklm&quot;</span>, <span class="txt">&quot;wxcvbn&#x27;-&quot;</span>]
+PAS = <span class="num">2.9</span>                    <span class="com"># une touche tous les 2,9 cm, dix par rangée</span>
+X0 = <span class="num">3.5</span>                     <span class="com"># bord gauche de la première touche</span>
+
+<span class="mot">fn</span> y_rangee(r)               <span class="com"># hauteur du milieu de la rangée r (1 en haut, 5 en bas)</span>
+    <span class="mot">ret</span> <span class="num">7.15</span> - (r - <span class="num">1</span>) * <span class="num">1.55</span>
 <span class="mot">fin</span>
 
+<span class="mot">fn</span> touche_ecran(x, y)        <span class="com"># la touche dessinée sous le doigt, ou &quot;&quot;</span>
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">5</span>)
+        <span class="mot">si</span> abs(y - y_rangee(r)) &lt;= <span class="num">0.7</span> <span class="mot">et</span> x &gt;= X0 <span class="mot">et</span> x &lt; X0 + <span class="num">10</span> * PAS
+            s = <span class="fon">entier</span>((x - X0) / PAS) + <span class="num">1</span>
+            <span class="mot">si</span> r &lt;= <span class="num">3</span>
+                <span class="mot">ret</span> morceau(RANGEES[r], s, s)
+            <span class="mot">fin</span>
+            <span class="mot">si</span> r == <span class="num">4</span>
+                <span class="mot">si</span> s &lt;= <span class="num">8</span>
+                    <span class="mot">ret</span> morceau(RANGEES[<span class="num">4</span>], s, s)
+                <span class="mot">fin</span>
+                <span class="mot">ret</span> <span class="txt">&quot;effacer&quot;</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> s &lt;= <span class="num">2</span>
+                <span class="mot">ret</span> <span class="txt">&quot;annuler&quot;</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> s &lt;= <span class="num">8</span>
+                <span class="mot">ret</span> <span class="txt">&quot;espace&quot;</span>
+            <span class="mot">fin</span>
+            <span class="mot">ret</span> <span class="txt">&quot;chercher&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="txt">&quot;&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bouton(s1, s2, r, t, fond, c)          <span class="com"># une touche, de la case s1 à la case s2 de la rangée r</span>
+    y = y_rangee(r)
+    coque(X0 + (s1 - <span class="num">1</span>) * PAS, y - <span class="num">0.62</span>, X0 + s2 * PAS - <span class="num">0.3</span>, y + <span class="num">0.62</span>, <span class="num">0.22</span>, <span class="txt">&quot;#b4bcc8&quot;</span>)
+    coque(X0 + (s1 - <span class="num">1</span>) * PAS, y - <span class="num">0.56</span>, X0 + s2 * PAS - <span class="num">0.3</span>, y + <span class="num">0.62</span>, <span class="num">0.22</span>, fond)
+    ecris (X0 + (s1 + s2 - <span class="num">1</span>) * PAS / <span class="num">2</span> - <span class="num">0.15</span>, y - <span class="num">0.2</span>) t <span class="fon">taille</span> <span class="num">0.5</span> couleur c
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> clavier(saisie, message)
+    <span class="com"># le champ, en cours de saisie, avec son curseur</span>
+    coque(X1 + <span class="num">0.35</span>, <span class="num">18.7</span>, X2 - <span class="num">3.05</span>, <span class="num">19.9</span>, <span class="num">0.6</span>, BLEU)
+    coque(X1 + <span class="num">0.42</span>, <span class="num">18.77</span>, X2 - <span class="num">3.12</span>, <span class="num">19.83</span>, <span class="num">0.53</span>, BLANC)
+    <span class="mot">si</span> saisie == <span class="txt">&quot;&quot;</span>
+        gauche(X1 + <span class="num">0.9</span>, <span class="num">19.17</span>, <span class="txt">&quot;Tapez une adresse ou un lieu…&quot;</span>, <span class="num">0.36</span>, <span class="txt">&quot;#8a93a3&quot;</span>)
+    <span class="mot">sinon</span>
+        n = <span class="fon">taille</span>(saisie)
+        gauche(X1 + <span class="num">0.9</span>, <span class="num">19.17</span>, morceau(saisie, <span class="fon">max</span>(<span class="num">1</span>, n - <span class="num">34</span>), n) + <span class="txt">&quot;|&quot;</span>, <span class="num">0.38</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> message != <span class="txt">&quot;&quot;</span>
+        rect(X1 + <span class="num">0.4</span>, <span class="num">17.55</span>, X2 - <span class="num">0.4</span>, <span class="num">18.6</span>, <span class="txt">&quot;#fdecec&quot;</span>)
+        gauche(X1 + <span class="num">0.6</span>, <span class="num">17.95</span>, couper(message, <span class="num">70</span>), <span class="num">0.27</span>, ROUGE)
+    <span class="mot">fin</span>
+    <span class="com"># le clavier</span>
+    rect(<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">36.0</span>, <span class="num">8.05</span>, <span class="txt">&quot;#d1d6de&quot;</span>)
+    rect(<span class="num">0.0</span>, <span class="num">8.05</span>, <span class="num">36.0</span>, <span class="num">8.1</span>, <span class="txt">&quot;#b4bcc8&quot;</span>)
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">10</span>)
+            bouton(k, k, r, morceau(RANGEES[r], k, k), BLANC, <span class="txt">&quot;#1d2330&quot;</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">8</span>)
+        bouton(k, k, <span class="num">4</span>, morceau(RANGEES[<span class="num">4</span>], k, k), BLANC, <span class="txt">&quot;#1d2330&quot;</span>)
+    <span class="mot">fin</span>
+    bouton(<span class="num">9</span>, <span class="num">10</span>, <span class="num">4</span>, <span class="txt">&quot;effacer&quot;</span>, <span class="txt">&quot;#aeb6c2&quot;</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+    bouton(<span class="num">1</span>, <span class="num">2</span>, <span class="num">5</span>, <span class="txt">&quot;Annuler&quot;</span>, <span class="txt">&quot;#aeb6c2&quot;</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+    bouton(<span class="num">3</span>, <span class="num">8</span>, <span class="num">5</span>, <span class="txt">&quot;espace&quot;</span>, BLANC, <span class="txt">&quot;#8a93a3&quot;</span>)
+    bouton(<span class="num">9</span>, <span class="num">10</span>, <span class="num">5</span>, <span class="txt">&quot;Rechercher&quot;</span>, BLEU, BLANC)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> trouver(adresse)
+    <span class="com"># Cherche une adresse ou un lieu connu (gare, monument…) avec le service de l&#x27;IGN, en favorisant</span>
+    <span class="com"># Paris, et garde la première réponse à moins de 15 km de Notre-Dame (la zone des Vélib&#x27;).</span>
+    <span class="com"># Renvoie [nom, longitude, latitude] en textes, ou [] si rien n&#x27;est trouvé dans cette zone.</span>
+    r = web(<span class="txt">&quot;https://data.geopf.fr/geocodage/search?index=address,poi&amp;limit=10&amp;lat=48.853&amp;lon=2.3499&amp;q=&quot;</span> + adresse)
+    <span class="mot">de</span> f json_liste(r, <span class="txt">&quot;features&quot;</span>)
+        lon = reel(json(f, <span class="txt">&quot;geometry.coordinates.1&quot;</span>))
+        lat = reel(json(f, <span class="txt">&quot;geometry.coordinates.2&quot;</span>))
+        dx = (lon - <span class="num">2.3499</span>) * <span class="num">111.2</span> * <span class="fon">cos</span>(<span class="num">48.853</span>)
+        dy = (lat - <span class="num">48.853</span>) * <span class="num">111.2</span>
+        <span class="mot">si</span> racine(dx * dx + dy * dy) &lt;= <span class="num">15</span>
+            <span class="mot">si</span> json(f, <span class="txt">&quot;properties._type&quot;</span>) == <span class="txt">&quot;poi&quot;</span>
+                nom = json(f, <span class="txt">&quot;properties.toponym&quot;</span>) + <span class="txt">&quot;, &quot;</span> + json(f, <span class="txt">&quot;properties.postcode.1&quot;</span>)
+            <span class="mot">sinon</span>
+                nom = json(f, <span class="txt">&quot;properties.label&quot;</span>)
+            <span class="mot">fin</span>
+            <span class="mot">ret</span> [nom, <span class="fon">texte</span>(lon), <span class="fon">texte</span>(lat)]
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> []
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ la tablette, en direct</span>
+<span class="com"># La tablette s&#x27;ouvre dans sa propre fenêtre et se met à jour toute seule chaque minute ;</span>
+<span class="com"># « Actualiser » relit les vélos tout de suite. Fermer la fenêtre arrête le programme.</span>
+fenetre(<span class="num">1300</span>, <span class="num">900</span>)
 lu = <span class="num">0</span>
 <span class="mot">essaie</span>
-    reponse = web(<span class="txt">&quot;https://data.geopf.fr/geocodage/search?limit=1&amp;q=&quot;</span> + adresse)
     infos = json_liste(web(base + <span class="txt">&quot;station_information.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
     etats = json_liste(web(base + <span class="txt">&quot;station_status.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
-    lu = <span class="num">1</span>
+    trouve = trouver(<span class="txt">&quot;Place de la Concorde Paris&quot;</span>)
+    lu = <span class="fon">taille</span>(trouve)
 <span class="mot">sinon</span>
-    <span class="fon">affl</span> <span class="txt">&quot;Impossible de lire les données : pas de connexion à Internet ?&quot;</span>
+    <span class="fon">affl</span> <span class="txt">&quot;Impossible de lire les stations Vélib&#x27; : pas de connexion à Internet ?&quot;</span>
 <span class="mot">fin</span>
-<span class="mot">si</span> lu == <span class="num">1</span>
-    <span class="mot">si</span> <span class="fon">taille</span>(json_liste(reponse, <span class="txt">&quot;features&quot;</span>)) == <span class="num">0</span>
-        <span class="fon">affl</span> <span class="txt">&quot;Adresse introuvable : &quot;</span>, adresse
-    <span class="mot">sinon</span>
-        lieu = json(reponse, <span class="txt">&quot;features.1.properties.label&quot;</span>)
-        lon = reel(json(reponse, <span class="txt">&quot;features.1.geometry.coordinates.1&quot;</span>))
-        lat = reel(json(reponse, <span class="txt">&quot;features.1.geometry.coordinates.2&quot;</span>))
-        carte(lieu, lon, lat, infos, etats)
+
+<span class="mot">si</span> lu == <span class="num">3</span>
+    lieu = trouve[<span class="num">1</span>]
+    lon = reel(trouve[<span class="num">2</span>])
+    lat = reel(trouve[<span class="num">3</span>])
+    carte(lieu, lon, lat, infos, etats, <span class="num">1</span>)
+    saisie = <span class="txt">&quot;&quot;</span>
+    message = <span class="txt">&quot;&quot;</span>
+    tape = <span class="num">0</span>                  <span class="com"># 1 : le clavier est ouvert</span>
+    <span class="mot">tq</span> <span class="mot">vrai</span>
+        <span class="mot">si</span> tape == <span class="num">0</span>
+            <span class="com"># la carte : on attend un toucher, au plus une minute</span>
+            p = clic(<span class="num">60</span>)
+            relire = <span class="num">1</span>
+            <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
+                relire = <span class="num">0</span>
+                <span class="mot">si</span> p[<span class="num">2</span>] &gt;= <span class="num">18.7</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= <span class="num">19.9</span> <span class="mot">et</span> p[<span class="num">1</span>] &gt;= X1 + <span class="num">0.35</span> <span class="mot">et</span> p[<span class="num">1</span>] &lt;= X2 - <span class="num">3.05</span>
+                    tape = <span class="num">1</span>
+                    saisie = <span class="txt">&quot;&quot;</span>
+                    message = <span class="txt">&quot;&quot;</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> p[<span class="num">2</span>] &gt;= <span class="num">18.7</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= <span class="num">19.9</span> <span class="mot">et</span> p[<span class="num">1</span>] &gt; X2 - <span class="num">3.05</span> <span class="mot">et</span> p[<span class="num">1</span>] &lt;= X2 - <span class="num">0.4</span>
+                    relire = <span class="num">1</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> relire == <span class="num">1</span>
+                <span class="mot">essaie</span>
+                    etats = json_liste(web(base + <span class="txt">&quot;station_status.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
+                <span class="mot">sinon</span>
+                    <span class="fon">affl</span> <span class="txt">&quot;Vélos indisponibles pour le moment : nouvel essai dans une minute.&quot;</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            efface()
+            carte(lieu, lon, lat, infos, etats, <span class="num">0</span>)
+            <span class="mot">si</span> tape == <span class="num">1</span>
+                clavier(saisie, message)
+            <span class="mot">fin</span>
+        <span class="mot">sinon</span>
+            <span class="com"># le clavier : chaque toucher (ou touche de l&#x27;ordinateur) change la saisie</span>
+            k = <span class="txt">&quot;&quot;</span>
+            p = clic(<span class="num">0.3</span>)
+            <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
+                k = touche_ecran(p[<span class="num">1</span>], p[<span class="num">2</span>])
+            <span class="mot">fin</span>
+            <span class="mot">si</span> k == <span class="txt">&quot;&quot;</span>
+                k = touche()
+                <span class="mot">si</span> k == <span class="txt">&quot;entree&quot;</span>
+                    k = <span class="txt">&quot;chercher&quot;</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> k == <span class="txt">&quot;echap&quot;</span>
+                    k = <span class="txt">&quot;annuler&quot;</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> k == <span class="txt">&quot;gauche&quot;</span>
+                    k = <span class="txt">&quot;effacer&quot;</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            change = <span class="num">1</span>
+            <span class="mot">si</span> k == <span class="txt">&quot;&quot;</span>
+                change = <span class="num">0</span>
+            <span class="mot">sinon</span>
+                <span class="mot">si</span> k == <span class="txt">&quot;espace&quot;</span>
+                    saisie = saisie + <span class="txt">&quot; &quot;</span>
+                <span class="mot">sinon</span>
+                    <span class="mot">si</span> k == <span class="txt">&quot;effacer&quot;</span>
+                        saisie = morceau(saisie, <span class="num">1</span>, <span class="fon">taille</span>(saisie) - <span class="num">1</span>)
+                    <span class="mot">sinon</span>
+                        <span class="mot">si</span> k == <span class="txt">&quot;annuler&quot;</span>
+                            tape = <span class="num">0</span>
+                        <span class="mot">sinon</span>
+                            <span class="mot">si</span> k == <span class="txt">&quot;chercher&quot;</span>
+                                <span class="mot">si</span> saisie == <span class="txt">&quot;&quot;</span>
+                                    message = <span class="txt">&quot;Tapez d&#x27;abord une adresse ou un lieu.&quot;</span>
+                                <span class="mot">sinon</span>
+                                    <span class="mot">essaie</span>
+                                        t = trouver(saisie)
+                                        <span class="mot">si</span> <span class="fon">taille</span>(t) == <span class="num">0</span>
+                                            message = <span class="txt">&quot;« &quot;</span> + saisie + <span class="txt">&quot; » : introuvable à Paris et autour.&quot;</span>
+                                        <span class="mot">sinon</span>
+                                            lieu = t[<span class="num">1</span>]
+                                            lon = reel(t[<span class="num">2</span>])
+                                            lat = reel(t[<span class="num">3</span>])
+                                            etats = json_liste(web(base + <span class="txt">&quot;station_status.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
+                                            tape = <span class="num">0</span>
+                                        <span class="mot">fin</span>
+                                    <span class="mot">sinon</span>
+                                        message = <span class="txt">&quot;Pas de réponse : pas de connexion à Internet ?&quot;</span>
+                                    <span class="mot">fin</span>
+                                <span class="mot">fin</span>
+                            <span class="mot">sinon</span>
+                                <span class="mot">si</span> <span class="fon">taille</span>(k) == <span class="num">1</span>
+                                    saisie = saisie + k
+                                    message = <span class="txt">&quot;&quot;</span>
+                                <span class="mot">fin</span>
+                            <span class="mot">fin</span>
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> change == <span class="num">1</span>
+                efface()
+                carte(lieu, lon, lat, infos, etats, <span class="num">1</span> - tape)
+                <span class="mot">si</span> tape == <span class="num">1</span>
+                    clavier(saisie, message)
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span></pre>
 </section>

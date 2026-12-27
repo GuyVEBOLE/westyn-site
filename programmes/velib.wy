@@ -4,6 +4,8 @@
 #   3. calculer la distance de chaque station à partir des latitudes et longitudes (cos) ;
 #   4. classer les stations de la plus proche à la plus lointaine ;
 #   5. dessiner la carte, et donner les vélos mécaniques, électriques et les places libres.
+# Le tout dans l'écran d'une tablette dessinée : toucher le champ de l'adresse fait monter un clavier
+# pour en taper une autre (adresse, gare, monument…) ; la carte se met à jour toute seule chaque minute.
 # Données ouvertes, gratuites et sans compte :
 #   - Géoplateforme de l'IGN : https://data.geopf.fr/geocodage
 #   - Vélib' Métropole (format GBFS) : station_information (position, capacité)
@@ -129,7 +131,7 @@ fn minutes(metres)
     ret max(m, 1)
 fin
 
-fn carte(lieu, lon0, lat0, infos, etats)
+fn carte(lieu, lon0, lat0, infos, etats, bavard)        # bavard = 1 : aussi la liste dans le terminal
     # Distances en km : un degré de latitude fait 111,2 km, un degré de longitude 111,2 km × cos(latitude).
     noms = [""]
     xs = [0.0]
@@ -164,7 +166,9 @@ fn carte(lieu, lon0, lat0, infos, etats)
     fin
     n = taille(noms) - 1      # l'élément 1 sert seulement à fixer le type de chaque liste
     si n == 0
-        affl "Aucune station Vélib' à moins de 1 km de ", lieu, "."
+        si bavard == 1
+            affl "Aucune station Vélib' à moins de 1 km de ", lieu, "."
+        fin
         ret 0
     fin
 
@@ -191,14 +195,16 @@ fn carte(lieu, lon0, lat0, infos, etats)
         ordre = ajoute(ordre, m)
     fin
 
-    affl ""
-    affl "Stations les plus proches de ", lieu, " :"
-    affl ""
-    de k interv(2 a taille(ordre))
-        i = ordre[k]
-        m = arrondi(dist[i] * 1000)
-        affl k - 1, ". ", noms[i], " : ", m, " m (", minutes(m), " min à pied)"
-        affl "   ", pluriel(velos[i], "vélo"), " : ", pluriel(meca[i], "mécanique"), ", ", pluriel(elec[i], "électrique"), " ; ", pluriel(places[i], "place"), " libre", morceau("s", 1, places[i] - 1)
+    si bavard == 1
+        affl ""
+        affl "Stations les plus proches de ", lieu, " :"
+        affl ""
+        de k interv(2 a taille(ordre))
+            i = ordre[k]
+            m = arrondi(dist[i] * 1000)
+            affl k - 1, ". ", noms[i], " : ", m, " m (", minutes(m), " min à pied)"
+            affl "   ", pluriel(velos[i], "vélo"), " : ", pluriel(meca[i], "mécanique"), ", ", pluriel(elec[i], "électrique"), " ; ", pluriel(places[i], "place"), " libre", morceau("s", 1, places[i] - 1)
+        fin
     fin
 
     # Les disques posés à moins de 0,95 cm l'un de l'autre se chevauchent : on les écarte un peu,
@@ -265,7 +271,9 @@ fn carte(lieu, lon0, lat0, infos, etats)
     essaie
         image (CX, CY) fond largeur 2 * cote opacite 0.45
     sinon
-        affl "(plan IGN indisponible : la carte est dessinée sans fond)"
+        si bavard == 1
+            affl "(plan IGN indisponible : la carte est dessinée sans fond)"
+        fin
     fin
     de r [0.25, 0.5, 1.0]
         cercle (CX, CY) rayon r * ECHELLE couleur BLEU
@@ -311,10 +319,14 @@ fn carte(lieu, lon0, lat0, infos, etats)
     X1 = 22.1
     X2 = 35.4
     coque(X1, 0.53, X2, 20.27, 0.3, BLANC)
-    coque(X1 + 0.4, 18.75, X2 - 0.4, 19.85, 0.55, FOND)          # le champ de l'adresse
+    # le champ de l'adresse (le toucher pour en taper une autre) et le bouton Actualiser
+    coque(X1 + 0.4, 18.75, X2 - 3.1, 19.85, 0.55, FOND)
     cercle (X1 + 0.95, 19.33) rayon 0.2 couleur GRIS                # loupe
     ligne (X1 + 1.09, 19.19) a (X1 + 1.3, 18.98) couleur GRIS
-    gauche(X1 + 1.6, 19.15, couper(lieu, 46), 0.38, "#1d2330")
+    gauche(X1 + 1.6, 19.2, couper(lieu, 36), 0.36, "#1d2330")
+    gauche(X1 + 1.6, 18.88, "toucher pour changer d'adresse", 0.22, "#8a93a3")
+    coque(X2 - 2.9, 18.75, X2 - 0.4, 19.85, 0.55, BLEU)
+    ecris (X2 - 1.65, 19.18) "Actualiser" taille 0.32 couleur BLANC
     gauche(X1 + 0.5, 17.75, "Les 10 stations les plus proches", 0.45, BLEU)
     y = 17.2
     de k interv(2 a taille(ordre))
@@ -363,32 +375,223 @@ fn carte(lieu, lon0, lat0, infos, etats)
     ret 1
 fin
 
-adresse = ""
-essaie
-    adresse = lis "Adresse ou lieu à Paris (exemple : 10 rue de Rivoli Paris) : "
-sinon
-    adresse = ""
-fin
-si adresse == ""
-    adresse = "Place de la Concorde Paris"
+# ------------------------------------------------------------------ le clavier de la tablette
+# Toucher le champ de l'adresse fait monter un clavier AZERTY en bas de l'écran, comme sur une vraie
+# tablette. Le clavier de l'ordinateur marche aussi : lettres, chiffres, Espace, Entrée pour chercher,
+# Échap pour annuler, flèche gauche pour effacer la dernière lettre.
+X1 = 22.1                    # le panneau de droite (mêmes valeurs que dans carte)
+X2 = 35.4
+RANGEES = ["1234567890", "azertyuiop", "qsdfghjklm", "wxcvbn'-"]
+PAS = 2.9                    # une touche tous les 2,9 cm, dix par rangée
+X0 = 3.5                     # bord gauche de la première touche
+
+fn y_rangee(r)               # hauteur du milieu de la rangée r (1 en haut, 5 en bas)
+    ret 7.15 - (r - 1) * 1.55
 fin
 
+fn touche_ecran(x, y)        # la touche dessinée sous le doigt, ou ""
+    de r interv(1 a 5)
+        si abs(y - y_rangee(r)) <= 0.7 et x >= X0 et x < X0 + 10 * PAS
+            s = entier((x - X0) / PAS) + 1
+            si r <= 3
+                ret morceau(RANGEES[r], s, s)
+            fin
+            si r == 4
+                si s <= 8
+                    ret morceau(RANGEES[4], s, s)
+                fin
+                ret "effacer"
+            fin
+            si s <= 2
+                ret "annuler"
+            fin
+            si s <= 8
+                ret "espace"
+            fin
+            ret "chercher"
+        fin
+    fin
+    ret ""
+fin
+
+fn bouton(s1, s2, r, t, fond, c)          # une touche, de la case s1 à la case s2 de la rangée r
+    y = y_rangee(r)
+    coque(X0 + (s1 - 1) * PAS, y - 0.62, X0 + s2 * PAS - 0.3, y + 0.62, 0.22, "#b4bcc8")
+    coque(X0 + (s1 - 1) * PAS, y - 0.56, X0 + s2 * PAS - 0.3, y + 0.62, 0.22, fond)
+    ecris (X0 + (s1 + s2 - 1) * PAS / 2 - 0.15, y - 0.2) t taille 0.5 couleur c
+fin
+
+fn clavier(saisie, message)
+    # le champ, en cours de saisie, avec son curseur
+    coque(X1 + 0.35, 18.7, X2 - 3.05, 19.9, 0.6, BLEU)
+    coque(X1 + 0.42, 18.77, X2 - 3.12, 19.83, 0.53, BLANC)
+    si saisie == ""
+        gauche(X1 + 0.9, 19.17, "Tapez une adresse ou un lieu…", 0.36, "#8a93a3")
+    sinon
+        n = taille(saisie)
+        gauche(X1 + 0.9, 19.17, morceau(saisie, max(1, n - 34), n) + "|", 0.38, "#1d2330")
+    fin
+    si message != ""
+        rect(X1 + 0.4, 17.55, X2 - 0.4, 18.6, "#fdecec")
+        gauche(X1 + 0.6, 17.95, couper(message, 70), 0.27, ROUGE)
+    fin
+    # le clavier
+    rect(0.0, 0.0, 36.0, 8.05, "#d1d6de")
+    rect(0.0, 8.05, 36.0, 8.1, "#b4bcc8")
+    de r interv(1 a 3)
+        de k interv(1 a 10)
+            bouton(k, k, r, morceau(RANGEES[r], k, k), BLANC, "#1d2330")
+        fin
+    fin
+    de k interv(1 a 8)
+        bouton(k, k, 4, morceau(RANGEES[4], k, k), BLANC, "#1d2330")
+    fin
+    bouton(9, 10, 4, "effacer", "#aeb6c2", "#1d2330")
+    bouton(1, 2, 5, "Annuler", "#aeb6c2", "#1d2330")
+    bouton(3, 8, 5, "espace", BLANC, "#8a93a3")
+    bouton(9, 10, 5, "Rechercher", BLEU, BLANC)
+fin
+
+fn trouver(adresse)
+    # Cherche une adresse ou un lieu connu (gare, monument…) avec le service de l'IGN, en favorisant
+    # Paris, et garde la première réponse à moins de 15 km de Notre-Dame (la zone des Vélib').
+    # Renvoie [nom, longitude, latitude] en textes, ou [] si rien n'est trouvé dans cette zone.
+    r = web("https://data.geopf.fr/geocodage/search?index=address,poi&limit=10&lat=48.853&lon=2.3499&q=" + adresse)
+    de f json_liste(r, "features")
+        lon = reel(json(f, "geometry.coordinates.1"))
+        lat = reel(json(f, "geometry.coordinates.2"))
+        dx = (lon - 2.3499) * 111.2 * cos(48.853)
+        dy = (lat - 48.853) * 111.2
+        si racine(dx * dx + dy * dy) <= 15
+            si json(f, "properties._type") == "poi"
+                nom = json(f, "properties.toponym") + ", " + json(f, "properties.postcode.1")
+            sinon
+                nom = json(f, "properties.label")
+            fin
+            ret [nom, texte(lon), texte(lat)]
+        fin
+    fin
+    ret []
+fin
+
+# ------------------------------------------------------------------ la tablette, en direct
+# La tablette s'ouvre dans sa propre fenêtre et se met à jour toute seule chaque minute ;
+# « Actualiser » relit les vélos tout de suite. Fermer la fenêtre arrête le programme.
+fenetre(1300, 900)
 lu = 0
 essaie
-    reponse = web("https://data.geopf.fr/geocodage/search?limit=1&q=" + adresse)
     infos = json_liste(web(base + "station_information.json"), "data.stations")
     etats = json_liste(web(base + "station_status.json"), "data.stations")
-    lu = 1
+    trouve = trouver("Place de la Concorde Paris")
+    lu = taille(trouve)
 sinon
-    affl "Impossible de lire les données : pas de connexion à Internet ?"
+    affl "Impossible de lire les stations Vélib' : pas de connexion à Internet ?"
 fin
-si lu == 1
-    si taille(json_liste(reponse, "features")) == 0
-        affl "Adresse introuvable : ", adresse
-    sinon
-        lieu = json(reponse, "features.1.properties.label")
-        lon = reel(json(reponse, "features.1.geometry.coordinates.1"))
-        lat = reel(json(reponse, "features.1.geometry.coordinates.2"))
-        carte(lieu, lon, lat, infos, etats)
+
+si lu == 3
+    lieu = trouve[1]
+    lon = reel(trouve[2])
+    lat = reel(trouve[3])
+    carte(lieu, lon, lat, infos, etats, 1)
+    saisie = ""
+    message = ""
+    tape = 0                  # 1 : le clavier est ouvert
+    tq vrai
+        si tape == 0
+            # la carte : on attend un toucher, au plus une minute
+            p = clic(60)
+            relire = 1
+            si taille(p) == 2
+                relire = 0
+                si p[2] >= 18.7 et p[2] <= 19.9 et p[1] >= X1 + 0.35 et p[1] <= X2 - 3.05
+                    tape = 1
+                    saisie = ""
+                    message = ""
+                fin
+                si p[2] >= 18.7 et p[2] <= 19.9 et p[1] > X2 - 3.05 et p[1] <= X2 - 0.4
+                    relire = 1
+                fin
+            fin
+            si relire == 1
+                essaie
+                    etats = json_liste(web(base + "station_status.json"), "data.stations")
+                sinon
+                    affl "Vélos indisponibles pour le moment : nouvel essai dans une minute."
+                fin
+            fin
+            efface()
+            carte(lieu, lon, lat, infos, etats, 0)
+            si tape == 1
+                clavier(saisie, message)
+            fin
+        sinon
+            # le clavier : chaque toucher (ou touche de l'ordinateur) change la saisie
+            k = ""
+            p = clic(0.3)
+            si taille(p) == 2
+                k = touche_ecran(p[1], p[2])
+            fin
+            si k == ""
+                k = touche()
+                si k == "entree"
+                    k = "chercher"
+                fin
+                si k == "echap"
+                    k = "annuler"
+                fin
+                si k == "gauche"
+                    k = "effacer"
+                fin
+            fin
+            change = 1
+            si k == ""
+                change = 0
+            sinon
+                si k == "espace"
+                    saisie = saisie + " "
+                sinon
+                    si k == "effacer"
+                        saisie = morceau(saisie, 1, taille(saisie) - 1)
+                    sinon
+                        si k == "annuler"
+                            tape = 0
+                        sinon
+                            si k == "chercher"
+                                si saisie == ""
+                                    message = "Tapez d'abord une adresse ou un lieu."
+                                sinon
+                                    essaie
+                                        t = trouver(saisie)
+                                        si taille(t) == 0
+                                            message = "« " + saisie + " » : introuvable à Paris et autour."
+                                        sinon
+                                            lieu = t[1]
+                                            lon = reel(t[2])
+                                            lat = reel(t[3])
+                                            etats = json_liste(web(base + "station_status.json"), "data.stations")
+                                            tape = 0
+                                        fin
+                                    sinon
+                                        message = "Pas de réponse : pas de connexion à Internet ?"
+                                    fin
+                                fin
+                            sinon
+                                si taille(k) == 1
+                                    saisie = saisie + k
+                                    message = ""
+                                fin
+                            fin
+                        fin
+                    fin
+                fin
+            fin
+            si change == 1
+                efface()
+                carte(lieu, lon, lat, infos, etats, 1 - tape)
+                si tape == 1
+                    clavier(saisie, message)
+                fin
+            fin
+        fin
     fin
 fin
