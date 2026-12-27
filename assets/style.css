@@ -166,7 +166,7 @@ code.empreinte { font-size: 0.78rem; word-break: break-all; }
 /* accueil : comparaison Westyn / Python */
 .comparer { padding: 8px 0 8px; }
 .comparer h2 { font-size: 1.5rem; }
-.comparer h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.comparer h3 { margin: 0 0 1.4em; font-size: 1.1rem; }
 .comparer .duo { padding-top: 8px; }
 .comparer .petit { font-size: 0.92rem; color: #5a6475; max-width: 860px; }
 .comparer h3 .langage { font-size: 0.85rem; font-weight: 500; color: #5a6475; margin-left: 8px; }
