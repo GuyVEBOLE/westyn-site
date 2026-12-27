@@ -11,8 +11,96 @@
 
 base = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/"
 RAYON = 1.0          # on garde les stations à moins de 1 km (à vol d'oiseau)
-ECHELLE = 10         # carte : 10 cm pour 1 km, soit 1 cm pour 100 m
+ECHELLE = 9.4        # carte : 9,4 cm pour 1 km (elle tient ainsi dans l'écran de la tablette)
+CX = 11.1            # centre de la carte sur l'écran (l'écran fait 36 cm × 22,4 cm)
+CY = 10.4
 MARCHE = 75          # mètres parcourus à pied en une minute (4,5 km/h)
+
+# ------------------------------------------------------------------ couleurs
+BLEU = "#1f3b73"
+GRIS = "#5a6475"
+TRAIT = "#d5dde8"
+FOND = "#eef2f7"
+VERT = "#2ca02c"
+ORANGE = "#ff9f1c"
+ROUGE = "#d62728"
+MECA = "#4c78a8"
+ELEC = "#f2b701"
+BLANC = "blanc"
+
+# ------------------------------------------------------------------ outils de dessin
+fn rect(x1, y1, x2, y2, c)             # rectangle plein
+    forme [x1 * 1.0, x2 * 1.0, x2 * 1.0, x1 * 1.0], [y1 * 1.0, y1 * 1.0, y2 * 1.0, y2 * 1.0] couleur c
+fin
+
+fn coque(x1, y1, x2, y2, rr, c)        # rectangle aux coins arrondis de rayon rr
+    xs = [0.0]
+    ys = [0.0]
+    centres_x = [x2 - rr, x1 + rr, x1 + rr, x2 - rr]
+    centres_y = [y2 - rr, y2 - rr, y1 + rr, y1 + rr]
+    de k interv(1 a 4)
+        de a interv(0 a 90 pas 15)
+            xs = ajoute(xs, centres_x[k] + rr * cos((k - 1) * 90 + a))
+            ys = ajoute(ys, centres_y[k] + rr * sin((k - 1) * 90 + a))
+        fin
+    fin
+    forme morceau(xs, 2, taille(xs)), morceau(ys, 2, taille(ys)) couleur c
+fin
+
+fn gauche(x, y, t, h, c)               # texte qui commence en x
+    ecris (x, y) t taille h couleur c aligne "gauche"
+fin
+
+fn droite(x, y, t, h, c)               # texte qui finit en x
+    ecris (x, y) t taille h couleur c aligne "droite"
+fin
+
+fn couper(t, n)                        # au plus n lettres
+    si taille(t) > n
+        ret morceau(t, 1, n - 1) + "…"
+    fin
+    ret t
+fin
+
+# ------------------------------------------------------------------ la tablette
+fn appareil()                          # coque, verre, caméra, boutons, écran
+    rect(-3.2, -3.0, 39.2, 25.6, "#dde2e8")                 # le bureau
+    coque(-1.1, -2.05, 37.3, 23.95, 1.35, "#b8bec6")        # ombre
+    coque(-1.32, -1.82, 37.32, 24.22, 1.38, "#55595f")      # tranche en aluminium
+    coque(-1.22, -1.72, 37.22, 24.12, 1.3, "#2b2d31")
+    coque(-1.12, -1.62, 37.12, 24.02, 1.22, "#0b0b0d")      # verre noir
+    rect(27.6, 24.2, 29.4, 24.34, "#45484d")                # marche / arrêt
+    rect(30.6, 24.2, 33.8, 24.34, "#45484d")                # volume
+    point (18.0, 23.52) rayon 0.14 couleur "#1a1f27"        # caméra frontale
+    point (18.0, 23.52) rayon 0.06 couleur "#2e3a50"
+    point (18.75, 23.52) rayon 0.04 couleur "#14171c"       # capteur de lumière
+    ecris (18.0, -1.42) "Westyn" taille 0.34 couleur "#8d929b"
+    coque(0.0, -0.75, 36.0, 23.0, 0.35, "#060d0a")          # écran
+    rect(0.0, 0.0, 36.0, 22.4, FOND)                        # fond de l'application
+fin
+
+fn barre_etat(heure)
+    gauche(0.6, 22.55, heure, 0.3, BLANC)
+    # Wi-Fi : trois arcs et un point
+    point (33.55, 22.56) rayon 0.035 couleur BLANC
+    de k interv(1 a 3)
+        de a interv(0 a 8)
+            point (33.55 + k * 0.085 * cos(50 + a * 10), 22.56 + k * 0.085 * sin(50 + a * 10)) rayon 0.022 couleur BLANC
+        fin
+    fin
+    # batterie
+    rect(34.1, 22.5, 34.62, 22.78, BLANC)
+    rect(34.14, 22.54, 34.58, 22.74, "#060d0a")
+    rect(34.17, 22.57, 34.55, 22.71, VERT)
+    rect(34.62, 22.59, 34.66, 22.69, BLANC)
+fin
+
+fn barre_navigation()
+    forme [16.1, 16.45, 16.45], [-0.37, -0.17, -0.57] couleur "#9aa3a0"     # retour
+    cercle (18.0, -0.37) rayon 0.17 couleur "#9aa3a0"                       # accueil
+    cercle (18.0, -0.37) rayon 0.15 couleur "#9aa3a0"
+    forme [19.6, 19.92, 19.92, 19.6], [-0.53, -0.53, -0.21, -0.21] bord "#9aa3a0" couleur "#060d0a"   # applications
+fin
 
 fn couleur_station(n, capacite)
     si n == 0
@@ -150,107 +238,128 @@ fn carte(lieu, lon0, lat0, infos, etats)
         fin
     fin
 
-    # Le fond : le Plan IGN en filigrane. Le service WMS de l'IGN renvoie l'image d'un rectangle
+    s = maintenant()
+    mn = entier((s % 3600) / 60)
+    heure = texte(entier(s / 3600)) + " h " + morceau("0", 1, 1 - entier(mn / 10)) + texte(mn)
+    hhmm = texte(entier(s / 3600)) + ":" + morceau("0", 1, 1 - entier(mn / 10)) + texte(mn)
+
+    appareil()
+
+    # ---- la barre de l'application
+    rect(0.0, 20.9, 36.0, 22.4, BLEU)
+    point (1.05, 21.65) rayon 0.42 couleur BLANC
+    ecris (1.05, 21.48) "V" taille 0.5 couleur BLEU
+    gauche(1.8, 21.45, "Où trouver un Vélib' ?", 0.6, BLANC)
+    droite(35.4, 21.5, "en direct · " + heure, 0.34, BLANC)
+    point (35.4 - taille("en direct · " + heure) * 0.34 * 0.5 - 0.3, 21.62) rayon 0.12 couleur "#5fd35f"
+
+    # ---- la carte : le Plan IGN en filigrane. Le service WMS de l'IGN renvoie l'image d'un rectangle
     # de latitudes et longitudes : on lui demande exactement le carré de la carte (1,05 km de chaque côté).
     # Dans ce rectangle, l'image est proportionnelle aux longitudes et aux latitudes, comme notre carte.
+    cote = 1.05 * ECHELLE
+    rect(CX - cote, CY - cote, CX + cote, CY + cote, BLANC)
     dlat = 1.05 / 111.2
     dlon = 1.05 / (111.2 * cos(lat0))
     fond = "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:4326&FORMAT=image/jpeg&WIDTH=1000&HEIGHT=1000&BBOX="
     fond = fond + texte(lat0 - dlat) + "," + texte(lon0 - dlon) + "," + texte(lat0 + dlat) + "," + texte(lon0 + dlon)
     essaie
-        image (0, 0) fond largeur 1.05 * 2 * ECHELLE opacite 0.4
+        image (CX, CY) fond largeur 2 * cote opacite 0.45
     sinon
         affl "(plan IGN indisponible : la carte est dessinée sans fond)"
     fin
-    de r [2.5, 5.0, 10.0]
-        cercle (0, 0) rayon r couleur "#1f3b73"
+    de r [0.25, 0.5, 1.0]
+        cercle (CX, CY) rayon r * ECHELLE couleur BLEU
     fin
     # le nord
-    forme [9.3, 9.6, 9.9], [9.3, 10.2, 9.3] couleur "#1f3b73"
-    ecris (9.6, 10.4) "N" taille 0.4 couleur "#1f3b73"
+    forme [CX + cote - 1.0, CX + cote - 0.7, CX + cote - 0.4], [CY + cote - 1.3, CY + cote - 0.45, CY + cote - 1.3] couleur BLEU
+    ecris (CX + cote - 0.7, CY + cote - 1.85) "N" taille 0.4 couleur BLEU
 
     # chaque station : un disque détouré de blanc avec son nombre de vélos ;
     # un trait fin la relie à sa vraie position si on a dû l'écarter
     de i interv(2 a n + 1)
         si abs(px[i] - xs[i]) + abs(py[i] - ys[i]) > 0.05
-            ligne (xs[i], ys[i]) a (px[i], py[i]) couleur "#9aa6b8"
-            point (xs[i], ys[i]) rayon 0.06 couleur "#9aa6b8"
+            ligne (CX + xs[i], CY + ys[i]) a (CX + px[i], CY + py[i]) couleur "#7f8a9c"
+            point (CX + xs[i], CY + ys[i]) rayon 0.06 couleur "#7f8a9c"
         fin
     fin
     de i interv(2 a n + 1)
-        point (px[i], py[i]) rayon 0.48 couleur "blanc"
-        point (px[i], py[i]) rayon 0.41 couleur couleur_station(velos[i], capa[i])
-        ecris (px[i], py[i] - 0.15) texte(velos[i]) taille 0.4 couleur "blanc"
+        point (CX + px[i], CY + py[i]) rayon 0.48 couleur BLANC
+        point (CX + px[i], CY + py[i]) rayon 0.41 couleur couleur_station(velos[i], capa[i])
+        ecris (CX + px[i], CY + py[i] - 0.15) texte(velos[i]) taille 0.4 couleur BLANC
     fin
     de i interv(2 a n + 1)
         si prise[i] > 0
-            point (px[i] + 0.4, py[i] + 0.4) rayon 0.25 couleur "blanc"
-            point (px[i] + 0.4, py[i] + 0.4) rayon 0.2 couleur "#1f3b73"
-            ecris (px[i] + 0.4, py[i] + 0.32) texte(prise[i]) taille 0.23 couleur "blanc"
+            point (CX + px[i] + 0.4, CY + py[i] + 0.4) rayon 0.25 couleur BLANC
+            point (CX + px[i] + 0.4, CY + py[i] + 0.4) rayon 0.2 couleur BLEU
+            ecris (CX + px[i] + 0.4, CY + py[i] + 0.32) texte(prise[i]) taille 0.23 couleur BLANC
         fin
     fin
     # les distances des cercles, par-dessus les stations
-    fn etiquette(y, t)
-        forme [-0.6, 0.6, 0.6, -0.6], [y - 0.1, y - 0.1, y + 0.38, y + 0.38] couleur "blanc" bord "#d5dde8"
-        ecris (0, y) t taille 0.33 couleur "#5a6475"
+    fn etiquette(r, t)
+        y = CY - r * ECHELLE - 0.18
+        forme [CX - 0.6, CX + 0.6, CX + 0.6, CX - 0.6], [y - 0.1, y - 0.1, y + 0.38, y + 0.38] couleur BLANC bord TRAIT
+        ecris (CX, y) t taille 0.33 couleur GRIS
     fin
-    etiquette(-2.65, "250 m")
-    etiquette(-5.15, "500 m")
-    etiquette(-10.15, "1 km")
-    point (0, 0) rayon 0.55 couleur "blanc"
-    cercle (0, 0) rayon 0.45 couleur "#1f3b73"
-    point (0, 0) rayon 0.28 couleur "#1f3b73"
+    etiquette(0.25, "250 m")
+    etiquette(0.5, "500 m")
+    etiquette(1.0, "1 km")
+    point (CX, CY) rayon 0.55 couleur BLANC
+    cercle (CX, CY) rayon 0.45 couleur BLEU
+    point (CX, CY) rayon 0.28 couleur BLEU
 
-    # à droite : la liste des 10 plus proches, avec une barre des vélos (mécaniques, puis électriques)
-    MECA = "#4c78a8"
-    ELEC = "#f2b701"
-    forme [11.0, 23.6, 23.6, 11.0], [10.2, 10.2, -5.0, -5.0] couleur "blanc" bord "#d5dde8"
-    ecris (17.3, 9.25) "Les 10 plus proches" taille 0.55 couleur "#1f3b73"
-    y = 9.4
+    # ---- à droite : l'adresse, puis les 10 plus proches
+    X1 = 22.1
+    X2 = 35.4
+    coque(X1, 0.53, X2, 20.27, 0.3, BLANC)
+    coque(X1 + 0.4, 18.75, X2 - 0.4, 19.85, 0.55, FOND)          # le champ de l'adresse
+    cercle (X1 + 0.95, 19.33) rayon 0.2 couleur GRIS                # loupe
+    ligne (X1 + 1.09, 19.19) a (X1 + 1.3, 18.98) couleur GRIS
+    gauche(X1 + 1.6, 19.15, couper(lieu, 46), 0.38, "#1d2330")
+    gauche(X1 + 0.5, 17.75, "Les 10 stations les plus proches", 0.45, BLEU)
+    y = 17.2
     de k interv(2 a taille(ordre))
         i = ordre[k]
-        y = y - 1.25
-        point (11.65, y + 0.12) rayon 0.24 couleur "#1f3b73"
-        ecris (11.65, y + 0.03) texte(k - 1) taille 0.25 couleur "blanc"
-        nom = noms[i]
-        si taille(nom) > 38
-            nom = morceau(nom, 1, 37) + "…"
+        y = y - 1.3
+        si k < taille(ordre)
+            rect(X1 + 0.4, y - 0.83, X2 - 0.4, y - 0.81, TRAIT)
         fin
-        ecris (17.3, y + 0.02) nom taille 0.36
-        # la barre : 0,1 cm par vélo, au plus 5 cm
+        point (X1 + 0.75, y + 0.15) rayon 0.27 couleur BLEU
+        ecris (X1 + 0.75, y + 0.05) texte(k - 1) taille 0.27 couleur BLANC
+        gauche(X1 + 1.3, y + 0.05, couper(noms[i], 40), 0.36, "#1d2330")
+        m = arrondi(dist[i] * 1000)
+        droite(X2 - 0.5, y + 0.05, texte(m) + " m · " + texte(minutes(m)) + " min", 0.28, GRIS)
+        # la barre : 0,1 cm par vélo, au plus 5 cm (mécaniques en bleu, électriques en jaune)
         lm = min(meca[i] * 0.1, 5.0)
         le = min(elec[i] * 0.1, 5.0 - lm)
-        x0 = 12.3
+        x0 = X1 + 1.3
         si lm > 0
-            forme [x0, x0 + lm, x0 + lm, x0], [y - 0.55, y - 0.55, y - 0.3, y - 0.3] couleur MECA
+            rect(x0, y - 0.55, x0 + lm, y - 0.3, MECA)
         fin
         si le > 0
-            forme [x0 + lm, x0 + lm + le, x0 + lm + le, x0 + lm], [y - 0.55, y - 0.55, y - 0.3, y - 0.3] couleur ELEC
+            rect(x0 + lm, y - 0.55, x0 + lm + le, y - 0.3, ELEC)
         fin
-        info = texte(arrondi(dist[i] * 1000)) + " m · " + texte(meca[i]) + " + " + texte(elec[i]) + " · " + pluriel(places[i], "place")
-        ecris (x0 + lm + le + 0.3 + taille(info) * 0.075, y - 0.55) info taille 0.28 couleur "#5a6475"
+        gauche(x0 + lm + le + 0.25, y - 0.53, texte(meca[i]) + " + " + texte(elec[i]) + " vélos · " + pluriel(places[i], "place") + " libre" + morceau("s", 1, places[i] - 1), 0.27, GRIS)
     fin
-    forme [12.3, 12.7, 12.7, 12.3], [-4.45, -4.45, -4.2, -4.2] couleur MECA
-    ecris (14.05, -4.45) "mécaniques" taille 0.3
-    forme [16.0, 16.4, 16.4, 16.0], [-4.45, -4.45, -4.2, -4.2] couleur ELEC
-    ecris (17.7, -4.45) "électriques" taille 0.3
-    ecris (21.3, -4.45) "· places libres" taille 0.3 couleur "#5a6475"
+    # légende
+    rect(X1 + 0.4, 2.75, X2 - 0.4, 2.77, TRAIT)
+    point (X1 + 0.7, 2.25) rayon 0.2 couleur VERT
+    gauche(X1 + 1.05, 2.15, "à moitié pleine ou plus", 0.28, GRIS)
+    point (X1 + 5.3, 2.25) rayon 0.2 couleur ORANGE
+    gauche(X1 + 5.65, 2.15, "peu de vélos", 0.28, GRIS)
+    point (X1 + 8.4, 2.25) rayon 0.2 couleur ROUGE
+    gauche(X1 + 8.75, 2.15, "vide", 0.28, GRIS)
+    cercle (X1 + 10.2, 2.25) rayon 0.22 couleur BLEU
+    point (X1 + 10.2, 2.25) rayon 0.13 couleur BLEU
+    gauche(X1 + 10.55, 2.15, "l'adresse", 0.28, GRIS)
+    rect(X1 + 0.5, 1.45, X1 + 0.9, 1.7, MECA)
+    gauche(X1 + 1.05, 1.47, "mécaniques", 0.28, GRIS)
+    rect(X1 + 3.4, 1.45, X1 + 3.8, 1.7, ELEC)
+    gauche(X1 + 3.95, 1.47, "électriques", 0.28, GRIS)
+    gauche(X1 + 6.5, 1.47, "distances à vol d'oiseau", 0.28, GRIS)
+    gauche(X1 + 0.5, 0.85, "Données : Vélib' Métropole (GBFS) · adresse et Plan IGN : Géoplateforme de l'IGN", 0.22, "#8a93a3")
 
-    s = maintenant()
-    mn = entier((s % 3600) / 60)
-    heure = texte(entier(s / 3600)) + " h " + morceau("0", 1, 1 - entier(mn / 10)) + texte(mn)
-    ecris (6.3, 12.4) "Vélib' autour de " + lieu taille 0.7 couleur "#1f3b73"
-    ecris (6.3, 11.4) "en direct, " + heure + " : le nombre de vélos est écrit dans chaque station" taille 0.4 couleur "#5a6475"
-    point (-8, -11.2) rayon 0.25 couleur "#2ca02c"
-    ecris (-5.7, -11.35) "à moitié pleine ou plus" taille 0.38
-    point (-2.5, -11.2) rayon 0.25 couleur "#ff9f1c"
-    ecris (-0.6, -11.35) "peu de vélos" taille 0.38
-    point (1.5, -11.2) rayon 0.25 couleur "#d62728"
-    ecris (2.6, -11.35) "vide" taille 0.38
-    point (5, -11.2) rayon 0.2 couleur "#1f3b73"
-    cercle (5, -11.2) rayon 0.33 couleur "#1f3b73"
-    ecris (6.8, -11.35) "l'adresse" taille 0.38
-    ecris (6.3, -12.4) "Sources : Vélib' Métropole (données ouvertes GBFS) ; adresse et fond Plan IGN : Géoplateforme de l'IGN. Distances à vol d'oiseau." taille 0.3 couleur "gris"
+    barre_etat(hhmm)
+    barre_navigation()
     ret 1
 fin
 

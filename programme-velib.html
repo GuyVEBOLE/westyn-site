@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programme : Comment marche une application Vélib' ? — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (285 lignes), en français, à lire, copier ou télécharger.">
+<meta name="description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (394 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-velib.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Programme : Comment marche une application Vélib&#x27; ? — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (285 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:description" content="Le programme Westyn complet de « Comment marche une application Vélib&#x27; ? » (394 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-velib.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#velib">Galerie</a> ›</p>
   <h1>Comment marche une application Vélib&#x27; ?</h1>
-  <p class="chapeau">Le programme complet : 285 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <p class="chapeau">Le programme complet : 394 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
   <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?"></a>
@@ -55,8 +55,96 @@
 
 base = <span class="txt">&quot;https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/&quot;</span>
 RAYON = <span class="num">1.0</span>          <span class="com"># on garde les stations à moins de 1 km (à vol d&#x27;oiseau)</span>
-ECHELLE = <span class="num">10</span>         <span class="com"># carte : 10 cm pour 1 km, soit 1 cm pour 100 m</span>
+ECHELLE = <span class="num">9.4</span>        <span class="com"># carte : 9,4 cm pour 1 km (elle tient ainsi dans l&#x27;écran de la tablette)</span>
+CX = <span class="num">11.1</span>            <span class="com"># centre de la carte sur l&#x27;écran (l&#x27;écran fait 36 cm × 22,4 cm)</span>
+CY = <span class="num">10.4</span>
 MARCHE = <span class="num">75</span>          <span class="com"># mètres parcourus à pied en une minute (4,5 km/h)</span>
+
+<span class="com"># ------------------------------------------------------------------ couleurs</span>
+BLEU = <span class="txt">&quot;#1f3b73&quot;</span>
+GRIS = <span class="txt">&quot;#5a6475&quot;</span>
+TRAIT = <span class="txt">&quot;#d5dde8&quot;</span>
+FOND = <span class="txt">&quot;#eef2f7&quot;</span>
+VERT = <span class="txt">&quot;#2ca02c&quot;</span>
+ORANGE = <span class="txt">&quot;#ff9f1c&quot;</span>
+ROUGE = <span class="txt">&quot;#d62728&quot;</span>
+MECA = <span class="txt">&quot;#4c78a8&quot;</span>
+ELEC = <span class="txt">&quot;#f2b701&quot;</span>
+BLANC = <span class="txt">&quot;blanc&quot;</span>
+
+<span class="com"># ------------------------------------------------------------------ outils de dessin</span>
+<span class="mot">fn</span> rect(x1, y1, x2, y2, c)             <span class="com"># rectangle plein</span>
+    forme [x1 * <span class="num">1.0</span>, x2 * <span class="num">1.0</span>, x2 * <span class="num">1.0</span>, x1 * <span class="num">1.0</span>], [y1 * <span class="num">1.0</span>, y1 * <span class="num">1.0</span>, y2 * <span class="num">1.0</span>, y2 * <span class="num">1.0</span>] couleur c
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> coque(x1, y1, x2, y2, rr, c)        <span class="com"># rectangle aux coins arrondis de rayon rr</span>
+    xs = [<span class="num">0.0</span>]
+    ys = [<span class="num">0.0</span>]
+    centres_x = [x2 - rr, x1 + rr, x1 + rr, x2 - rr]
+    centres_y = [y2 - rr, y2 - rr, y1 + rr, y1 + rr]
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        <span class="mot">de</span> a <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">90</span> pas <span class="num">15</span>)
+            xs = <span class="fon">ajoute</span>(xs, centres_x[k] + rr * <span class="fon">cos</span>((k - <span class="num">1</span>) * <span class="num">90</span> + a))
+            ys = <span class="fon">ajoute</span>(ys, centres_y[k] + rr * <span class="fon">sin</span>((k - <span class="num">1</span>) * <span class="num">90</span> + a))
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    forme morceau(xs, <span class="num">2</span>, <span class="fon">taille</span>(xs)), morceau(ys, <span class="num">2</span>, <span class="fon">taille</span>(ys)) couleur c
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> gauche(x, y, t, h, c)               <span class="com"># texte qui commence en x</span>
+    ecris (x, y) t <span class="fon">taille</span> h couleur c aligne <span class="txt">&quot;gauche&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> droite(x, y, t, h, c)               <span class="com"># texte qui finit en x</span>
+    ecris (x, y) t <span class="fon">taille</span> h couleur c aligne <span class="txt">&quot;droite&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> couper(t, n)                        <span class="com"># au plus n lettres</span>
+    <span class="mot">si</span> <span class="fon">taille</span>(t) &gt; n
+        <span class="mot">ret</span> morceau(t, <span class="num">1</span>, n - <span class="num">1</span>) + <span class="txt">&quot;…&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> t
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ la tablette</span>
+<span class="mot">fn</span> appareil()                          <span class="com"># coque, verre, caméra, boutons, écran</span>
+    rect(-<span class="num">3.2</span>, -<span class="num">3.0</span>, <span class="num">39.2</span>, <span class="num">25.6</span>, <span class="txt">&quot;#dde2e8&quot;</span>)                 <span class="com"># le bureau</span>
+    coque(-<span class="num">1.1</span>, -<span class="num">2.05</span>, <span class="num">37.3</span>, <span class="num">23.95</span>, <span class="num">1.35</span>, <span class="txt">&quot;#b8bec6&quot;</span>)        <span class="com"># ombre</span>
+    coque(-<span class="num">1.32</span>, -<span class="num">1.82</span>, <span class="num">37.32</span>, <span class="num">24.22</span>, <span class="num">1.38</span>, <span class="txt">&quot;#55595f&quot;</span>)      <span class="com"># tranche en aluminium</span>
+    coque(-<span class="num">1.22</span>, -<span class="num">1.72</span>, <span class="num">37.22</span>, <span class="num">24.12</span>, <span class="num">1.3</span>, <span class="txt">&quot;#2b2d31&quot;</span>)
+    coque(-<span class="num">1.12</span>, -<span class="num">1.62</span>, <span class="num">37.12</span>, <span class="num">24.02</span>, <span class="num">1.22</span>, <span class="txt">&quot;#0b0b0d&quot;</span>)      <span class="com"># verre noir</span>
+    rect(<span class="num">27.6</span>, <span class="num">24.2</span>, <span class="num">29.4</span>, <span class="num">24.34</span>, <span class="txt">&quot;#45484d&quot;</span>)                <span class="com"># marche / arrêt</span>
+    rect(<span class="num">30.6</span>, <span class="num">24.2</span>, <span class="num">33.8</span>, <span class="num">24.34</span>, <span class="txt">&quot;#45484d&quot;</span>)                <span class="com"># volume</span>
+    <span class="fon">point</span> (<span class="num">18.0</span>, <span class="num">23.52</span>) rayon <span class="num">0.14</span> couleur <span class="txt">&quot;#1a1f27&quot;</span>        <span class="com"># caméra frontale</span>
+    <span class="fon">point</span> (<span class="num">18.0</span>, <span class="num">23.52</span>) rayon <span class="num">0.06</span> couleur <span class="txt">&quot;#2e3a50&quot;</span>
+    <span class="fon">point</span> (<span class="num">18.75</span>, <span class="num">23.52</span>) rayon <span class="num">0.04</span> couleur <span class="txt">&quot;#14171c&quot;</span>       <span class="com"># capteur de lumière</span>
+    ecris (<span class="num">18.0</span>, -<span class="num">1.42</span>) <span class="txt">&quot;Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.34</span> couleur <span class="txt">&quot;#8d929b&quot;</span>
+    coque(<span class="num">0.0</span>, -<span class="num">0.75</span>, <span class="num">36.0</span>, <span class="num">23.0</span>, <span class="num">0.35</span>, <span class="txt">&quot;#060d0a&quot;</span>)          <span class="com"># écran</span>
+    rect(<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">36.0</span>, <span class="num">22.4</span>, FOND)                        <span class="com"># fond de l&#x27;application</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> barre_etat(heure)
+    gauche(<span class="num">0.6</span>, <span class="num">22.55</span>, heure, <span class="num">0.3</span>, BLANC)
+    <span class="com"># Wi-Fi : trois arcs et un point</span>
+    <span class="fon">point</span> (<span class="num">33.55</span>, <span class="num">22.56</span>) rayon <span class="num">0.035</span> couleur BLANC
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+        <span class="mot">de</span> a <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">8</span>)
+            <span class="fon">point</span> (<span class="num">33.55</span> + k * <span class="num">0.085</span> * <span class="fon">cos</span>(<span class="num">50</span> + a * <span class="num">10</span>), <span class="num">22.56</span> + k * <span class="num">0.085</span> * <span class="fon">sin</span>(<span class="num">50</span> + a * <span class="num">10</span>)) rayon <span class="num">0.022</span> couleur BLANC
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="com"># batterie</span>
+    rect(<span class="num">34.1</span>, <span class="num">22.5</span>, <span class="num">34.62</span>, <span class="num">22.78</span>, BLANC)
+    rect(<span class="num">34.14</span>, <span class="num">22.54</span>, <span class="num">34.58</span>, <span class="num">22.74</span>, <span class="txt">&quot;#060d0a&quot;</span>)
+    rect(<span class="num">34.17</span>, <span class="num">22.57</span>, <span class="num">34.55</span>, <span class="num">22.71</span>, VERT)
+    rect(<span class="num">34.62</span>, <span class="num">22.59</span>, <span class="num">34.66</span>, <span class="num">22.69</span>, BLANC)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> barre_navigation()
+    forme [<span class="num">16.1</span>, <span class="num">16.45</span>, <span class="num">16.45</span>], [-<span class="num">0.37</span>, -<span class="num">0.17</span>, -<span class="num">0.57</span>] couleur <span class="txt">&quot;#9aa3a0&quot;</span>     <span class="com"># retour</span>
+    <span class="fon">cercle</span> (<span class="num">18.0</span>, -<span class="num">0.37</span>) rayon <span class="num">0.17</span> couleur <span class="txt">&quot;#9aa3a0&quot;</span>                       <span class="com"># accueil</span>
+    <span class="fon">cercle</span> (<span class="num">18.0</span>, -<span class="num">0.37</span>) rayon <span class="num">0.15</span> couleur <span class="txt">&quot;#9aa3a0&quot;</span>
+    forme [<span class="num">19.6</span>, <span class="num">19.92</span>, <span class="num">19.92</span>, <span class="num">19.6</span>], [-<span class="num">0.53</span>, -<span class="num">0.53</span>, -<span class="num">0.21</span>, -<span class="num">0.21</span>] bord <span class="txt">&quot;#9aa3a0&quot;</span> couleur <span class="txt">&quot;#060d0a&quot;</span>   <span class="com"># applications</span>
+<span class="mot">fin</span>
 
 <span class="mot">fn</span> couleur_station(n, capacite)
     <span class="mot">si</span> n == <span class="num">0</span>
@@ -194,107 +282,128 @@ MARCHE = <span class="num">75</span>          <span class="com"># mètres parcou
         <span class="mot">fin</span>
     <span class="mot">fin</span>
 
-    <span class="com"># Le fond : le Plan IGN en filigrane. Le service WMS de l&#x27;IGN renvoie l&#x27;image d&#x27;un rectangle</span>
+    s = maintenant()
+    mn = <span class="fon">entier</span>((s % <span class="num">3600</span>) / <span class="num">60</span>)
+    heure = <span class="fon">texte</span>(<span class="fon">entier</span>(s / <span class="num">3600</span>)) + <span class="txt">&quot; h &quot;</span> + morceau(<span class="txt">&quot;0&quot;</span>, <span class="num">1</span>, <span class="num">1</span> - <span class="fon">entier</span>(mn / <span class="num">10</span>)) + <span class="fon">texte</span>(mn)
+    hhmm = <span class="fon">texte</span>(<span class="fon">entier</span>(s / <span class="num">3600</span>)) + <span class="txt">&quot;:&quot;</span> + morceau(<span class="txt">&quot;0&quot;</span>, <span class="num">1</span>, <span class="num">1</span> - <span class="fon">entier</span>(mn / <span class="num">10</span>)) + <span class="fon">texte</span>(mn)
+
+    appareil()
+
+    <span class="com"># ---- la barre de l&#x27;application</span>
+    rect(<span class="num">0.0</span>, <span class="num">20.9</span>, <span class="num">36.0</span>, <span class="num">22.4</span>, BLEU)
+    <span class="fon">point</span> (<span class="num">1.05</span>, <span class="num">21.65</span>) rayon <span class="num">0.42</span> couleur BLANC
+    ecris (<span class="num">1.05</span>, <span class="num">21.48</span>) <span class="txt">&quot;V&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> couleur BLEU
+    gauche(<span class="num">1.8</span>, <span class="num">21.45</span>, <span class="txt">&quot;Où trouver un Vélib&#x27; ?&quot;</span>, <span class="num">0.6</span>, BLANC)
+    droite(<span class="num">35.4</span>, <span class="num">21.5</span>, <span class="txt">&quot;en direct · &quot;</span> + heure, <span class="num">0.34</span>, BLANC)
+    <span class="fon">point</span> (<span class="num">35.4</span> - <span class="fon">taille</span>(<span class="txt">&quot;en direct · &quot;</span> + heure) * <span class="num">0.34</span> * <span class="num">0.5</span> - <span class="num">0.3</span>, <span class="num">21.62</span>) rayon <span class="num">0.12</span> couleur <span class="txt">&quot;#5fd35f&quot;</span>
+
+    <span class="com"># ---- la carte : le Plan IGN en filigrane. Le service WMS de l&#x27;IGN renvoie l&#x27;image d&#x27;un rectangle</span>
     <span class="com"># de latitudes et longitudes : on lui demande exactement le carré de la carte (1,05 km de chaque côté).</span>
     <span class="com"># Dans ce rectangle, l&#x27;image est proportionnelle aux longitudes et aux latitudes, comme notre carte.</span>
+    cote = <span class="num">1.05</span> * ECHELLE
+    rect(CX - cote, CY - cote, CX + cote, CY + cote, BLANC)
     dlat = <span class="num">1.05</span> / <span class="num">111.2</span>
     dlon = <span class="num">1.05</span> / (<span class="num">111.2</span> * <span class="fon">cos</span>(lat0))
     fond = <span class="txt">&quot;https://data.geopf.fr/wms-r?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&amp;STYLES=&amp;CRS=EPSG:4326&amp;FORMAT=image/jpeg&amp;WIDTH=1000&amp;HEIGHT=1000&amp;BBOX=&quot;</span>
     fond = fond + <span class="fon">texte</span>(lat0 - dlat) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lon0 - dlon) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lat0 + dlat) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lon0 + dlon)
     <span class="mot">essaie</span>
-        image (<span class="num">0</span>, <span class="num">0</span>) fond largeur <span class="num">1.05</span> * <span class="num">2</span> * ECHELLE opacite <span class="num">0.4</span>
+        image (CX, CY) fond largeur <span class="num">2</span> * cote opacite <span class="num">0.45</span>
     <span class="mot">sinon</span>
         <span class="fon">affl</span> <span class="txt">&quot;(plan IGN indisponible : la carte est dessinée sans fond)&quot;</span>
     <span class="mot">fin</span>
-    <span class="mot">de</span> r [<span class="num">2.5</span>, <span class="num">5.0</span>, <span class="num">10.0</span>]
-        <span class="fon">cercle</span> (<span class="num">0</span>, <span class="num">0</span>) rayon r couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    <span class="mot">de</span> r [<span class="num">0.25</span>, <span class="num">0.5</span>, <span class="num">1.0</span>]
+        <span class="fon">cercle</span> (CX, CY) rayon r * ECHELLE couleur BLEU
     <span class="mot">fin</span>
     <span class="com"># le nord</span>
-    forme [<span class="num">9.3</span>, <span class="num">9.6</span>, <span class="num">9.9</span>], [<span class="num">9.3</span>, <span class="num">10.2</span>, <span class="num">9.3</span>] couleur <span class="txt">&quot;#1f3b73&quot;</span>
-    ecris (<span class="num">9.6</span>, <span class="num">10.4</span>) <span class="txt">&quot;N&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    forme [CX + cote - <span class="num">1.0</span>, CX + cote - <span class="num">0.7</span>, CX + cote - <span class="num">0.4</span>], [CY + cote - <span class="num">1.3</span>, CY + cote - <span class="num">0.45</span>, CY + cote - <span class="num">1.3</span>] couleur BLEU
+    ecris (CX + cote - <span class="num">0.7</span>, CY + cote - <span class="num">1.85</span>) <span class="txt">&quot;N&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur BLEU
 
     <span class="com"># chaque station : un disque détouré de blanc avec son nombre de vélos ;</span>
     <span class="com"># un trait fin la relie à sa vraie position si on a dû l&#x27;écarter</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
         <span class="mot">si</span> abs(px[i] - xs[i]) + abs(py[i] - ys[i]) &gt; <span class="num">0.05</span>
-            <span class="fon">ligne</span> (xs[i], ys[i]) a (px[i], py[i]) couleur <span class="txt">&quot;#9aa6b8&quot;</span>
-            <span class="fon">point</span> (xs[i], ys[i]) rayon <span class="num">0.06</span> couleur <span class="txt">&quot;#9aa6b8&quot;</span>
+            <span class="fon">ligne</span> (CX + xs[i], CY + ys[i]) a (CX + px[i], CY + py[i]) couleur <span class="txt">&quot;#7f8a9c&quot;</span>
+            <span class="fon">point</span> (CX + xs[i], CY + ys[i]) rayon <span class="num">0.06</span> couleur <span class="txt">&quot;#7f8a9c&quot;</span>
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
-        <span class="fon">point</span> (px[i], py[i]) rayon <span class="num">0.48</span> couleur <span class="txt">&quot;blanc&quot;</span>
-        <span class="fon">point</span> (px[i], py[i]) rayon <span class="num">0.41</span> couleur couleur_station(velos[i], capa[i])
-        ecris (px[i], py[i] - <span class="num">0.15</span>) <span class="fon">texte</span>(velos[i]) <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;blanc&quot;</span>
+        <span class="fon">point</span> (CX + px[i], CY + py[i]) rayon <span class="num">0.48</span> couleur BLANC
+        <span class="fon">point</span> (CX + px[i], CY + py[i]) rayon <span class="num">0.41</span> couleur couleur_station(velos[i], capa[i])
+        ecris (CX + px[i], CY + py[i] - <span class="num">0.15</span>) <span class="fon">texte</span>(velos[i]) <span class="fon">taille</span> <span class="num">0.4</span> couleur BLANC
     <span class="mot">fin</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
         <span class="mot">si</span> prise[i] &gt; <span class="num">0</span>
-            <span class="fon">point</span> (px[i] + <span class="num">0.4</span>, py[i] + <span class="num">0.4</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;blanc&quot;</span>
-            <span class="fon">point</span> (px[i] + <span class="num">0.4</span>, py[i] + <span class="num">0.4</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-            ecris (px[i] + <span class="num">0.4</span>, py[i] + <span class="num">0.32</span>) <span class="fon">texte</span>(prise[i]) <span class="fon">taille</span> <span class="num">0.23</span> couleur <span class="txt">&quot;blanc&quot;</span>
+            <span class="fon">point</span> (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.4</span>) rayon <span class="num">0.25</span> couleur BLANC
+            <span class="fon">point</span> (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.4</span>) rayon <span class="num">0.2</span> couleur BLEU
+            ecris (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.32</span>) <span class="fon">texte</span>(prise[i]) <span class="fon">taille</span> <span class="num">0.23</span> couleur BLANC
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="com"># les distances des cercles, par-dessus les stations</span>
-    <span class="mot">fn</span> etiquette(y, t)
-        forme [-<span class="num">0.6</span>, <span class="num">0.6</span>, <span class="num">0.6</span>, -<span class="num">0.6</span>], [y - <span class="num">0.1</span>, y - <span class="num">0.1</span>, y + <span class="num">0.38</span>, y + <span class="num">0.38</span>] couleur <span class="txt">&quot;blanc&quot;</span> bord <span class="txt">&quot;#d5dde8&quot;</span>
-        ecris (<span class="num">0</span>, y) t <span class="fon">taille</span> <span class="num">0.33</span> couleur <span class="txt">&quot;#5a6475&quot;</span>
+    <span class="mot">fn</span> etiquette(r, t)
+        y = CY - r * ECHELLE - <span class="num">0.18</span>
+        forme [CX - <span class="num">0.6</span>, CX + <span class="num">0.6</span>, CX + <span class="num">0.6</span>, CX - <span class="num">0.6</span>], [y - <span class="num">0.1</span>, y - <span class="num">0.1</span>, y + <span class="num">0.38</span>, y + <span class="num">0.38</span>] couleur BLANC bord TRAIT
+        ecris (CX, y) t <span class="fon">taille</span> <span class="num">0.33</span> couleur GRIS
     <span class="mot">fin</span>
-    etiquette(-<span class="num">2.65</span>, <span class="txt">&quot;250 m&quot;</span>)
-    etiquette(-<span class="num">5.15</span>, <span class="txt">&quot;500 m&quot;</span>)
-    etiquette(-<span class="num">10.15</span>, <span class="txt">&quot;1 km&quot;</span>)
-    <span class="fon">point</span> (<span class="num">0</span>, <span class="num">0</span>) rayon <span class="num">0.55</span> couleur <span class="txt">&quot;blanc&quot;</span>
-    <span class="fon">cercle</span> (<span class="num">0</span>, <span class="num">0</span>) rayon <span class="num">0.45</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-    <span class="fon">point</span> (<span class="num">0</span>, <span class="num">0</span>) rayon <span class="num">0.28</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    etiquette(<span class="num">0.25</span>, <span class="txt">&quot;250 m&quot;</span>)
+    etiquette(<span class="num">0.5</span>, <span class="txt">&quot;500 m&quot;</span>)
+    etiquette(<span class="num">1.0</span>, <span class="txt">&quot;1 km&quot;</span>)
+    <span class="fon">point</span> (CX, CY) rayon <span class="num">0.55</span> couleur BLANC
+    <span class="fon">cercle</span> (CX, CY) rayon <span class="num">0.45</span> couleur BLEU
+    <span class="fon">point</span> (CX, CY) rayon <span class="num">0.28</span> couleur BLEU
 
-    <span class="com"># à droite : la liste des 10 plus proches, avec une barre des vélos (mécaniques, puis électriques)</span>
-    MECA = <span class="txt">&quot;#4c78a8&quot;</span>
-    ELEC = <span class="txt">&quot;#f2b701&quot;</span>
-    forme [<span class="num">11.0</span>, <span class="num">23.6</span>, <span class="num">23.6</span>, <span class="num">11.0</span>], [<span class="num">10.2</span>, <span class="num">10.2</span>, -<span class="num">5.0</span>, -<span class="num">5.0</span>] couleur <span class="txt">&quot;blanc&quot;</span> bord <span class="txt">&quot;#d5dde8&quot;</span>
-    ecris (<span class="num">17.3</span>, <span class="num">9.25</span>) <span class="txt">&quot;Les 10 plus proches&quot;</span> <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-    y = <span class="num">9.4</span>
+    <span class="com"># ---- à droite : l&#x27;adresse, puis les 10 plus proches</span>
+    X1 = <span class="num">22.1</span>
+    X2 = <span class="num">35.4</span>
+    coque(X1, <span class="num">0.53</span>, X2, <span class="num">20.27</span>, <span class="num">0.3</span>, BLANC)
+    coque(X1 + <span class="num">0.4</span>, <span class="num">18.75</span>, X2 - <span class="num">0.4</span>, <span class="num">19.85</span>, <span class="num">0.55</span>, FOND)          <span class="com"># le champ de l&#x27;adresse</span>
+    <span class="fon">cercle</span> (X1 + <span class="num">0.95</span>, <span class="num">19.33</span>) rayon <span class="num">0.2</span> couleur GRIS                <span class="com"># loupe</span>
+    <span class="fon">ligne</span> (X1 + <span class="num">1.09</span>, <span class="num">19.19</span>) a (X1 + <span class="num">1.3</span>, <span class="num">18.98</span>) couleur GRIS
+    gauche(X1 + <span class="num">1.6</span>, <span class="num">19.15</span>, couper(lieu, <span class="num">46</span>), <span class="num">0.38</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+    gauche(X1 + <span class="num">0.5</span>, <span class="num">17.75</span>, <span class="txt">&quot;Les 10 stations les plus proches&quot;</span>, <span class="num">0.45</span>, BLEU)
+    y = <span class="num">17.2</span>
     <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
         i = ordre[k]
-        y = y - <span class="num">1.25</span>
-        <span class="fon">point</span> (<span class="num">11.65</span>, y + <span class="num">0.12</span>) rayon <span class="num">0.24</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-        ecris (<span class="num">11.65</span>, y + <span class="num">0.03</span>) <span class="fon">texte</span>(k - <span class="num">1</span>) <span class="fon">taille</span> <span class="num">0.25</span> couleur <span class="txt">&quot;blanc&quot;</span>
-        nom = noms[i]
-        <span class="mot">si</span> <span class="fon">taille</span>(nom) &gt; <span class="num">38</span>
-            nom = morceau(nom, <span class="num">1</span>, <span class="num">37</span>) + <span class="txt">&quot;…&quot;</span>
+        y = y - <span class="num">1.3</span>
+        <span class="mot">si</span> k &lt; <span class="fon">taille</span>(ordre)
+            rect(X1 + <span class="num">0.4</span>, y - <span class="num">0.83</span>, X2 - <span class="num">0.4</span>, y - <span class="num">0.81</span>, TRAIT)
         <span class="mot">fin</span>
-        ecris (<span class="num">17.3</span>, y + <span class="num">0.02</span>) nom <span class="fon">taille</span> <span class="num">0.36</span>
-        <span class="com"># la barre : 0,1 cm par vélo, au plus 5 cm</span>
+        <span class="fon">point</span> (X1 + <span class="num">0.75</span>, y + <span class="num">0.15</span>) rayon <span class="num">0.27</span> couleur BLEU
+        ecris (X1 + <span class="num">0.75</span>, y + <span class="num">0.05</span>) <span class="fon">texte</span>(k - <span class="num">1</span>) <span class="fon">taille</span> <span class="num">0.27</span> couleur BLANC
+        gauche(X1 + <span class="num">1.3</span>, y + <span class="num">0.05</span>, couper(noms[i], <span class="num">40</span>), <span class="num">0.36</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+        m = <span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)
+        droite(X2 - <span class="num">0.5</span>, y + <span class="num">0.05</span>, <span class="fon">texte</span>(m) + <span class="txt">&quot; m · &quot;</span> + <span class="fon">texte</span>(minutes(m)) + <span class="txt">&quot; min&quot;</span>, <span class="num">0.28</span>, GRIS)
+        <span class="com"># la barre : 0,1 cm par vélo, au plus 5 cm (mécaniques en bleu, électriques en jaune)</span>
         lm = <span class="fon">min</span>(meca[i] * <span class="num">0.1</span>, <span class="num">5.0</span>)
         le = <span class="fon">min</span>(elec[i] * <span class="num">0.1</span>, <span class="num">5.0</span> - lm)
-        x0 = <span class="num">12.3</span>
+        x0 = X1 + <span class="num">1.3</span>
         <span class="mot">si</span> lm &gt; <span class="num">0</span>
-            forme [x0, x0 + lm, x0 + lm, x0], [y - <span class="num">0.55</span>, y - <span class="num">0.55</span>, y - <span class="num">0.3</span>, y - <span class="num">0.3</span>] couleur MECA
+            rect(x0, y - <span class="num">0.55</span>, x0 + lm, y - <span class="num">0.3</span>, MECA)
         <span class="mot">fin</span>
         <span class="mot">si</span> le &gt; <span class="num">0</span>
-            forme [x0 + lm, x0 + lm + le, x0 + lm + le, x0 + lm], [y - <span class="num">0.55</span>, y - <span class="num">0.55</span>, y - <span class="num">0.3</span>, y - <span class="num">0.3</span>] couleur ELEC
+            rect(x0 + lm, y - <span class="num">0.55</span>, x0 + lm + le, y - <span class="num">0.3</span>, ELEC)
         <span class="mot">fin</span>
-        info = <span class="fon">texte</span>(<span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)) + <span class="txt">&quot; m · &quot;</span> + <span class="fon">texte</span>(meca[i]) + <span class="txt">&quot; + &quot;</span> + <span class="fon">texte</span>(elec[i]) + <span class="txt">&quot; · &quot;</span> + pluriel(places[i], <span class="txt">&quot;place&quot;</span>)
-        ecris (x0 + lm + le + <span class="num">0.3</span> + <span class="fon">taille</span>(info) * <span class="num">0.075</span>, y - <span class="num">0.55</span>) info <span class="fon">taille</span> <span class="num">0.28</span> couleur <span class="txt">&quot;#5a6475&quot;</span>
+        gauche(x0 + lm + le + <span class="num">0.25</span>, y - <span class="num">0.53</span>, <span class="fon">texte</span>(meca[i]) + <span class="txt">&quot; + &quot;</span> + <span class="fon">texte</span>(elec[i]) + <span class="txt">&quot; vélos · &quot;</span> + pluriel(places[i], <span class="txt">&quot;place&quot;</span>) + <span class="txt">&quot; libre&quot;</span> + morceau(<span class="txt">&quot;s&quot;</span>, <span class="num">1</span>, places[i] - <span class="num">1</span>), <span class="num">0.27</span>, GRIS)
     <span class="mot">fin</span>
-    forme [<span class="num">12.3</span>, <span class="num">12.7</span>, <span class="num">12.7</span>, <span class="num">12.3</span>], [-<span class="num">4.45</span>, -<span class="num">4.45</span>, -<span class="num">4.2</span>, -<span class="num">4.2</span>] couleur MECA
-    ecris (<span class="num">14.05</span>, -<span class="num">4.45</span>) <span class="txt">&quot;mécaniques&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span>
-    forme [<span class="num">16.0</span>, <span class="num">16.4</span>, <span class="num">16.4</span>, <span class="num">16.0</span>], [-<span class="num">4.45</span>, -<span class="num">4.45</span>, -<span class="num">4.2</span>, -<span class="num">4.2</span>] couleur ELEC
-    ecris (<span class="num">17.7</span>, -<span class="num">4.45</span>) <span class="txt">&quot;électriques&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span>
-    ecris (<span class="num">21.3</span>, -<span class="num">4.45</span>) <span class="txt">&quot;· places libres&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> couleur <span class="txt">&quot;#5a6475&quot;</span>
+    <span class="com"># légende</span>
+    rect(X1 + <span class="num">0.4</span>, <span class="num">2.75</span>, X2 - <span class="num">0.4</span>, <span class="num">2.77</span>, TRAIT)
+    <span class="fon">point</span> (X1 + <span class="num">0.7</span>, <span class="num">2.25</span>) rayon <span class="num">0.2</span> couleur VERT
+    gauche(X1 + <span class="num">1.05</span>, <span class="num">2.15</span>, <span class="txt">&quot;à moitié pleine ou plus&quot;</span>, <span class="num">0.28</span>, GRIS)
+    <span class="fon">point</span> (X1 + <span class="num">5.3</span>, <span class="num">2.25</span>) rayon <span class="num">0.2</span> couleur ORANGE
+    gauche(X1 + <span class="num">5.65</span>, <span class="num">2.15</span>, <span class="txt">&quot;peu de vélos&quot;</span>, <span class="num">0.28</span>, GRIS)
+    <span class="fon">point</span> (X1 + <span class="num">8.4</span>, <span class="num">2.25</span>) rayon <span class="num">0.2</span> couleur ROUGE
+    gauche(X1 + <span class="num">8.75</span>, <span class="num">2.15</span>, <span class="txt">&quot;vide&quot;</span>, <span class="num">0.28</span>, GRIS)
+    <span class="fon">cercle</span> (X1 + <span class="num">10.2</span>, <span class="num">2.25</span>) rayon <span class="num">0.22</span> couleur BLEU
+    <span class="fon">point</span> (X1 + <span class="num">10.2</span>, <span class="num">2.25</span>) rayon <span class="num">0.13</span> couleur BLEU
+    gauche(X1 + <span class="num">10.55</span>, <span class="num">2.15</span>, <span class="txt">&quot;l&#x27;adresse&quot;</span>, <span class="num">0.28</span>, GRIS)
+    rect(X1 + <span class="num">0.5</span>, <span class="num">1.45</span>, X1 + <span class="num">0.9</span>, <span class="num">1.7</span>, MECA)
+    gauche(X1 + <span class="num">1.05</span>, <span class="num">1.47</span>, <span class="txt">&quot;mécaniques&quot;</span>, <span class="num">0.28</span>, GRIS)
+    rect(X1 + <span class="num">3.4</span>, <span class="num">1.45</span>, X1 + <span class="num">3.8</span>, <span class="num">1.7</span>, ELEC)
+    gauche(X1 + <span class="num">3.95</span>, <span class="num">1.47</span>, <span class="txt">&quot;électriques&quot;</span>, <span class="num">0.28</span>, GRIS)
+    gauche(X1 + <span class="num">6.5</span>, <span class="num">1.47</span>, <span class="txt">&quot;distances à vol d&#x27;oiseau&quot;</span>, <span class="num">0.28</span>, GRIS)
+    gauche(X1 + <span class="num">0.5</span>, <span class="num">0.85</span>, <span class="txt">&quot;Données : Vélib&#x27; Métropole (GBFS) · adresse et Plan IGN : Géoplateforme de l&#x27;IGN&quot;</span>, <span class="num">0.22</span>, <span class="txt">&quot;#8a93a3&quot;</span>)
 
-    s = maintenant()
-    mn = <span class="fon">entier</span>((s % <span class="num">3600</span>) / <span class="num">60</span>)
-    heure = <span class="fon">texte</span>(<span class="fon">entier</span>(s / <span class="num">3600</span>)) + <span class="txt">&quot; h &quot;</span> + morceau(<span class="txt">&quot;0&quot;</span>, <span class="num">1</span>, <span class="num">1</span> - <span class="fon">entier</span>(mn / <span class="num">10</span>)) + <span class="fon">texte</span>(mn)
-    ecris (<span class="num">6.3</span>, <span class="num">12.4</span>) <span class="txt">&quot;Vélib&#x27; autour de &quot;</span> + lieu <span class="fon">taille</span> <span class="num">0.7</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-    ecris (<span class="num">6.3</span>, <span class="num">11.4</span>) <span class="txt">&quot;en direct, &quot;</span> + heure + <span class="txt">&quot; : le nombre de vélos est écrit dans chaque station&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#5a6475&quot;</span>
-    <span class="fon">point</span> (-<span class="num">8</span>, -<span class="num">11.2</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;#2ca02c&quot;</span>
-    ecris (-<span class="num">5.7</span>, -<span class="num">11.35</span>) <span class="txt">&quot;à moitié pleine ou plus&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
-    <span class="fon">point</span> (-<span class="num">2.5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;#ff9f1c&quot;</span>
-    ecris (-<span class="num">0.6</span>, -<span class="num">11.35</span>) <span class="txt">&quot;peu de vélos&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
-    <span class="fon">point</span> (<span class="num">1.5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;#d62728&quot;</span>
-    ecris (<span class="num">2.6</span>, -<span class="num">11.35</span>) <span class="txt">&quot;vide&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
-    <span class="fon">point</span> (<span class="num">5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-    <span class="fon">cercle</span> (<span class="num">5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.33</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-    ecris (<span class="num">6.8</span>, -<span class="num">11.35</span>) <span class="txt">&quot;l&#x27;adresse&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
-    ecris (<span class="num">6.3</span>, -<span class="num">12.4</span>) <span class="txt">&quot;Sources : Vélib&#x27; Métropole (données ouvertes GBFS) ; adresse et fond Plan IGN : Géoplateforme de l&#x27;IGN. Distances à vol d&#x27;oiseau.&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> couleur <span class="txt">&quot;gris&quot;</span>
+    barre_etat(hhmm)
+    barre_navigation()
     <span class="mot">ret</span> <span class="num">1</span>
 <span class="mot">fin</span>
 
