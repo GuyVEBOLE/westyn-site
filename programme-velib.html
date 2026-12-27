@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Programme : Les Vélib' de Paris en direct — Westyn</title>
-<meta name="description" content="Le programme Westyn complet de « Les Vélib&#x27; de Paris en direct » (106 lignes), en français, à lire, copier ou télécharger.">
+<title>Programme : Où trouver un Vélib' ? — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Où trouver un Vélib&#x27; ? » (194 lignes), en français, à lire, copier ou télécharger.">
 <link rel="canonical" href="https://westyn.fr/programme-velib.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Westyn">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Programme : Les Vélib&#x27; de Paris en direct — Westyn">
-<meta property="og:description" content="Le programme Westyn complet de « Les Vélib&#x27; de Paris en direct » (106 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:title" content="Programme : Où trouver un Vélib&#x27; ? — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Où trouver un Vélib&#x27; ? » (194 lignes), en français, à lire, copier ou télécharger.">
 <meta property="og:url" content="https://westyn.fr/programme-velib.html">
 <meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,122 +31,210 @@
 
 <section class="titre-page">
   <p class="fil"><a href="galerie.html#velib">Galerie</a> ›</p>
-  <h1>Les Vélib&#x27; de Paris en direct</h1>
-  <p class="chapeau">Le programme complet : 106 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+  <h1>Où trouver un Vélib&#x27; ?</h1>
+  <p class="chapeau">Le programme complet : 194 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
 </section>
 <section class="tuto programme">
-  <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Les Vélib&#x27; de Paris en direct"></a>
+  <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Où trouver un Vélib&#x27; ?"></a>
   <p class="actions"><a class="bouton" href="programmes/velib.wy" download>Télécharger velib.wy</a>
   <a class="bouton clair" href="galerie.html#velib">Retour à la galerie</a></p>
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run velib.wy</code> ; pour en faire un programme autonome : <code>wy build velib.wy</code>.
   Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
-  <pre class="code"><span class="com"># Les Vélib&#x27; de Paris en direct : chaque station sur la carte, colorée selon les vélos disponibles.</span>
-<span class="com"># Données ouvertes de Vélib&#x27; Métropole (format GBFS), gratuites et sans compte :</span>
-<span class="com"># station_information donne la position et la capacité, station_status les vélos en ce moment.</span>
+  <pre class="code"><span class="com"># Où trouver un Vélib&#x27; près de chez moi ? Le programme demande une adresse, la situe avec le service</span>
+<span class="com"># d&#x27;adresses de l&#x27;IGN, puis lit les stations Vélib&#x27; en direct et montre les plus proches :</span>
+<span class="com"># dans le terminal (vélos mécaniques, électriques, places libres) et sur une carte à 1 km autour.</span>
+<span class="com"># Données ouvertes, gratuites et sans compte :</span>
+<span class="com">#   - Géoplateforme de l&#x27;IGN : https://data.geopf.fr/geocodage</span>
+<span class="com">#   - Vélib&#x27; Métropole (format GBFS) : station_information (position, capacité)</span>
+<span class="com">#     et station_status (vélos et places en ce moment)</span>
 
 base = <span class="txt">&quot;https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/&quot;</span>
+RAYON = <span class="num">1.0</span>          <span class="com"># on garde les stations à moins de 1 km (à vol d&#x27;oiseau)</span>
+ECHELLE = <span class="num">10</span>         <span class="com"># carte : 10 cm pour 1 km, soit 1 cm pour 100 m</span>
+MARCHE = <span class="num">75</span>          <span class="com"># mètres parcourus à pied en une minute (4,5 km/h)</span>
 
-<span class="com"># Carte : 1 cm pour 1 km, centrée sur Notre-Dame.</span>
-<span class="com"># Un degré de latitude fait 111,2 km ; un degré de longitude, 111,2 km × cos(latitude).</span>
-lat0 = <span class="num">48.853</span>
-lon0 = <span class="num">2.3499</span>
-<span class="mot">fn</span> carte_x(lon)
-    <span class="mot">ret</span> (lon - lon0) * <span class="num">111.2</span> * <span class="fon">cos</span>(lat0)
-<span class="mot">fin</span>
-<span class="mot">fn</span> carte_y(lat)
-    <span class="mot">ret</span> (lat - lat0) * <span class="num">111.2</span>
-<span class="mot">fin</span>
-
-<span class="mot">fn</span> repere(nom, lat, lon)
-    x = carte_x(lon)
-    y = carte_y(lat)
-    <span class="com"># une étiquette blanche sous le nom, pour le lire au milieu des stations</span>
-    l = <span class="fon">taille</span>(nom) * <span class="num">0.15</span> + <span class="num">0.2</span>
-    forme [x - l, x + l, x + l, x - l], [y + <span class="num">0.25</span>, y + <span class="num">0.25</span>, y + <span class="num">0.95</span>, y + <span class="num">0.95</span>] couleur <span class="txt">&quot;blanc&quot;</span> bord <span class="txt">&quot;#1f3b73&quot;</span>
-    <span class="fon">cercle</span> (x, y) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
-    ecris (x, y + <span class="num">0.4</span>) nom <span class="fon">taille</span> <span class="num">0.5</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+<span class="mot">fn</span> couleur_station(n, capacite)
+    <span class="mot">si</span> n == <span class="num">0</span>
+        <span class="mot">ret</span> <span class="txt">&quot;#d62728&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> capacite == <span class="num">0</span>
+        <span class="mot">ret</span> <span class="txt">&quot;#2ca02c&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="fon">melange</span>(<span class="txt">&quot;#ff9f1c&quot;</span>, <span class="txt">&quot;#2ca02c&quot;</span>, n / capacite * <span class="num">2</span>)
 <span class="mot">fin</span>
 
-<span class="mot">fn</span> carte(infos, etats)
-    <span class="com"># Les deux listes sont dans le même ordre : on le vérifie sur l&#x27;identifiant de chaque station.</span>
-    velos = <span class="num">0</span>
-    mecaniques = <span class="num">0</span>
-    electriques = <span class="num">0</span>
-    vides = <span class="num">0</span>
-    pleines = <span class="num">0</span>
-    stations = <span class="num">0</span>
+<span class="mot">fn</span> pluriel(n, mot)
+    <span class="com"># 0 ou 1 vélo, 2 vélos</span>
+    <span class="mot">si</span> n &gt; <span class="num">1</span>
+        <span class="mot">ret</span> <span class="fon">texte</span>(n) + <span class="txt">&quot; &quot;</span> + mot + <span class="txt">&quot;s&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="fon">texte</span>(n) + <span class="txt">&quot; &quot;</span> + mot
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> minutes(metres)
+    <span class="com"># minutes à pied, arrondies au-dessus (au moins 1)</span>
+    m = <span class="fon">entier</span>(metres / MARCHE)
+    <span class="mot">si</span> m * MARCHE &lt; metres
+        m = m + <span class="num">1</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="fon">max</span>(m, <span class="num">1</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> carte(lieu, lon0, lat0, infos, etats)
+    <span class="com"># Distances en km : un degré de latitude fait 111,2 km, un degré de longitude 111,2 km × cos(latitude).</span>
+    noms = [<span class="txt">&quot;&quot;</span>]
+    xs = [<span class="num">0.0</span>]
+    ys = [<span class="num">0.0</span>]
+    dist = [<span class="num">0.0</span>]
+    velos = [<span class="num">0</span>]
+    meca = [<span class="num">0</span>]
+    elec = [<span class="num">0</span>]
+    places = [<span class="num">0</span>]
+    capa = [<span class="num">0</span>]
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(infos))
         info = infos[i]
         etat = etats[i]
         <span class="mot">si</span> json(info, <span class="txt">&quot;station_id&quot;</span>) != json(etat, <span class="txt">&quot;station_id&quot;</span>)
-            <span class="fon">affl</span> <span class="txt">&quot;Les deux listes ne sont pas dans le même ordre.&quot;</span>
+            <span class="fon">affl</span> <span class="txt">&quot;Les deux listes de stations ne sont pas dans le même ordre.&quot;</span>
             <span class="mot">ret</span> <span class="num">0</span>
         <span class="mot">fin</span>
-        x = carte_x(reel(json(info, <span class="txt">&quot;lon&quot;</span>)))
-        y = carte_y(reel(json(info, <span class="txt">&quot;lat&quot;</span>)))
-        capacite = <span class="fon">entier</span>(json(info, <span class="txt">&quot;capacity&quot;</span>))
-        n = <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available&quot;</span>))
-        <span class="mot">si</span> json(etat, <span class="txt">&quot;is_installed&quot;</span>) == <span class="txt">&quot;1&quot;</span>
-            stations = stations + <span class="num">1</span>
-            velos = velos + n
-            mecaniques = mecaniques + <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available_types.1.mechanical&quot;</span>))
-            electriques = electriques + <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available_types.2.ebike&quot;</span>))
-            c = <span class="txt">&quot;#2ca02c&quot;</span>
-            <span class="mot">si</span> n == <span class="num">0</span>
-                vides = vides + <span class="num">1</span>
-                c = <span class="txt">&quot;#d62728&quot;</span>
-            <span class="mot">sinon</span>
-                <span class="mot">si</span> capacite &gt; <span class="num">0</span>
-                    c = <span class="fon">melange</span>(<span class="txt">&quot;#ff9f1c&quot;</span>, <span class="txt">&quot;#2ca02c&quot;</span>, n / capacite * <span class="num">2</span>)
-                <span class="mot">fin</span>
-            <span class="mot">fin</span>
-            <span class="mot">si</span> <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_docks_available&quot;</span>)) == <span class="num">0</span>
-                pleines = pleines + <span class="num">1</span>
-            <span class="mot">fin</span>
-            <span class="fon">point</span> (x, y) rayon <span class="num">0.05</span> + racine(capacite) * <span class="num">0.011</span> couleur c
-        <span class="mot">sinon</span>
-            <span class="fon">point</span> (x, y) rayon <span class="num">0.04</span> couleur <span class="txt">&quot;gris&quot;</span>
+        dx = (reel(json(info, <span class="txt">&quot;lon&quot;</span>)) - lon0) * <span class="num">111.2</span> * <span class="fon">cos</span>(lat0)
+        dy = (reel(json(info, <span class="txt">&quot;lat&quot;</span>)) - lat0) * <span class="num">111.2</span>
+        d = racine(dx * dx + dy * dy)
+        <span class="mot">si</span> d &lt;= RAYON <span class="mot">et</span> json(etat, <span class="txt">&quot;is_installed&quot;</span>) == <span class="txt">&quot;1&quot;</span>
+            noms = <span class="fon">ajoute</span>(noms, json(info, <span class="txt">&quot;name&quot;</span>))
+            xs = <span class="fon">ajoute</span>(xs, dx * ECHELLE)
+            ys = <span class="fon">ajoute</span>(ys, dy * ECHELLE)
+            dist = <span class="fon">ajoute</span>(dist, d)
+            velos = <span class="fon">ajoute</span>(velos, <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available&quot;</span>)))
+            meca = <span class="fon">ajoute</span>(meca, <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available_types.1.mechanical&quot;</span>)))
+            elec = <span class="fon">ajoute</span>(elec, <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_bikes_available_types.2.ebike&quot;</span>)))
+            places = <span class="fon">ajoute</span>(places, <span class="fon">entier</span>(json(etat, <span class="txt">&quot;num_docks_available&quot;</span>)))
+            capa = <span class="fon">ajoute</span>(capa, <span class="fon">entier</span>(json(info, <span class="txt">&quot;capacity&quot;</span>)))
         <span class="mot">fin</span>
     <span class="mot">fin</span>
+    n = <span class="fon">taille</span>(noms) - <span class="num">1</span>      <span class="com"># l&#x27;élément 1 sert seulement à fixer le type de chaque liste</span>
+    <span class="mot">si</span> n == <span class="num">0</span>
+        <span class="fon">affl</span> <span class="txt">&quot;Aucune station Vélib&#x27; à moins de 1 km de &quot;</span>, lieu, <span class="txt">&quot;.&quot;</span>
+        <span class="mot">ret</span> <span class="num">0</span>
+    <span class="mot">fin</span>
 
-    repere(<span class="txt">&quot;Tour Eiffel&quot;</span>, <span class="num">48.8584</span>, <span class="num">2.2945</span>)
-    repere(<span class="txt">&quot;Notre-Dame&quot;</span>, <span class="num">48.853</span>, <span class="num">2.3499</span>)
-    repere(<span class="txt">&quot;Sacré-Cœur&quot;</span>, <span class="num">48.8867</span>, <span class="num">2.3431</span>)
-    repere(<span class="txt">&quot;La Défense&quot;</span>, <span class="num">48.8918</span>, <span class="num">2.2361</span>)
-    repere(<span class="txt">&quot;Gare de Lyon&quot;</span>, <span class="num">48.8443</span>, <span class="num">2.3744</span>)
-    repere(<span class="txt">&quot;Stade de France&quot;</span>, <span class="num">48.9245</span>, <span class="num">2.3602</span>)
+    <span class="com"># Les 10 plus proches : on cherche 10 fois la plus proche parmi celles qui restent.</span>
+    prise = [<span class="num">0</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)
+        prise = <span class="fon">ajoute</span>(prise, <span class="num">0</span>)
+    <span class="mot">fin</span>
+    ordre = [<span class="num">0</span>]
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">min</span>(<span class="num">10</span>, n))
+        m = <span class="num">0</span>
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
+            <span class="mot">si</span> prise[i] == <span class="num">0</span>
+                <span class="mot">si</span> m == <span class="num">0</span>
+                    m = i
+                <span class="mot">sinon</span>
+                    <span class="mot">si</span> dist[i] &lt; dist[m]
+                        m = i
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        prise[m] = k
+        ordre = <span class="fon">ajoute</span>(ordre, m)
+    <span class="mot">fin</span>
+
+    <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+    <span class="fon">affl</span> <span class="txt">&quot;Stations les plus proches de &quot;</span>, lieu, <span class="txt">&quot; :&quot;</span>
+    <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
+        i = ordre[k]
+        m = <span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)
+        <span class="fon">affl</span> k - <span class="num">1</span>, <span class="txt">&quot;. &quot;</span>, noms[i], <span class="txt">&quot; : &quot;</span>, m, <span class="txt">&quot; m (&quot;</span>, minutes(m), <span class="txt">&quot; min à pied)&quot;</span>
+        <span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, pluriel(velos[i], <span class="txt">&quot;vélo&quot;</span>), <span class="txt">&quot; : &quot;</span>, pluriel(meca[i], <span class="txt">&quot;mécanique&quot;</span>), <span class="txt">&quot;, &quot;</span>, pluriel(elec[i], <span class="txt">&quot;électrique&quot;</span>), <span class="txt">&quot; ; &quot;</span>, pluriel(places[i], <span class="txt">&quot;place&quot;</span>), <span class="txt">&quot; libre&quot;</span>, morceau(<span class="txt">&quot;s&quot;</span>, <span class="num">1</span>, places[i] - <span class="num">1</span>)
+    <span class="mot">fin</span>
+
+    <span class="com"># La carte : des cercles à 250 m, 500 m et 1 km autour de l&#x27;adresse</span>
+    <span class="mot">de</span> r [<span class="num">2.5</span>, <span class="num">5.0</span>, <span class="num">10.0</span>]
+        <span class="fon">cercle</span> (<span class="num">0</span>, <span class="num">0</span>) rayon r couleur <span class="txt">&quot;#c8cdd6&quot;</span>
+    <span class="mot">fin</span>
+    ecris (<span class="num">0</span>, -<span class="num">2.95</span>) <span class="txt">&quot;250 m&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;gris&quot;</span>
+    ecris (<span class="num">0</span>, -<span class="num">5.45</span>) <span class="txt">&quot;500 m&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;gris&quot;</span>
+    ecris (<span class="num">0</span>, <span class="num">10.1</span>) <span class="txt">&quot;1 km&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;gris&quot;</span>
+
+    <span class="com"># chaque station : un disque avec son nombre de vélos ; les 10 plus proches ont leur numéro</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
+        <span class="fon">point</span> (xs[i], ys[i]) rayon <span class="num">0.42</span> couleur couleur_station(velos[i], capa[i])
+        ecris (xs[i], ys[i] - <span class="num">0.15</span>) <span class="fon">texte</span>(velos[i]) <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;blanc&quot;</span>
+        <span class="mot">si</span> prise[i] &gt; <span class="num">0</span>
+            <span class="fon">point</span> (xs[i] + <span class="num">0.42</span>, ys[i] + <span class="num">0.42</span>) rayon <span class="num">0.22</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+            ecris (xs[i] + <span class="num">0.42</span>, ys[i] + <span class="num">0.33</span>) <span class="fon">texte</span>(prise[i]) <span class="fon">taille</span> <span class="num">0.25</span> couleur <span class="txt">&quot;blanc&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="fon">point</span> (<span class="num">0</span>, <span class="num">0</span>) rayon <span class="num">0.3</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    <span class="fon">cercle</span> (<span class="num">0</span>, <span class="num">0</span>) rayon <span class="num">0.5</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+
+    <span class="com"># à droite : la liste des 10 plus proches</span>
+    y = <span class="num">9.5</span>
+    ecris (<span class="num">16.5</span>, y + <span class="num">0.6</span>) <span class="txt">&quot;Les plus proches&quot;</span> <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
+        i = ordre[k]
+        y = y - <span class="num">1.25</span>
+        <span class="fon">point</span> (<span class="num">11.6</span>, y + <span class="num">0.15</span>) rayon <span class="num">0.22</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+        ecris (<span class="num">11.6</span>, y + <span class="num">0.06</span>) <span class="fon">texte</span>(k - <span class="num">1</span>) <span class="fon">taille</span> <span class="num">0.25</span> couleur <span class="txt">&quot;blanc&quot;</span>
+        nom = noms[i]
+        <span class="mot">si</span> <span class="fon">taille</span>(nom) &gt; <span class="num">34</span>
+            nom = morceau(nom, <span class="num">1</span>, <span class="num">33</span>) + <span class="txt">&quot;…&quot;</span>
+        <span class="mot">fin</span>
+        ecris (<span class="num">16.5</span>, y + <span class="num">0.05</span>) nom <span class="fon">taille</span> <span class="num">0.38</span>
+        ecris (<span class="num">16.5</span>, y - <span class="num">0.45</span>) <span class="fon">texte</span>(<span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)) + <span class="txt">&quot; m — &quot;</span> + <span class="fon">texte</span>(meca[i]) + <span class="txt">&quot; méca., &quot;</span> + <span class="fon">texte</span>(elec[i]) + <span class="txt">&quot; élec., &quot;</span> + pluriel(places[i], <span class="txt">&quot;place&quot;</span>) + <span class="txt">&quot; libre&quot;</span> + morceau(<span class="txt">&quot;s&quot;</span>, <span class="num">1</span>, places[i] - <span class="num">1</span>) <span class="fon">taille</span> <span class="num">0.3</span> couleur <span class="txt">&quot;gris&quot;</span>
+    <span class="mot">fin</span>
 
     s = maintenant()
     heure = <span class="fon">texte</span>(<span class="fon">entier</span>(s / <span class="num">3600</span>)) + <span class="txt">&quot; h &quot;</span> + <span class="fon">texte</span>(<span class="fon">entier</span>((s % <span class="num">3600</span>) / <span class="num">60</span>))
-    ecris (<span class="num">0</span>, <span class="num">14.2</span>) <span class="txt">&quot;Vélib&#x27; en direct, &quot;</span> + heure <span class="fon">taille</span> <span class="num">0.9</span>
-    ecris (<span class="num">0</span>, <span class="num">13.1</span>) <span class="fon">texte</span>(velos) + <span class="txt">&quot; vélos disponibles dans &quot;</span> + <span class="fon">texte</span>(stations) + <span class="txt">&quot; stations : &quot;</span> + <span class="fon">texte</span>(mecaniques) + <span class="txt">&quot; mécaniques, &quot;</span> + <span class="fon">texte</span>(electriques) + <span class="txt">&quot; électriques&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span>
-
-    <span class="com"># Légende</span>
-    <span class="fon">point</span> (-<span class="num">9</span>, -<span class="num">13.6</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#2ca02c&quot;</span>
-    ecris (-<span class="num">6.3</span>, -<span class="num">13.8</span>) <span class="txt">&quot;à moitié pleine ou plus&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span>
-    <span class="fon">point</span> (-<span class="num">2</span>, -<span class="num">13.6</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#ff9f1c&quot;</span>
-    ecris (<span class="num">0</span>, -<span class="num">13.8</span>) <span class="txt">&quot;peu de vélos&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span>
-    <span class="fon">point</span> (<span class="num">3</span>, -<span class="num">13.6</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#d62728&quot;</span>
-    ecris (<span class="num">5.6</span>, -<span class="num">13.8</span>) <span class="txt">&quot;vide : &quot;</span> + <span class="fon">texte</span>(vides) + <span class="txt">&quot; stations&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span>
-    ecris (<span class="num">0</span>, -<span class="num">15</span>) <span class="txt">&quot;Source : Vélib&#x27; Métropole, données ouvertes en temps réel (GBFS)&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;gris&quot;</span>
-
-    <span class="fon">affl</span> velos, <span class="txt">&quot; vélos disponibles (&quot;</span>, mecaniques, <span class="txt">&quot; mécaniques, &quot;</span>, electriques, <span class="txt">&quot; électriques)&quot;</span>
-    <span class="fon">affl</span> stations, <span class="txt">&quot; stations en service : &quot;</span>, vides, <span class="txt">&quot; vides, &quot;</span>, pleines, <span class="txt">&quot; pleines (plus une place pour rendre un vélo)&quot;</span>
+    ecris (<span class="num">4</span>, <span class="num">12.4</span>) <span class="txt">&quot;Vélib&#x27; autour de &quot;</span> + lieu <span class="fon">taille</span> <span class="num">0.7</span>
+    ecris (<span class="num">4</span>, <span class="num">11.4</span>) <span class="txt">&quot;en direct, &quot;</span> + heure + <span class="txt">&quot; : le nombre de vélos est écrit dans chaque station&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;gris&quot;</span>
+    <span class="fon">point</span> (-<span class="num">8</span>, -<span class="num">11.2</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;#2ca02c&quot;</span>
+    ecris (-<span class="num">5.7</span>, -<span class="num">11.35</span>) <span class="txt">&quot;à moitié pleine ou plus&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
+    <span class="fon">point</span> (-<span class="num">2.5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;#ff9f1c&quot;</span>
+    ecris (-<span class="num">0.6</span>, -<span class="num">11.35</span>) <span class="txt">&quot;peu de vélos&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
+    <span class="fon">point</span> (<span class="num">1.5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.25</span> couleur <span class="txt">&quot;#d62728&quot;</span>
+    ecris (<span class="num">2.6</span>, -<span class="num">11.35</span>) <span class="txt">&quot;vide&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
+    <span class="fon">point</span> (<span class="num">5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.2</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    <span class="fon">cercle</span> (<span class="num">5</span>, -<span class="num">11.2</span>) rayon <span class="num">0.33</span> couleur <span class="txt">&quot;#1f3b73&quot;</span>
+    ecris (<span class="num">6.8</span>, -<span class="num">11.35</span>) <span class="txt">&quot;l&#x27;adresse&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span>
+    ecris (<span class="num">4</span>, -<span class="num">12.4</span>) <span class="txt">&quot;Sources : Vélib&#x27; Métropole (données ouvertes GBFS), Géoplateforme de l&#x27;IGN. Distances à vol d&#x27;oiseau.&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> couleur <span class="txt">&quot;gris&quot;</span>
     <span class="mot">ret</span> <span class="num">1</span>
+<span class="mot">fin</span>
+
+adresse = <span class="txt">&quot;&quot;</span>
+<span class="mot">essaie</span>
+    adresse = <span class="fon">lis</span> <span class="txt">&quot;Adresse ou lieu à Paris (exemple : 10 rue de Rivoli Paris) : &quot;</span>
+<span class="mot">sinon</span>
+    adresse = <span class="txt">&quot;&quot;</span>
+<span class="mot">fin</span>
+<span class="mot">si</span> adresse == <span class="txt">&quot;&quot;</span>
+    adresse = <span class="txt">&quot;Place de la Concorde Paris&quot;</span>
 <span class="mot">fin</span>
 
 lu = <span class="num">0</span>
 <span class="mot">essaie</span>
+    reponse = web(<span class="txt">&quot;https://data.geopf.fr/geocodage/search?limit=1&amp;q=&quot;</span> + adresse)
     infos = json_liste(web(base + <span class="txt">&quot;station_information.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
     etats = json_liste(web(base + <span class="txt">&quot;station_status.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
     lu = <span class="num">1</span>
 <span class="mot">sinon</span>
-    <span class="fon">affl</span> <span class="txt">&quot;Impossible de lire les données Vélib&#x27; : pas de connexion à Internet ?&quot;</span>
+    <span class="fon">affl</span> <span class="txt">&quot;Impossible de lire les données : pas de connexion à Internet ?&quot;</span>
 <span class="mot">fin</span>
 <span class="mot">si</span> lu == <span class="num">1</span>
-    carte(infos, etats)
+    <span class="mot">si</span> <span class="fon">taille</span>(json_liste(reponse, <span class="txt">&quot;features&quot;</span>)) == <span class="num">0</span>
+        <span class="fon">affl</span> <span class="txt">&quot;Adresse introuvable : &quot;</span>, adresse
+    <span class="mot">sinon</span>
+        lieu = json(reponse, <span class="txt">&quot;features.1.properties.label&quot;</span>)
+        lon = reel(json(reponse, <span class="txt">&quot;features.1.geometry.coordinates.1&quot;</span>))
+        lat = reel(json(reponse, <span class="txt">&quot;features.1.geometry.coordinates.2&quot;</span>))
+        carte(lieu, lon, lat, infos, etats)
+    <span class="mot">fin</span>
 <span class="mot">fin</span></pre>
 </section>
 
