@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Le papillon de Temple Fay — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Le papillon de Temple Fay » (22 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-papillon.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Le papillon de Temple Fay — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Le papillon de Temple Fay » (22 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-papillon.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#papillon">Galerie</a> ›</p>
+  <h1>Le papillon de Temple Fay</h1>
+  <p class="chapeau">Le programme complet : 22 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/papillon.jpg"><img class="apercu-prog" src="images/papillon.jpg" alt="Le papillon de Temple Fay"></a>
+  <p class="actions"><a class="bouton" href="programmes/papillon.wy" download>Télécharger papillon.wy</a>
+  <a class="bouton clair" href="galerie.html#papillon">Retour à la galerie</a></p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn : le paquet pour Windows sera bientôt disponible sur la page
+  <a href="telecharger.html">Télécharger</a>. En attendant, vous pouvez lire le programme et <a href="contact.html">nous écrire</a> pour être prévenu de sa sortie.</p>
+  <p>Pour le lancer : <code>wy run papillon.wy</code> ; pour en faire un programme autonome : <code>wy build papillon.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Le papillon de Temple Fay : r = e^cos(t) − 2·cos(4t) − sin⁵(t/12)</span>
+<span class="com"># 12 tours complets (4 320 degrés) parcourus par pas de 0,1 degré : 43 200 segments</span>
+forme [-<span class="num">11</span>, <span class="num">11</span>, <span class="num">11</span>, -<span class="num">11</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+fin_t = <span class="num">4320</span>
+px = <span class="num">0.0</span>
+py = <span class="num">0.0</span>
+<span class="mot">de</span> t <span class="fon">interv</span>(<span class="num">0</span> a fin_t pas <span class="num">0.1</span>)
+    r = exp(<span class="fon">cos</span>(t)) - <span class="num">2</span> * <span class="fon">cos</span>(<span class="num">4</span> * t) - puissance(<span class="fon">sin</span>(t / <span class="num">12</span>), <span class="num">5</span>)
+    x = <span class="num">2.2</span> * r * <span class="fon">sin</span>(t)
+    y = <span class="num">2.2</span> * r * <span class="fon">cos</span>(t) - <span class="num">1</span>
+    <span class="mot">si</span> t &gt; <span class="num">0</span>
+        k = t / fin_t
+        <span class="mot">si</span> k &lt; <span class="num">0.5</span>
+            c = <span class="fon">melange</span>(<span class="txt">&quot;#2ec4b6&quot;</span>, <span class="txt">&quot;#ffbf69&quot;</span>, k * <span class="num">2</span>)
+        <span class="mot">sinon</span>
+            c = <span class="fon">melange</span>(<span class="txt">&quot;#ffbf69&quot;</span>, <span class="txt">&quot;#ff5d8f&quot;</span>, k * <span class="num">2</span> - <span class="num">1</span>)
+        <span class="mot">fin</span>
+        <span class="fon">ligne</span> (px, py) a (x, y) couleur c
+    <span class="mot">fin</span>
+    px = x
+    py = y
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

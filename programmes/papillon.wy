@@ -1,0 +1,22 @@
+# Le papillon de Temple Fay : r = e^cos(t) − 2·cos(4t) − sin⁵(t/12)
+# 12 tours complets (4 320 degrés) parcourus par pas de 0,1 degré : 43 200 segments
+forme [-11, 11, 11, -11], [-8.5, -8.5, 8.5, 8.5] couleur "#0b1020"
+fin_t = 4320
+px = 0.0
+py = 0.0
+de t interv(0 a fin_t pas 0.1)
+    r = exp(cos(t)) - 2 * cos(4 * t) - puissance(sin(t / 12), 5)
+    x = 2.2 * r * sin(t)
+    y = 2.2 * r * cos(t) - 1
+    si t > 0
+        k = t / fin_t
+        si k < 0.5
+            c = melange("#2ec4b6", "#ffbf69", k * 2)
+        sinon
+            c = melange("#ffbf69", "#ff5d8f", k * 2 - 1)
+        fin
+        ligne (px, py) a (x, y) couleur c
+    fin
+    px = x
+    py = y
+fin
