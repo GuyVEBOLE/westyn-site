@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=5682e61a95">
+<link rel="stylesheet" href="assets/style.css?v=d157efa1ed">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
@@ -27,104 +27,104 @@
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
   <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html" class="ici">Galerie</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
-<main>
+<main class="vaste">
 
 <section class="titre-page">
   <h1>Galerie</h1>
   <p class="chapeau">Chaque image est dessinée par un programme Westyn : aucune n'est retouchée.</p>
 </section>
 <section class="galerie">
-  <figure id="station_meteo" class="large">
+  <figure id="station_meteo" class="large" style="--fond: #0c1d3b">
     <a href="images/station_meteo.jpg"><img src="images/station_meteo.jpg" alt="Station météo" loading="lazy"></a>
     <figcaption><strong>Station météo</strong>Une vraie application : la ville trouvée d&#x27;après la connexion, l&#x27;heure locale qui tourne, la météo lue sur Internet avec web() et json(), rose des vents, pression, humidité, UV, 24 heures et 7 jours. Ici, Tokyo un soir de décembre, avec les vraies données du moment.<span class="lignes">724 lignes de Westyn</span></figcaption>
   </figure>
-  <figure id="velib" class="large">
-    <a href="images/velib.jpg"><img src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?" loading="lazy"></a>
-    <figcaption><strong>Comment marche une application Vélib&#x27; ?</strong>Ce programme refait, dans l&#x27;écran d&#x27;une tablette dessinée par Westyn, les cinq étapes d&#x27;une application de vélos en libre-service : 1. trouver l&#x27;adresse tapée, avec le service d&#x27;adresses de l&#x27;IGN ; 2. lire les stations Vélib&#x27; en direct, dans les données ouvertes de Vélib&#x27; Métropole ; 3. calculer la distance de chaque station à partir des latitudes et longitudes ; 4. les classer de la plus proche à la plus lointaine ; 5. dessiner la carte à 1 km autour, avec le nombre de vélos dans chaque station, et la liste des 10 plus proches : vélos mécaniques et électriques, places libres. En fond, le Plan IGN en filigrane : le service de cartes de l&#x27;IGN renvoie exactement le carré autour de l&#x27;adresse, posé avec image … opacite 0.4. Les stations trop serrées sont écartées pour rester lisibles, un trait fin les relie à leur vraie position. Toucher le champ de l&#x27;adresse fait monter un clavier dessiné, avec clic() : on tape une autre adresse, une gare ou un monument (le clavier de l&#x27;ordinateur marche aussi), et la carte se met à jour toute seule chaque minute. La liste est alignée avec ecris … aligne « gauche » et « droite ». Des données ouvertes, sans compte ni clé, lues avec web() et json_liste(). Ici, autour du 10 rue de Rivoli, le 27 décembre 2026 à 17 h 01, avec les vraies données du moment.<span class="lignes">598 lignes de Westyn · <a href="programme-velib.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="ma_commune" class="large">
-    <a href="images/ma_commune.jpg"><img src="images/ma_commune.jpg" alt="Ma commune en carte" loading="lazy"></a>
-    <figcaption><strong>Ma commune en carte</strong>On cherche une commune, sur un clavier dessiné ou au clavier de l&#x27;ordinateur, avec ou sans accents : Westyn lit toutes les communes de son département dans l&#x27;API Géo de l&#x27;État (geo.api.gouv.fr, sans compte ni clé), avec leur population, leur surface et leur contour, puis dessine chaque contour avec forme, coloré selon la densité de population. À droite, la commune et ses rangs dans le département, les plus peuplées avec une barre à l&#x27;échelle, et le nombre de communes dans chaque classe de densité. Toucher une autre commune sur la carte l&#x27;affiche à son tour : le programme cherche quel contour contient le point touché (règle du rayon). Pour une commune qui existe dans plusieurs départements, on ajoute le numéro : « Saint-Denis 93 ». Paris est dessiné par arrondissements. Ici, Versailles parmi les 259 communes des Yvelines : 84 095 habitants, 1re par la population et 15e par la densité.<span class="lignes">502 lignes de Westyn · <a href="programme-ma_commune.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="tennis">
-    <video poster="images/tennis.jpg" autoplay muted loop playsinline controls aria-label="Tennis"><source src="images/tennis.webm" type="video/webm"><source src="images/tennis.mp4" type="video/mp4"></video>
-    <figcaption><strong>Tennis</strong>Un vrai jeu, à la souris : un clic pour courir, un clic pour viser, et le joueur frappe tout seul quand la balle passe à sa portée. Score officiel (15, 30, 40, avantage, jeu décisif) contre l&#x27;ordinateur. Les deux joueurs virtuels sont des images SVG posées avec l&#x27;instruction image. Dans la vidéo, pour la démonstration, ton joueur est guidé par un petit pilote automatique ajouté au programme : il sert, puis court là où la balle sera frappable.<span class="lignes">512 lignes de Westyn · <a href="programme-tennis.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="labyrinthe">
-    <video poster="images/labyrinthe.jpg" autoplay muted loop playsinline controls aria-label="Labyrinthe"><source src="images/labyrinthe.webm" type="video/webm"><source src="images/labyrinthe.mp4" type="video/mp4"></video>
-    <figcaption><strong>Labyrinthe</strong>Un jeu au clavier : l&#x27;abeille se dirige avec les flèches directionnelles (ou Z Q S D) et butine tout le pollen du labyrinthe en évitant trois frelons, chacun avec sa façon de chasser. Les touches 1 à 5 règlent la vitesse pendant la partie. Une fleur les rend peureux : ils deviennent bleus et l&#x27;abeille peut les renvoyer au nid. Les touches sont lues avec l&#x27;instruction touche() ; l&#x27;abeille et les frelons sont des images SVG posées avec image. Dans la vidéo, pour la démonstration, l&#x27;abeille est guidée par un petit pilote automatique ajouté au programme : il cherche le pollen le plus proche en restant loin des frelons.<span class="lignes">406 lignes de Westyn · <a href="programme-labyrinthe.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="tennisman_retrecit" class="large">
+  <figure id="tennisman_retrecit" class="large" style="--fond: #2f7e5b">
     <video poster="images/tennisman_retrecit.jpg" autoplay muted loop playsinline controls aria-label="Le tennisman qui rapetisse"><source src="images/tennisman_retrecit.webm" type="video/webm"><source src="images/tennisman_retrecit.mp4" type="video/mp4"></video>
     <figcaption><strong>Le tennisman qui rapetisse</strong>Une seule image, posée avec image dans un cadre de plus en plus petit : 9 cm, 7 cm, 5,5 cm… jusqu&#x27;à 1,2 cm, les pieds toujours sur la ligne du sol. Le joueur est une image SVG écrite par le programme lui-même ; le guide explique chaque ligne de sa recette. Pour un dessin aussi détaillé, on peut s&#x27;aider d&#x27;une IA comme <a href="https://claude.ai">Claude</a>, qui écrit le SVG à partir d&#x27;une description.<span class="lignes">43 lignes de Westyn · <a href="programme-tennisman_retrecit.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="vitrine7">
+  <figure id="ma_commune" class="large" style="--fond: #ffffff">
+    <a href="images/ma_commune.jpg"><img src="images/ma_commune.jpg" alt="Ma commune en carte" loading="lazy"></a>
+    <figcaption><strong>Ma commune en carte</strong>On cherche une commune, sur un clavier dessiné ou au clavier de l&#x27;ordinateur, avec ou sans accents : Westyn lit toutes les communes de son département dans l&#x27;API Géo de l&#x27;État (geo.api.gouv.fr, sans compte ni clé), avec leur population, leur surface et leur contour, puis dessine chaque contour avec forme, coloré selon la densité de population. À droite, la commune et ses rangs dans le département, les plus peuplées avec une barre à l&#x27;échelle, et le nombre de communes dans chaque classe de densité. Toucher une autre commune sur la carte l&#x27;affiche à son tour : le programme cherche quel contour contient le point touché (règle du rayon). Pour une commune qui existe dans plusieurs départements, on ajoute le numéro : « Saint-Denis 93 ». Paris est dessiné par arrondissements. Ici, Versailles parmi les 259 communes des Yvelines : 84 095 habitants, 1re par la population et 15e par la densité.<span class="lignes">502 lignes de Westyn · <a href="programme-ma_commune.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="velib" class="large" style="--fond: #dde2e8">
+    <a href="images/velib.jpg"><img src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?" loading="lazy"></a>
+    <figcaption><strong>Comment marche une application Vélib&#x27; ?</strong>Ce programme refait, dans l&#x27;écran d&#x27;une tablette dessinée par Westyn, les cinq étapes d&#x27;une application de vélos en libre-service : 1. trouver l&#x27;adresse tapée, avec le service d&#x27;adresses de l&#x27;IGN ; 2. lire les stations Vélib&#x27; en direct, dans les données ouvertes de Vélib&#x27; Métropole ; 3. calculer la distance de chaque station à partir des latitudes et longitudes ; 4. les classer de la plus proche à la plus lointaine ; 5. dessiner la carte à 1 km autour, avec le nombre de vélos dans chaque station, et la liste des 10 plus proches : vélos mécaniques et électriques, places libres. En fond, le Plan IGN en filigrane : le service de cartes de l&#x27;IGN renvoie exactement le carré autour de l&#x27;adresse, posé avec image … opacite 0.4. Les stations trop serrées sont écartées pour rester lisibles, un trait fin les relie à leur vraie position. Toucher le champ de l&#x27;adresse fait monter un clavier dessiné, avec clic() : on tape une autre adresse, une gare ou un monument (le clavier de l&#x27;ordinateur marche aussi), et la carte se met à jour toute seule chaque minute. La liste est alignée avec ecris … aligne « gauche » et « droite ». Des données ouvertes, sans compte ni clé, lues avec web() et json_liste(). Ici, autour du 10 rue de Rivoli, le 27 décembre 2026 à 17 h 01, avec les vraies données du moment.<span class="lignes">598 lignes de Westyn · <a href="programme-velib.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="tennis" style="--fond: #1c591f">
+    <video poster="images/tennis.jpg" autoplay muted loop playsinline controls aria-label="Tennis"><source src="images/tennis.webm" type="video/webm"><source src="images/tennis.mp4" type="video/mp4"></video>
+    <figcaption><strong>Tennis</strong>Un vrai jeu, à la souris : un clic pour courir, un clic pour viser, et le joueur frappe tout seul quand la balle passe à sa portée. Score officiel (15, 30, 40, avantage, jeu décisif) contre l&#x27;ordinateur. Les deux joueurs virtuels sont des images SVG posées avec l&#x27;instruction image. Dans la vidéo, pour la démonstration, ton joueur est guidé par un petit pilote automatique ajouté au programme : il sert, puis court là où la balle sera frappable.<span class="lignes">512 lignes de Westyn · <a href="programme-tennis.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="labyrinthe" style="--fond: #0a1510">
+    <video poster="images/labyrinthe.jpg" autoplay muted loop playsinline controls aria-label="Labyrinthe"><source src="images/labyrinthe.webm" type="video/webm"><source src="images/labyrinthe.mp4" type="video/mp4"></video>
+    <figcaption><strong>Labyrinthe</strong>Un jeu au clavier : l&#x27;abeille se dirige avec les flèches directionnelles (ou Z Q S D) et butine tout le pollen du labyrinthe en évitant trois frelons, chacun avec sa façon de chasser. Les touches 1 à 5 règlent la vitesse pendant la partie. Une fleur les rend peureux : ils deviennent bleus et l&#x27;abeille peut les renvoyer au nid. Les touches sont lues avec l&#x27;instruction touche() ; l&#x27;abeille et les frelons sont des images SVG posées avec image. Dans la vidéo, pour la démonstration, l&#x27;abeille est guidée par un petit pilote automatique ajouté au programme : il cherche le pollen le plus proche en restant loin des frelons.<span class="lignes">406 lignes de Westyn · <a href="programme-labyrinthe.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="vitrine7" style="--fond: #ffffff">
     <video poster="images/vitrine7.jpg" autoplay muted loop playsinline controls aria-label="L&#x27;art des grilles"><source src="images/vitrine7.webm" type="video/webm"><source src="images/vitrine7.mp4" type="video/mp4"></video>
     <figcaption><strong>L&#x27;art des grilles</strong>Tas de sable, fourmi de Langton, triangle de Pascal modulo 7, cercles de Gauss : quatre œuvres nées de listes de listes. 16 millions d&#x27;éboulements calculés en moins d&#x27;une seconde avec wy build. La vidéo vient d&#x27;une copie du programme qui montre chaque œuvre pendant son calcul : le sable tous les 60 balayages, la fourmi tous les 6 250 pas, puis le triangle et les cercles rangée par rangée.<span class="lignes">229 lignes de Westyn · <a href="programme-vitrine7.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="fleur">
+  <figure id="fleur" style="--fond: #ffffff">
     <a href="images/fleur.jpg"><img src="images/fleur.jpg" alt="Fleur" loading="lazy"></a>
     <figcaption><strong>Fleur</strong>Trois couronnes, 28 pétales et 450 graines placés avec l&#x27;angle d&#x27;or, comme dans un vrai tournesol.<span class="lignes">77 lignes de Westyn · <a href="programme-fleur.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="fleur-ouverture">
+  <figure id="fleur-ouverture" style="--fond: #ffffff">
     <video poster="images/fleur-ouverture.jpg" autoplay muted loop playsinline controls aria-label="La fleur qui s&#x27;ouvre"><source src="images/fleur-ouverture.webm" type="video/webm"><source src="images/fleur-ouverture.mp4" type="video/mp4"></video>
     <figcaption><strong>La fleur qui s&#x27;ouvre</strong>La même fleur, du bouton fermé à la fleur ouverte, en 40 images : les pétales s&#x27;écartent et grandissent, les graines apparaissent une à une. Chaque image redessine 28 pétales en 8 couches : en tout 8 960 formes, 430 080 points calculés avec cos et sin, et 9 206 graines. Avec wy build, les 40 images sont calculées en 0,14 seconde ; wy run met 1,3 seconde.<span class="lignes">78 lignes de Westyn · <a href="programme-fleur-ouverture.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="papillon">
-    <a href="images/papillon.jpg"><img src="images/papillon.jpg" alt="Le papillon de Temple Fay" loading="lazy"></a>
-    <figcaption><strong>Le papillon de Temple Fay</strong>La courbe r = e^cos(t) − 2·cos(4t) − sin⁵(t/12), découverte en 1989 : il faut 12 tours complets, 4 320 degrés, pour qu&#x27;elle se referme. Avec de t interv(0 a 4320 pas 0.1), Westyn la trace en 43 200 segments, colorés du turquoise au rose avec melange. Le pas fin est indispensable : les boucles des ailes sont presque superposées, et un pas grossier les écrase en zigzags.<span class="lignes">22 lignes de Westyn · <a href="programme-papillon.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="lorenz" class="large">
-    <a href="images/lorenz.jpg"><img src="images/lorenz.jpg" alt="L&#x27;attracteur de Lorenz" loading="lazy"></a>
-    <figcaption><strong>L&#x27;attracteur de Lorenz</strong>Le système de Lorenz (σ = 10, ρ = 28, β = 8/3), intégré par la méthode de Runge-Kutta d&#x27;ordre 4 avec un pas de temps de 0,002 : de t interv(0 a 60 pas h). La trajectoire, 29 500 segments colorés selon l&#x27;altitude z, tourne autour de deux points sans jamais repasser par le même chemin.<span class="lignes">33 lignes de Westyn · <a href="programme-lorenz.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="bifurcation" class="large">
-    <a href="images/bifurcation.jpg"><img src="images/bifurcation.jpg" alt="Bifurcation de la suite logistique" loading="lazy"></a>
-    <figcaption><strong>Bifurcation de la suite logistique</strong>Pour chaque r de 2,8 à 4 par pas de 0,002, la suite x ↦ r·x·(1 − x) est itérée 400 fois, puis ses 80 valeurs suivantes sont placées : 48 080 points. La période double à r = 3, puis à 3,449, et ainsi de suite jusqu&#x27;au chaos vers 3,570 ; la bande sombre vers 3,828 est la fenêtre de période 3.<span class="lignes">29 lignes de Westyn · <a href="programme-bifurcation.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="newton">
+  <figure id="newton" style="--fond: #ffffff">
     <a href="images/newton.jpg"><img src="images/newton.jpg" alt="Fractale de Newton" loading="lazy"></a>
     <figcaption><strong>Fractale de Newton</strong>La méthode de Newton z ↦ z − (z³ − 1)/(3z²), lancée depuis 66 000 points du plan complexe, nombres complexes calculés à la main. Chaque point prend la couleur de la racine atteinte (1, j ou j²), plus sombre quand il a fallu plus d&#x27;itérations : les frontières entre bassins sont fractales. Avec wy build, le calcul prend 0,025 seconde ; wy run met 1,9 seconde.<span class="lignes">62 lignes de Westyn · <a href="programme-newton.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="double_pendule">
+  <figure id="bifurcation" class="large" style="--fond: #0a1020">
+    <a href="images/bifurcation.jpg"><img src="images/bifurcation.jpg" alt="Bifurcation de la suite logistique" loading="lazy"></a>
+    <figcaption><strong>Bifurcation de la suite logistique</strong>Pour chaque r de 2,8 à 4 par pas de 0,002, la suite x ↦ r·x·(1 − x) est itérée 400 fois, puis ses 80 valeurs suivantes sont placées : 48 080 points. La période double à r = 3, puis à 3,449, et ainsi de suite jusqu&#x27;au chaos vers 3,570 ; la bande sombre vers 3,828 est la fenêtre de période 3.<span class="lignes">29 lignes de Westyn · <a href="programme-bifurcation.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="papillon" class="large" style="--fond: #0a1020">
+    <a href="images/papillon.jpg"><img src="images/papillon.jpg" alt="Le papillon de Temple Fay" loading="lazy"></a>
+    <figcaption><strong>Le papillon de Temple Fay</strong>La courbe r = e^cos(t) − 2·cos(4t) − sin⁵(t/12), découverte en 1989 : il faut 12 tours complets, 4 320 degrés, pour qu&#x27;elle se referme. Avec de t interv(0 a 4320 pas 0.1), Westyn la trace en 43 200 segments, colorés du turquoise au rose avec melange. Le pas fin est indispensable : les boucles des ailes sont presque superposées, et un pas grossier les écrase en zigzags.<span class="lignes">22 lignes de Westyn · <a href="programme-papillon.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="double_pendule" style="--fond: #0a1020">
     <a href="images/double_pendule.jpg"><img src="images/double_pendule.jpg" alt="Le double pendule" loading="lazy"></a>
     <figcaption><strong>Le double pendule</strong>Deux doubles pendules lâchés de 2 rad et de 2,001 rad, intégrés par Runge-Kutta 4 (20 000 pas de 0,001 s pour chacun, équations de Lagrange). Les deux trajectoires du bout du bras s&#x27;écartent nettement après 5,25 s : c&#x27;est le chaos. Le programme contrôle lui-même son calcul : l&#x27;énergie ne varie que de 27 milliardièmes en 20 s.<span class="lignes">67 lignes de Westyn · <a href="programme-double_pendule.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="fourier" class="large">
-    <a href="images/fourier.jpg"><img src="images/fourier.jpg" alt="Fourier et le phénomène de Gibbs" loading="lazy"></a>
-    <figcaption><strong>Fourier et le phénomène de Gibbs</strong>Le signal carré reconstruit avec 1, 2, 5 puis 50 harmoniques impaires. Plus il y en a, plus la somme colle au carré, sauf près des sauts : le programme mesure un dépassement de 8,95 % du saut avec 50 harmoniques, la valeur théorique du phénomène de Gibbs.<span class="lignes">40 lignes de Westyn · <a href="programme-fourier.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="chaleur">
-    <a href="images/chaleur.jpg"><img src="images/chaleur.jpg" alt="L&#x27;équation de la chaleur" loading="lazy"></a>
-    <figcaption><strong>L&#x27;équation de la chaleur</strong>Différences finies sur une barre de 101 points, schéma explicite stable (dt = 0,4·dx²), 5 000 pas de temps. Les courbes montrent le profil à 8 instants ; les points blancs sont la solution exacte, que le programme calcule aussi : le plus grand écart est 0,00052. Avec wy build, le calcul prend 0,009 seconde ; wy run met 1,5 seconde.<span class="lignes">53 lignes de Westyn · <a href="programme-chaleur.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="monte_carlo" class="large">
-    <a href="images/monte_carlo.jpg"><img src="images/monte_carlo.jpg" alt="π par Monte-Carlo" loading="lazy"></a>
-    <figcaption><strong>π par Monte-Carlo</strong>Un million de points tirés au hasard dans un carré : la proportion tombée dans le quart de disque tend vers π/4. À droite, l&#x27;estimation selon le nombre de tirages, en échelle logarithmique, entre les bornes π ± 1,64/√n. Dans ce tirage, π ≈ 3,141804 après un million de points.<span class="lignes">85 lignes de Westyn · <a href="programme-monte_carlo.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="kaleidoscope">
+  <figure id="kaleidoscope" style="--fond: #fffefe">
     <video poster="images/kaleidoscope.jpg" autoplay muted loop playsinline controls aria-label="Kaléidoscope"><source src="images/kaleidoscope.webm" type="video/webm"><source src="images/kaleidoscope.mp4" type="video/mp4"></video>
     <figcaption><strong>Kaléidoscope</strong>Un motif dessiné dans un secteur de 30°, recopié 12 fois en miroir ; chaque couleur est fabriquée avec rgb(rouge, vert, bleu). Les couleurs et les formes changent à chaque image, et le bas affiche la recette de la couleur principale.<span class="lignes">86 lignes de Westyn · <a href="programme-kaleidoscope.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="courbes">
+  <figure id="courbes" style="--fond: #ffffff">
     <a href="images/courbes.jpg"><img src="images/courbes.jpg" alt="Recueil de courbes" loading="lazy"></a>
     <figcaption><strong>Recueil de courbes</strong>Ellipse, cardioïde, astroïde, rosaces, courbe de Lissajous, lemniscate, spirale… avec des angles en degrés.<span class="lignes">84 lignes de Westyn · <a href="programme-courbes.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="vitrine5" class="large">
+  <figure id="fourier" class="large" style="--fond: #0a1020">
+    <a href="images/fourier.jpg"><img src="images/fourier.jpg" alt="Fourier et le phénomène de Gibbs" loading="lazy"></a>
+    <figcaption><strong>Fourier et le phénomène de Gibbs</strong>Le signal carré reconstruit avec 1, 2, 5 puis 50 harmoniques impaires. Plus il y en a, plus la somme colle au carré, sauf près des sauts : le programme mesure un dépassement de 8,95 % du saut avec 50 harmoniques, la valeur théorique du phénomène de Gibbs.<span class="lignes">40 lignes de Westyn · <a href="programme-fourier.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="lorenz" class="large" style="--fond: #0a1020">
+    <a href="images/lorenz.jpg"><img src="images/lorenz.jpg" alt="L&#x27;attracteur de Lorenz" loading="lazy"></a>
+    <figcaption><strong>L&#x27;attracteur de Lorenz</strong>Le système de Lorenz (σ = 10, ρ = 28, β = 8/3), intégré par la méthode de Runge-Kutta d&#x27;ordre 4 avec un pas de temps de 0,002 : de t interv(0 a 60 pas h). La trajectoire, 29 500 segments colorés selon l&#x27;altitude z, tourne autour de deux points sans jamais repasser par le même chemin.<span class="lignes">33 lignes de Westyn · <a href="programme-lorenz.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="monte_carlo" class="large" style="--fond: #0a1020">
+    <a href="images/monte_carlo.jpg"><img src="images/monte_carlo.jpg" alt="π par Monte-Carlo" loading="lazy"></a>
+    <figcaption><strong>π par Monte-Carlo</strong>Un million de points tirés au hasard dans un carré : la proportion tombée dans le quart de disque tend vers π/4. À droite, l&#x27;estimation selon le nombre de tirages, en échelle logarithmique, entre les bornes π ± 1,64/√n. Dans ce tirage, π ≈ 3,141804 après un million de points.<span class="lignes">85 lignes de Westyn · <a href="programme-monte_carlo.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="chaleur" class="large" style="--fond: #0a1020">
+    <a href="images/chaleur.jpg"><img src="images/chaleur.jpg" alt="L&#x27;équation de la chaleur" loading="lazy"></a>
+    <figcaption><strong>L&#x27;équation de la chaleur</strong>Différences finies sur une barre de 101 points, schéma explicite stable (dt = 0,4·dx²), 5 000 pas de temps. Les courbes montrent le profil à 8 instants ; les points blancs sont la solution exacte, que le programme calcule aussi : le plus grand écart est 0,00052. Avec wy build, le calcul prend 0,009 seconde ; wy run met 1,5 seconde.<span class="lignes">53 lignes de Westyn · <a href="programme-chaleur.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="vitrine5" class="large" style="--fond: #ffffff">
     <a href="images/vitrine5.jpg"><img src="images/vitrine5.jpg" alt="Papillon et ensembles de Julia" loading="lazy"></a>
     <figcaption><strong>Papillon et ensembles de Julia</strong>La courbe du papillon et trois ensembles de Julia, calculés point par point.<span class="lignes">90 lignes de Westyn · <a href="programme-vitrine5.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="famille" class="large">
+  <figure id="famille" class="large" style="--fond: #ffffff">
     <a href="images/famille.jpg"><img src="images/famille.jpg" alt="Une famille d&#x27;équations" loading="lazy"></a>
     <figcaption><strong>Une famille d&#x27;équations</strong>solutions(&quot;x² = mx + 1&quot;) recalculé pour chaque valeur de m : les solutions dessinent des spirales et une étoile.<span class="lignes">113 lignes de Westyn · <a href="programme-famille.html">Voir le programme</a></span></figcaption>
   </figure>
-  <figure id="nombres-or" class="large">
-    <a href="images/nombres-or.jpg"><img src="images/nombres-or.jpg" alt="Les nombres d&#x27;or" loading="lazy"></a>
-    <figcaption><strong>Les nombres d&#x27;or</strong>Trois équations, trois figures : le nombre d&#x27;or, le nombre d&#x27;argent et racine de 3.<span class="lignes">192 lignes de Westyn · <a href="programme-nombres-or.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="vitrine3" class="large">
+  <figure id="vitrine3" class="large" style="--fond: #ffffff">
     <a href="images/vitrine3.jpg"><img src="images/vitrine3.jpg" alt="Arbre, tournesol et horloge" loading="lazy"></a>
     <figcaption><strong>Arbre, tournesol et horloge</strong>Un arbre fractal, un tournesol, une rosace et une horloge à 10 h 10.<span class="lignes">128 lignes de Westyn · <a href="programme-vitrine3.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="nombres-or" class="large" style="--fond: #ffffff">
+    <a href="images/nombres-or.jpg"><img src="images/nombres-or.jpg" alt="Les nombres d&#x27;or" loading="lazy"></a>
+    <figcaption><strong>Les nombres d&#x27;or</strong>Trois équations, trois figures : le nombre d&#x27;or, le nombre d&#x27;argent et racine de 3.<span class="lignes">192 lignes de Westyn · <a href="programme-nombres-or.html">Voir le programme</a></span></figcaption>
   </figure>
 </section>
 
