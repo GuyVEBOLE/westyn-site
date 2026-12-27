@@ -156,3 +156,10 @@ table.comparaison th:nth-child(3) { background: var(--mer); }
   .etapes td { padding: 10px 10px; }
   .etapes td:first-child { white-space: normal; width: auto; }
 }
+/* page Télécharger */
+.carte .petit { font-size: 0.9rem; color: #5a6475; }
+.carte pre.code { font-size: 0.8rem; white-space: pre-wrap; word-break: break-all; }
+table.empreintes { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid var(--ligne); font-size: 0.9rem; }
+table.empreintes th, table.empreintes td { padding: 8px 10px; border-bottom: 1px solid var(--ligne); text-align: left; vertical-align: top; }
+table.empreintes th { background: var(--nuit); color: #fff; }
+code.empreinte { font-size: 0.78rem; word-break: break-all; }
