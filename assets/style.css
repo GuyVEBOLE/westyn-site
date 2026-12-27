@@ -50,7 +50,7 @@ h1, h2, h3 { color: var(--nuit); line-height: 1.2; }
 .auteur strong { color: var(--encre, #12305a); }
 .chapeau { font-size: 1.15rem; color: var(--gris); max-width: 46em; }
 .boutons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-.badge-store { margin: 28px 0; }
+.badge-store { margin: 20px 0 28px; }
 .badge-store a { display: inline-block; border-radius: 8px; }
 .badge-store img { display: block; width: 220px; height: auto; }
 .bouton {
@@ -169,10 +169,25 @@ table.comparaison th:nth-child(3) { background: var(--mer); }
 /* page Télécharger */
 .carte .petit { font-size: 0.9rem; color: #5a6475; }
 .carte pre.code { font-size: 0.8rem; white-space: pre-wrap; word-break: break-all; }
-table.empreintes { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid var(--ligne); font-size: 0.9rem; }
-table.empreintes th, table.empreintes td { padding: 8px 10px; border-bottom: 1px solid var(--ligne); text-align: left; vertical-align: top; }
-table.empreintes th { background: var(--nuit); color: #fff; }
-code.empreinte { font-size: 0.78rem; word-break: break-all; }
+.empreintes { list-style: none; padding: 0; margin: 20px 0; }
+.empreintes li { padding: 14px 0; border-top: 1px solid var(--ligne); }
+.empreintes li p { margin: 0 0 8px; }
+.a-copier { display: flex; align-items: flex-start; gap: 10px; background: var(--code); border: 1px solid var(--ligne); border-radius: 8px; padding: 8px 8px 8px 14px; margin: 10px 0; }
+.a-copier pre { flex: 1; min-width: 0; margin: 0; padding: 6px 0; background: none; border: 0; font-size: 0.92rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.a-copier.empreinte pre { font-size: 0.82rem; }
+.copier { flex: none; font: inherit; font-size: 0.88rem; font-weight: 600; min-width: 5.6em; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--nuit); background: #fff; color: var(--nuit); cursor: pointer; }
+.copier:hover { background: var(--nuit); color: #fff; }
+.copier:focus-visible { outline: 3px solid var(--lagon); outline-offset: 2px; }
+.pas { padding: 40px 0 8px; scroll-margin-top: 80px; }
+.pas > ol { padding-left: 1.5em; max-width: 760px; }
+.pas > ol > li { padding: 6px 0 14px 6px; }
+.pas > ol > li::marker { font-weight: 700; color: var(--mer); font-size: 1.15rem; }
+.pas h3, .carte h3 { margin: 18px 0 6px; font-size: 1.12rem; }
+.pas .carte h3 { margin-top: 0; }
+.pas .carte li { margin: 6px 0; }
+.premier { display: block; background: #fff; border: 1px solid var(--ligne); border-radius: 8px; padding: 10px; }
+kbd { font: inherit; font-size: 0.88em; background: #fff; border: 1px solid #c9c5b8; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
+details.petit summary { cursor: pointer; color: var(--mer); font-weight: 600; }
 /* accueil : comparaison Westyn / Python */
 .comparer { padding: 8px 0 8px; }
 .comparer h2 { font-size: 1.5rem; }
