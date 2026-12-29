@@ -26,8 +26,10 @@ body:
   - type: textarea
     id: image
     attributes:
-      label: L'image
-      description: Glissez ici le dessin obtenu (le fichier .svg fabriqué à côté du programme) ou une capture d'écran.
+      label: L'image ou l'animation
+      description: |
+        Image fixe : glissez ici le dessin obtenu (le fichier .svg fabriqué à côté du programme) ou une capture d'écran.
+        Dessin animé : glissez ici une vidéo .mp4 ou un GIF, muet, de 10 Mo au plus. Attendez la fin de l'envoi avant de valider.
     validations:
       required: true
   - type: textarea

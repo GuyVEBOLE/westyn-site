@@ -22,16 +22,40 @@
     return t === "_No response_" ? "" : t;
   }
   function lire(i) {
-    var img = /https:\/\/github\.com\/user-attachments\/assets\/[\w-]+/.exec(champ(i.body, "L'image"));
+    // une image déposée s'écrit ![…](adresse) ou <img src="adresse">, une vidéo est une adresse seule
+    var img = /(\(|")?(https:\/\/github\.com\/user-attachments\/assets\/[\w-]+)/.exec(champ(i.body, "L'image"));
     // le compte officiel est une étiquette posée par .github/defi.py (« 2 votes sur 5 »)
     var compte = i.labels.map(function (l) { return l.name; }).filter(function (n) { return /^\d+ votes? sur \d+$/.test(n); })[0];
-    return { ouvert: i.state === "open", compte: compte, jour: jour(new Date(i.created_at)), url: i.html_url, image: img && img[0], votes: i.reactions ? i.reactions["+1"] : 0,
+    return { ouvert: i.state === "open", compte: compte, jour: jour(new Date(i.created_at)), url: i.html_url, image: img && img[2], video: img && !img[1], votes: i.reactions ? i.reactions["+1"] : 0,
       nom: (champ(i.body, "Votre pseudo") || i.user.login).slice(0, 40), mot: champ(i.body, "Un mot sur votre programme").slice(0, 200),
       medaille: i.labels.some(function (l) { return l.name === "médaille"; }) };
   }
+  // GitHub donne la même forme d'adresse aux images et aux vidéos : on essaie l'une, puis l'autre, puis un lien.
+  // Une vidéo est muette et tourne en boucle quand elle est à l'écran ; sans animations demandées, on la lance soi-même.
+  var regard = new IntersectionObserver(function (l) {
+    l.forEach(function (x) { if (x.isIntersecting) x.target.play().catch(function () {}); else x.target.pause(); });
+  }, { threshold: 0.4 });
+  function media(p) {
+    var ordre = p.video ? [film, dessin] : [dessin, film];
+    function dessin() { return el("img", { src: p.image, alt: "Dessin de " + p.nom, loading: "lazy" }); }
+    function film() {
+      var v = el("video", { src: p.image, controls: "", loop: "", playsinline: "", preload: "metadata", "aria-label": "Animation de " + p.nom });
+      v.muted = true;
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) regard.observe(v);
+      return v;
+    }
+    function lien() { return el("a", { "class": "sans-image", href: p.url }, "Voir le dessin sur GitHub"); }
+    var e = ordre[0]();
+    e.onerror = function () {
+      var b = ordre[1]();
+      b.onerror = function () { b.replaceWith(lien()); };
+      e.replaceWith(b);
+    };
+    return e;
+  }
   function vignette(p, total, vote) {
     var f = el("figure", { "class": "participation" + (p.medaille ? " gagnante" : "") });
-    if (p.image) { var im = el("img", { src: p.image, alt: "Dessin de " + p.nom, loading: "lazy" }); im.onerror = function () { im.remove(); }; f.append(im); }
+    if (p.image) f.append(media(p));
     var c = el("figcaption", null, el("strong", null, p.nom));
     if (p.medaille) c.append(el("span", { "class": "prix" }, el("img", { src: "images/medaille.svg", alt: "", width: 26, height: 34 }), "Médaille de mérite"));
     if (p.mot) c.append(el("p", null, p.mot));
@@ -64,6 +88,7 @@
       t.querySelector(".defi-titre").textContent = cree.titre;
       t.querySelector(".defi-texte").textContent = cree.texte;
       t.querySelector(".defi-genre").textContent = cree.genre;
+      t.querySelector(".defi-filmer").hidden = !cree.anime;
       t.querySelector(".defi-contrainte").textContent = cree.contrainte;
       t.querySelector(".defi-fin").textContent = "Envoi jusqu'au " + dire(cree.fin) + " minuit, puis vote jusqu'au " + dire(cree.vote) + ".";
       cree.mots.forEach(function (m, i) { t.querySelector(".defi-mots").append(i ? ", " : "", el("code", null, m)); });
