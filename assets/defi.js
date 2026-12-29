@@ -98,3 +98,62 @@
     if (Z) Z.textContent = "Le défi ne peut pas s'afficher pour l'instant. Rechargez la page.";
   });
 })();
+
+// Le bandeau de l'accueil : des fusées montent et éclatent derrière le texte.
+// Arrêté quand il n'est pas à l'écran, et absent si le visiteur a demandé moins d'animations.
+(function () {
+  var b = document.getElementById("defi-bande");
+  if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var c = document.createElement("canvas"), g = c.getContext("2d"), L, H;
+  c.setAttribute("aria-hidden", "true");
+  b.prepend(c);
+  function mesurer() {
+    var r = Math.min(devicePixelRatio || 1, 2);
+    L = b.clientWidth; H = b.clientHeight;
+    c.width = L * r; c.height = H * r;
+    g.setTransform(r, 0, 0, r, 0, 0);
+  }
+  new ResizeObserver(mesurer).observe(b);
+  mesurer();
+  var COULEURS = ["#ffd97a", "#2ec4b6", "#ff7fa0", "#ffffff", "#e9a23b"], fusees = [], suivante = 0, avant = 0, image = 0;
+  function lancer(t) {
+    var large = L > 700;
+    fusees.push({ t: t, x: L * (large ? 0.5 + 0.32 * Math.random() : 0.1 + 0.85 * Math.random()), y: H * (0.3 + 0.25 * Math.random()),
+      r: H * (0.4 + 0.25 * Math.random()), n: 18 + Math.floor(Math.random() * 8), c: COULEURS[Math.floor(Math.random() * COULEURS.length)] });
+  }
+  function point(x, y, r) { g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); }
+  function dessiner(t) {
+    t /= 1000;
+    if (t - avant > 1) suivante = t;          // retour après une pause
+    avant = t;
+    if (t >= suivante) { lancer(t); suivante = t + 0.5 + Math.random() * 0.7; }
+    g.clearRect(0, 0, L, H);
+    var fort = L > 700 ? 1 : 0.45;            // plus discret quand il passe sous le texte
+    fusees = fusees.filter(function (f) { return t - f.t < 2.5; });
+    fusees.forEach(function (f) {
+      var a = t - f.t;
+      g.fillStyle = f.c;
+      if (a < 0.6) {                          // la montée
+        for (var k = 0; k < 6; k++) {
+          var m = Math.max(0, a / 0.6 - k * 0.05);
+          g.globalAlpha = fort * (1 - k / 6);
+          point(f.x, H - (H - f.y) * m * (2 - m), 1.6);
+        }
+        return;
+      }
+      var e = (a - 0.6) / 1.9, d = 1 - Math.pow(1 - e, 3);   // l'éclatement, qui ralentit et retombe
+      for (var i = 0; i < f.n; i++) for (var j = 0; j < 5; j++) {
+        var q = f.r * d * (1 - j * 0.13), w = i * 2 * Math.PI / f.n;
+        g.globalAlpha = fort * (1 - e) * (1 - j * 0.17);
+        point(f.x + q * Math.cos(w), f.y + q * Math.sin(w) + 14 * e * e, 1.9 - j * 0.25);
+      }
+    });
+    g.globalAlpha = 1;
+    image = requestAnimationFrame(dessiner);
+  }
+  new IntersectionObserver(function (l) {
+    var vu = l[l.length - 1].isIntersecting;
+    if (vu && !image) image = requestAnimationFrame(dessiner);
+    if (!vu) { cancelAnimationFrame(image); image = 0; }
+  }).observe(b);
+})();
