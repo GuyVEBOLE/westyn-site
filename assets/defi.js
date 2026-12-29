@@ -63,6 +63,7 @@
       var t = document.getElementById("defi-modele").content.cloneNode(true);
       t.querySelector(".defi-titre").textContent = cree.titre;
       t.querySelector(".defi-texte").textContent = cree.texte;
+      t.querySelector(".defi-genre").textContent = cree.genre;
       t.querySelector(".defi-contrainte").textContent = cree.contrainte;
       t.querySelector(".defi-fin").textContent = "Envoi jusqu'au " + dire(cree.fin) + " minuit, puis vote jusqu'au " + dire(cree.vote) + ".";
       cree.mots.forEach(function (m, i) { t.querySelector(".defi-mots").append(i ? ", " : "", el("code", null, m)); });
