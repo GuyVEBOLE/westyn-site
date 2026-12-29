@@ -49,7 +49,7 @@
     return m;
   }
 
-  fetch("assets/defis.json").then(function (r) { return r.json(); }).then(function (defis) {
+  fetch("assets/defis.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (defis) {
     var cree = defis.filter(function (d) { return d.debut <= auj && auj <= d.fin; })[0];
     var suivant = defis.filter(function (d) { return d.debut > auj; })[0];
     var bande = document.getElementById("defi-bande");
