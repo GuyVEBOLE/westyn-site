@@ -1,0 +1,46 @@
+name: Participer au défi de la semaine
+description: Envoyer un programme Westyn pour le défi en cours sur westyn.fr
+title: "Défi : "
+labels: ["défi"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le défi en cours et ses règles : https://westyn.fr/defi.html
+        Cette page est publique. N'écrivez ni nom de famille, ni école, ni adresse, ni téléphone.
+  - type: input
+    id: pseudo
+    attributes:
+      label: Votre pseudo
+      description: Il sera affiché sur westyn.fr. Sans pseudo, c'est votre nom de compte GitHub.
+    validations:
+      required: false
+  - type: textarea
+    id: programme
+    attributes:
+      label: Le programme
+      description: Collez ici tout le fichier .wy (40 lignes au plus, sans compter les commentaires et les lignes vides).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: L'image
+      description: Glissez ici le dessin obtenu (le fichier .svg fabriqué à côté du programme) ou une capture d'écran.
+    validations:
+      required: true
+  - type: textarea
+    id: mot
+    attributes:
+      label: Un mot sur votre programme
+      description: Une phrase, si vous voulez.
+    validations:
+      required: false
+  - type: checkboxes
+    id: accord
+    attributes:
+      label: Accord
+      options:
+        - label: J'ai fait ce programme, et j'accepte que le programme, l'image et le pseudo soient montrés sur westyn.fr.
+          required: true

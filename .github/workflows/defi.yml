@@ -1,0 +1,19 @@
+name: Clore le défi
+# chaque lundi matin : compte les votes du défi dont le vote s'est terminé dimanche
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: defi
+jobs:
+  clore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/defi.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

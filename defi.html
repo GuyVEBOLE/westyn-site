@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le défi de la semaine — Westyn</title>
+<meta name="description" content="Chaque semaine, un défi à programmer en Westyn : un dessin en 40 lignes au plus, le vote des lecteurs, et la médaille de mérite Westyn pour le programme préféré.">
+<link rel="canonical" href="https://westyn.fr/defi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le défi de la semaine — Westyn">
+<meta property="og:description" content="Chaque semaine, un défi à programmer en Westyn : un dessin en 40 lignes au plus, le vote des lecteurs, et la médaille de mérite Westyn pour le programme préféré.">
+<meta property="og:url" content="https://westyn.fr/defi.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=f4a3fd369e">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html" class="ici">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <h1>Le défi de la semaine</h1>
+  <p class="chapeau">Chaque lundi, un nouveau dessin à programmer en Westyn. La semaine suivante, les lecteurs votent, et le programme préféré reçoit la médaille de mérite Westyn.</p>
+</section>
+<section id="defi"><p>Chargement du défi…</p><noscript><p>Cette page a besoin de JavaScript pour afficher le défi en cours.</p></noscript></section>
+<template id="defi-modele">
+  <div class="defi">
+    <div>
+      <h2 class="defi-titre"></h2>
+      <p class="defi-texte"></p>
+      <ul>
+        <li class="defi-contrainte"></li>
+        <li>40 lignes au plus, sans compter les commentaires et les lignes vides.</li>
+        <li>Mots utiles : <span class="defi-mots"></span>.</li>
+      </ul>
+      <p><strong class="defi-fin"></strong></p>
+      <p class="boutons"><a class="bouton defi-lien" href="https://github.com/GuyVEBOLE/westyn-site/issues/new?template=defi.yml">Envoyer mon programme</a> <a class="bouton clair" href="reference.html">Les instructions</a></p>
+    </div>
+    <figure class="defi-exemple"><img src="images/defi-1.svg" alt="Trois bouquets de feu d'artifice au-dessus d'une ville la nuit"><figcaption>Un exemple en 19 lignes de Westyn, hors concours. À vous de faire mieux.</figcaption></figure>
+  </div>
+</template>
+<section id="defi-vote"></section>
+<section class="medaille">
+  <img src="images/medaille.svg" alt="Médaille de mérite Westyn">
+  <div>
+    <h2>Une médaille, et rien à gagner</h2>
+    <p>Pas de prix et pas de tirage au sort : seulement le plaisir de programmer, la médaille et votre pseudo sur cette page.</p>
+  </div>
+</section>
+<section class="cartes">
+  <article class="carte">
+    <h2>Participer</h2>
+    <ol>
+      <li><a href="telecharger.html">Installez Westyn</a> et écrivez votre programme.</li>
+      <li>Touchez « Envoyer mon programme », collez le programme et glissez l'image obtenue. Il faut un compte GitHub, gratuit.</li>
+      <li>Votre participation apparaît ici après une relecture.</li>
+    </ol>
+    <p>Pas de compte ? <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">Envoyez-la par e-mail</a>, avec un pseudo.</p>
+  </article>
+  <article class="carte">
+    <h2>Les règles</h2>
+    <ul>
+      <li>Une participation par personne et par défi, avec un programme fait par vous.</li>
+      <li>Un vote est un 👍 sous une participation, sur GitHub. On peut voter pour plusieurs programmes, mais pas pour le sien.</li>
+      <li>À égalité, chacun reçoit la médaille. Sans aucun vote, elle n'est pas remise.</li>
+      <li>La page est publique : un pseudo, jamais de nom de famille, d'école ou d'adresse. GitHub demande d'avoir au moins 13 ans. En classe, l'enseignant peut envoyer les programmes des élèves.</li>
+      <li>Un contenu blessant, copié ou hors sujet n'est pas publié. Pour retirer votre participation, <a href="contact.html">écrivez-nous</a>.</li>
+    </ul>
+  </article>
+</section>
+<section id="defi-finis"></section>
+<script src="assets/defi.js?v=ca2044c54f" defer></script>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

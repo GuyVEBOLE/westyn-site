@@ -1,0 +1,17 @@
+name: Relire après modification
+# une participation modifiée par son auteur après avoir été acceptée quitte le site jusqu'à une nouvelle relecture
+on:
+  issues:
+    types: [edited]
+permissions:
+  issues: write
+jobs:
+  relire:
+    if: github.event.issue.state == 'open' && github.event.sender.login != github.repository_owner && contains(github.event.issue.labels.*.name, 'accepté')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --remove-label "accepté"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
