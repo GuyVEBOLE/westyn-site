@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/fleur-ouverture.jpg"><img class="apercu-prog" src="images/fleur-ouverture.jpg" alt="La fleur qui s&#x27;ouvre"></a>
   <p class="actions"><a class="bouton" href="programmes/fleur-ouverture.wy" download>Télécharger fleur-ouverture.wy</a>
   <a class="bouton clair" href="galerie.html#fleur-ouverture">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run fleur-ouverture.wy</code> ; pour en faire un programme autonome : <code>wy build fleur-ouverture.wy</code>.
@@ -61,9 +62,9 @@
             ys = <span class="fon">ajoute</span>(ys, cy + lx * <span class="fon">sin</span>(ang) + ly * <span class="fon">cos</span>(ang))
         <span class="mot">fin</span>
         <span class="mot">si</span> n == <span class="num">0</span>
-            forme xs, ys couleur clair bord fonce
+            <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> clair <span class="fon">bord</span> fonce
         <span class="mot">sinon</span>
-            forme xs, ys couleur <span class="fon">melange</span>(clair, fonce, n / <span class="num">8.0</span>)
+            <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> <span class="fon">melange</span>(clair, fonce, n / <span class="num">8.0</span>)
         <span class="mot">fin</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
@@ -80,7 +81,7 @@
     <span class="mot">fin</span>
 <span class="mot">fin</span>
 
-fenetre(<span class="num">520</span>, <span class="num">640</span>)
+<span class="fon">fenetre</span>(<span class="num">520</span>, <span class="num">640</span>)
 
 <span class="com"># ---------- ce qui ne bouge pas : la tige et les feuilles ----------</span>
 xs = []
@@ -93,12 +94,12 @@ ys = []
     xs = <span class="fon">ajoute</span>(xs, <span class="num">1.2</span> * <span class="fon">sin</span>(i / <span class="num">60.0</span> * <span class="num">140</span>) + <span class="num">0.1</span>)
     ys = <span class="fon">ajoute</span>(ys, <span class="num">0.0</span> - i / <span class="num">5.0</span>)
 <span class="mot">fin</span>
-forme xs, ys couleur rgb(<span class="num">50</span>, <span class="num">120</span>, <span class="num">50</span>) bord rgb(<span class="num">20</span>, <span class="num">70</span>, <span class="num">30</span>)
+<span class="fon">forme</span> xs, ys <span class="fon">couleur</span> rgb(<span class="num">50</span>, <span class="num">120</span>, <span class="num">50</span>) <span class="fon">bord</span> rgb(<span class="num">20</span>, <span class="num">70</span>, <span class="num">30</span>)
 petale(<span class="num">1.2</span> * <span class="fon">sin</span>(<span class="num">0.45</span> * <span class="num">140</span>), -<span class="num">5.4</span>, <span class="num">205.0</span>, <span class="num">5.0</span>, <span class="num">2.4</span>, rgb(<span class="num">120</span>, <span class="num">200</span>, <span class="num">90</span>), rgb(<span class="num">20</span>, <span class="num">80</span>, <span class="num">30</span>))
 petale(<span class="num">1.2</span> * <span class="fon">sin</span>(<span class="num">0.7</span> * <span class="num">140</span>), -<span class="num">8.4</span>, -<span class="num">20.0</span>, <span class="num">4.2</span>, <span class="num">2.0</span>, rgb(<span class="num">120</span>, <span class="num">200</span>, <span class="num">90</span>), rgb(<span class="num">20</span>, <span class="num">80</span>, <span class="num">30</span>))
 <span class="com"># un cadre invisible : la page garde la même taille pendant toute l&#x27;animation</span>
-<span class="fon">point</span> (-<span class="num">6.5</span>, <span class="num">6.5</span>) couleur <span class="txt">&quot;blanc&quot;</span>
-<span class="fon">point</span> (<span class="num">6.5</span>, -<span class="num">12.5</span>) couleur <span class="txt">&quot;blanc&quot;</span>
+<span class="fon">point</span> (-<span class="num">6.5</span>, <span class="num">6.5</span>) <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+<span class="fon">point</span> (<span class="num">6.5</span>, -<span class="num">12.5</span>) <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
 garde()
 
 <span class="com"># ---------- l&#x27;ouverture : 40 images ----------</span>
@@ -106,7 +107,7 @@ PHI = solutions(<span class="txt">&quot;x² = x + 1&quot;</span>)[<span class="n
 ANGLE_OR = <span class="num">360</span> / (PHI * PHI)
 IMAGES = <span class="num">40</span>
 <span class="mot">de</span> etape <span class="fon">interv</span>(<span class="num">1</span> a IMAGES)
-    efface()
+    <span class="fon">efface</span>()
     e = etape / IMAGES
     e = e * e * (<span class="num">3</span> - <span class="num">2</span> * e)                      <span class="com"># démarrage et arrivée en douceur</span>
     couronne(e, <span class="num">12</span>, <span class="num">0.0</span>, <span class="num">0.9</span>, <span class="num">5.2</span>, <span class="num">2.5</span>, rgb(<span class="num">255</span>, <span class="num">210</span>, <span class="num">228</span>), rgb(<span class="num">150</span>, <span class="num">30</span>, <span class="num">90</span>))
@@ -114,7 +115,7 @@ IMAGES = <span class="num">40</span>
     couronne(e, <span class="num">7</span>, <span class="num">8.0</span>, <span class="num">0.7</span>, <span class="num">2.5</span>, <span class="num">1.5</span>, rgb(<span class="num">230</span>, <span class="num">60</span>, <span class="num">120</span>), rgb(<span class="num">110</span>, <span class="num">0</span>, <span class="num">50</span>))
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">entier</span>(<span class="num">450</span> * e))
         r = <span class="num">0.058</span> * racine(i)
-        <span class="fon">point</span> (r * <span class="fon">cos</span>(i * ANGLE_OR), r * <span class="fon">sin</span>(i * ANGLE_OR)) rayon <span class="num">0.065</span> couleur <span class="fon">melange</span>(<span class="txt">&quot;#ffe13c&quot;</span>, <span class="txt">&quot;#823c0a&quot;</span>, i / <span class="num">450</span>)
+        <span class="fon">point</span> (r * <span class="fon">cos</span>(i * ANGLE_OR), r * <span class="fon">sin</span>(i * ANGLE_OR)) <span class="fon">rayon</span> <span class="num">0.065</span> <span class="fon">couleur</span> <span class="fon">melange</span>(<span class="txt">&quot;#ffe13c&quot;</span>, <span class="txt">&quot;#823c0a&quot;</span>, i / <span class="num">450</span>)
     <span class="mot">fin</span>
     montre()
     attends(<span class="num">0.1</span>)

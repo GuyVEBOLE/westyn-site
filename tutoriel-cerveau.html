@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un ordinateur qui réfléchit — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : programmer un adversaire qui réfléchit plusieurs coups d&#x27;avance avec cerveau, sur le jeu des allumettes.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-cerveau.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Un ordinateur qui réfléchit — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : programmer un adversaire qui réfléchit plusieurs coups d&#x27;avance avec cerveau, sur le jeu des allumettes.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-cerveau.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>Un ordinateur qui réfléchit</h1>
+  <p class="chapeau">On écrit les règles du jeu, et l'instruction cerveau cherche le meilleur coup. Niveau : avancé.</p>
+</section>
+<article class="tuto">
+
+<h2>1. Le jeu</h2>
+<p>Il y a 10 allumettes. Chacun son tour en prend 1, 2 ou 3. Celui qui prend la dernière gagne.</p>
+<h2>2. Ce qu'il faut dire à l'ordinateur</h2>
+<p>Deux fonctions suffisent :</p>
+<ul><li><code>suites(tas, joueur)</code> donne la liste des tas possibles après un coup : ce sont les règles ;</li>
+<li><code>note(tas, joueur)</code> dit si la situation est bonne pour <code>joueur</code>, dont c'est le tour : ici −100 s'il ne reste rien, car l'autre vient de gagner.</li></ul>
+<p><code>cerveau(tas, joueur, 10)</code> essaie tous les coups, puis toutes les réponses, jusqu'à 10 coups d'avance, et renvoie le meilleur.</p>
+<div class="exemple"><pre class="code"><span class="com"># ALLUMETTES — l&#x27;ordinateur joue contre lui-même avec cerveau</span>
+<span class="com"># Chacun prend 1, 2 ou 3 allumettes ; prendre la dernière fait gagner.</span>
+<span class="mot">fn</span> suites(tas, joueur)
+    r = []
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+        <span class="mot">si</span> k &lt;= tas r = <span class="fon">ajoute</span>(r, tas - k)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+<span class="mot">fn</span> note(tas, joueur)
+    <span class="mot">si</span> tas == <span class="num">0</span> <span class="mot">ret</span> -<span class="num">100</span>             <span class="com"># plus rien à prendre : l&#x27;autre a pris la dernière</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+tas = <span class="num">10</span>
+joueur = <span class="num">1</span>
+<span class="mot">tq</span> tas &gt; <span class="num">0</span>
+    suivant = <span class="fon">cerveau</span>(tas, joueur, <span class="num">10</span>)
+    <span class="fon">affl</span> <span class="txt">&quot;joueur &quot;</span>, joueur, <span class="txt">&quot; prend &quot;</span>, tas - suivant, <span class="txt">&quot;, reste &quot;</span>, suivant
+    tas = suivant
+    joueur = <span class="num">3</span> - joueur
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;le joueur &quot;</span>, <span class="num">3</span> - joueur, <span class="txt">&quot; gagne&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">joueur 1 prend 2, reste 8
+joueur 2 prend 1, reste 7
+joueur 1 prend 3, reste 4
+joueur 2 prend 1, reste 3
+joueur 1 prend 3, reste 0
+le joueur 1 gagne</pre></div>
+<p>Le premier joueur prend 2 allumettes et en laisse 8 : un multiple de 4. Quoi que fasse l'autre, il peut toujours revenir à un multiple de 4. Personne ne lui a donné cette astuce : il l'a trouvée en essayant.</p>
+<h2>3. Le même cerveau pour un vrai jeu</h2>
+<p>Le <a href="programme-dames.html">jeu de dames</a> de la galerie marche exactement ainsi : ses règles dans <code>suites</code>, la valeur d'un damier dans <code>note</code>.</p>
+<h2>À vous</h2>
+<ul><li>Commencez avec 12 allumettes : qui gagne ?</li>
+<li>Donnez 1 coup d'avance au joueur 1 et 10 au joueur 2.</li>
+<li>Remplacez le joueur 1 par vous : <code>entier(lis "Combien ? ")</code> lit un nombre au clavier.</li></ul>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

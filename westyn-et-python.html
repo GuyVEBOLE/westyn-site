@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westyn et Python — Westyn</title>
+<meta name="description" content="Le même résultat en Westyn et en Python : camembert, histogramme, tournesol, diagrammes et jeu, avec le code complet et les vrais résultats.">
+<link rel="canonical" href="https://westyn.fr/westyn-et-python.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Westyn et Python — Westyn">
+<meta property="og:description" content="Le même résultat en Westyn et en Python : camembert, histogramme, tournesol, diagrammes et jeu, avec le code complet et les vrais résultats.">
+<meta property="og:url" content="https://westyn.fr/westyn-et-python.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html" class="ici">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <h1>Le même résultat</h1>
+  <p class="chapeau">D'un côté Westyn, de l'autre Python avec ce qui est fourni d'origine. Les lignes vides ne sont pas comptées. Les images et les textes sont les vrais résultats des programmes.</p>
+</section>
+<section class="comparer" id="camembert"><h2>Un camembert</h2><p>Un budget partagé en quartiers, avec les noms et les valeurs.</p><div class="duo">
+    <div><h3>1 ligne <span class="langage">Westyn</span></h3><pre class="code replie"><span class="fon">camembert</span> [<span class="num">600</span>, <span class="num">320</span>, <span class="num">150</span>, <span class="num">90</span>, <span class="num">40</span>] <span class="fon">noms</span> [<span class="txt">&quot;loyer&quot;</span>, <span class="txt">&quot;courses&quot;</span>, <span class="txt">&quot;voiture&quot;</span>, <span class="txt">&quot;loisirs&quot;</span>, <span class="txt">&quot;livres&quot;</span>]</pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/camembert-westyn.svg?v=b627d65bb1" alt="Un camembert, dessiné par Westyn" loading="lazy"></div>
+    <div><h3>33 lignes <span class="langage">Python, avec turtle</span></h3><pre class="code replie">import math
+import turtle
+
+valeurs = [600, 320, 150, 90, 40]
+noms = [&quot;loyer&quot;, &quot;courses&quot;, &quot;voiture&quot;, &quot;loisirs&quot;, &quot;livres&quot;]
+couleurs = [&quot;#1f77b4&quot;, &quot;#ff9f1c&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;, &quot;#9467bd&quot;]
+R = 120
+t = turtle.Turtle()
+t.hideturtle()
+t.speed(0)
+t.penup()
+angle = 90
+for valeur, nom, couleur in zip(valeurs, noms, couleurs):
+    part = 360 * valeur / sum(valeurs)
+    t.goto(0, 0)
+    t.setheading(angle)
+    t.color(&quot;white&quot;, couleur)
+    t.begin_fill()
+    t.pendown()
+    t.forward(R)
+    t.right(90)
+    t.circle(-R, part)
+    t.goto(0, 0)
+    t.penup()
+    t.end_fill()
+    milieu = math.radians(angle - part / 2)
+    t.goto(0.65 * R * math.cos(milieu), 0.65 * R * math.sin(milieu) - 8)
+    t.color(&quot;white&quot;)
+    t.write(valeur, align=&quot;center&quot;, font=(&quot;Arial&quot;, 11))
+    t.goto(1.25 * R * math.cos(milieu), 1.15 * R * math.sin(milieu) - 8)
+    t.color(&quot;black&quot;)
+    t.write(nom, align=&quot;center&quot;, font=(&quot;Arial&quot;, 11))
+    angle -= part
+turtle.done()</pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/camembert-python.png?v=4af72cacdc" alt="Un camembert, dessiné par Python avec turtle" loading="lazy"></div>
+  </div><p class="petit">Avec matplotlib, un module à installer en plus : 6 lignes, pour un dessin proche.</p></section><section class="comparer" id="histo"><h2>Un histogramme</h2><p>Une barre par jour ; la valeur négative descend sous l'axe.</p><div class="duo">
+    <div><h3>1 ligne <span class="langage">Westyn</span></h3><pre class="code replie"><span class="fon">histo</span> [<span class="num">120</span>, <span class="num">95</span>, <span class="num">60</span>, -<span class="num">30</span>, <span class="num">150</span>] <span class="fon">noms</span> [<span class="txt">&quot;lun&quot;</span>, <span class="txt">&quot;mar&quot;</span>, <span class="txt">&quot;mer&quot;</span>, <span class="txt">&quot;jeu&quot;</span>, <span class="txt">&quot;ven&quot;</span>] <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">hauteur</span> <span class="num">5</span> <span class="fon">couleur</span> <span class="txt">&quot;#3a86ff&quot;</span></pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/histo-westyn.svg?v=fe324f8ecd" alt="Un histogramme, dessiné par Westyn" loading="lazy"></div>
+    <div><h3>30 lignes <span class="langage">Python, avec turtle</span></h3><pre class="code replie">import turtle
+
+valeurs = [120, 95, 60, -30, 150]
+noms = [&quot;lun&quot;, &quot;mar&quot;, &quot;mer&quot;, &quot;jeu&quot;, &quot;ven&quot;]
+LARGEUR = 60
+ECHELLE = 150 / max(abs(v) for v in valeurs)
+t = turtle.Turtle()
+t.hideturtle()
+t.speed(0)
+t.penup()
+bas = min(0, min(valeurs)) * ECHELLE
+for i, (valeur, nom) in enumerate(zip(valeurs, noms)):
+    x = (i - len(valeurs) / 2) * LARGEUR
+    h = valeur * ECHELLE
+    t.goto(x, 0)
+    t.color(&quot;white&quot;, &quot;#3a86ff&quot;)
+    t.begin_fill()
+    t.pendown()
+    for coin in [(x + LARGEUR, 0), (x + LARGEUR, h), (x, h), (x, 0)]:
+        t.goto(coin)
+    t.penup()
+    t.end_fill()
+    t.color(&quot;black&quot;)
+    t.goto(x + LARGEUR / 2, h + 3 if h &gt;= 0 else h - 20)
+    t.write(valeur, align=&quot;center&quot;, font=(&quot;Arial&quot;, 11))
+    t.goto(x + LARGEUR / 2, bas - 45)
+    t.write(nom, align=&quot;center&quot;, font=(&quot;Arial&quot;, 12))
+t.goto(-len(valeurs) / 2 * LARGEUR, 0)
+t.pendown()
+t.goto(len(valeurs) / 2 * LARGEUR, 0)
+turtle.done()</pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/histo-python.png?v=7597196282" alt="Un histogramme, dessiné par Python avec turtle" loading="lazy"></div>
+  </div><p class="petit">Avec matplotlib, un module à installer en plus : 7 lignes, pour un dessin proche.</p></section><section class="comparer" id="tournesol"><h2>Le tournesol</h2><p>500 graines placées par le nombre d'or, avec un dégradé.</p><div class="duo">
+    <div><h3>4 lignes <span class="langage">Westyn</span></h3><pre class="code replie"><span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">500</span>)
+    a = k × <span class="num">360</span> ÷ <span class="fon">φ</span>²
+    <span class="fon">point</span> (<span class="num">0.33</span>√k × <span class="fon">cos</span>(a), <span class="num">0.33</span>√k × <span class="fon">sin</span>(a)) <span class="fon">rayon</span> <span class="num">0.15</span> <span class="fon">couleur</span> <span class="fon">melange</span>(<span class="txt">&quot;#ffb703&quot;</span>, <span class="txt">&quot;#7b2ff7&quot;</span>, k / <span class="num">500</span>)
+<span class="mot">fin</span></pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/tournesol-westyn.svg?v=ec986704e5" alt="Le tournesol, dessiné par Westyn" loading="lazy"></div>
+    <div><h3>17 lignes <span class="langage">Python, avec turtle</span></h3><pre class="code replie">import math
+import turtle
+
+PHI = (1 + math.sqrt(5)) / 2
+t = turtle.Turtle()
+t.hideturtle()
+t.penup()
+turtle.tracer(0)
+turtle.colormode(255)
+debut, arrivee = (255, 183, 3), (123, 47, 247)
+for k in range(1, 501):
+    angle = math.radians(k * 360 / PHI ** 2)
+    rayon = 6.6 * math.sqrt(k)
+    t.goto(rayon * math.cos(angle), rayon * math.sin(angle))
+    couleur = [round(d + (a - d) * k / 500) for d, a in zip(debut, arrivee)]
+    t.dot(6, tuple(couleur))
+turtle.update()
+turtle.done()</pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/tournesol-python.png?v=a7b0de9926" alt="Le tournesol, dessiné par Python avec turtle" loading="lazy"></div>
+  </div><p class="petit">Avec matplotlib, un module à installer en plus : 10 lignes, pour un dessin proche.</p></section><section class="comparer" id="tableau"><h2>Trois diagrammes d'un coup</h2><p>Barres, courbe et camembert sur la même page.</p><div class="duo">
+    <div><h3>4 lignes <span class="langage">Westyn</span></h3><pre class="code replie">ventes = [<span class="num">3</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">6</span>]
+<span class="fon">histo</span> (<span class="num">0</span>, <span class="num">0</span>) ventes <span class="fon">couleur</span> <span class="txt">&quot;#3a86ff&quot;</span>
+<span class="fon">courbe</span> (<span class="num">5.5</span>, <span class="num">0</span>) ventes <span class="fon">couleur</span> <span class="txt">&quot;#e63946&quot;</span>
+<span class="fon">camembert</span> (<span class="num">14</span>, <span class="num">3</span>) ventes <span class="fon">rayon</span> <span class="num">3</span></pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/tableau-westyn.svg?v=4ebf556c9e" alt="Trois diagrammes d'un coup, dessiné par Westyn" loading="lazy"></div>
+    <div><h3>59 lignes <span class="langage">Python, avec turtle</span></h3><pre class="code replie">import math
+import turtle
+
+CM = 30
+ventes = [3, 5, 4, 6]
+couleurs = [&quot;#1f77b4&quot;, &quot;#ff9f1c&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;]
+t = turtle.Turtle()
+t.hideturtle()
+t.speed(0)
+t.penup()
+
+
+def aller(x, y):
+    t.goto((x - 8.5) * CM, (y - 3) * CM)
+
+
+def ecrire(x, y, texte, couleur=&quot;black&quot;):
+    aller(x, y)
+    t.color(couleur)
+    t.write(texte, align=&quot;center&quot;, font=(&quot;Arial&quot;, 10))
+
+
+def trait(x1, y1, x2, y2, couleur=&quot;black&quot;):
+    aller(x1, y1)
+    t.color(couleur)
+    t.pendown()
+    aller(x2, y2)
+    t.penup()
+
+
+def histogramme(x, y, valeurs, couleur):
+    for i, v in enumerate(valeurs):
+        aller(x + i, y)
+        t.color(&quot;white&quot;, couleur)
+        t.begin_fill()
+        for dx, dy in [(1, 0), (1, v), (0, v), (0, 0)]:
+            aller(x + i + dx, y + dy)
+        t.end_fill()
+        ecrire(x + i + 0.5, y + v + 0.1, v)
+    trait(x, y, x + len(valeurs), y)
+
+
+def courbe(x, y, valeurs, couleur):
+    trait(x, y, x + len(valeurs), y)
+    for i, v in enumerate(valeurs):
+        if i &gt; 0:
+            trait(x + i - 0.5, y + valeurs[i - 1], x + i + 0.5, y + v, couleur)
+        aller(x + i + 0.5, y + v)
+        t.dot(5, couleur)
+        ecrire(x + i + 0.5, y + v + 0.15, v)
+
+
+def camembert(x, y, valeurs, rayon):
+    angle = 90
+    for v, couleur in zip(valeurs, couleurs):
+        part = 360 * v / sum(valeurs)
+        aller(x, y)
+        t.setheading(angle)
+        t.color(&quot;white&quot;, couleur)
+        t.begin_fill()
+        t.forward(rayon * CM)
+        t.right(90)
+        t.circle(-rayon * CM, part)
+        aller(x, y)
+        t.end_fill()
+        milieu = math.radians(angle - part / 2)
+        ecrire(x + 0.65 * rayon * math.cos(milieu), y + 0.65 * rayon * math.sin(milieu) - 0.25, v, &quot;white&quot;)
+        angle -= part
+
+
+histogramme(0, 0, ventes, &quot;#3a86ff&quot;)
+courbe(5.5, 0, ventes, &quot;#e63946&quot;)
+camembert(14, 3, ventes, 3)
+turtle.done()</pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/tableau-python.png?v=4d8ab8d3ef" alt="Trois diagrammes d'un coup, dessiné par Python avec turtle" loading="lazy"></div>
+  </div><p class="petit">Avec matplotlib, un module à installer en plus : 10 lignes, pour un dessin proche.</p></section><section class="comparer" id="allumettes"><h2>Un cerveau qui joue</h2><p>L'ordinateur joue aux allumettes contre lui-même, 10 coups d'avance. Les deux programmes affichent exactement le même texte.</p><div class="duo">
+    <div><h3>18 lignes <span class="langage">Westyn</span></h3><pre class="code replie"><span class="mot">fn</span> suites(tas, joueur)
+    r = []
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">min</span>(<span class="num">3</span>, tas) pas <span class="num">1</span>) r = <span class="fon">ajoute</span>(r, tas - k)
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+<span class="mot">fn</span> note(tas, joueur)
+    <span class="mot">si</span> tas == <span class="num">0</span> <span class="mot">ret</span> -<span class="num">100</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+tas = <span class="num">10</span>
+joueur = <span class="num">1</span>
+<span class="mot">tq</span> tas &gt; <span class="num">0</span>
+    suivant = <span class="fon">cerveau</span>(tas, joueur, <span class="num">10</span>)
+    <span class="fon">affl</span> <span class="txt">&quot;joueur &quot;</span>, joueur, <span class="txt">&quot; prend &quot;</span>, tas - suivant, <span class="txt">&quot;, reste &quot;</span>, suivant
+    tas = suivant
+    joueur = <span class="num">3</span> - joueur
+<span class="mot">fin</span>
+<span class="fon">affl</span> <span class="txt">&quot;le joueur &quot;</span>, <span class="num">3</span> - joueur, <span class="txt">&quot; gagne&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">joueur 1 prend 2, reste 8
+joueur 2 prend 1, reste 7
+joueur 1 prend 3, reste 4
+joueur 2 prend 1, reste 3
+joueur 1 prend 3, reste 0
+le joueur 1 gagne</pre></div>
+    <div><h3>29 lignes <span class="langage">Python</span></h3><pre class="code replie">def suites(tas, joueur):
+    return [tas - k for k in range(1, min(3, tas) + 1)]
+
+
+def note(tas, joueur):
+    return -100 if tas == 0 else 0
+
+
+def valeur(jeu, joueur, coups, bas, haut):
+    possibles = suites(jeu, joueur)
+    if coups == 0 or not possibles:
+        n = note(jeu, joueur)
+        return n + coups if n &gt; 0 else n - coups if n &lt; 0 else 0
+    for s in possibles:
+        bas = max(bas, -valeur(s, 3 - joueur, coups - 1, -haut, -bas))
+        if bas &gt;= haut:
+            break
+    return bas
+
+
+def cerveau(jeu, joueur, coups):
+    choix, meilleure = jeu, -10**15
+    for s in suites(jeu, joueur):
+        v = -valeur(s, 3 - joueur, coups - 1, -10**15, -meilleure)
+        if v &gt; meilleure:
+            choix, meilleure = s, v
+    return choix
+
+
+tas = 10
+joueur = 1
+while tas &gt; 0:
+    suivant = cerveau(tas, joueur, 10)
+    print(f&quot;joueur {joueur} prend {tas - suivant}, reste {suivant}&quot;)
+    tas = suivant
+    joueur = 3 - joueur
+print(f&quot;le joueur {3 - joueur} gagne&quot;)</pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">joueur 1 prend 2, reste 8
+joueur 2 prend 1, reste 7
+joueur 1 prend 3, reste 4
+joueur 2 prend 1, reste 3
+joueur 1 prend 3, reste 0
+le joueur 1 gagne</pre></div>
+  </div></section>
+<section class="tuto"><p class="suite">Python reste le langage à connaître pour les études et le métier. Westyn sert à commencer en français, et à dessiner sans rien installer d'autre.</p></section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

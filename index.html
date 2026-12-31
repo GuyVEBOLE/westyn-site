@@ -27,13 +27,13 @@
 </script>
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -49,6 +49,18 @@
     <img class="hero-logo" src="assets/logo.svg" alt="Logo Westyn">
     <figcaption class="auteur">Un langage créé par <strong>Guy VEBOLE</strong>,<br>IT Workplace Specialist</figcaption>
   </figure>
+</section>
+
+<section class="vitrine">
+  <div class="vitrine-tete">
+    <div>
+      <h2>Un moteur qui tourne, coupé en deux</h2>
+      <p>Les quatre temps d'un moteur à explosion, en relief, expliqués pendant qu'ils se déroulent. 833 lignes de Westyn.</p>
+    </div>
+    <strong class="sceau"><img src="assets/icone.svg" alt="" width="40" height="40">100&nbsp;% fait avec Westyn</strong>
+  </div>
+  <video poster="images/moteur.jpg" autoplay muted loop playsinline controls aria-label="Un moteur à quatre temps coupé en deux, animé par un programme Westyn"><source src="images/moteur.webm" type="video/webm"><source src="images/moteur.mp4" type="video/mp4"></video>
+  <p class="boutons"><a class="bouton" href="programme-moteur.html">Voir le programme</a> <a class="bouton clair" href="tutoriel-moteur.html">Faire bouger un piston, pas à pas</a></p>
 </section>
 
 <a class="defi-bande" id="defi-bande" href="defi.html"><img src="images/medaille.svg" alt=""><div><strong>Le défi de la semaine</strong><span>Un dessin à programmer en Westyn, le vote des lecteurs, une médaille.</span></div><b>Relever le défi</b></a>
@@ -83,6 +95,45 @@ turtle.done()</pre>
   lever le crayon, la déplacer au bas de chaque cercle puis le reposer, car <code>circle</code> part du bord du cercle et non de son centre.
   Les deux images sont les résultats réels des deux programmes. turtle, le module de dessin fourni avec Python, trace chaque cercle comme un polygone :
   l'option <code>steps</code> de <code>circle</code> permet de les lisser.</p>
+  <h2>Le même camembert</h2>
+  <div class="duo">
+    <div><h3>1 ligne <span class="langage">Westyn</span></h3><pre class="code replie"><span class="fon">camembert</span> [<span class="num">600</span>, <span class="num">320</span>, <span class="num">150</span>, <span class="num">90</span>, <span class="num">40</span>] <span class="fon">noms</span> [<span class="txt">&quot;loyer&quot;</span>, <span class="txt">&quot;courses&quot;</span>, <span class="txt">&quot;voiture&quot;</span>, <span class="txt">&quot;loisirs&quot;</span>, <span class="txt">&quot;livres&quot;</span>]</pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/camembert-westyn.svg?v=b627d65bb1" alt="Un camembert, dessiné par Westyn" loading="lazy"></div>
+    <div><h3>33 lignes <span class="langage">Python, avec turtle</span></h3><pre class="code replie">import math
+import turtle
+
+valeurs = [600, 320, 150, 90, 40]
+noms = [&quot;loyer&quot;, &quot;courses&quot;, &quot;voiture&quot;, &quot;loisirs&quot;, &quot;livres&quot;]
+couleurs = [&quot;#1f77b4&quot;, &quot;#ff9f1c&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;, &quot;#9467bd&quot;]
+R = 120
+t = turtle.Turtle()
+t.hideturtle()
+t.speed(0)
+t.penup()
+angle = 90
+for valeur, nom, couleur in zip(valeurs, noms, couleurs):
+    part = 360 * valeur / sum(valeurs)
+    t.goto(0, 0)
+    t.setheading(angle)
+    t.color(&quot;white&quot;, couleur)
+    t.begin_fill()
+    t.pendown()
+    t.forward(R)
+    t.right(90)
+    t.circle(-R, part)
+    t.goto(0, 0)
+    t.penup()
+    t.end_fill()
+    milieu = math.radians(angle - part / 2)
+    t.goto(0.65 * R * math.cos(milieu), 0.65 * R * math.sin(milieu) - 8)
+    t.color(&quot;white&quot;)
+    t.write(valeur, align=&quot;center&quot;, font=(&quot;Arial&quot;, 11))
+    t.goto(1.25 * R * math.cos(milieu), 1.15 * R * math.sin(milieu) - 8)
+    t.color(&quot;black&quot;)
+    t.write(nom, align=&quot;center&quot;, font=(&quot;Arial&quot;, 11))
+    angle -= part
+turtle.done()</pre><div class="res-titre">Le dessin obtenu</div><img class="resultat" src="images/camembert-python.png?v=4af72cacdc" alt="Un camembert, dessiné par Python avec turtle" loading="lazy"></div>
+  </div><p class="petit">Avec matplotlib, un module à installer en plus : 6 lignes, pour un dessin proche.</p>
+  <p class="boutons"><a class="bouton" href="westyn-et-python.html">Toutes les comparaisons avec Python</a></p>
 </section>
 
 <section class="duo">
@@ -108,7 +159,7 @@ Meilleure note : 17</pre>
     <pre class="code"><span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">35</span>)
     a = k * <span class="num">10</span>
     c = <span class="fon">melange</span>(<span class="txt">&quot;#0e8c8c&quot;</span>, <span class="txt">&quot;#e9a23b&quot;</span>, k / <span class="num">35</span>)
-    <span class="fon">cercle</span> (<span class="num">3</span> * <span class="fon">cos</span>(a), <span class="num">3</span> * <span class="fon">sin</span>(a)) rayon <span class="num">3</span> couleur c
+    <span class="fon">cercle</span> (<span class="num">3</span> * <span class="fon">cos</span>(a), <span class="num">3</span> * <span class="fon">sin</span>(a)) <span class="fon">rayon</span> <span class="num">3</span> <span class="fon">couleur</span> c
 <span class="mot">fin</span></pre>
     <div class="res-titre">Le dessin obtenu</div>
     <img class="rosace" src="images/rosace.svg" alt="Rosace de 36 cercles, du bleu-vert au doré">
@@ -117,14 +168,14 @@ Meilleure note : 17</pre>
 
 <section class="atouts">
   <div><h3>Tout en français</h3><p>Les mots du langage, les messages d'erreur et l'aide : <code>wy aide cercle</code> explique chaque mot avec un exemple.</p></div>
-  <div><h3>Des dessins tout de suite</h3><p><code>cercle</code>, <code>ligne</code>, <code>forme</code>, <code>ecris</code> : le dessin s'ouvre dans le navigateur. Des animations, des sons, des formulaires.</p></div>
+  <div><h3>Des dessins tout de suite</h3><p><code>cercle</code>, <code>rectangle</code>, <code>histo</code>, <code>motif</code> : le dessin s'ouvre dans le navigateur. Des animations, des sons, des formulaires.</p></div>
   <div><h3>Rapide quand il le faut</h3><p><code>wy run</code> pour essayer, <code>wy build</code> pour fabriquer un vrai programme Windows : des millions de calculs en moins d'une seconde.</p></div>
   <div><h3>Gratuit, sans abonnement</h3><p>Westyn fonctionne seul, sans compte et sans connexion. Un élève ou un étudiant peut tout faire sans rien payer.</p></div>
 </section>
 
 <section class="apercu">
   <h2>Fait avec Westyn</h2>
-  <div class="vignettes"><a href="galerie.html#station_meteo"><img src="images/station_meteo.jpg" alt="Station météo" loading="lazy"></a><a href="galerie.html#velib"><img src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?" loading="lazy"></a><a href="galerie.html#ma_commune"><img src="images/ma_commune.jpg" alt="Ma commune en carte" loading="lazy"></a><a href="galerie.html#tennis"><img src="images/tennis.jpg" alt="Tennis" loading="lazy"></a></div>
+  <div class="vignettes"><a href="galerie.html#grand_spectacle"><img src="images/grand_spectacle.jpg" alt="Le grand spectacle" loading="lazy"></a><a href="galerie.html#dames"><img src="images/dames.jpg" alt="Jeu de dames" loading="lazy"></a><a href="galerie.html#velib"><img src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?" loading="lazy"></a><a href="galerie.html#vitrine7"><img src="images/vitrine7.jpg" alt="L&#x27;art des grilles" loading="lazy"></a></div>
   <p><a href="galerie.html">Toute la galerie →</a></p>
 </section>
 

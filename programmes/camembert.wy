@@ -1,0 +1,11 @@
+# CAMEMBERT — le même budget en barres et en quartiers
+depenses = [600, 320, 150, 90, 40]
+postes = ["loyer", "courses", "voiture", "loisirs", "livres"]
+couleurs = ["#1f77b4", "#ff9f1c", "#2ca02c", "#d62728", "#9467bd"]
+
+fn k(i, v)          # la barre est plus large quand la valeur est grande
+    ret 1 + v / 300
+fin
+
+histo depenses noms postes largeur k hauteur 6 couleur couleurs
+camembert (15, 3) depenses noms postes rayon 3 couleur couleurs

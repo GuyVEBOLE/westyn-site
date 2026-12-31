@@ -1,0 +1,570 @@
+# TISSEMOTS — trouver le plus de mots possible dans 16 lettres, en 3 minutes.
+# - Les lettres d'un mot se touchent (aussi en diagonale) ; chaque lettre sert une seule fois par mot.
+# - 3 lettres au moins ; pluriels et formes conjuguées comptent ; pas d'accents, pas de noms propres.
+# - 3 ou 4 lettres : 1 point, 5 : 2 points, 6 : 3 points, 7 : 5 points, 8 et plus : 11 points.
+# À la souris : cliquer les lettres l'une après l'autre, puis encore une fois la dernière (ou « Valider »).
+# Au clavier : taper le mot, puis Entrée ; Échap efface.
+# À la fin, l'ordinateur montre les mots courants manqués : cliquer sur un mot le tisse dans la grille.
+# Un mot rare du dictionnaire est accepté aussi, et compte en plus.
+# Lancer :  wy run exemples/tissemots.wy      (sans Internet ; les mots sont dans 2 fichiers .txt, à côté)
+# Les mots viennent du dictionnaire libre de Grammalecte (licence MPL 2.0, https://grammalecte.net),
+# les mots courants des fréquences de wordfreq (Robyn Speer, licence CC BY-SA 4.0).
+
+DUREE = 180                                  # la durée d'une partie, en secondes
+MOTS_MINI = 40                               # une grille qui cache moins de mots courants est retirée au sort
+
+# ---------------- les mots : une ligne par début de 3 lettres, « CHA CHAT CHATS CHATON… »
+de f ["tissemots_mots.txt", "tissemots_courants.txt"]
+    si non existe(f) affl "Il manque le fichier ", f, " : il doit être à côté de tissemots.wy."
+fin
+
+fn debuts(liste)
+    r = [""]
+    de k interv(2 a taille(liste)) r = ajoute(r, morceau(liste[k], 1, 3))
+    ret r
+fin
+MOTS = lignes(lis_fichier("tissemots_mots.txt"))             # tous les mots acceptés
+DEBUTS = debuts(MOTS)
+COURANTS = lignes(lis_fichier("tissemots_courants.txt"))     # les mots courants
+DEBUTS_COURANTS = debuts(COURANTS)
+
+fn dans_le_dictionnaire(mot)
+    glob MOTS, DEBUTS
+    p = position(DEBUTS, morceau(mot, 1, 3))
+    si p == 0
+        ret faux
+    fin
+    m = decoupe(MOTS[p], " ")
+    ret contient(morceau(m, 2, taille(m)), mot)
+fin
+
+# ---------------- la grille : 16 cases, de gauche à droite et de haut en bas
+fn voisins(i)
+    r = []
+    rang = entier((i - 1) / 4)
+    col = (i - 1) % 4
+    de k interv(1 a 16)
+        si k != i et abs(entier((k - 1) / 4) - rang) <= 1 et abs((k - 1) % 4 - col) <= 1
+            r = ajoute(r, k)
+        fin
+    fin
+    ret r
+fin
+VOISINS = []
+de i interv(1 a 16) VOISINS = ajoute(VOISINS, voisins(i))
+LETTRES = [""]
+
+# n lettres prises au hasard dans un sac, sans les remettre.
+fn pioche(sac, n)
+    r = []
+    de k interv(1 a n)
+        i = alea(1, taille(sac))
+        r = ajoute(r, sac[i])
+        sac[i] = sac[taille(sac)]
+        sac = morceau(sac, 1, taille(sac) - 1)
+    fin
+    ret r
+fin
+
+# 7 voyelles et 9 consonnes, les plus courantes en français étant plus nombreuses dans le sac.
+fn tirage()
+    voyelles = decoupe("E E E E E E A A A A I I I I O O O U U U Y", " ")
+    consonnes = decoupe("S S S S N N N R R R R T T T T L L L D D C C M M P P B F G H V Q J X Z K", " ")
+    r = pioche(voyelles, 7)
+    de l pioche(consonnes, 9) r = ajoute(r, l)
+    ret pioche(r, 16)
+fin
+
+# Un Q qui ne touche aucun U ne servirait à rien : la grille est alors retirée au sort.
+fn q_sans_u()
+    glob LETTRES, VOISINS
+    q = position(LETTRES, "Q")
+    si q == 0
+        ret faux
+    fin
+    de v VOISINS[q]
+        si LETTRES[v] == "U"
+            ret faux
+        fin
+    fin
+    ret vrai
+fin
+
+# Peut-on finir d'écrire le mot, à partir de sa n-ième lettre, en continuant le chemin ? [0] : non.
+fn suis(mot, n, chemin)
+    glob LETTRES, VOISINS
+    si n > taille(mot)
+        ret chemin
+    fin
+    de v VOISINS[chemin[taille(chemin)]]
+        si LETTRES[v] == morceau(mot, n, n) et non contient(chemin, v)
+            r = suis(mot, n + 1, ajoute(chemin, v))
+            si r[1] > 0
+                ret r
+            fin
+        fin
+    fin
+    ret [0]
+fin
+
+# Les cases qui écrivent le mot dans la grille, ou [0].
+fn chemin_du_mot(mot)
+    glob LETTRES
+    de i interv(1 a 16)
+        si LETTRES[i] == morceau(mot, 1, 1)
+            r = suis(mot, 2, [i])
+            si r[1] > 0
+                ret r
+            fin
+        fin
+    fin
+    ret [0]
+fin
+
+# Tous les mots courants de la grille. On part des débuts de 3 lettres qu'elle permet, et on n'essaie que leurs mots.
+fn tous_les_mots()
+    glob LETTRES, VOISINS, COURANTS, DEBUTS_COURANTS
+    vus = [""]
+    r = [""]
+    de i interv(1 a 16)
+        de j VOISINS[i]
+            de k VOISINS[j]
+                si k != i
+                    d = LETTRES[i] + LETTRES[j] + LETTRES[k]
+                    si non contient(vus, d)
+                        vus = ajoute(vus, d)
+                        p = position(DEBUTS_COURANTS, d)
+                        si p > 0
+                            liste = decoupe(COURANTS[p], " ")
+                            de m interv(2 a taille(liste))
+                                c = chemin_du_mot(liste[m])
+                                si c[1] > 0
+                                    r = ajoute(r, liste[m])
+                                fin
+                            fin
+                        fin
+                    fin
+                fin
+            fin
+        fin
+    fin
+    ret morceau(r, 2, taille(r))
+fin
+
+fn points(mot)
+    n = taille(mot)
+    si n <= 4 ret 1
+    si n == 5 ret 2
+    si n == 6 ret 3
+    si n == 7 ret 5
+    ret 11
+fin
+
+# Combien de mots de la première liste sont aussi dans la seconde ?
+fn communs(a, b)
+    n = 0
+    de m a
+        si contient(b, m)
+            n = n + 1
+        fin
+    fin
+    ret n
+fin
+
+fn total(liste)
+    t = 0
+    de m liste t = t + points(m)
+    ret t
+fin
+
+# Les mots de la liste qui ne sont pas dans l'autre, les plus longs d'abord.
+fn manques(liste, trouves)
+    r = [""]
+    de n interv(12 a 3)
+        de m liste
+            si taille(m) == n et non contient(trouves, m)
+                r = ajoute(r, m)
+            fin
+        fin
+    fin
+    ret morceau(r, 2, taille(r))
+fin
+
+# ---------------- le dessin : une case mesure 2 cm, la grille est entre (0, 0) et (8.6, 8.6)
+SON = vrai
+FIL = "#e4572e"
+LIN = "#f4efe4"
+NUIT = "#16324f"
+
+fn bruit(nom)
+    glob SON
+    si SON
+        son(nom)
+    fin
+fin
+
+fn case_x(i)
+    ret 1 + 2.2 * ((i - 1) % 4)
+fin
+fn case_y(i)
+    ret 7.6 - 2.2 * entier((i - 1) / 4)
+fin
+
+fn rectangle(x1, y1, x2, y2, c, b)
+    forme [x1, x2, x2, x1], [y1, y1, y2, y2] couleur c bord b
+fin
+
+# Un bout de fil épais entre deux points.
+fn fil(x1, y1, x2, y2, epais, c)
+    l = racine((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1))
+    dx = 0.0 - (y2 - y1) / l * epais
+    dy = (x2 - x1) / l * epais
+    forme [x1 + dx, x2 + dx, x2 - dx, x1 - dx], [y1 + dy, y2 + dy, y2 - dy, y1 - dy] couleur c
+fin
+
+# Le carré de lin d'une lettre et ses points de couture.
+fn carre_lettre(i, choisi)
+    glob FIL, LIN
+    x = case_x(i)
+    y = case_y(i)
+    fond = LIN
+    couture = "#b9ad95"
+    si choisi
+        fond = "#ffd98a"
+        couture = FIL
+    fin
+    rectangle(x - 0.95, y - 1.03, x + 1.03, y + 0.95, "#0e2338", "#0e2338")
+    rectangle(x - 1, y - 1, x + 1, y + 1, fond, fond)
+    de k interv(0 a 5)
+        a = 0.0 - 0.8 + 0.3 * k
+        ligne (x + a, y - 0.86) a (x + a + 0.15, y - 0.86) couleur couture
+        ligne (x + a, y + 0.86) a (x + a + 0.15, y + 0.86) couleur couture
+        ligne (x - 0.86, y + a) a (x - 0.86, y + a + 0.15) couleur couture
+        ligne (x + 0.86, y + a) a (x + 0.86, y + a + 0.15) couleur couture
+    fin
+fin
+
+# Les 16 carrés, le fil qui passe par les cases du chemin, puis les lettres par-dessus.
+fn grille(chemin)
+    glob LETTRES, FIL, NUIT
+    de i interv(1 a 16) carre_lettre(i, contient(chemin, i))
+    si chemin[1] > 0
+        de k interv(1 a taille(chemin))
+            x = case_x(chemin[k])
+            y = case_y(chemin[k])
+            si k > 1
+                fil(case_x(chemin[k - 1]), case_y(chemin[k - 1]), x, y, 0.07, FIL)
+            fin
+            point (x, y) rayon 0.16 couleur FIL
+        fin
+    fin
+    de i interv(1 a 16)
+        ecris (case_x(i), case_y(i) - 0.4) LETTRES[i] taille 1.1 couleur NUIT
+    fin
+fin
+
+fn bouton(k, libelle, fort)
+    glob FIL, LIN
+    x = 9.4 + 3.95 * ((k - 1) % 2)
+    y = 0.95 * (1 - entier((k - 1) / 2))
+    fond = "#23486d"
+    si fort
+        fond = FIL
+    fin
+    rectangle(x, y, x + 3.75, y + 0.78, fond, fond)
+    ecris (x + 1.87, y + 0.26) libelle taille 0.36 couleur LIN
+fin
+
+# Le bouton cliqué, 1 à 4, ou 0.
+fn bouton_clique(p)
+    de k interv(1 a 4)
+        x = 9.4 + 3.95 * ((k - 1) % 2)
+        y = 0.95 * (1 - entier((k - 1) / 2))
+        si p[1] >= x et p[1] <= x + 3.75 et p[2] >= y et p[2] <= y + 0.78
+            ret k
+        fin
+    fin
+    ret 0
+fin
+
+# La case cliquée, ou 0 (les coins ne comptent pas : on passe plus facilement en diagonale).
+fn case_cliquee(p)
+    de i interv(1 a 16)
+        si abs(p[1] - case_x(i)) + abs(p[2] - case_y(i)) < 1.6 et abs(p[1] - case_x(i)) < 1 et abs(p[2] - case_y(i)) < 1
+            ret i
+        fin
+    fin
+    ret 0
+fin
+
+fn pluriel(n)
+    si n > 1 ret "s"
+    ret ""
+fin
+
+fn son_texte()
+    glob SON
+    si SON
+        ret "Son : oui"
+    fin
+    ret "Son : non"
+fin
+
+fn toile()
+    glob NUIT
+    efface()
+    rectangle(-0.7, -0.7, 17.8, 9.3, NUIT, NUIT)
+fin
+
+# Où écrire le mot n° k d'une liste, sur 3 colonnes de 11 lignes.
+fn mot_x(k)
+    ret 10.65 + 2.62 * entier((k - 1) / 11)
+fin
+fn mot_y(k)
+    ret 6.05 - 0.36 * ((k - 1) % 11)
+fin
+
+fn ecran_jeu(chemin, mot, message, trouves, reste)
+    glob DUREE, FIL, LIN
+    toile()
+    grille(chemin)
+    s = reste % 60
+    t = texte(s)
+    si s < 10
+        t = "0" + t
+    fin
+    couleur_temps = "#f2b134"
+    si reste <= 15
+        couleur_temps = "#ff7a5c"
+    fin
+    ecris (10.55, 8.25) texte(entier(reste / 60)) + ":" + t taille 0.75 couleur LIN
+    n = taille(trouves) - 1                  # (le premier élément de la liste est vide)
+    ecris (14.6, 8.3) texte(total(trouves) - 1) + " point" + pluriel(total(trouves) - 1) + ", " + texte(n) + " mot" + pluriel(n) taille 0.42 couleur LIN
+    rectangle(9.4, 7.85, 17.1, 7.97, "#23486d", "#23486d")          # le temps qui reste
+    si reste > 0
+        rectangle(9.4, 7.85, 9.4 + 7.7 * reste / DUREE, 7.97, couleur_temps, couleur_temps)
+    fin
+    si mot == ""
+        ecris (13.25, 7.0) message taille 0.36 couleur "#c9d6e3"
+    sinon
+        ecris (13.25, 6.9) mot taille 0.7 couleur "#ffd98a"
+    fin
+    premier = max(0, n - 33)                 # les 33 derniers mots trouvés
+    de k interv(1 a 33)
+        si k <= n
+            ecris (mot_x(k), mot_y(k)) trouves[premier + k + 1] taille 0.27 couleur LIN
+        fin
+    fin
+    bouton(1, "Valider", vrai)
+    bouton(2, "Effacer", faux)
+    bouton(3, "Terminer", faux)
+    bouton(4, son_texte(), faux)
+fin
+
+fn ecran_fin(chemin, mot, trouves, oublies, solutions, page)
+    glob LIN
+    toile()
+    grille(chemin)
+    n = taille(trouves) - 1
+    connus = communs(trouves, solutions)
+    ecris (13.25, 8.3) texte(n) + " mot" + pluriel(n) + ", " + texte(total(trouves) - 1) + " point" + pluriel(total(trouves) - 1) taille 0.5 couleur LIN
+    t = texte(connus) + " des " + texte(taille(solutions)) + " mots courants de la grille"
+    si n > connus
+        t = t + ", " + texte(n - connus) + " en plus"
+    fin
+    ecris (13.25, 7.6) t taille 0.34 couleur "#ffd98a"
+    pages = entier((taille(oublies) + 32) / 33)
+    si pages == 0
+        ecris (13.25, 5) "Vous avez trouvé tous les mots courants !" taille 0.4 couleur LIN
+    sinon
+        ecris (13.25, 6.85) "Mots courants manqués, page " + texte(page) + " sur " + texte(pages) + " : cliquez pour voir" taille 0.28 couleur "#c9d6e3"
+    fin
+    de k interv(1 a 33)
+        rang = 33 * (page - 1) + k
+        si rang <= taille(oublies)
+            m = oublies[rang]
+            c = LIN
+            si m == mot
+                c = "#f2b134"
+            fin
+            ecris (mot_x(k), mot_y(k)) m taille 0.27 couleur c
+        fin
+    fin
+    bouton(1, "Nouvelle grille", vrai)
+    bouton(2, "Page suivante", faux)
+    bouton(3, "Page précédente", faux)
+    bouton(4, son_texte(), faux)
+fin
+
+# ---------------- la partie
+CHEMIN = [0]                                 # les cases choisies ([0] : aucune)
+MOT = ""
+TROUVES = [""]                               # les mots trouvés, après un premier élément vide
+MESSAGE = ""
+
+fn oublie_mot(message)
+    glob CHEMIN, MOT, MESSAGE
+    CHEMIN = [0]
+    MOT = ""
+    MESSAGE = message
+fin
+
+fn valide(solutions)
+    glob MOT, TROUVES
+    m = MOT
+    si m == ""
+        ret
+    fin
+    si taille(m) < 3
+        bruit("erreur")
+        oublie_mot(m + " : il faut 3 lettres au moins")
+    sinon
+        si contient(TROUVES, m)
+            bruit("erreur")
+            oublie_mot(m + " : déjà trouvé")
+        sinon
+            si contient(solutions, m) ou dans_le_dictionnaire(m)
+                bruit("clochette")
+                TROUVES = ajoute(TROUVES, m)
+                affl m, " +", points(m)
+                si contient(solutions, m)
+                    oublie_mot(m + " : +" + texte(points(m)))
+                sinon
+                    oublie_mot(m + " : +" + texte(points(m)) + ", mot rare !")
+                fin
+            sinon
+                bruit("erreur")
+                oublie_mot(m + " n'est pas dans le dictionnaire")
+            fin
+        fin
+    fin
+fin
+
+fn clic_case(c, solutions)
+    glob CHEMIN, MOT, MESSAGE, LETTRES, VOISINS
+    si CHEMIN[1] == 0
+        CHEMIN = [c]
+        MOT = LETTRES[c]
+        bruit("tac")
+        ret
+    fin
+    dernier = CHEMIN[taille(CHEMIN)]
+    si c == dernier
+        valide(solutions)
+        ret
+    fin
+    si contient(CHEMIN, c)                   # une lettre déjà prise : on revient jusqu'à elle
+        CHEMIN = morceau(CHEMIN, 1, position(CHEMIN, c))
+        MOT = ""
+        de i CHEMIN MOT = MOT + LETTRES[i]
+        bruit("toc")
+        ret
+    fin
+    si contient(VOISINS[dernier], c)
+        CHEMIN = ajoute(CHEMIN, c)
+        MOT = MOT + LETTRES[c]
+        bruit("tac")
+    sinon
+        bruit("erreur")
+        oublie_mot("Les lettres doivent se toucher")
+    fin
+fin
+
+# Une touche : on cherche un chemin pour tout le mot tapé (il peut changer de route en cours de mot).
+fn touche_tapee(t, solutions)
+    glob CHEMIN, MOT, LETTRES
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+    si t == "entree"
+        valide(solutions)
+    fin
+    si t == "echap"
+        oublie_mot("")
+    fin
+    si taille(t) == 1 et contient(alphabet, t)
+        l = morceau("ABCDEFGHIJKLMNOPQRSTUVWXYZ", position(alphabet, t), position(alphabet, t))
+        c = chemin_du_mot(MOT + l)
+        si c[1] > 0
+            CHEMIN = c
+            MOT = MOT + l
+            bruit("tac")
+        sinon
+            bruit("erreur")
+        fin
+    fin
+fin
+
+fn partie()
+    glob LETTRES, CHEMIN, MOT, TROUVES, MESSAGE, SON, DUREE, MOTS_MINI
+    LETTRES = tirage()
+    solutions = tous_les_mots()
+    tq taille(solutions) < MOTS_MINI ou q_sans_u()
+        LETTRES = tirage()
+        solutions = tous_les_mots()
+    fin
+    TROUVES = [""]
+    oublie_mot("Cliquez les lettres, ou tapez un mot")
+    affl "Nouvelle grille : ", taille(solutions), " mots courants"
+    depart = maintenant()
+    reste = DUREE
+    montre_reste = -1
+    tq reste > 0
+        si reste != montre_reste
+            ecran_jeu(CHEMIN, MOT, MESSAGE, TROUVES, reste)
+            montre_reste = reste
+        fin
+        p = clic(0.15)
+        t = touche()                         # les lettres tapées, avant le clic
+        tq t != ""
+            touche_tapee(t, solutions)
+            montre_reste = -1
+            t = touche()
+        fin
+        si taille(p) == 2
+            b = bouton_clique(p)
+            c = case_cliquee(p)
+            si c > 0 clic_case(c, solutions)
+            si b == 1 valide(solutions)
+            si b == 2 oublie_mot("")
+            si b == 4 SON = non SON
+            montre_reste = -1
+            si b == 3 depart = depart - DUREE
+        fin
+        reste = max(0, DUREE - (maintenant() - depart + 86400) % 86400)      # (juste aussi en passant minuit)
+    fin
+    bruit("victoire")
+    affl taille(TROUVES) - 1, " mots, ", total(TROUVES) - 1, " points ; ", communs(TROUVES, solutions), " des ", taille(solutions), " mots courants"
+    oublies = manques(solutions, TROUVES)
+    page = 1
+    pages = max(1, entier((taille(oublies) + 32) / 33))
+    mot = ""
+    chemin = [0]
+    si taille(oublies) > 0                   # le plus long mot manqué est montré tout de suite
+        mot = oublies[1]
+        chemin = chemin_du_mot(mot)
+    fin
+    tq vrai
+        ecran_fin(chemin, mot, TROUVES, oublies, solutions, page)
+        p = clic()
+        b = bouton_clique(p)
+        si b == 1
+            ret
+        fin
+        si b == 2 page = page % pages + 1
+        si b == 3 page = (page + pages - 2) % pages + 1
+        si b == 4 SON = non SON
+        de k interv(1 a 33)
+            rang = 33 * (page - 1) + k
+            si rang <= taille(oublies) et abs(p[1] - mot_x(k)) < 1.3 et p[2] > mot_y(k) - 0.1 et p[2] <= mot_y(k) + 0.26
+                mot = oublies[rang]
+                chemin = chemin_du_mot(mot)
+                bruit("tac")
+            fin
+        fin
+    fin
+fin
+
+fenetre(1130, 650)
+affl "=== Tissemots ==="
+tq vrai
+    partie()
+fin

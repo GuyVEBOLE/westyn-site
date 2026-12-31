@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faire bouger un piston — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : du cercle au piston animé avec un bouton. Le cœur du moteur à explosion de l&#x27;accueil, expliqué pas à pas.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-moteur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Faire bouger un piston — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : du cercle au piston animé avec un bouton. Le cœur du moteur à explosion de l&#x27;accueil, expliqué pas à pas.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-moteur.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>Faire bouger un piston</h1>
+  <p class="chapeau">Le cœur du moteur de la page d'accueil : une manivelle qui tourne, une bielle, un piston qui monte et descend. Niveau : intermédiaire.</p>
+</section>
+<article class="tuto">
+
+<h2>1. Où est le piston ?</h2>
+<p>La manivelle tourne autour de (0, 0). Son bout est à <code>(R × sin(angle), R × cos(angle))</code>. La bielle, de longueur <code>L</code>, relie ce bout au piston, qui reste sur la ligne du milieu. C'est un triangle rectangle : Pythagore donne la hauteur du piston.</p>
+<div class="exemple"><pre class="code">R = <span class="num">1.5</span>                                   <span class="com"># la manivelle</span>
+L = <span class="num">4</span>                                     <span class="com"># la bielle</span>
+angle = <span class="num">60</span>
+
+mx = R * <span class="fon">sin</span>(angle)                       <span class="com"># le bout de la manivelle</span>
+my = R * <span class="fon">cos</span>(angle)
+py = my + √(L² - mx²)                     <span class="com"># Pythagore donne la hauteur du piston</span>
+
+<span class="fon">cercle</span> (<span class="num">0</span>, <span class="num">0</span>) <span class="fon">rayon</span> R <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+<span class="fon">ligne</span> (<span class="num">0</span>, <span class="num">0</span>) a (mx, my) <span class="fon">epaisseur</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e2a4f&quot;</span>
+<span class="fon">ligne</span> (mx, my) a (<span class="num">0</span>, py) <span class="fon">epaisseur</span> <span class="num">0.25</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e8c8c&quot;</span>
+<span class="fon">rectangle</span> (-<span class="num">1</span>, py - <span class="num">0.4</span>) a (<span class="num">1</span>, py + <span class="num">0.8</span>) <span class="fon">coins</span> <span class="num">0.15</span> <span class="fon">couleur</span> <span class="txt">&quot;#c8372d&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">1.1</span>, <span class="num">2</span>) a (-<span class="num">1.1</span>, <span class="num">7</span>) <span class="fon">epaisseur</span> <span class="num">0.12</span>
+<span class="fon">ligne</span> (<span class="num">1.1</span>, <span class="num">2</span>) a (<span class="num">1.1</span>, <span class="num">7</span>) <span class="fon">epaisseur</span> <span class="num">0.12</span>
+<span class="fon">affl</span> <span class="txt">&quot;hauteur du piston : &quot;</span>, <span class="fon">arrondi</span>(py, <span class="num">2</span>), <span class="txt">&quot; cm&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">hauteur du piston : 4.53 cm</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/piston1.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>2. Un tour complet</h2>
+<p>Avant d'animer, on vérifie : le piston est tout en haut à 0° et tout en bas à 180°, et sa course fait 2 × R = 3 cm.</p>
+<div class="exemple"><pre class="code">R = <span class="num">1.5</span>
+L = <span class="num">4</span>
+hauteurs = []
+angles = []
+<span class="mot">de</span> a <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">360</span> pas <span class="num">30</span>)
+    py = R * <span class="fon">cos</span>(a) + √(L² - (R * <span class="fon">sin</span>(a))²)
+    hauteurs = <span class="fon">ajoute</span>(hauteurs, py - (L - R))     <span class="com"># 0 quand le piston est tout en bas</span>
+    angles = <span class="fon">ajoute</span>(angles, <span class="fon">texte</span>(a) + <span class="txt">&quot;°&quot;</span>)
+<span class="mot">fin</span>
+<span class="fon">courbe</span> hauteurs <span class="fon">noms</span> angles <span class="fon">largeur</span> <span class="num">1.5</span> <span class="fon">hauteur</span> <span class="num">5</span> decimales <span class="num">1</span> <span class="fon">couleur</span> <span class="txt">&quot;#c8372d&quot;</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/piston2.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>3. Ça tourne</h2>
+<p>Une animation, c'est toujours la même boucle : <code>efface()</code>, redessiner, attendre un tout petit moment, avancer l'angle. <code>clic(0.04)</code> attend 4 centièmes de seconde et dit si on a cliqué ; <code>dans</code> vérifie que le clic est sur le bouton.</p>
+<div class="exemple"><pre class="code">R = <span class="num">1.5</span>
+L = <span class="num">4</span>
+angle = <span class="num">0</span>
+marche = <span class="mot">vrai</span>
+<span class="fon">fenetre</span>(<span class="num">520</span>, <span class="num">720</span>)
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    <span class="fon">efface</span>()
+    <span class="fon">rectangle</span> (-<span class="num">4</span>, -<span class="num">4</span>) a (<span class="num">4</span>, <span class="num">8</span>) <span class="fon">couleur</span> <span class="txt">&quot;#eef2f8&quot;</span>
+    mx = R * <span class="fon">sin</span>(angle)
+    my = R * <span class="fon">cos</span>(angle)
+    py = my + √(L² - mx²)
+    <span class="fon">cercle</span> (<span class="num">0</span>, <span class="num">0</span>) <span class="fon">rayon</span> R <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+    <span class="fon">ligne</span> (<span class="num">0</span>, <span class="num">0</span>) a (mx, my) <span class="fon">epaisseur</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e2a4f&quot;</span>
+    <span class="fon">ligne</span> (mx, my) a (<span class="num">0</span>, py) <span class="fon">epaisseur</span> <span class="num">0.25</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e8c8c&quot;</span>
+    <span class="fon">rectangle</span> (-<span class="num">1</span>, py - <span class="num">0.4</span>) a (<span class="num">1</span>, py + <span class="num">0.8</span>) <span class="fon">coins</span> <span class="num">0.15</span> <span class="fon">couleur</span> <span class="txt">&quot;#c8372d&quot;</span>
+    <span class="fon">ligne</span> (-<span class="num">1.1</span>, <span class="num">2</span>) a (-<span class="num">1.1</span>, <span class="num">7</span>) <span class="fon">epaisseur</span> <span class="num">0.12</span>
+    <span class="fon">ligne</span> (<span class="num">1.1</span>, <span class="num">2</span>) a (<span class="num">1.1</span>, <span class="num">7</span>) <span class="fon">epaisseur</span> <span class="num">0.12</span>
+
+    <span class="fon">rectangle</span> (-<span class="num">2</span>, -<span class="num">3.5</span>) a (<span class="num">2</span>, -<span class="num">2.3</span>) <span class="fon">coins</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e2a4f&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">0</span>, -<span class="num">3.05</span>) <span class="txt">&quot;Pause ou marche&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+    p = <span class="fon">clic</span>(<span class="num">0.04</span>)                        <span class="com"># attend 4 centièmes de seconde</span>
+    <span class="mot">si</span> <span class="fon">dans</span>(p, -<span class="num">2</span>, -<span class="num">3.5</span>, <span class="num">2</span>, -<span class="num">2.3</span>) marche = <span class="mot">non</span> marche
+    <span class="mot">si</span> marche angle = (angle + <span class="num">6</span>) % <span class="num">360</span>
+<span class="mot">fin</span></pre>
+<div class="res-titre">Le dessin animé obtenu (filmé)</div><video class="dessin" src="images/tutos/piston3.mp4" poster="images/tutos/piston3.png" autoplay muted loop playsinline controls width="360" height="540"></video></div>
+<h2>4. Jusqu'au vrai moteur</h2>
+<p>Le <a href="programme-moteur.html">moteur de l'accueil</a> utilise la même géométrie. En plus : deux tours de manivelle pour un cycle, des soupapes, du relief, et une explication à chaque phase.</p>
+<h2>À vous</h2>
+<ul><li>Changez la vitesse : <code>angle + 6</code> devient <code>angle + 12</code>.</li>
+<li>Ajoutez un deuxième piston, décalé de 180°.</li>
+<li>Coloriez le piston en orange pendant qu'il descend.</li></ul>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

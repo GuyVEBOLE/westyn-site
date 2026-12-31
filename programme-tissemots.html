@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Tissemots — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Tissemots » (570 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-tissemots.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Tissemots — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Tissemots » (570 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-tissemots.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#tissemots">Galerie</a> ›</p>
+  <h1>Tissemots</h1>
+  <p class="chapeau">Le programme complet : 570 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/tissemots.jpg"><img class="apercu-prog" src="images/tissemots.jpg" alt="Tissemots"></a>
+  <p class="actions"><a class="bouton" href="programmes/tissemots.wy" download>Télécharger tissemots.wy</a>
+  <a class="bouton clair" href="galerie.html#tissemots">Retour à la galerie</a></p>
+  <p>À mettre dans le même dossier que le programme : <a href="programmes/tissemots_mots.txt" download>tissemots_mots.txt</a> <a href="programmes/tissemots_courants.txt" download>tissemots_courants.txt</a>.</p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run tissemots.wy</code> ; pour en faire un programme autonome : <code>wy build tissemots.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># TISSEMOTS — trouver le plus de mots possible dans 16 lettres, en 3 minutes.</span>
+<span class="com"># - Les lettres d&#x27;un mot se touchent (aussi en diagonale) ; chaque lettre sert une seule fois par mot.</span>
+<span class="com"># - 3 lettres au moins ; pluriels et formes conjuguées comptent ; pas d&#x27;accents, pas de noms propres.</span>
+<span class="com"># - 3 ou 4 lettres : 1 point, 5 : 2 points, 6 : 3 points, 7 : 5 points, 8 et plus : 11 points.</span>
+<span class="com"># À la souris : cliquer les lettres l&#x27;une après l&#x27;autre, puis encore une fois la dernière (ou « Valider »).</span>
+<span class="com"># Au clavier : taper le mot, puis Entrée ; Échap efface.</span>
+<span class="com"># À la fin, l&#x27;ordinateur montre les mots courants manqués : cliquer sur un mot le tisse dans la grille.</span>
+<span class="com"># Un mot rare du dictionnaire est accepté aussi, et compte en plus.</span>
+<span class="com"># Lancer :  wy run exemples/tissemots.wy      (sans Internet ; les mots sont dans 2 fichiers .txt, à côté)</span>
+<span class="com"># Les mots viennent du dictionnaire libre de Grammalecte (licence MPL 2.0, https://grammalecte.net),</span>
+<span class="com"># les mots courants des fréquences de wordfreq (Robyn Speer, licence CC BY-SA 4.0).</span>
+
+DUREE = <span class="num">180</span>                                  <span class="com"># la durée d&#x27;une partie, en secondes</span>
+MOTS_MINI = <span class="num">40</span>                               <span class="com"># une grille qui cache moins de mots courants est retirée au sort</span>
+
+<span class="com"># ---------------- les mots : une ligne par début de 3 lettres, « CHA CHAT CHATS CHATON… »</span>
+<span class="mot">de</span> f [<span class="txt">&quot;tissemots_mots.txt&quot;</span>, <span class="txt">&quot;tissemots_courants.txt&quot;</span>]
+    <span class="mot">si</span> <span class="mot">non</span> existe(f) <span class="fon">affl</span> <span class="txt">&quot;Il manque le fichier &quot;</span>, f, <span class="txt">&quot; : il doit être à côté de tissemots.wy.&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> debuts(liste)
+    r = [<span class="txt">&quot;&quot;</span>]
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(liste)) r = <span class="fon">ajoute</span>(r, morceau(liste[k], <span class="num">1</span>, <span class="num">3</span>))
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+MOTS = lignes(lis_fichier(<span class="txt">&quot;tissemots_mots.txt&quot;</span>))             <span class="com"># tous les mots acceptés</span>
+DEBUTS = debuts(MOTS)
+COURANTS = lignes(lis_fichier(<span class="txt">&quot;tissemots_courants.txt&quot;</span>))     <span class="com"># les mots courants</span>
+DEBUTS_COURANTS = debuts(COURANTS)
+
+<span class="mot">fn</span> dans_le_dictionnaire(mot)
+    <span class="mot">glob</span> MOTS, DEBUTS
+    p = position(DEBUTS, morceau(mot, <span class="num">1</span>, <span class="num">3</span>))
+    <span class="mot">si</span> p == <span class="num">0</span>
+        <span class="mot">ret</span> <span class="mot">faux</span>
+    <span class="mot">fin</span>
+    m = decoupe(MOTS[p], <span class="txt">&quot; &quot;</span>)
+    <span class="mot">ret</span> contient(morceau(m, <span class="num">2</span>, <span class="fon">taille</span>(m)), mot)
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- la grille : 16 cases, de gauche à droite et de haut en bas</span>
+<span class="mot">fn</span> voisins(i)
+    r = []
+    rang = <span class="fon">entier</span>((i - <span class="num">1</span>) / <span class="num">4</span>)
+    col = (i - <span class="num">1</span>) % <span class="num">4</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">16</span>)
+        <span class="mot">si</span> k != i <span class="mot">et</span> abs(<span class="fon">entier</span>((k - <span class="num">1</span>) / <span class="num">4</span>) - rang) &lt;= <span class="num">1</span> <span class="mot">et</span> abs((k - <span class="num">1</span>) % <span class="num">4</span> - col) &lt;= <span class="num">1</span>
+            r = <span class="fon">ajoute</span>(r, k)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+VOISINS = []
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">16</span>) VOISINS = <span class="fon">ajoute</span>(VOISINS, voisins(i))
+LETTRES = [<span class="txt">&quot;&quot;</span>]
+
+<span class="com"># n lettres prises au hasard dans un sac, sans les remettre.</span>
+<span class="mot">fn</span> pioche(sac, n)
+    r = []
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a n)
+        i = <span class="fon">alea</span>(<span class="num">1</span>, <span class="fon">taille</span>(sac))
+        r = <span class="fon">ajoute</span>(r, sac[i])
+        sac[i] = sac[<span class="fon">taille</span>(sac)]
+        sac = morceau(sac, <span class="num">1</span>, <span class="fon">taille</span>(sac) - <span class="num">1</span>)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+
+<span class="com"># 7 voyelles et 9 consonnes, les plus courantes en français étant plus nombreuses dans le sac.</span>
+<span class="mot">fn</span> tirage()
+    voyelles = decoupe(<span class="txt">&quot;E E E E E E A A A A I I I I O O O U U U Y&quot;</span>, <span class="txt">&quot; &quot;</span>)
+    consonnes = decoupe(<span class="txt">&quot;S S S S N N N R R R R T T T T L L L D D C C M M P P B F G H V Q J X Z K&quot;</span>, <span class="txt">&quot; &quot;</span>)
+    r = pioche(voyelles, <span class="num">7</span>)
+    <span class="mot">de</span> l pioche(consonnes, <span class="num">9</span>) r = <span class="fon">ajoute</span>(r, l)
+    <span class="mot">ret</span> pioche(r, <span class="num">16</span>)
+<span class="mot">fin</span>
+
+<span class="com"># Un Q qui ne touche aucun U ne servirait à rien : la grille est alors retirée au sort.</span>
+<span class="mot">fn</span> q_sans_u()
+    <span class="mot">glob</span> LETTRES, VOISINS
+    q = position(LETTRES, <span class="txt">&quot;Q&quot;</span>)
+    <span class="mot">si</span> q == <span class="num">0</span>
+        <span class="mot">ret</span> <span class="mot">faux</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> v VOISINS[q]
+        <span class="mot">si</span> LETTRES[v] == <span class="txt">&quot;U&quot;</span>
+            <span class="mot">ret</span> <span class="mot">faux</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="mot">vrai</span>
+<span class="mot">fin</span>
+
+<span class="com"># Peut-on finir d&#x27;écrire le mot, à partir de sa n-ième lettre, en continuant le chemin ? [0] : non.</span>
+<span class="mot">fn</span> suis(mot, n, chemin)
+    <span class="mot">glob</span> LETTRES, VOISINS
+    <span class="mot">si</span> n &gt; <span class="fon">taille</span>(mot)
+        <span class="mot">ret</span> chemin
+    <span class="mot">fin</span>
+    <span class="mot">de</span> v VOISINS[chemin[<span class="fon">taille</span>(chemin)]]
+        <span class="mot">si</span> LETTRES[v] == morceau(mot, n, n) <span class="mot">et</span> <span class="mot">non</span> contient(chemin, v)
+            r = suis(mot, n + <span class="num">1</span>, <span class="fon">ajoute</span>(chemin, v))
+            <span class="mot">si</span> r[<span class="num">1</span>] &gt; <span class="num">0</span>
+                <span class="mot">ret</span> r
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> [<span class="num">0</span>]
+<span class="mot">fin</span>
+
+<span class="com"># Les cases qui écrivent le mot dans la grille, ou [0].</span>
+<span class="mot">fn</span> chemin_du_mot(mot)
+    <span class="mot">glob</span> LETTRES
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">16</span>)
+        <span class="mot">si</span> LETTRES[i] == morceau(mot, <span class="num">1</span>, <span class="num">1</span>)
+            r = suis(mot, <span class="num">2</span>, [i])
+            <span class="mot">si</span> r[<span class="num">1</span>] &gt; <span class="num">0</span>
+                <span class="mot">ret</span> r
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> [<span class="num">0</span>]
+<span class="mot">fin</span>
+
+<span class="com"># Tous les mots courants de la grille. On part des débuts de 3 lettres qu&#x27;elle permet, et on n&#x27;essaie que leurs mots.</span>
+<span class="mot">fn</span> tous_les_mots()
+    <span class="mot">glob</span> LETTRES, VOISINS, COURANTS, DEBUTS_COURANTS
+    vus = [<span class="txt">&quot;&quot;</span>]
+    r = [<span class="txt">&quot;&quot;</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">16</span>)
+        <span class="mot">de</span> j VOISINS[i]
+            <span class="mot">de</span> k VOISINS[j]
+                <span class="mot">si</span> k != i
+                    d = LETTRES[i] + LETTRES[j] + LETTRES[k]
+                    <span class="mot">si</span> <span class="mot">non</span> contient(vus, d)
+                        vus = <span class="fon">ajoute</span>(vus, d)
+                        p = position(DEBUTS_COURANTS, d)
+                        <span class="mot">si</span> p &gt; <span class="num">0</span>
+                            liste = decoupe(COURANTS[p], <span class="txt">&quot; &quot;</span>)
+                            <span class="mot">de</span> m <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(liste))
+                                c = chemin_du_mot(liste[m])
+                                <span class="mot">si</span> c[<span class="num">1</span>] &gt; <span class="num">0</span>
+                                    r = <span class="fon">ajoute</span>(r, liste[m])
+                                <span class="mot">fin</span>
+                            <span class="mot">fin</span>
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> morceau(r, <span class="num">2</span>, <span class="fon">taille</span>(r))
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> points(mot)
+    n = <span class="fon">taille</span>(mot)
+    <span class="mot">si</span> n &lt;= <span class="num">4</span> <span class="mot">ret</span> <span class="num">1</span>
+    <span class="mot">si</span> n == <span class="num">5</span> <span class="mot">ret</span> <span class="num">2</span>
+    <span class="mot">si</span> n == <span class="num">6</span> <span class="mot">ret</span> <span class="num">3</span>
+    <span class="mot">si</span> n == <span class="num">7</span> <span class="mot">ret</span> <span class="num">5</span>
+    <span class="mot">ret</span> <span class="num">11</span>
+<span class="mot">fin</span>
+
+<span class="com"># Combien de mots de la première liste sont aussi dans la seconde ?</span>
+<span class="mot">fn</span> communs(a, b)
+    n = <span class="num">0</span>
+    <span class="mot">de</span> m a
+        <span class="mot">si</span> contient(b, m)
+            n = n + <span class="num">1</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> n
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> total(liste)
+    t = <span class="num">0</span>
+    <span class="mot">de</span> m liste t = t + points(m)
+    <span class="mot">ret</span> t
+<span class="mot">fin</span>
+
+<span class="com"># Les mots de la liste qui ne sont pas dans l&#x27;autre, les plus longs d&#x27;abord.</span>
+<span class="mot">fn</span> manques(liste, trouves)
+    r = [<span class="txt">&quot;&quot;</span>]
+    <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">12</span> a <span class="num">3</span>)
+        <span class="mot">de</span> m liste
+            <span class="mot">si</span> <span class="fon">taille</span>(m) == n <span class="mot">et</span> <span class="mot">non</span> contient(trouves, m)
+                r = <span class="fon">ajoute</span>(r, m)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> morceau(r, <span class="num">2</span>, <span class="fon">taille</span>(r))
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- le dessin : une case mesure 2 cm, la grille est entre (0, 0) et (8.6, 8.6)</span>
+SON = <span class="mot">vrai</span>
+FIL = <span class="txt">&quot;#e4572e&quot;</span>
+LIN = <span class="txt">&quot;#f4efe4&quot;</span>
+NUIT = <span class="txt">&quot;#16324f&quot;</span>
+
+<span class="mot">fn</span> bruit(nom)
+    <span class="mot">glob</span> SON
+    <span class="mot">si</span> SON
+        son(nom)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> case_x(i)
+    <span class="mot">ret</span> <span class="num">1</span> + <span class="num">2.2</span> * ((i - <span class="num">1</span>) % <span class="num">4</span>)
+<span class="mot">fin</span>
+<span class="mot">fn</span> case_y(i)
+    <span class="mot">ret</span> <span class="num">7.6</span> - <span class="num">2.2</span> * <span class="fon">entier</span>((i - <span class="num">1</span>) / <span class="num">4</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> <span class="fon">rectangle</span>(x1, y1, x2, y2, c, b)
+    <span class="fon">forme</span> [x1, x2, x2, x1], [y1, y1, y2, y2] <span class="fon">couleur</span> c <span class="fon">bord</span> b
+<span class="mot">fin</span>
+
+<span class="com"># Un bout de fil épais entre deux points.</span>
+<span class="mot">fn</span> fil(x1, y1, x2, y2, epais, c)
+    l = racine((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1))
+    dx = <span class="num">0.0</span> - (y2 - y1) / l * epais
+    dy = (x2 - x1) / l * epais
+    <span class="fon">forme</span> [x1 + dx, x2 + dx, x2 - dx, x1 - dx], [y1 + dy, y2 + dy, y2 - dy, y1 - dy] <span class="fon">couleur</span> c
+<span class="mot">fin</span>
+
+<span class="com"># Le carré de lin d&#x27;une lettre et ses points de couture.</span>
+<span class="mot">fn</span> carre_lettre(i, choisi)
+    <span class="mot">glob</span> FIL, LIN
+    x = case_x(i)
+    y = case_y(i)
+    fond = LIN
+    couture = <span class="txt">&quot;#b9ad95&quot;</span>
+    <span class="mot">si</span> choisi
+        fond = <span class="txt">&quot;#ffd98a&quot;</span>
+        couture = FIL
+    <span class="mot">fin</span>
+    <span class="fon">rectangle</span>(x - <span class="num">0.95</span>, y - <span class="num">1.03</span>, x + <span class="num">1.03</span>, y + <span class="num">0.95</span>, <span class="txt">&quot;#0e2338&quot;</span>, <span class="txt">&quot;#0e2338&quot;</span>)
+    <span class="fon">rectangle</span>(x - <span class="num">1</span>, y - <span class="num">1</span>, x + <span class="num">1</span>, y + <span class="num">1</span>, fond, fond)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">5</span>)
+        a = <span class="num">0.0</span> - <span class="num">0.8</span> + <span class="num">0.3</span> * k
+        <span class="fon">ligne</span> (x + a, y - <span class="num">0.86</span>) a (x + a + <span class="num">0.15</span>, y - <span class="num">0.86</span>) <span class="fon">couleur</span> couture
+        <span class="fon">ligne</span> (x + a, y + <span class="num">0.86</span>) a (x + a + <span class="num">0.15</span>, y + <span class="num">0.86</span>) <span class="fon">couleur</span> couture
+        <span class="fon">ligne</span> (x - <span class="num">0.86</span>, y + a) a (x - <span class="num">0.86</span>, y + a + <span class="num">0.15</span>) <span class="fon">couleur</span> couture
+        <span class="fon">ligne</span> (x + <span class="num">0.86</span>, y + a) a (x + <span class="num">0.86</span>, y + a + <span class="num">0.15</span>) <span class="fon">couleur</span> couture
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Les 16 carrés, le fil qui passe par les cases du chemin, puis les lettres par-dessus.</span>
+<span class="mot">fn</span> grille(chemin)
+    <span class="mot">glob</span> LETTRES, FIL, NUIT
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">16</span>) carre_lettre(i, contient(chemin, i))
+    <span class="mot">si</span> chemin[<span class="num">1</span>] &gt; <span class="num">0</span>
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(chemin))
+            x = case_x(chemin[k])
+            y = case_y(chemin[k])
+            <span class="mot">si</span> k &gt; <span class="num">1</span>
+                fil(case_x(chemin[k - <span class="num">1</span>]), case_y(chemin[k - <span class="num">1</span>]), x, y, <span class="num">0.07</span>, FIL)
+            <span class="mot">fin</span>
+            <span class="fon">point</span> (x, y) <span class="fon">rayon</span> <span class="num">0.16</span> <span class="fon">couleur</span> FIL
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">16</span>)
+        <span class="fon">ecris</span> (case_x(i), case_y(i) - <span class="num">0.4</span>) LETTRES[i] <span class="fon">taille</span> <span class="num">1.1</span> <span class="fon">couleur</span> NUIT
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bouton(k, libelle, fort)
+    <span class="mot">glob</span> FIL, LIN
+    x = <span class="num">9.4</span> + <span class="num">3.95</span> * ((k - <span class="num">1</span>) % <span class="num">2</span>)
+    y = <span class="num">0.95</span> * (<span class="num">1</span> - <span class="fon">entier</span>((k - <span class="num">1</span>) / <span class="num">2</span>))
+    fond = <span class="txt">&quot;#23486d&quot;</span>
+    <span class="mot">si</span> fort
+        fond = FIL
+    <span class="mot">fin</span>
+    <span class="fon">rectangle</span>(x, y, x + <span class="num">3.75</span>, y + <span class="num">0.78</span>, fond, fond)
+    <span class="fon">ecris</span> (x + <span class="num">1.87</span>, y + <span class="num">0.26</span>) libelle <span class="fon">taille</span> <span class="num">0.36</span> <span class="fon">couleur</span> LIN
+<span class="mot">fin</span>
+
+<span class="com"># Le bouton cliqué, 1 à 4, ou 0.</span>
+<span class="mot">fn</span> bouton_clique(p)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        x = <span class="num">9.4</span> + <span class="num">3.95</span> * ((k - <span class="num">1</span>) % <span class="num">2</span>)
+        y = <span class="num">0.95</span> * (<span class="num">1</span> - <span class="fon">entier</span>((k - <span class="num">1</span>) / <span class="num">2</span>))
+        <span class="mot">si</span> p[<span class="num">1</span>] &gt;= x <span class="mot">et</span> p[<span class="num">1</span>] &lt;= x + <span class="num">3.75</span> <span class="mot">et</span> p[<span class="num">2</span>] &gt;= y <span class="mot">et</span> p[<span class="num">2</span>] &lt;= y + <span class="num">0.78</span>
+            <span class="mot">ret</span> k
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="com"># La case cliquée, ou 0 (les coins ne comptent pas : on passe plus facilement en diagonale).</span>
+<span class="mot">fn</span> case_cliquee(p)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">16</span>)
+        <span class="mot">si</span> abs(p[<span class="num">1</span>] - case_x(i)) + abs(p[<span class="num">2</span>] - case_y(i)) &lt; <span class="num">1.6</span> <span class="mot">et</span> abs(p[<span class="num">1</span>] - case_x(i)) &lt; <span class="num">1</span> <span class="mot">et</span> abs(p[<span class="num">2</span>] - case_y(i)) &lt; <span class="num">1</span>
+            <span class="mot">ret</span> i
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> pluriel(n)
+    <span class="mot">si</span> n &gt; <span class="num">1</span> <span class="mot">ret</span> <span class="txt">&quot;s&quot;</span>
+    <span class="mot">ret</span> <span class="txt">&quot;&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> son_texte()
+    <span class="mot">glob</span> SON
+    <span class="mot">si</span> SON
+        <span class="mot">ret</span> <span class="txt">&quot;Son : oui&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="txt">&quot;Son : non&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> toile()
+    <span class="mot">glob</span> NUIT
+    <span class="fon">efface</span>()
+    <span class="fon">rectangle</span>(-<span class="num">0.7</span>, -<span class="num">0.7</span>, <span class="num">17.8</span>, <span class="num">9.3</span>, NUIT, NUIT)
+<span class="mot">fin</span>
+
+<span class="com"># Où écrire le mot n° k d&#x27;une liste, sur 3 colonnes de 11 lignes.</span>
+<span class="mot">fn</span> mot_x(k)
+    <span class="mot">ret</span> <span class="num">10.65</span> + <span class="num">2.62</span> * <span class="fon">entier</span>((k - <span class="num">1</span>) / <span class="num">11</span>)
+<span class="mot">fin</span>
+<span class="mot">fn</span> mot_y(k)
+    <span class="mot">ret</span> <span class="num">6.05</span> - <span class="num">0.36</span> * ((k - <span class="num">1</span>) % <span class="num">11</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> ecran_jeu(chemin, mot, message, trouves, reste)
+    <span class="mot">glob</span> DUREE, FIL, LIN
+    toile()
+    grille(chemin)
+    s = reste % <span class="num">60</span>
+    t = <span class="fon">texte</span>(s)
+    <span class="mot">si</span> s &lt; <span class="num">10</span>
+        t = <span class="txt">&quot;0&quot;</span> + t
+    <span class="mot">fin</span>
+    couleur_temps = <span class="txt">&quot;#f2b134&quot;</span>
+    <span class="mot">si</span> reste &lt;= <span class="num">15</span>
+        couleur_temps = <span class="txt">&quot;#ff7a5c&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">ecris</span> (<span class="num">10.55</span>, <span class="num">8.25</span>) <span class="fon">texte</span>(<span class="fon">entier</span>(reste / <span class="num">60</span>)) + <span class="txt">&quot;:&quot;</span> + t <span class="fon">taille</span> <span class="num">0.75</span> <span class="fon">couleur</span> LIN
+    n = <span class="fon">taille</span>(trouves) - <span class="num">1</span>                  <span class="com"># (le premier élément de la liste est vide)</span>
+    <span class="fon">ecris</span> (<span class="num">14.6</span>, <span class="num">8.3</span>) <span class="fon">texte</span>(total(trouves) - <span class="num">1</span>) + <span class="txt">&quot; point&quot;</span> + pluriel(total(trouves) - <span class="num">1</span>) + <span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; mot&quot;</span> + pluriel(n) <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> LIN
+    <span class="fon">rectangle</span>(<span class="num">9.4</span>, <span class="num">7.85</span>, <span class="num">17.1</span>, <span class="num">7.97</span>, <span class="txt">&quot;#23486d&quot;</span>, <span class="txt">&quot;#23486d&quot;</span>)          <span class="com"># le temps qui reste</span>
+    <span class="mot">si</span> reste &gt; <span class="num">0</span>
+        <span class="fon">rectangle</span>(<span class="num">9.4</span>, <span class="num">7.85</span>, <span class="num">9.4</span> + <span class="num">7.7</span> * reste / DUREE, <span class="num">7.97</span>, couleur_temps, couleur_temps)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> mot == <span class="txt">&quot;&quot;</span>
+        <span class="fon">ecris</span> (<span class="num">13.25</span>, <span class="num">7.0</span>) message <span class="fon">taille</span> <span class="num">0.36</span> <span class="fon">couleur</span> <span class="txt">&quot;#c9d6e3&quot;</span>
+    <span class="mot">sinon</span>
+        <span class="fon">ecris</span> (<span class="num">13.25</span>, <span class="num">6.9</span>) mot <span class="fon">taille</span> <span class="num">0.7</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffd98a&quot;</span>
+    <span class="mot">fin</span>
+    premier = <span class="fon">max</span>(<span class="num">0</span>, n - <span class="num">33</span>)                 <span class="com"># les 33 derniers mots trouvés</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">33</span>)
+        <span class="mot">si</span> k &lt;= n
+            <span class="fon">ecris</span> (mot_x(k), mot_y(k)) trouves[premier + k + <span class="num">1</span>] <span class="fon">taille</span> <span class="num">0.27</span> <span class="fon">couleur</span> LIN
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    bouton(<span class="num">1</span>, <span class="txt">&quot;Valider&quot;</span>, <span class="mot">vrai</span>)
+    bouton(<span class="num">2</span>, <span class="txt">&quot;Effacer&quot;</span>, <span class="mot">faux</span>)
+    bouton(<span class="num">3</span>, <span class="txt">&quot;Terminer&quot;</span>, <span class="mot">faux</span>)
+    bouton(<span class="num">4</span>, son_texte(), <span class="mot">faux</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> ecran_fin(chemin, mot, trouves, oublies, solutions, page)
+    <span class="mot">glob</span> LIN
+    toile()
+    grille(chemin)
+    n = <span class="fon">taille</span>(trouves) - <span class="num">1</span>
+    connus = communs(trouves, solutions)
+    <span class="fon">ecris</span> (<span class="num">13.25</span>, <span class="num">8.3</span>) <span class="fon">texte</span>(n) + <span class="txt">&quot; mot&quot;</span> + pluriel(n) + <span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(total(trouves) - <span class="num">1</span>) + <span class="txt">&quot; point&quot;</span> + pluriel(total(trouves) - <span class="num">1</span>) <span class="fon">taille</span> <span class="num">0.5</span> <span class="fon">couleur</span> LIN
+    t = <span class="fon">texte</span>(connus) + <span class="txt">&quot; des &quot;</span> + <span class="fon">texte</span>(<span class="fon">taille</span>(solutions)) + <span class="txt">&quot; mots courants de la grille&quot;</span>
+    <span class="mot">si</span> n &gt; connus
+        t = t + <span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(n - connus) + <span class="txt">&quot; en plus&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">ecris</span> (<span class="num">13.25</span>, <span class="num">7.6</span>) t <span class="fon">taille</span> <span class="num">0.34</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffd98a&quot;</span>
+    pages = <span class="fon">entier</span>((<span class="fon">taille</span>(oublies) + <span class="num">32</span>) / <span class="num">33</span>)
+    <span class="mot">si</span> pages == <span class="num">0</span>
+        <span class="fon">ecris</span> (<span class="num">13.25</span>, <span class="num">5</span>) <span class="txt">&quot;Vous avez trouvé tous les mots courants !&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> LIN
+    <span class="mot">sinon</span>
+        <span class="fon">ecris</span> (<span class="num">13.25</span>, <span class="num">6.85</span>) <span class="txt">&quot;Mots courants manqués, page &quot;</span> + <span class="fon">texte</span>(page) + <span class="txt">&quot; sur &quot;</span> + <span class="fon">texte</span>(pages) + <span class="txt">&quot; : cliquez pour voir&quot;</span> <span class="fon">taille</span> <span class="num">0.28</span> <span class="fon">couleur</span> <span class="txt">&quot;#c9d6e3&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">33</span>)
+        rang = <span class="num">33</span> * (page - <span class="num">1</span>) + k
+        <span class="mot">si</span> rang &lt;= <span class="fon">taille</span>(oublies)
+            m = oublies[rang]
+            c = LIN
+            <span class="mot">si</span> m == mot
+                c = <span class="txt">&quot;#f2b134&quot;</span>
+            <span class="mot">fin</span>
+            <span class="fon">ecris</span> (mot_x(k), mot_y(k)) m <span class="fon">taille</span> <span class="num">0.27</span> <span class="fon">couleur</span> c
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    bouton(<span class="num">1</span>, <span class="txt">&quot;Nouvelle grille&quot;</span>, <span class="mot">vrai</span>)
+    bouton(<span class="num">2</span>, <span class="txt">&quot;Page suivante&quot;</span>, <span class="mot">faux</span>)
+    bouton(<span class="num">3</span>, <span class="txt">&quot;Page précédente&quot;</span>, <span class="mot">faux</span>)
+    bouton(<span class="num">4</span>, son_texte(), <span class="mot">faux</span>)
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- la partie</span>
+CHEMIN = [<span class="num">0</span>]                                 <span class="com"># les cases choisies ([0] : aucune)</span>
+MOT = <span class="txt">&quot;&quot;</span>
+TROUVES = [<span class="txt">&quot;&quot;</span>]                               <span class="com"># les mots trouvés, après un premier élément vide</span>
+MESSAGE = <span class="txt">&quot;&quot;</span>
+
+<span class="mot">fn</span> oublie_mot(message)
+    <span class="mot">glob</span> CHEMIN, MOT, MESSAGE
+    CHEMIN = [<span class="num">0</span>]
+    MOT = <span class="txt">&quot;&quot;</span>
+    MESSAGE = message
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> valide(solutions)
+    <span class="mot">glob</span> MOT, TROUVES
+    m = MOT
+    <span class="mot">si</span> m == <span class="txt">&quot;&quot;</span>
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> <span class="fon">taille</span>(m) &lt; <span class="num">3</span>
+        bruit(<span class="txt">&quot;erreur&quot;</span>)
+        oublie_mot(m + <span class="txt">&quot; : il faut 3 lettres au moins&quot;</span>)
+    <span class="mot">sinon</span>
+        <span class="mot">si</span> contient(TROUVES, m)
+            bruit(<span class="txt">&quot;erreur&quot;</span>)
+            oublie_mot(m + <span class="txt">&quot; : déjà trouvé&quot;</span>)
+        <span class="mot">sinon</span>
+            <span class="mot">si</span> contient(solutions, m) <span class="mot">ou</span> dans_le_dictionnaire(m)
+                bruit(<span class="txt">&quot;clochette&quot;</span>)
+                TROUVES = <span class="fon">ajoute</span>(TROUVES, m)
+                <span class="fon">affl</span> m, <span class="txt">&quot; +&quot;</span>, points(m)
+                <span class="mot">si</span> contient(solutions, m)
+                    oublie_mot(m + <span class="txt">&quot; : +&quot;</span> + <span class="fon">texte</span>(points(m)))
+                <span class="mot">sinon</span>
+                    oublie_mot(m + <span class="txt">&quot; : +&quot;</span> + <span class="fon">texte</span>(points(m)) + <span class="txt">&quot;, mot rare !&quot;</span>)
+                <span class="mot">fin</span>
+            <span class="mot">sinon</span>
+                bruit(<span class="txt">&quot;erreur&quot;</span>)
+                oublie_mot(m + <span class="txt">&quot; n&#x27;est pas dans le dictionnaire&quot;</span>)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> clic_case(c, solutions)
+    <span class="mot">glob</span> CHEMIN, MOT, MESSAGE, LETTRES, VOISINS
+    <span class="mot">si</span> CHEMIN[<span class="num">1</span>] == <span class="num">0</span>
+        CHEMIN = [c]
+        MOT = LETTRES[c]
+        bruit(<span class="txt">&quot;tac&quot;</span>)
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    dernier = CHEMIN[<span class="fon">taille</span>(CHEMIN)]
+    <span class="mot">si</span> c == dernier
+        valide(solutions)
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> contient(CHEMIN, c)                   <span class="com"># une lettre déjà prise : on revient jusqu&#x27;à elle</span>
+        CHEMIN = morceau(CHEMIN, <span class="num">1</span>, position(CHEMIN, c))
+        MOT = <span class="txt">&quot;&quot;</span>
+        <span class="mot">de</span> i CHEMIN MOT = MOT + LETTRES[i]
+        bruit(<span class="txt">&quot;toc&quot;</span>)
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> contient(VOISINS[dernier], c)
+        CHEMIN = <span class="fon">ajoute</span>(CHEMIN, c)
+        MOT = MOT + LETTRES[c]
+        bruit(<span class="txt">&quot;tac&quot;</span>)
+    <span class="mot">sinon</span>
+        bruit(<span class="txt">&quot;erreur&quot;</span>)
+        oublie_mot(<span class="txt">&quot;Les lettres doivent se toucher&quot;</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Une touche : on cherche un chemin pour tout le mot tapé (il peut changer de route en cours de mot).</span>
+<span class="mot">fn</span> touche_tapee(t, solutions)
+    <span class="mot">glob</span> CHEMIN, MOT, LETTRES
+    alphabet = <span class="txt">&quot;abcdefghijklmnopqrstuvwxyz&quot;</span>
+    <span class="mot">si</span> t == <span class="txt">&quot;entree&quot;</span>
+        valide(solutions)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="txt">&quot;echap&quot;</span>
+        oublie_mot(<span class="txt">&quot;&quot;</span>)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> <span class="fon">taille</span>(t) == <span class="num">1</span> <span class="mot">et</span> contient(alphabet, t)
+        l = morceau(<span class="txt">&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span>, position(alphabet, t), position(alphabet, t))
+        c = chemin_du_mot(MOT + l)
+        <span class="mot">si</span> c[<span class="num">1</span>] &gt; <span class="num">0</span>
+            CHEMIN = c
+            MOT = MOT + l
+            bruit(<span class="txt">&quot;tac&quot;</span>)
+        <span class="mot">sinon</span>
+            bruit(<span class="txt">&quot;erreur&quot;</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> partie()
+    <span class="mot">glob</span> LETTRES, CHEMIN, MOT, TROUVES, MESSAGE, SON, DUREE, MOTS_MINI
+    LETTRES = tirage()
+    solutions = tous_les_mots()
+    <span class="mot">tq</span> <span class="fon">taille</span>(solutions) &lt; MOTS_MINI <span class="mot">ou</span> q_sans_u()
+        LETTRES = tirage()
+        solutions = tous_les_mots()
+    <span class="mot">fin</span>
+    TROUVES = [<span class="txt">&quot;&quot;</span>]
+    oublie_mot(<span class="txt">&quot;Cliquez les lettres, ou tapez un mot&quot;</span>)
+    <span class="fon">affl</span> <span class="txt">&quot;Nouvelle grille : &quot;</span>, <span class="fon">taille</span>(solutions), <span class="txt">&quot; mots courants&quot;</span>
+    depart = maintenant()
+    reste = DUREE
+    montre_reste = -<span class="num">1</span>
+    <span class="mot">tq</span> reste &gt; <span class="num">0</span>
+        <span class="mot">si</span> reste != montre_reste
+            ecran_jeu(CHEMIN, MOT, MESSAGE, TROUVES, reste)
+            montre_reste = reste
+        <span class="mot">fin</span>
+        p = <span class="fon">clic</span>(<span class="num">0.15</span>)
+        t = touche()                         <span class="com"># les lettres tapées, avant le clic</span>
+        <span class="mot">tq</span> t != <span class="txt">&quot;&quot;</span>
+            touche_tapee(t, solutions)
+            montre_reste = -<span class="num">1</span>
+            t = touche()
+        <span class="mot">fin</span>
+        <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
+            b = bouton_clique(p)
+            c = case_cliquee(p)
+            <span class="mot">si</span> c &gt; <span class="num">0</span> clic_case(c, solutions)
+            <span class="mot">si</span> b == <span class="num">1</span> valide(solutions)
+            <span class="mot">si</span> b == <span class="num">2</span> oublie_mot(<span class="txt">&quot;&quot;</span>)
+            <span class="mot">si</span> b == <span class="num">4</span> SON = <span class="mot">non</span> SON
+            montre_reste = -<span class="num">1</span>
+            <span class="mot">si</span> b == <span class="num">3</span> depart = depart - DUREE
+        <span class="mot">fin</span>
+        reste = <span class="fon">max</span>(<span class="num">0</span>, DUREE - (maintenant() - depart + <span class="num">86400</span>) % <span class="num">86400</span>)      <span class="com"># (juste aussi en passant minuit)</span>
+    <span class="mot">fin</span>
+    bruit(<span class="txt">&quot;victoire&quot;</span>)
+    <span class="fon">affl</span> <span class="fon">taille</span>(TROUVES) - <span class="num">1</span>, <span class="txt">&quot; mots, &quot;</span>, total(TROUVES) - <span class="num">1</span>, <span class="txt">&quot; points ; &quot;</span>, communs(TROUVES, solutions), <span class="txt">&quot; des &quot;</span>, <span class="fon">taille</span>(solutions), <span class="txt">&quot; mots courants&quot;</span>
+    oublies = manques(solutions, TROUVES)
+    page = <span class="num">1</span>
+    pages = <span class="fon">max</span>(<span class="num">1</span>, <span class="fon">entier</span>((<span class="fon">taille</span>(oublies) + <span class="num">32</span>) / <span class="num">33</span>))
+    mot = <span class="txt">&quot;&quot;</span>
+    chemin = [<span class="num">0</span>]
+    <span class="mot">si</span> <span class="fon">taille</span>(oublies) &gt; <span class="num">0</span>                   <span class="com"># le plus long mot manqué est montré tout de suite</span>
+        mot = oublies[<span class="num">1</span>]
+        chemin = chemin_du_mot(mot)
+    <span class="mot">fin</span>
+    <span class="mot">tq</span> <span class="mot">vrai</span>
+        ecran_fin(chemin, mot, TROUVES, oublies, solutions, page)
+        p = <span class="fon">clic</span>()
+        b = bouton_clique(p)
+        <span class="mot">si</span> b == <span class="num">1</span>
+            <span class="mot">ret</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> b == <span class="num">2</span> page = page % pages + <span class="num">1</span>
+        <span class="mot">si</span> b == <span class="num">3</span> page = (page + pages - <span class="num">2</span>) % pages + <span class="num">1</span>
+        <span class="mot">si</span> b == <span class="num">4</span> SON = <span class="mot">non</span> SON
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">33</span>)
+            rang = <span class="num">33</span> * (page - <span class="num">1</span>) + k
+            <span class="mot">si</span> rang &lt;= <span class="fon">taille</span>(oublies) <span class="mot">et</span> abs(p[<span class="num">1</span>] - mot_x(k)) &lt; <span class="num">1.3</span> <span class="mot">et</span> p[<span class="num">2</span>] &gt; mot_y(k) - <span class="num">0.1</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= mot_y(k) + <span class="num">0.26</span>
+                mot = oublies[rang]
+                chemin = chemin_du_mot(mot)
+                bruit(<span class="txt">&quot;tac&quot;</span>)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="fon">fenetre</span>(<span class="num">1130</span>, <span class="num">650</span>)
+<span class="fon">affl</span> <span class="txt">&quot;=== Tissemots ===&quot;</span>
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    partie()
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

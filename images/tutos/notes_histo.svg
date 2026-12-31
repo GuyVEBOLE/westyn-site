@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14cm" height="8.35cm" viewBox="-1 -6.55 14 8.35">
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M0 0l3 0l0 0l-3 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M3 0l3 0l0 -3l-3 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M6 0l3 0l0 -5l-3 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M9 0l3 0l0 -2l-3 0z"/>
+<text x="1.5" y="-0.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">0</text>
+<text x="4.5" y="-3.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">3</text>
+<text x="7.5" y="-5.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">5</text>
+<text x="10.5" y="-2.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">2</text>
+<text x="1.5" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">0 à 4</text>
+<text x="4.5" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">5 à 9</text>
+<text x="7.5" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">10 à 14</text>
+<text x="10.5" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">15 à 20</text>
+<path fill="none" stroke="black" stroke-width="0.03" stroke-linejoin="round" d="M0 0l12 0"/>
+</svg>

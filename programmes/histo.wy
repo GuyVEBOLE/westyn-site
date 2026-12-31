@@ -1,0 +1,17 @@
+# HISTO — un histogramme à partir de listes
+ventes = [120, 95, 0, -30]
+ventes = ajoute(ventes, 150)
+jours = ["lun", "mar", "mer", "jeu", "ven"]
+
+# une couleur par barre : rouge pour une perte
+couleurs = []
+de v ventes
+    si v < 0
+        couleurs = ajoute(couleurs, "rouge")
+    sinon
+        couleurs = ajoute(couleurs, "bleu")
+    fin
+fin
+
+# la plus grande barre mesure 6 cm ; les nombres écrits sont les vraies valeurs
+histo ventes noms jours largeur 2 hauteur 6 couleur couleurs

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Un budget, deux dessins — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Un budget, deux dessins » (11 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-camembert.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Un budget, deux dessins — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Un budget, deux dessins » (11 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-camembert.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#camembert">Galerie</a> ›</p>
+  <h1>Un budget, deux dessins</h1>
+  <p class="chapeau">Le programme complet : 11 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/camembert.jpg"><img class="apercu-prog" src="images/camembert.jpg" alt="Un budget, deux dessins"></a>
+  <p class="actions"><a class="bouton" href="programmes/camembert.wy" download>Télécharger camembert.wy</a>
+  <a class="bouton clair" href="galerie.html#camembert">Retour à la galerie</a></p>
+  
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run camembert.wy</code> ; pour en faire un programme autonome : <code>wy build camembert.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># CAMEMBERT — le même budget en barres et en quartiers</span>
+depenses = [<span class="num">600</span>, <span class="num">320</span>, <span class="num">150</span>, <span class="num">90</span>, <span class="num">40</span>]
+postes = [<span class="txt">&quot;loyer&quot;</span>, <span class="txt">&quot;courses&quot;</span>, <span class="txt">&quot;voiture&quot;</span>, <span class="txt">&quot;loisirs&quot;</span>, <span class="txt">&quot;livres&quot;</span>]
+couleurs = [<span class="txt">&quot;#1f77b4&quot;</span>, <span class="txt">&quot;#ff9f1c&quot;</span>, <span class="txt">&quot;#2ca02c&quot;</span>, <span class="txt">&quot;#d62728&quot;</span>, <span class="txt">&quot;#9467bd&quot;</span>]
+
+<span class="mot">fn</span> k(i, v)          <span class="com"># la barre est plus large quand la valeur est grande</span>
+    <span class="mot">ret</span> <span class="num">1</span> + v / <span class="num">300</span>
+<span class="mot">fin</span>
+
+<span class="fon">histo</span> depenses <span class="fon">noms</span> postes <span class="fon">largeur</span> k <span class="fon">hauteur</span> <span class="num">6</span> <span class="fon">couleur</span> couleurs
+<span class="fon">camembert</span> (<span class="num">15</span>, <span class="num">3</span>) depenses <span class="fon">noms</span> postes <span class="fon">rayon</span> <span class="num">3</span> <span class="fon">couleur</span> couleurs</pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

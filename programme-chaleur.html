@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/chaleur.jpg"><img class="apercu-prog" src="images/chaleur.jpg" alt="L&#x27;équation de la chaleur"></a>
   <p class="actions"><a class="bouton" href="programmes/chaleur.wy" download>Télécharger chaleur.wy</a>
   <a class="bouton clair" href="galerie.html#chaleur">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run chaleur.wy</code> ; pour en faire un programme autonome : <code>wy build chaleur.wy</code>.
@@ -46,7 +47,7 @@
 <span class="com"># Schéma explicite aux différences finies : 101 points, dx = 0,01, dt = 0,4·dx² (stable car ≤ 0,5·dx²).</span>
 <span class="com"># Départ : u(x, 0) = sin(πx) + 0,5·sin(5πx). Solution exacte connue :</span>
 <span class="com"># u(x, t) = e^(−π²t)·sin(πx) + 0,5·e^(−25π²t)·sin(5πx), qui sert de contrôle.</span>
-forme [-<span class="num">13</span>, <span class="num">13</span>, <span class="num">13</span>, -<span class="num">13</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+<span class="fon">forme</span> [-<span class="num">13</span>, <span class="num">13</span>, <span class="num">13</span>, -<span class="num">13</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0b1020&quot;</span>
 N = <span class="num">100</span>
 dx = <span class="num">1.0</span> / N
 dt = <span class="num">0.4</span> * dx * dx
@@ -79,10 +80,10 @@ erreur = <span class="num">0.0</span>
     t = pas_faits * dt
     c = <span class="fon">melange</span>(<span class="txt">&quot;#ff5d8f&quot;</span>, <span class="txt">&quot;#2ec4b6&quot;</span>, (q - <span class="num">1</span>) / (<span class="fon">taille</span>(INSTANTS) - <span class="num">1</span>))
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a N)
-        <span class="fon">ligne</span> (gx(i - <span class="num">1</span>), gy(u[i])) a (gx(i), gy(u[i + <span class="num">1</span>])) couleur c
+        <span class="fon">ligne</span> (gx(i - <span class="num">1</span>), gy(u[i])) a (gx(i), gy(u[i + <span class="num">1</span>])) <span class="fon">couleur</span> c
     <span class="mot">fin</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a N pas <span class="num">5</span>)
-        <span class="fon">point</span> (gx(i), gy(exacte(i * dx, t))) rayon <span class="num">0.06</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+        <span class="fon">point</span> (gx(i), gy(exacte(i * dx, t))) <span class="fon">rayon</span> <span class="num">0.06</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
     <span class="mot">fin</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a N)
         e = abs(u[i + <span class="num">1</span>] - exacte(i * dx, t))
@@ -90,11 +91,11 @@ erreur = <span class="num">0.0</span>
             erreur = e
         <span class="mot">fin</span>
     <span class="mot">fin</span>
-    ecris -<span class="num">10.5</span> + (q - <span class="num">1</span>) * <span class="num">3</span>, -<span class="num">6.8</span>, <span class="txt">&quot;t = &quot;</span> + <span class="fon">texte</span>(INSTANTS[q]) <span class="fon">taille</span> <span class="num">0.38</span> couleur c
+    <span class="fon">ecris</span> -<span class="num">10.5</span> + (q - <span class="num">1</span>) * <span class="num">3</span>, -<span class="num">6.8</span>, <span class="txt">&quot;t = &quot;</span> + <span class="fon">texte</span>(INSTANTS[q]) <span class="fon">taille</span> <span class="num">0.38</span> <span class="fon">couleur</span> c
 <span class="mot">fin</span>
-<span class="fon">ligne</span> (-<span class="num">11</span>, gy(<span class="num">0</span>)) a (<span class="num">11</span>, gy(<span class="num">0</span>)) couleur <span class="txt">&quot;#3a4560&quot;</span>
-ecris <span class="num">0</span>, <span class="num">7.4</span>, <span class="txt">&quot;Chaleur : &quot;</span> + <span class="fon">texte</span>(pas_faits) + <span class="txt">&quot; pas de temps ; points blancs = solution exacte&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0</span>, -<span class="num">7.8</span>, <span class="txt">&quot;plus grand écart avec la solution exacte : &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(erreur, <span class="num">5</span>)) + <span class="txt">&quot;, pour un profil de départ qui monte à 1,5&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+<span class="fon">ligne</span> (-<span class="num">11</span>, gy(<span class="num">0</span>)) a (<span class="num">11</span>, gy(<span class="num">0</span>)) <span class="fon">couleur</span> <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, <span class="num">7.4</span>, <span class="txt">&quot;Chaleur : &quot;</span> + <span class="fon">texte</span>(pas_faits) + <span class="txt">&quot; pas de temps ; points blancs = solution exacte&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, -<span class="num">7.8</span>, <span class="txt">&quot;plus grand écart avec la solution exacte : &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(erreur, <span class="num">5</span>)) + <span class="txt">&quot;, pour un profil de départ qui monte à 1,5&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span></pre>
 </section>
 
 </main>

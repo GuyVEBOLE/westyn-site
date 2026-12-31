@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/velib.jpg"><img class="apercu-prog" src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?"></a>
   <p class="actions"><a class="bouton" href="programmes/velib.wy" download>Télécharger velib.wy</a>
   <a class="bouton clair" href="galerie.html#velib">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run velib.wy</code> ; pour en faire un programme autonome : <code>wy build velib.wy</code>.
@@ -76,7 +77,7 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
 
 <span class="com"># ------------------------------------------------------------------ outils de dessin</span>
 <span class="mot">fn</span> rect(x1, y1, x2, y2, c)             <span class="com"># rectangle plein</span>
-    forme [x1 * <span class="num">1.0</span>, x2 * <span class="num">1.0</span>, x2 * <span class="num">1.0</span>, x1 * <span class="num">1.0</span>], [y1 * <span class="num">1.0</span>, y1 * <span class="num">1.0</span>, y2 * <span class="num">1.0</span>, y2 * <span class="num">1.0</span>] couleur c
+    <span class="fon">forme</span> [x1 * <span class="num">1.0</span>, x2 * <span class="num">1.0</span>, x2 * <span class="num">1.0</span>, x1 * <span class="num">1.0</span>], [y1 * <span class="num">1.0</span>, y1 * <span class="num">1.0</span>, y2 * <span class="num">1.0</span>, y2 * <span class="num">1.0</span>] <span class="fon">couleur</span> c
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> coque(x1, y1, x2, y2, rr, c)        <span class="com"># rectangle aux coins arrondis de rayon rr</span>
@@ -90,15 +91,15 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
             ys = <span class="fon">ajoute</span>(ys, centres_y[k] + rr * <span class="fon">sin</span>((k - <span class="num">1</span>) * <span class="num">90</span> + a))
         <span class="mot">fin</span>
     <span class="mot">fin</span>
-    forme morceau(xs, <span class="num">2</span>, <span class="fon">taille</span>(xs)), morceau(ys, <span class="num">2</span>, <span class="fon">taille</span>(ys)) couleur c
+    <span class="fon">forme</span> morceau(xs, <span class="num">2</span>, <span class="fon">taille</span>(xs)), morceau(ys, <span class="num">2</span>, <span class="fon">taille</span>(ys)) <span class="fon">couleur</span> c
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> gauche(x, y, t, h, c)               <span class="com"># texte qui commence en x</span>
-    ecris (x, y) t <span class="fon">taille</span> h couleur c aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (x, y) t <span class="fon">taille</span> h <span class="fon">couleur</span> c aligne <span class="txt">&quot;gauche&quot;</span>
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> droite(x, y, t, h, c)               <span class="com"># texte qui finit en x</span>
-    ecris (x, y) t <span class="fon">taille</span> h couleur c aligne <span class="txt">&quot;droite&quot;</span>
+    <span class="fon">ecris</span> (x, y) t <span class="fon">taille</span> h <span class="fon">couleur</span> c aligne <span class="txt">&quot;droite&quot;</span>
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> couper(t, n)                        <span class="com"># au plus n lettres</span>
@@ -117,10 +118,10 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     coque(-<span class="num">1.12</span>, -<span class="num">1.62</span>, <span class="num">37.12</span>, <span class="num">24.02</span>, <span class="num">1.22</span>, <span class="txt">&quot;#0b0b0d&quot;</span>)      <span class="com"># verre noir</span>
     rect(<span class="num">27.6</span>, <span class="num">24.2</span>, <span class="num">29.4</span>, <span class="num">24.34</span>, <span class="txt">&quot;#45484d&quot;</span>)                <span class="com"># marche / arrêt</span>
     rect(<span class="num">30.6</span>, <span class="num">24.2</span>, <span class="num">33.8</span>, <span class="num">24.34</span>, <span class="txt">&quot;#45484d&quot;</span>)                <span class="com"># volume</span>
-    <span class="fon">point</span> (<span class="num">18.0</span>, <span class="num">23.52</span>) rayon <span class="num">0.14</span> couleur <span class="txt">&quot;#1a1f27&quot;</span>        <span class="com"># caméra frontale</span>
-    <span class="fon">point</span> (<span class="num">18.0</span>, <span class="num">23.52</span>) rayon <span class="num">0.06</span> couleur <span class="txt">&quot;#2e3a50&quot;</span>
-    <span class="fon">point</span> (<span class="num">18.75</span>, <span class="num">23.52</span>) rayon <span class="num">0.04</span> couleur <span class="txt">&quot;#14171c&quot;</span>       <span class="com"># capteur de lumière</span>
-    ecris (<span class="num">18.0</span>, -<span class="num">1.42</span>) <span class="txt">&quot;Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.34</span> couleur <span class="txt">&quot;#8d929b&quot;</span>
+    <span class="fon">point</span> (<span class="num">18.0</span>, <span class="num">23.52</span>) <span class="fon">rayon</span> <span class="num">0.14</span> <span class="fon">couleur</span> <span class="txt">&quot;#1a1f27&quot;</span>        <span class="com"># caméra frontale</span>
+    <span class="fon">point</span> (<span class="num">18.0</span>, <span class="num">23.52</span>) <span class="fon">rayon</span> <span class="num">0.06</span> <span class="fon">couleur</span> <span class="txt">&quot;#2e3a50&quot;</span>
+    <span class="fon">point</span> (<span class="num">18.75</span>, <span class="num">23.52</span>) <span class="fon">rayon</span> <span class="num">0.04</span> <span class="fon">couleur</span> <span class="txt">&quot;#14171c&quot;</span>       <span class="com"># capteur de lumière</span>
+    <span class="fon">ecris</span> (<span class="num">18.0</span>, -<span class="num">1.42</span>) <span class="txt">&quot;Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.34</span> <span class="fon">couleur</span> <span class="txt">&quot;#8d929b&quot;</span>
     coque(<span class="num">0.0</span>, -<span class="num">0.75</span>, <span class="num">36.0</span>, <span class="num">23.0</span>, <span class="num">0.35</span>, <span class="txt">&quot;#060d0a&quot;</span>)          <span class="com"># écran</span>
     rect(<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">36.0</span>, <span class="num">22.4</span>, FOND)                        <span class="com"># fond de l&#x27;application</span>
 <span class="mot">fin</span>
@@ -128,10 +129,10 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
 <span class="mot">fn</span> barre_etat(heure)
     gauche(<span class="num">0.6</span>, <span class="num">22.55</span>, heure, <span class="num">0.3</span>, BLANC)
     <span class="com"># Wi-Fi : trois arcs et un point</span>
-    <span class="fon">point</span> (<span class="num">33.55</span>, <span class="num">22.56</span>) rayon <span class="num">0.035</span> couleur BLANC
+    <span class="fon">point</span> (<span class="num">33.55</span>, <span class="num">22.56</span>) <span class="fon">rayon</span> <span class="num">0.035</span> <span class="fon">couleur</span> BLANC
     <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
         <span class="mot">de</span> a <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">8</span>)
-            <span class="fon">point</span> (<span class="num">33.55</span> + k * <span class="num">0.085</span> * <span class="fon">cos</span>(<span class="num">50</span> + a * <span class="num">10</span>), <span class="num">22.56</span> + k * <span class="num">0.085</span> * <span class="fon">sin</span>(<span class="num">50</span> + a * <span class="num">10</span>)) rayon <span class="num">0.022</span> couleur BLANC
+            <span class="fon">point</span> (<span class="num">33.55</span> + k * <span class="num">0.085</span> * <span class="fon">cos</span>(<span class="num">50</span> + a * <span class="num">10</span>), <span class="num">22.56</span> + k * <span class="num">0.085</span> * <span class="fon">sin</span>(<span class="num">50</span> + a * <span class="num">10</span>)) <span class="fon">rayon</span> <span class="num">0.022</span> <span class="fon">couleur</span> BLANC
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="com"># batterie</span>
@@ -142,10 +143,10 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> barre_navigation()
-    forme [<span class="num">16.1</span>, <span class="num">16.45</span>, <span class="num">16.45</span>], [-<span class="num">0.37</span>, -<span class="num">0.17</span>, -<span class="num">0.57</span>] couleur <span class="txt">&quot;#9aa3a0&quot;</span>     <span class="com"># retour</span>
-    <span class="fon">cercle</span> (<span class="num">18.0</span>, -<span class="num">0.37</span>) rayon <span class="num">0.17</span> couleur <span class="txt">&quot;#9aa3a0&quot;</span>                       <span class="com"># accueil</span>
-    <span class="fon">cercle</span> (<span class="num">18.0</span>, -<span class="num">0.37</span>) rayon <span class="num">0.15</span> couleur <span class="txt">&quot;#9aa3a0&quot;</span>
-    forme [<span class="num">19.6</span>, <span class="num">19.92</span>, <span class="num">19.92</span>, <span class="num">19.6</span>], [-<span class="num">0.53</span>, -<span class="num">0.53</span>, -<span class="num">0.21</span>, -<span class="num">0.21</span>] bord <span class="txt">&quot;#9aa3a0&quot;</span> couleur <span class="txt">&quot;#060d0a&quot;</span>   <span class="com"># applications</span>
+    <span class="fon">forme</span> [<span class="num">16.1</span>, <span class="num">16.45</span>, <span class="num">16.45</span>], [-<span class="num">0.37</span>, -<span class="num">0.17</span>, -<span class="num">0.57</span>] <span class="fon">couleur</span> <span class="txt">&quot;#9aa3a0&quot;</span>     <span class="com"># retour</span>
+    <span class="fon">cercle</span> (<span class="num">18.0</span>, -<span class="num">0.37</span>) <span class="fon">rayon</span> <span class="num">0.17</span> <span class="fon">couleur</span> <span class="txt">&quot;#9aa3a0&quot;</span>                       <span class="com"># accueil</span>
+    <span class="fon">cercle</span> (<span class="num">18.0</span>, -<span class="num">0.37</span>) <span class="fon">rayon</span> <span class="num">0.15</span> <span class="fon">couleur</span> <span class="txt">&quot;#9aa3a0&quot;</span>
+    <span class="fon">forme</span> [<span class="num">19.6</span>, <span class="num">19.92</span>, <span class="num">19.92</span>, <span class="num">19.6</span>], [-<span class="num">0.53</span>, -<span class="num">0.53</span>, -<span class="num">0.21</span>, -<span class="num">0.21</span>] <span class="fon">bord</span> <span class="txt">&quot;#9aa3a0&quot;</span> <span class="fon">couleur</span> <span class="txt">&quot;#060d0a&quot;</span>   <span class="com"># applications</span>
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> couleur_station(n, capacite)
@@ -177,7 +178,7 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
 
 <span class="mot">fn</span> carte(lieu, lon0, lat0, infos, etats, bavard)        <span class="com"># bavard = 1 : aussi la liste dans le terminal</span>
     <span class="com"># Distances en km : un degré de latitude fait 111,2 km, un degré de longitude 111,2 km × cos(latitude).</span>
-    noms = [<span class="txt">&quot;&quot;</span>]
+    <span class="fon">noms</span> = [<span class="txt">&quot;&quot;</span>]
     xs = [<span class="num">0.0</span>]
     ys = [<span class="num">0.0</span>]
     dist = [<span class="num">0.0</span>]
@@ -197,7 +198,7 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
         dy = (reel(json(info, <span class="txt">&quot;lat&quot;</span>)) - lat0) * <span class="num">111.2</span>
         d = racine(dx * dx + dy * dy)
         <span class="mot">si</span> d &lt;= RAYON <span class="mot">et</span> json(etat, <span class="txt">&quot;is_installed&quot;</span>) == <span class="txt">&quot;1&quot;</span>
-            noms = <span class="fon">ajoute</span>(noms, json(info, <span class="txt">&quot;name&quot;</span>))
+            <span class="fon">noms</span> = <span class="fon">ajoute</span>(<span class="fon">noms</span>, json(info, <span class="txt">&quot;name&quot;</span>))
             xs = <span class="fon">ajoute</span>(xs, dx * ECHELLE)
             ys = <span class="fon">ajoute</span>(ys, dy * ECHELLE)
             dist = <span class="fon">ajoute</span>(dist, d)
@@ -208,7 +209,7 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
             capa = <span class="fon">ajoute</span>(capa, <span class="fon">entier</span>(json(info, <span class="txt">&quot;capacity&quot;</span>)))
         <span class="mot">fin</span>
     <span class="mot">fin</span>
-    n = <span class="fon">taille</span>(noms) - <span class="num">1</span>      <span class="com"># l&#x27;élément 1 sert seulement à fixer le type de chaque liste</span>
+    n = <span class="fon">taille</span>(<span class="fon">noms</span>) - <span class="num">1</span>      <span class="com"># l&#x27;élément 1 sert seulement à fixer le type de chaque liste</span>
     <span class="mot">si</span> n == <span class="num">0</span>
         <span class="mot">si</span> bavard == <span class="num">1</span>
             <span class="fon">affl</span> <span class="txt">&quot;Aucune station Vélib&#x27; à moins de 1 km de &quot;</span>, lieu, <span class="txt">&quot;.&quot;</span>
@@ -246,7 +247,7 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
         <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
             i = ordre[k]
             m = <span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)
-            <span class="fon">affl</span> k - <span class="num">1</span>, <span class="txt">&quot;. &quot;</span>, noms[i], <span class="txt">&quot; : &quot;</span>, m, <span class="txt">&quot; m (&quot;</span>, minutes(m), <span class="txt">&quot; min à pied)&quot;</span>
+            <span class="fon">affl</span> k - <span class="num">1</span>, <span class="txt">&quot;. &quot;</span>, <span class="fon">noms</span>[i], <span class="txt">&quot; : &quot;</span>, m, <span class="txt">&quot; m (&quot;</span>, minutes(m), <span class="txt">&quot; min à pied)&quot;</span>
             <span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, pluriel(velos[i], <span class="txt">&quot;vélo&quot;</span>), <span class="txt">&quot; : &quot;</span>, pluriel(meca[i], <span class="txt">&quot;mécanique&quot;</span>), <span class="txt">&quot;, &quot;</span>, pluriel(elec[i], <span class="txt">&quot;électrique&quot;</span>), <span class="txt">&quot; ; &quot;</span>, pluriel(places[i], <span class="txt">&quot;place&quot;</span>), <span class="txt">&quot; libre&quot;</span>, morceau(<span class="txt">&quot;s&quot;</span>, <span class="num">1</span>, places[i] - <span class="num">1</span>)
         <span class="mot">fin</span>
     <span class="mot">fin</span>
@@ -297,11 +298,11 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
 
     <span class="com"># ---- la barre de l&#x27;application</span>
     rect(<span class="num">0.0</span>, <span class="num">20.9</span>, <span class="num">36.0</span>, <span class="num">22.4</span>, BLEU)
-    <span class="fon">point</span> (<span class="num">1.05</span>, <span class="num">21.65</span>) rayon <span class="num">0.42</span> couleur BLANC
-    ecris (<span class="num">1.05</span>, <span class="num">21.48</span>) <span class="txt">&quot;V&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> couleur BLEU
+    <span class="fon">point</span> (<span class="num">1.05</span>, <span class="num">21.65</span>) <span class="fon">rayon</span> <span class="num">0.42</span> <span class="fon">couleur</span> BLANC
+    <span class="fon">ecris</span> (<span class="num">1.05</span>, <span class="num">21.48</span>) <span class="txt">&quot;V&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> <span class="fon">couleur</span> BLEU
     gauche(<span class="num">1.8</span>, <span class="num">21.45</span>, <span class="txt">&quot;Où trouver un Vélib&#x27; ?&quot;</span>, <span class="num">0.6</span>, BLANC)
     droite(<span class="num">35.4</span>, <span class="num">21.5</span>, <span class="txt">&quot;en direct · &quot;</span> + heure, <span class="num">0.34</span>, BLANC)
-    <span class="fon">point</span> (<span class="num">35.4</span> - <span class="fon">taille</span>(<span class="txt">&quot;en direct · &quot;</span> + heure) * <span class="num">0.34</span> * <span class="num">0.5</span> - <span class="num">0.3</span>, <span class="num">21.62</span>) rayon <span class="num">0.12</span> couleur <span class="txt">&quot;#5fd35f&quot;</span>
+    <span class="fon">point</span> (<span class="num">35.4</span> - <span class="fon">taille</span>(<span class="txt">&quot;en direct · &quot;</span> + heure) * <span class="num">0.34</span> * <span class="num">0.5</span> - <span class="num">0.3</span>, <span class="num">21.62</span>) <span class="fon">rayon</span> <span class="num">0.12</span> <span class="fon">couleur</span> <span class="txt">&quot;#5fd35f&quot;</span>
 
     <span class="com"># ---- la carte : le Plan IGN en filigrane. Le service WMS de l&#x27;IGN renvoie l&#x27;image d&#x27;un rectangle</span>
     <span class="com"># de latitudes et longitudes : on lui demande exactement le carré de la carte (1,05 km de chaque côté).</span>
@@ -313,51 +314,51 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     fond = <span class="txt">&quot;https://data.geopf.fr/wms-r?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&amp;STYLES=&amp;CRS=EPSG:4326&amp;FORMAT=image/jpeg&amp;WIDTH=1000&amp;HEIGHT=1000&amp;BBOX=&quot;</span>
     fond = fond + <span class="fon">texte</span>(lat0 - dlat) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lon0 - dlon) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lat0 + dlat) + <span class="txt">&quot;,&quot;</span> + <span class="fon">texte</span>(lon0 + dlon)
     <span class="mot">essaie</span>
-        image (CX, CY) fond largeur <span class="num">2</span> * cote opacite <span class="num">0.45</span>
+        image (CX, CY) fond <span class="fon">largeur</span> <span class="num">2</span> * cote opacite <span class="num">0.45</span>
     <span class="mot">sinon</span>
         <span class="mot">si</span> bavard == <span class="num">1</span>
             <span class="fon">affl</span> <span class="txt">&quot;(plan IGN indisponible : la carte est dessinée sans fond)&quot;</span>
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="mot">de</span> r [<span class="num">0.25</span>, <span class="num">0.5</span>, <span class="num">1.0</span>]
-        <span class="fon">cercle</span> (CX, CY) rayon r * ECHELLE couleur BLEU
+        <span class="fon">cercle</span> (CX, CY) <span class="fon">rayon</span> r * ECHELLE <span class="fon">couleur</span> BLEU
     <span class="mot">fin</span>
     <span class="com"># le nord</span>
-    forme [CX + cote - <span class="num">1.0</span>, CX + cote - <span class="num">0.7</span>, CX + cote - <span class="num">0.4</span>], [CY + cote - <span class="num">1.3</span>, CY + cote - <span class="num">0.45</span>, CY + cote - <span class="num">1.3</span>] couleur BLEU
-    ecris (CX + cote - <span class="num">0.7</span>, CY + cote - <span class="num">1.85</span>) <span class="txt">&quot;N&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur BLEU
+    <span class="fon">forme</span> [CX + cote - <span class="num">1.0</span>, CX + cote - <span class="num">0.7</span>, CX + cote - <span class="num">0.4</span>], [CY + cote - <span class="num">1.3</span>, CY + cote - <span class="num">0.45</span>, CY + cote - <span class="num">1.3</span>] <span class="fon">couleur</span> BLEU
+    <span class="fon">ecris</span> (CX + cote - <span class="num">0.7</span>, CY + cote - <span class="num">1.85</span>) <span class="txt">&quot;N&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> BLEU
 
     <span class="com"># chaque station : un disque détouré de blanc avec son nombre de vélos ;</span>
     <span class="com"># un trait fin la relie à sa vraie position si on a dû l&#x27;écarter</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
         <span class="mot">si</span> abs(px[i] - xs[i]) + abs(py[i] - ys[i]) &gt; <span class="num">0.05</span>
-            <span class="fon">ligne</span> (CX + xs[i], CY + ys[i]) a (CX + px[i], CY + py[i]) couleur <span class="txt">&quot;#7f8a9c&quot;</span>
-            <span class="fon">point</span> (CX + xs[i], CY + ys[i]) rayon <span class="num">0.06</span> couleur <span class="txt">&quot;#7f8a9c&quot;</span>
+            <span class="fon">ligne</span> (CX + xs[i], CY + ys[i]) a (CX + px[i], CY + py[i]) <span class="fon">couleur</span> <span class="txt">&quot;#7f8a9c&quot;</span>
+            <span class="fon">point</span> (CX + xs[i], CY + ys[i]) <span class="fon">rayon</span> <span class="num">0.06</span> <span class="fon">couleur</span> <span class="txt">&quot;#7f8a9c&quot;</span>
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
-        <span class="fon">point</span> (CX + px[i], CY + py[i]) rayon <span class="num">0.48</span> couleur BLANC
-        <span class="fon">point</span> (CX + px[i], CY + py[i]) rayon <span class="num">0.41</span> couleur couleur_station(velos[i], capa[i])
-        ecris (CX + px[i], CY + py[i] - <span class="num">0.15</span>) <span class="fon">texte</span>(velos[i]) <span class="fon">taille</span> <span class="num">0.4</span> couleur BLANC
+        <span class="fon">point</span> (CX + px[i], CY + py[i]) <span class="fon">rayon</span> <span class="num">0.48</span> <span class="fon">couleur</span> BLANC
+        <span class="fon">point</span> (CX + px[i], CY + py[i]) <span class="fon">rayon</span> <span class="num">0.41</span> <span class="fon">couleur</span> couleur_station(velos[i], capa[i])
+        <span class="fon">ecris</span> (CX + px[i], CY + py[i] - <span class="num">0.15</span>) <span class="fon">texte</span>(velos[i]) <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> BLANC
     <span class="mot">fin</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a n + <span class="num">1</span>)
         <span class="mot">si</span> prise[i] &gt; <span class="num">0</span>
-            <span class="fon">point</span> (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.4</span>) rayon <span class="num">0.25</span> couleur BLANC
-            <span class="fon">point</span> (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.4</span>) rayon <span class="num">0.2</span> couleur BLEU
-            ecris (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.32</span>) <span class="fon">texte</span>(prise[i]) <span class="fon">taille</span> <span class="num">0.23</span> couleur BLANC
+            <span class="fon">point</span> (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.4</span>) <span class="fon">rayon</span> <span class="num">0.25</span> <span class="fon">couleur</span> BLANC
+            <span class="fon">point</span> (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.4</span>) <span class="fon">rayon</span> <span class="num">0.2</span> <span class="fon">couleur</span> BLEU
+            <span class="fon">ecris</span> (CX + px[i] + <span class="num">0.4</span>, CY + py[i] + <span class="num">0.32</span>) <span class="fon">texte</span>(prise[i]) <span class="fon">taille</span> <span class="num">0.23</span> <span class="fon">couleur</span> BLANC
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="com"># les distances des cercles, par-dessus les stations</span>
     <span class="mot">fn</span> etiquette(r, t)
         y = CY - r * ECHELLE - <span class="num">0.18</span>
-        forme [CX - <span class="num">0.6</span>, CX + <span class="num">0.6</span>, CX + <span class="num">0.6</span>, CX - <span class="num">0.6</span>], [y - <span class="num">0.1</span>, y - <span class="num">0.1</span>, y + <span class="num">0.38</span>, y + <span class="num">0.38</span>] couleur BLANC bord TRAIT
-        ecris (CX, y) t <span class="fon">taille</span> <span class="num">0.33</span> couleur GRIS
+        <span class="fon">forme</span> [CX - <span class="num">0.6</span>, CX + <span class="num">0.6</span>, CX + <span class="num">0.6</span>, CX - <span class="num">0.6</span>], [y - <span class="num">0.1</span>, y - <span class="num">0.1</span>, y + <span class="num">0.38</span>, y + <span class="num">0.38</span>] <span class="fon">couleur</span> BLANC <span class="fon">bord</span> TRAIT
+        <span class="fon">ecris</span> (CX, y) t <span class="fon">taille</span> <span class="num">0.33</span> <span class="fon">couleur</span> GRIS
     <span class="mot">fin</span>
     etiquette(<span class="num">0.25</span>, <span class="txt">&quot;250 m&quot;</span>)
     etiquette(<span class="num">0.5</span>, <span class="txt">&quot;500 m&quot;</span>)
     etiquette(<span class="num">1.0</span>, <span class="txt">&quot;1 km&quot;</span>)
-    <span class="fon">point</span> (CX, CY) rayon <span class="num">0.55</span> couleur BLANC
-    <span class="fon">cercle</span> (CX, CY) rayon <span class="num">0.45</span> couleur BLEU
-    <span class="fon">point</span> (CX, CY) rayon <span class="num">0.28</span> couleur BLEU
+    <span class="fon">point</span> (CX, CY) <span class="fon">rayon</span> <span class="num">0.55</span> <span class="fon">couleur</span> BLANC
+    <span class="fon">cercle</span> (CX, CY) <span class="fon">rayon</span> <span class="num">0.45</span> <span class="fon">couleur</span> BLEU
+    <span class="fon">point</span> (CX, CY) <span class="fon">rayon</span> <span class="num">0.28</span> <span class="fon">couleur</span> BLEU
 
     <span class="com"># ---- à droite : l&#x27;adresse, puis les 10 plus proches</span>
     X1 = <span class="num">22.1</span>
@@ -365,12 +366,12 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     coque(X1, <span class="num">0.53</span>, X2, <span class="num">20.27</span>, <span class="num">0.3</span>, BLANC)
     <span class="com"># le champ de l&#x27;adresse (le toucher pour en taper une autre) et le bouton Actualiser</span>
     coque(X1 + <span class="num">0.4</span>, <span class="num">18.75</span>, X2 - <span class="num">3.1</span>, <span class="num">19.85</span>, <span class="num">0.55</span>, FOND)
-    <span class="fon">cercle</span> (X1 + <span class="num">0.95</span>, <span class="num">19.33</span>) rayon <span class="num">0.2</span> couleur GRIS                <span class="com"># loupe</span>
-    <span class="fon">ligne</span> (X1 + <span class="num">1.09</span>, <span class="num">19.19</span>) a (X1 + <span class="num">1.3</span>, <span class="num">18.98</span>) couleur GRIS
+    <span class="fon">cercle</span> (X1 + <span class="num">0.95</span>, <span class="num">19.33</span>) <span class="fon">rayon</span> <span class="num">0.2</span> <span class="fon">couleur</span> GRIS                <span class="com"># loupe</span>
+    <span class="fon">ligne</span> (X1 + <span class="num">1.09</span>, <span class="num">19.19</span>) a (X1 + <span class="num">1.3</span>, <span class="num">18.98</span>) <span class="fon">couleur</span> GRIS
     gauche(X1 + <span class="num">1.6</span>, <span class="num">19.2</span>, couper(lieu, <span class="num">36</span>), <span class="num">0.36</span>, <span class="txt">&quot;#1d2330&quot;</span>)
     gauche(X1 + <span class="num">1.6</span>, <span class="num">18.88</span>, <span class="txt">&quot;toucher pour changer d&#x27;adresse&quot;</span>, <span class="num">0.22</span>, <span class="txt">&quot;#8a93a3&quot;</span>)
     coque(X2 - <span class="num">2.9</span>, <span class="num">18.75</span>, X2 - <span class="num">0.4</span>, <span class="num">19.85</span>, <span class="num">0.55</span>, BLEU)
-    ecris (X2 - <span class="num">1.65</span>, <span class="num">19.18</span>) <span class="txt">&quot;Actualiser&quot;</span> <span class="fon">taille</span> <span class="num">0.32</span> couleur BLANC
+    <span class="fon">ecris</span> (X2 - <span class="num">1.65</span>, <span class="num">19.18</span>) <span class="txt">&quot;Actualiser&quot;</span> <span class="fon">taille</span> <span class="num">0.32</span> <span class="fon">couleur</span> BLANC
     gauche(X1 + <span class="num">0.5</span>, <span class="num">17.75</span>, <span class="txt">&quot;Les 10 stations les plus proches&quot;</span>, <span class="num">0.45</span>, BLEU)
     y = <span class="num">17.2</span>
     <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(ordre))
@@ -379,9 +380,9 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
         <span class="mot">si</span> k &lt; <span class="fon">taille</span>(ordre)
             rect(X1 + <span class="num">0.4</span>, y - <span class="num">0.83</span>, X2 - <span class="num">0.4</span>, y - <span class="num">0.81</span>, TRAIT)
         <span class="mot">fin</span>
-        <span class="fon">point</span> (X1 + <span class="num">0.75</span>, y + <span class="num">0.15</span>) rayon <span class="num">0.27</span> couleur BLEU
-        ecris (X1 + <span class="num">0.75</span>, y + <span class="num">0.05</span>) <span class="fon">texte</span>(k - <span class="num">1</span>) <span class="fon">taille</span> <span class="num">0.27</span> couleur BLANC
-        gauche(X1 + <span class="num">1.3</span>, y + <span class="num">0.05</span>, couper(noms[i], <span class="num">40</span>), <span class="num">0.36</span>, <span class="txt">&quot;#1d2330&quot;</span>)
+        <span class="fon">point</span> (X1 + <span class="num">0.75</span>, y + <span class="num">0.15</span>) <span class="fon">rayon</span> <span class="num">0.27</span> <span class="fon">couleur</span> BLEU
+        <span class="fon">ecris</span> (X1 + <span class="num">0.75</span>, y + <span class="num">0.05</span>) <span class="fon">texte</span>(k - <span class="num">1</span>) <span class="fon">taille</span> <span class="num">0.27</span> <span class="fon">couleur</span> BLANC
+        gauche(X1 + <span class="num">1.3</span>, y + <span class="num">0.05</span>, couper(<span class="fon">noms</span>[i], <span class="num">40</span>), <span class="num">0.36</span>, <span class="txt">&quot;#1d2330&quot;</span>)
         m = <span class="fon">arrondi</span>(dist[i] * <span class="num">1000</span>)
         droite(X2 - <span class="num">0.5</span>, y + <span class="num">0.05</span>, <span class="fon">texte</span>(m) + <span class="txt">&quot; m · &quot;</span> + <span class="fon">texte</span>(minutes(m)) + <span class="txt">&quot; min&quot;</span>, <span class="num">0.28</span>, GRIS)
         <span class="com"># la barre : 0,1 cm par vélo, au plus 5 cm (mécaniques en bleu, électriques en jaune)</span>
@@ -398,14 +399,14 @@ BLANC = <span class="txt">&quot;blanc&quot;</span>
     <span class="mot">fin</span>
     <span class="com"># légende</span>
     rect(X1 + <span class="num">0.4</span>, <span class="num">2.75</span>, X2 - <span class="num">0.4</span>, <span class="num">2.77</span>, TRAIT)
-    <span class="fon">point</span> (X1 + <span class="num">0.7</span>, <span class="num">2.25</span>) rayon <span class="num">0.2</span> couleur VERT
+    <span class="fon">point</span> (X1 + <span class="num">0.7</span>, <span class="num">2.25</span>) <span class="fon">rayon</span> <span class="num">0.2</span> <span class="fon">couleur</span> VERT
     gauche(X1 + <span class="num">1.05</span>, <span class="num">2.15</span>, <span class="txt">&quot;à moitié pleine ou plus&quot;</span>, <span class="num">0.28</span>, GRIS)
-    <span class="fon">point</span> (X1 + <span class="num">5.3</span>, <span class="num">2.25</span>) rayon <span class="num">0.2</span> couleur ORANGE
+    <span class="fon">point</span> (X1 + <span class="num">5.3</span>, <span class="num">2.25</span>) <span class="fon">rayon</span> <span class="num">0.2</span> <span class="fon">couleur</span> ORANGE
     gauche(X1 + <span class="num">5.65</span>, <span class="num">2.15</span>, <span class="txt">&quot;peu de vélos&quot;</span>, <span class="num">0.28</span>, GRIS)
-    <span class="fon">point</span> (X1 + <span class="num">8.4</span>, <span class="num">2.25</span>) rayon <span class="num">0.2</span> couleur ROUGE
+    <span class="fon">point</span> (X1 + <span class="num">8.4</span>, <span class="num">2.25</span>) <span class="fon">rayon</span> <span class="num">0.2</span> <span class="fon">couleur</span> ROUGE
     gauche(X1 + <span class="num">8.75</span>, <span class="num">2.15</span>, <span class="txt">&quot;vide&quot;</span>, <span class="num">0.28</span>, GRIS)
-    <span class="fon">cercle</span> (X1 + <span class="num">10.2</span>, <span class="num">2.25</span>) rayon <span class="num">0.22</span> couleur BLEU
-    <span class="fon">point</span> (X1 + <span class="num">10.2</span>, <span class="num">2.25</span>) rayon <span class="num">0.13</span> couleur BLEU
+    <span class="fon">cercle</span> (X1 + <span class="num">10.2</span>, <span class="num">2.25</span>) <span class="fon">rayon</span> <span class="num">0.22</span> <span class="fon">couleur</span> BLEU
+    <span class="fon">point</span> (X1 + <span class="num">10.2</span>, <span class="num">2.25</span>) <span class="fon">rayon</span> <span class="num">0.13</span> <span class="fon">couleur</span> BLEU
     gauche(X1 + <span class="num">10.55</span>, <span class="num">2.15</span>, <span class="txt">&quot;l&#x27;adresse&quot;</span>, <span class="num">0.28</span>, GRIS)
     rect(X1 + <span class="num">0.5</span>, <span class="num">1.45</span>, X1 + <span class="num">0.9</span>, <span class="num">1.7</span>, MECA)
     gauche(X1 + <span class="num">1.05</span>, <span class="num">1.47</span>, <span class="txt">&quot;mécaniques&quot;</span>, <span class="num">0.28</span>, GRIS)
@@ -462,7 +463,7 @@ X0 = <span class="num">3.5</span>                     <span class="com"># bord g
     y = y_rangee(r)
     coque(X0 + (s1 - <span class="num">1</span>) * PAS, y - <span class="num">0.62</span>, X0 + s2 * PAS - <span class="num">0.3</span>, y + <span class="num">0.62</span>, <span class="num">0.22</span>, <span class="txt">&quot;#b4bcc8&quot;</span>)
     coque(X0 + (s1 - <span class="num">1</span>) * PAS, y - <span class="num">0.56</span>, X0 + s2 * PAS - <span class="num">0.3</span>, y + <span class="num">0.62</span>, <span class="num">0.22</span>, fond)
-    ecris (X0 + (s1 + s2 - <span class="num">1</span>) * PAS / <span class="num">2</span> - <span class="num">0.15</span>, y - <span class="num">0.2</span>) t <span class="fon">taille</span> <span class="num">0.5</span> couleur c
+    <span class="fon">ecris</span> (X0 + (s1 + s2 - <span class="num">1</span>) * PAS / <span class="num">2</span> - <span class="num">0.15</span>, y - <span class="num">0.2</span>) t <span class="fon">taille</span> <span class="num">0.5</span> <span class="fon">couleur</span> c
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> clavier(saisie, message)
@@ -522,7 +523,7 @@ X0 = <span class="num">3.5</span>                     <span class="com"># bord g
 <span class="com"># ------------------------------------------------------------------ la tablette, en direct</span>
 <span class="com"># La tablette s&#x27;ouvre dans sa propre fenêtre et se met à jour toute seule chaque minute ;</span>
 <span class="com"># « Actualiser » relit les vélos tout de suite. Fermer la fenêtre arrête le programme.</span>
-fenetre(<span class="num">1300</span>, <span class="num">900</span>)
+<span class="fon">fenetre</span>(<span class="num">1300</span>, <span class="num">900</span>)
 lu = <span class="num">0</span>
 <span class="mot">essaie</span>
     infos = json_liste(web(base + <span class="txt">&quot;station_information.json&quot;</span>), <span class="txt">&quot;data.stations&quot;</span>)
@@ -544,7 +545,7 @@ lu = <span class="num">0</span>
     <span class="mot">tq</span> <span class="mot">vrai</span>
         <span class="mot">si</span> tape == <span class="num">0</span>
             <span class="com"># la carte : on attend un toucher, au plus une minute</span>
-            p = clic(<span class="num">60</span>)
+            p = <span class="fon">clic</span>(<span class="num">60</span>)
             relire = <span class="num">1</span>
             <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
                 relire = <span class="num">0</span>
@@ -564,7 +565,7 @@ lu = <span class="num">0</span>
                     <span class="fon">affl</span> <span class="txt">&quot;Vélos indisponibles pour le moment : nouvel essai dans une minute.&quot;</span>
                 <span class="mot">fin</span>
             <span class="mot">fin</span>
-            efface()
+            <span class="fon">efface</span>()
             carte(lieu, lon, lat, infos, etats, <span class="num">0</span>)
             <span class="mot">si</span> tape == <span class="num">1</span>
                 clavier(saisie, message)
@@ -573,7 +574,7 @@ lu = <span class="num">0</span>
             <span class="com"># le clavier : on prend le toucher et toutes les touches de l&#x27;ordinateur en attente,</span>
             <span class="com"># dans l&#x27;ordre, puis on redessine une seule fois (la saisie suit même si on tape vite)</span>
             ks = [<span class="txt">&quot;&quot;</span>]
-            p = clic(<span class="num">0.3</span>)
+            p = <span class="fon">clic</span>(<span class="num">0.3</span>)
             <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
                 ks = <span class="fon">ajoute</span>(ks, touche_ecran(p[<span class="num">1</span>], p[<span class="num">2</span>]))
             <span class="mot">fin</span>
@@ -631,7 +632,7 @@ lu = <span class="num">0</span>
                 <span class="mot">fin</span>
             <span class="mot">fin</span>
             <span class="mot">si</span> change == <span class="num">1</span>
-                efface()
+                <span class="fon">efface</span>()
                 carte(lieu, lon, lat, infos, etats, <span class="num">1</span> - tape)
                 <span class="mot">si</span> tape == <span class="num">1</span>
                     clavier(saisie, message)

@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/double_pendule.jpg"><img class="apercu-prog" src="images/double_pendule.jpg" alt="Le double pendule"></a>
   <p class="actions"><a class="bouton" href="programmes/double_pendule.wy" download>Télécharger double_pendule.wy</a>
   <a class="bouton clair" href="galerie.html#double_pendule">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run double_pendule.wy</code> ; pour en faire un programme autonome : <code>wy build double_pendule.wy</code>.
@@ -73,7 +74,7 @@ G = <span class="num">9.81</span>
 <span class="mot">fn</span> energie(v)
     <span class="mot">ret</span> v[<span class="num">2</span>] * v[<span class="num">2</span>] + <span class="num">0.5</span> * v[<span class="num">4</span>] * v[<span class="num">4</span>] + v[<span class="num">2</span>] * v[<span class="num">4</span>] * c(v[<span class="num">1</span>] - v[<span class="num">3</span>]) - <span class="num">2</span> * G * c(v[<span class="num">1</span>]) - G * c(v[<span class="num">3</span>])
 <span class="mot">fin</span>
-forme [-<span class="num">12</span>, <span class="num">12</span>, <span class="num">12</span>, -<span class="num">12</span>], [-<span class="num">12</span>, -<span class="num">12</span>, <span class="num">9</span>, <span class="num">9</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+<span class="fon">forme</span> [-<span class="num">12</span>, <span class="num">12</span>, <span class="num">12</span>, -<span class="num">12</span>], [-<span class="num">12</span>, -<span class="num">12</span>, <span class="num">9</span>, <span class="num">9</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0b1020&quot;</span>
 ECH = <span class="num">4.0</span>
 h = <span class="num">0.001</span>
 a = [<span class="num">2.0</span>, <span class="num">0.0</span>, <span class="num">2.0</span>, <span class="num">0.0</span>]
@@ -94,8 +95,8 @@ n = <span class="num">0</span>
         y1 = -ECH * (c(a[<span class="num">1</span>]) + c(a[<span class="num">3</span>]))
         x2 = ECH * (s(b[<span class="num">1</span>]) + s(b[<span class="num">3</span>]))
         y2 = -ECH * (c(b[<span class="num">1</span>]) + c(b[<span class="num">3</span>]))
-        <span class="fon">ligne</span> (xa, ya) a (x1, y1) couleur <span class="txt">&quot;#2ec4b6&quot;</span>
-        <span class="fon">ligne</span> (xb, yb) a (x2, y2) couleur <span class="txt">&quot;#ff5d8f&quot;</span>
+        <span class="fon">ligne</span> (xa, ya) a (x1, y1) <span class="fon">couleur</span> <span class="txt">&quot;#2ec4b6&quot;</span>
+        <span class="fon">ligne</span> (xb, yb) a (x2, y2) <span class="fon">couleur</span> <span class="txt">&quot;#ff5d8f&quot;</span>
         <span class="mot">si</span> ecart &lt; <span class="num">0</span> <span class="mot">et</span> (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2) &gt; <span class="num">0.25</span>
             ecart = t
         <span class="mot">fin</span>
@@ -105,10 +106,10 @@ n = <span class="num">0</span>
         yb = y2
     <span class="mot">fin</span>
 <span class="mot">fin</span>
-<span class="fon">point</span> (<span class="num">0</span>, <span class="num">0</span>) rayon <span class="num">0.12</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0</span>, -<span class="num">9.6</span>, <span class="txt">&quot;Départs : θ1 = 2 rad et θ1 = 2,001 rad. &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; pas de Runge-Kutta 4 pour chacun.&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0</span>, -<span class="num">10.4</span>, <span class="txt">&quot;Les deux trajectoires s&#x27;écartent de plus de 0,5 (à l&#x27;échelle des bras) après &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(ecart, <span class="num">2</span>)) + <span class="txt">&quot; s.&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0</span>, -<span class="num">11.2</span>, <span class="txt">&quot;Contrôle : l&#x27;énergie passe de &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(e0, <span class="num">6</span>)) + <span class="txt">&quot; à &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(energie(a), <span class="num">6</span>)) + <span class="txt">&quot; en 20 s (écart &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(abs(energie(a) - e0) * <span class="num">1000000000</span>, <span class="num">0</span>)) + <span class="txt">&quot; milliardièmes).&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+<span class="fon">point</span> (<span class="num">0</span>, <span class="num">0</span>) <span class="fon">rayon</span> <span class="num">0.12</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, -<span class="num">9.6</span>, <span class="txt">&quot;Départs : θ1 = 2 rad et θ1 = 2,001 rad. &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; pas de Runge-Kutta 4 pour chacun.&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, -<span class="num">10.4</span>, <span class="txt">&quot;Les deux trajectoires s&#x27;écartent de plus de 0,5 (à l&#x27;échelle des bras) après &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(ecart, <span class="num">2</span>)) + <span class="txt">&quot; s.&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, -<span class="num">11.2</span>, <span class="txt">&quot;Contrôle : l&#x27;énergie passe de &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(e0, <span class="num">6</span>)) + <span class="txt">&quot; à &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(energie(a), <span class="num">6</span>)) + <span class="txt">&quot; en 20 s (écart &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(abs(energie(a) - e0) * <span class="num">1000000000</span>, <span class="num">0</span>)) + <span class="txt">&quot; milliardièmes).&quot;</span> <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span></pre>
 </section>
 
 </main>

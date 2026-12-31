@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/monte_carlo.jpg"><img class="apercu-prog" src="images/monte_carlo.jpg" alt="π par Monte-Carlo"></a>
   <p class="actions"><a class="bouton" href="programmes/monte_carlo.wy" download>Télécharger monte_carlo.wy</a>
   <a class="bouton clair" href="galerie.html#monte_carlo">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run monte_carlo.wy</code> ; pour en faire un programme autonome : <code>wy build monte_carlo.wy</code>.
@@ -46,17 +47,17 @@
 <span class="com"># La proportion de points dans le quart de disque tend vers π/4.</span>
 <span class="com"># À droite, l&#x27;estimation après n tirages (n de 10 à 1 000 000, échelle logarithmique),</span>
 <span class="com"># entre les bornes π ± 1,64/√n : l&#x27;écart type théorique, qui diminue comme 1/√n.</span>
-forme [-<span class="num">14</span>, <span class="num">14</span>, <span class="num">14</span>, -<span class="num">14</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+<span class="fon">forme</span> [-<span class="num">14</span>, <span class="num">14</span>, <span class="num">14</span>, -<span class="num">14</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0b1020&quot;</span>
 TOTAL = <span class="num">1000000</span>
 M = <span class="num">1000000</span>
 <span class="com"># carré de gauche : de (-13, -6) à (-1, 6)</span>
-<span class="fon">ligne</span> (-<span class="num">13</span>, -<span class="num">6</span>) a (-<span class="num">1</span>, -<span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
-<span class="fon">ligne</span> (-<span class="num">1</span>, -<span class="num">6</span>) a (-<span class="num">1</span>, <span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
-<span class="fon">ligne</span> (-<span class="num">1</span>, <span class="num">6</span>) a (-<span class="num">13</span>, <span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
-<span class="fon">ligne</span> (-<span class="num">13</span>, <span class="num">6</span>) a (-<span class="num">13</span>, -<span class="num">6</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">13</span>, -<span class="num">6</span>) a (-<span class="num">1</span>, -<span class="num">6</span>) <span class="fon">couleur</span> <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">1</span>, -<span class="num">6</span>) a (-<span class="num">1</span>, <span class="num">6</span>) <span class="fon">couleur</span> <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">1</span>, <span class="num">6</span>) a (-<span class="num">13</span>, <span class="num">6</span>) <span class="fon">couleur</span> <span class="txt">&quot;#3a4560&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">13</span>, <span class="num">6</span>) a (-<span class="num">13</span>, -<span class="num">6</span>) <span class="fon">couleur</span> <span class="txt">&quot;#3a4560&quot;</span>
 <span class="mot">de</span> a <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">90</span> pas <span class="num">0.5</span>)
     <span class="mot">si</span> a &gt; <span class="num">0</span>
-        <span class="fon">ligne</span> (-<span class="num">13</span> + <span class="num">12</span> * <span class="fon">cos</span>(a - <span class="num">0.5</span>), -<span class="num">6</span> + <span class="num">12</span> * <span class="fon">sin</span>(a - <span class="num">0.5</span>)) a (-<span class="num">13</span> + <span class="num">12</span> * <span class="fon">cos</span>(a), -<span class="num">6</span> + <span class="num">12</span> * <span class="fon">sin</span>(a)) couleur <span class="txt">&quot;#55607a&quot;</span>
+        <span class="fon">ligne</span> (-<span class="num">13</span> + <span class="num">12</span> * <span class="fon">cos</span>(a - <span class="num">0.5</span>), -<span class="num">6</span> + <span class="num">12</span> * <span class="fon">sin</span>(a - <span class="num">0.5</span>)) a (-<span class="num">13</span> + <span class="num">12</span> * <span class="fon">cos</span>(a), -<span class="num">6</span> + <span class="num">12</span> * <span class="fon">sin</span>(a)) <span class="fon">couleur</span> <span class="txt">&quot;#55607a&quot;</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
 <span class="com"># axes de droite : x = log10(n) de 1 à 6 → de 1 à 13 ; y = estimation de 2,9 à 3,4</span>
@@ -66,12 +67,12 @@ M = <span class="num">1000000</span>
 <span class="mot">fn</span> gy(v)
     <span class="mot">ret</span> (v - <span class="num">3.15</span>) * <span class="num">24</span>
 <span class="mot">fin</span>
-<span class="fon">ligne</span> (<span class="num">1</span>, gy(pi)) a (<span class="num">13</span>, gy(pi)) couleur <span class="txt">&quot;#55607a&quot;</span>
-ecris <span class="num">13.6</span>, gy(pi) - <span class="num">0.15</span>, <span class="txt">&quot;π&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0.3</span>, gy(<span class="num">3.4</span>) - <span class="num">0.15</span>, <span class="txt">&quot;3,4&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0.3</span>, gy(<span class="num">2.9</span>) - <span class="num">0.15</span>, <span class="txt">&quot;2,9&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ligne</span> (<span class="num">1</span>, gy(pi)) a (<span class="num">13</span>, gy(pi)) <span class="fon">couleur</span> <span class="txt">&quot;#55607a&quot;</span>
+<span class="fon">ecris</span> <span class="num">13.6</span>, gy(pi) - <span class="num">0.15</span>, <span class="txt">&quot;π&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0.3</span>, gy(<span class="num">3.4</span>) - <span class="num">0.15</span>, <span class="txt">&quot;3,4&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0.3</span>, gy(<span class="num">2.9</span>) - <span class="num">0.15</span>, <span class="txt">&quot;2,9&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
 <span class="mot">de</span> e <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">6</span>)
-    ecris gx(puissance(<span class="num">10</span>, e)), -<span class="num">7.2</span>, <span class="txt">&quot;10^&quot;</span> + <span class="fon">texte</span>(e) <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+    <span class="fon">ecris</span> gx(puissance(<span class="num">10</span>, e)), -<span class="num">7.2</span>, <span class="txt">&quot;10^&quot;</span> + <span class="fon">texte</span>(e) <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
 <span class="mot">fin</span>
 dedans = <span class="num">0</span>
 px = <span class="num">0.0</span>
@@ -86,11 +87,11 @@ prochain = <span class="num">10.0</span>
     <span class="mot">si</span> x * x + y * y &lt;= <span class="num">1</span>
         dedans = dedans + <span class="num">1</span>
         <span class="mot">si</span> n &lt;= <span class="num">4000</span>
-            <span class="fon">point</span> (-<span class="num">13</span> + <span class="num">12</span> * x, -<span class="num">6</span> + <span class="num">12</span> * y) rayon <span class="num">0.05</span> couleur <span class="txt">&quot;#2ec4b6&quot;</span>
+            <span class="fon">point</span> (-<span class="num">13</span> + <span class="num">12</span> * x, -<span class="num">6</span> + <span class="num">12</span> * y) <span class="fon">rayon</span> <span class="num">0.05</span> <span class="fon">couleur</span> <span class="txt">&quot;#2ec4b6&quot;</span>
         <span class="mot">fin</span>
     <span class="mot">sinon</span>
         <span class="mot">si</span> n &lt;= <span class="num">4000</span>
-            <span class="fon">point</span> (-<span class="num">13</span> + <span class="num">12</span> * x, -<span class="num">6</span> + <span class="num">12</span> * y) rayon <span class="num">0.05</span> couleur <span class="txt">&quot;#ff5d8f&quot;</span>
+            <span class="fon">point</span> (-<span class="num">13</span> + <span class="num">12</span> * x, -<span class="num">6</span> + <span class="num">12</span> * y) <span class="fon">rayon</span> <span class="num">0.05</span> <span class="fon">couleur</span> <span class="txt">&quot;#ff5d8f&quot;</span>
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     <span class="mot">si</span> n &gt;= prochain
@@ -112,9 +113,9 @@ prochain = <span class="num">10.0</span>
             b2 = <span class="num">2.9</span>
         <span class="mot">fin</span>
         <span class="mot">si</span> n &gt; <span class="num">10</span>
-            <span class="fon">ligne</span> (px, py) a (g, gy(v)) couleur <span class="txt">&quot;#ffbf69&quot;</span>
-            <span class="fon">ligne</span> (bx, by1) a (g, gy(b1)) couleur <span class="txt">&quot;#3a86ff&quot;</span>
-            <span class="fon">ligne</span> (bx, by2) a (g, gy(b2)) couleur <span class="txt">&quot;#3a86ff&quot;</span>
+            <span class="fon">ligne</span> (px, py) a (g, gy(v)) <span class="fon">couleur</span> <span class="txt">&quot;#ffbf69&quot;</span>
+            <span class="fon">ligne</span> (bx, by1) a (g, gy(b1)) <span class="fon">couleur</span> <span class="txt">&quot;#3a86ff&quot;</span>
+            <span class="fon">ligne</span> (bx, by2) a (g, gy(b2)) <span class="fon">couleur</span> <span class="txt">&quot;#3a86ff&quot;</span>
         <span class="mot">fin</span>
         px = g
         py = gy(v)
@@ -124,9 +125,9 @@ prochain = <span class="num">10.0</span>
         prochain = prochain * <span class="num">1.02</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
-ecris -<span class="num">7</span>, <span class="num">6.8</span>, <span class="txt">&quot;4 000 premiers points&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">7</span>, <span class="num">6.8</span>, <span class="txt">&quot;estimation de π selon le nombre de tirages&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0</span>, -<span class="num">8</span>, <span class="txt">&quot;Après &quot;</span> + <span class="fon">texte</span>(TOTAL) + <span class="txt">&quot; tirages : π ≈ &quot;</span> + <span class="fon">texte</span>(<span class="num">4.0</span> * dedans / TOTAL) + <span class="txt">&quot; (écart &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(abs(<span class="num">4.0</span> * dedans / TOTAL - pi), <span class="num">5</span>)) + <span class="txt">&quot;)&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+<span class="fon">ecris</span> -<span class="num">7</span>, <span class="num">6.8</span>, <span class="txt">&quot;4 000 premiers points&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">7</span>, <span class="num">6.8</span>, <span class="txt">&quot;estimation de π selon le nombre de tirages&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, -<span class="num">8</span>, <span class="txt">&quot;Après &quot;</span> + <span class="fon">texte</span>(TOTAL) + <span class="txt">&quot; tirages : π ≈ &quot;</span> + <span class="fon">texte</span>(<span class="num">4.0</span> * dedans / TOTAL) + <span class="txt">&quot; (écart &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(abs(<span class="num">4.0</span> * dedans / TOTAL - pi), <span class="num">5</span>)) + <span class="txt">&quot;)&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span></pre>
 </section>
 
 </main>

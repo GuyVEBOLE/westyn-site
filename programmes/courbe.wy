@@ -1,0 +1,7 @@
+# COURBE — la température de la semaine, posée sur la pluie
+jours = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"]
+pluie = [2, 0, 1, 3, 2, 0, 1]
+temperature = [6, 9, 8, 5, 7, 11, 10]
+
+histo pluie noms jours largeur 2 couleur "cyan"
+courbe temperature largeur 2 couleur "rouge"

@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/vitrine7.jpg"><img class="apercu-prog" src="images/vitrine7.jpg" alt="L&#x27;art des grilles"></a>
   <p class="actions"><a class="bouton" href="programmes/vitrine7.wy" download>Télécharger vitrine7.wy</a>
   <a class="bouton clair" href="galerie.html#vitrine7">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run vitrine7.wy</code> ; pour en faire un programme autonome : <code>wy build vitrine7.wy</code>.
@@ -80,13 +81,13 @@ FEU = [[<span class="num">20</span>, <span class="num">12</span>, <span class="n
 
 <span class="com"># Une case carrée (un peu plus grande que le pas, pour ne pas voir de joints).</span>
 <span class="mot">fn</span> case(x, y, c, coul)
-    forme [x, x + c * <span class="num">1.04</span>, x + c * <span class="num">1.04</span>, x], [y, y, y + c * <span class="num">1.04</span>, y + c * <span class="num">1.04</span>] couleur coul
+    <span class="fon">forme</span> [x, x + c * <span class="num">1.04</span>, x + c * <span class="num">1.04</span>, x], [y, y, y + c * <span class="num">1.04</span>, y + c * <span class="num">1.04</span>] <span class="fon">couleur</span> coul
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> cadre(x, y, l, titre, sous_titre)
-    forme [x - <span class="num">0.3</span>, x + l + <span class="num">0.3</span>, x + l + <span class="num">0.3</span>, x - <span class="num">0.3</span>], [y - <span class="num">0.3</span>, y - <span class="num">0.3</span>, y + l + <span class="num">0.3</span>, y + l + <span class="num">0.3</span>] couleur <span class="txt">&quot;#0d0d14&quot;</span>
-    ecris (x + l / <span class="num">2</span>, y - <span class="num">0.95</span>) titre <span class="fon">taille</span> <span class="num">0.42</span> couleur <span class="txt">&quot;#222222&quot;</span>
-    ecris (x + l / <span class="num">2</span>, y - <span class="num">1.5</span>) sous_titre <span class="fon">taille</span> <span class="num">0.27</span> couleur <span class="txt">&quot;#666666&quot;</span>
+    <span class="fon">forme</span> [x - <span class="num">0.3</span>, x + l + <span class="num">0.3</span>, x + l + <span class="num">0.3</span>, x - <span class="num">0.3</span>], [y - <span class="num">0.3</span>, y - <span class="num">0.3</span>, y + l + <span class="num">0.3</span>, y + l + <span class="num">0.3</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0d0d14&quot;</span>
+    <span class="fon">ecris</span> (x + l / <span class="num">2</span>, y - <span class="num">0.95</span>) titre <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+    <span class="fon">ecris</span> (x + l / <span class="num">2</span>, y - <span class="num">1.5</span>) sous_titre <span class="fon">taille</span> <span class="num">0.27</span> <span class="fon">couleur</span> <span class="txt">&quot;#666666&quot;</span>
 <span class="mot">fin</span>
 
 TAILLE = <span class="num">10.0</span>          <span class="com"># chaque tableau mesure 10 cm de côté</span>
@@ -103,14 +104,14 @@ GRAINS = <span class="num">30000</span>
 sable = grille(N1)
 c = <span class="num">71</span>
 sable[c][c] = GRAINS
-rayon = <span class="num">1</span>                                   <span class="com"># on ne parcourt que la zone déjà atteinte</span>
+<span class="fon">rayon</span> = <span class="num">1</span>                                   <span class="com"># on ne parcourt que la zone déjà atteinte</span>
 balayages = <span class="num">0</span>
 eboulements = <span class="num">0</span>
 calme = <span class="mot">faux</span>
 <span class="mot">tq</span> <span class="mot">non</span> calme
     calme = <span class="mot">vrai</span>
-    <span class="mot">de</span> i <span class="fon">interv</span>(c - rayon a c + rayon)
-        <span class="mot">de</span> j <span class="fon">interv</span>(c - rayon a c + rayon)
+    <span class="mot">de</span> i <span class="fon">interv</span>(c - <span class="fon">rayon</span> a c + <span class="fon">rayon</span>)
+        <span class="mot">de</span> j <span class="fon">interv</span>(c - <span class="fon">rayon</span> a c + <span class="fon">rayon</span>)
             v = sable[i][j]
             <span class="mot">si</span> v &gt;= <span class="num">4</span>
                 q = <span class="fon">entier</span>(v / <span class="num">4</span>)
@@ -125,8 +126,8 @@ calme = <span class="mot">faux</span>
                 <span class="mot">si</span> abs(j - c) + <span class="num">1</span> &gt; d
                     d = abs(j - c) + <span class="num">1</span>
                 <span class="mot">fin</span>
-                <span class="mot">si</span> d &gt; rayon
-                    rayon = d
+                <span class="mot">si</span> d &gt; <span class="fon">rayon</span>
+                    <span class="fon">rayon</span> = d
                 <span class="mot">fin</span>
             <span class="mot">fin</span>
         <span class="mot">fin</span>
@@ -140,7 +141,7 @@ compte = [<span class="num">0</span>, <span class="num">0</span>, <span class="n
     <span class="mot">fin</span>
 <span class="mot">fin</span>
 <span class="fon">affl</span> <span class="txt">&quot;   &quot;</span>, GRAINS, <span class="txt">&quot; grains versés au centre : &quot;</span>, eboulements, <span class="txt">&quot; éboulements, &quot;</span>, balayages, <span class="txt">&quot; balayages de la grille&quot;</span>
-<span class="fon">affl</span> <span class="txt">&quot;   cases à 0, 1, 2, 3 grains : &quot;</span>, <span class="fon">colle</span>(compte, <span class="txt">&quot; / &quot;</span>), <span class="txt">&quot; (rayon atteint : &quot;</span>, rayon, <span class="txt">&quot; cases)&quot;</span>
+<span class="fon">affl</span> <span class="txt">&quot;   cases à 0, 1, 2, 3 grains : &quot;</span>, <span class="fon">colle</span>(compte, <span class="txt">&quot; / &quot;</span>), <span class="txt">&quot; (rayon atteint : &quot;</span>, <span class="fon">rayon</span>, <span class="txt">&quot; cases)&quot;</span>
 
 cadre(<span class="num">0.0</span>, Y1, TAILLE, <span class="txt">&quot;Le tas de sable&quot;</span>, <span class="fon">texte</span>(GRAINS) + <span class="txt">&quot; grains, chaque case garde 0 à 3 grains&quot;</span>)
 p1 = TAILLE / N1
@@ -268,7 +269,7 @@ p4 = TAILLE / N4
     <span class="mot">fin</span>
 <span class="mot">fin</span>
 
-ecris (X2 / <span class="num">2</span> + TAILLE / <span class="num">2</span> + <span class="num">0.1</span>, Y1 + TAILLE + <span class="num">1.2</span>) <span class="txt">&quot;L&#x27;art des grilles — Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#222222&quot;</span>
+<span class="fon">ecris</span> (X2 / <span class="num">2</span> + TAILLE / <span class="num">2</span> + <span class="num">0.1</span>, Y1 + TAILLE + <span class="num">1.2</span>) <span class="txt">&quot;L&#x27;art des grilles — Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
 <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
 <span class="fon">affl</span> <span class="txt">&quot;Dessin : exemples/vitrine7.svg&quot;</span></pre>
 </section>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Jeu de dames — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Jeu de dames » (672 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-dames.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Jeu de dames — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Jeu de dames » (672 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-dames.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#dames">Galerie</a> ›</p>
+  <h1>Jeu de dames</h1>
+  <p class="chapeau">Le programme complet : 672 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/dames.jpg"><img class="apercu-prog" src="images/dames.jpg" alt="Jeu de dames"></a>
+  <p class="actions"><a class="bouton" href="programmes/dames.wy" download>Télécharger dames.wy</a>
+  <a class="bouton clair" href="galerie.html#dames">Retour à la galerie</a></p>
+  
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run dames.wy</code> ; pour en faire un programme autonome : <code>wy build dames.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># JEU DE DAMES — les règles internationales : 10 × 10 cases, 20 pions chacun.</span>
+<span class="com"># L&#x27;ordinateur réfléchit plusieurs coups d&#x27;avance avec cerveau(jeu, joueur, coups), sans Internet.</span>
+<span class="com"># Il suffit de lui donner les règles, suites(jeu, joueur), et ce que vaut un jeu, note(jeu, joueur).</span>
+<span class="com"># - Un pion avance en diagonale ; il prend en avant et en arrière. Une dame va aussi loin qu&#x27;elle veut.</span>
+<span class="com"># - Prendre est obligatoire, et il faut prendre le plus de pièces possible.</span>
+<span class="com"># - Un pion qui finit son coup au bout du damier devient une dame.</span>
+<span class="com"># - Qui ne peut plus jouer a perdu ; 25 coups chacun sans prise ni pion avancé : partie nulle.</span>
+<span class="com"># Lancer :  wy run exemples/dames.wy    (ou, bien plus rapide, wy build puis le programme obtenu)</span>
+<span class="com"># Vous avez les blancs : cliquez sur une pièce, puis sur sa case d&#x27;arrivée.</span>
+<span class="com"># Bouton « À deux joueurs » : les noirs sont joués à la souris aussi, sur le même écran.</span>
+
+<span class="com"># ---------------- les règles</span>
+<span class="com"># Le jeu est une liste de 50 entiers, une par case foncée, de haut en bas (la numérotation officielle) :</span>
+<span class="com"># 0 vide, 1 pion blanc, 2 pion noir, 3 dame blanche, 4 dame noire. Les blancs (joueur 1) montent.</span>
+<span class="com"># VOISIN donne la case voisine de chaque case dans les 4 directions (0 : le bord) :</span>
+<span class="com"># 1 en haut à gauche, 2 en haut à droite, 3 en bas à gauche, 4 en bas à droite.</span>
+<span class="mot">fn</span> voisin(i, d)
+    rang = <span class="fon">entier</span>((i - <span class="num">1</span>) / <span class="num">5</span>)               <span class="com"># 0 en haut, 9 en bas</span>
+    place = (i - <span class="num">1</span>) % <span class="num">5</span>
+    <span class="mot">si</span> rang % <span class="num">2</span> == <span class="num">0</span>                         <span class="com"># rangs pairs : la 1re case foncée est la 2e colonne</span>
+        col = <span class="num">2</span> * place + <span class="num">1</span>
+    <span class="mot">sinon</span>
+        col = <span class="num">2</span> * place
+    <span class="mot">fin</span>
+    r = rang + <span class="num">1</span>
+    <span class="mot">si</span> d &lt;= <span class="num">2</span>
+        r = rang - <span class="num">1</span>
+    <span class="mot">fin</span>
+    c = col - <span class="num">1</span>
+    <span class="mot">si</span> d % <span class="num">2</span> == <span class="num">0</span>
+        c = col + <span class="num">1</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> r &lt; <span class="num">0</span> <span class="mot">ou</span> r &gt; <span class="num">9</span> <span class="mot">ou</span> c &lt; <span class="num">0</span> <span class="mot">ou</span> c &gt; <span class="num">9</span>
+        <span class="mot">ret</span> <span class="num">0</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r * <span class="num">5</span> + <span class="fon">entier</span>(c / <span class="num">2</span>) + <span class="num">1</span>
+<span class="mot">fin</span>
+
+VOISIN = []
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+    <span class="mot">de</span> d <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>) VOISIN = <span class="fon">ajoute</span>(VOISIN, voisin(i, d))
+<span class="mot">fin</span>
+
+<span class="com"># Le jeu quand la pièce p arrive en case i : les pièces prises (marquées 5) sont enlevées,</span>
+<span class="com"># un pion qui finit au bout devient une dame.</span>
+<span class="mot">fn</span> arrivee(jeu, i, p)
+    <span class="mot">si</span> p == <span class="num">1</span> <span class="mot">et</span> i &lt;= <span class="num">5</span>
+        p = <span class="num">3</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> p == <span class="num">2</span> <span class="mot">et</span> i &gt;= <span class="num">46</span>
+        p = <span class="num">4</span>
+    <span class="mot">fin</span>
+    jeu[i] = p
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        <span class="mot">si</span> jeu[k] == <span class="num">5</span>
+            jeu[k] = <span class="num">0</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> jeu
+<span class="mot">fin</span>
+
+RAFLES = [[<span class="num">0</span>]]                               <span class="com"># les plus longues prises trouvées, et leur nombre de pièces</span>
+RECORD = <span class="num">0</span>
+
+<span class="com"># Toutes les prises de la pièce p, qui est en case i et a déjà pris n pièces.</span>
+<span class="com"># Une pièce prise reste sur le damier jusqu&#x27;à la fin du coup : on ne peut pas la sauter deux fois.</span>
+<span class="mot">fn</span> rafle(jeu, i, p, n)
+    <span class="mot">glob</span> VOISIN, RAFLES, RECORD
+    suite = <span class="mot">faux</span>
+    <span class="mot">de</span> d <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        k = VOISIN[<span class="num">4</span> * i - <span class="num">4</span> + d]
+        <span class="mot">si</span> p &gt;= <span class="num">3</span>                            <span class="com"># une dame glisse jusqu&#x27;à la première pièce</span>
+            <span class="mot">tq</span> k &gt; <span class="num">0</span> <span class="mot">et</span> jeu[k] == <span class="num">0</span>
+                k = VOISIN[<span class="num">4</span> * k - <span class="num">4</span> + d]
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> k &gt; <span class="num">0</span>
+            <span class="mot">si</span> jeu[k] &gt; <span class="num">0</span> <span class="mot">et</span> jeu[k] &lt; <span class="num">5</span> <span class="mot">et</span> jeu[k] % <span class="num">2</span> != p % <span class="num">2</span>
+                a = VOISIN[<span class="num">4</span> * k - <span class="num">4</span> + d]
+                <span class="mot">tq</span> a &gt; <span class="num">0</span>
+                    <span class="mot">si</span> jeu[a] != <span class="num">0</span>
+                        a = <span class="num">0</span>
+                    <span class="mot">sinon</span>
+                        suite = <span class="mot">vrai</span>
+                        apres = jeu
+                        apres[k] = <span class="num">5</span>
+                        rafle(apres, a, p, n + <span class="num">1</span>)
+                        <span class="mot">si</span> p &gt;= <span class="num">3</span>            <span class="com"># une dame peut se poser plus loin</span>
+                            a = VOISIN[<span class="num">4</span> * a - <span class="num">4</span> + d]
+                        <span class="mot">sinon</span>
+                            a = <span class="num">0</span>
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> <span class="mot">non</span> suite <span class="mot">et</span> n &gt; <span class="num">0</span>
+        <span class="mot">si</span> n &gt; RECORD
+            RECORD = n
+            RAFLES = [arrivee(jeu, i, p)]
+        <span class="mot">sinon</span>
+            <span class="mot">si</span> n == RECORD
+                RAFLES = <span class="fon">ajoute</span>(RAFLES, arrivee(jeu, i, p))
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Tous les jeux possibles après un coup du joueur : c&#x27;est ce que cerveau explore.</span>
+<span class="mot">fn</span> suites(jeu, joueur)
+    <span class="mot">glob</span> VOISIN, RAFLES, RECORD
+    RECORD = <span class="num">0</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        p = jeu[i]
+        <span class="mot">si</span> p &gt; <span class="num">0</span> <span class="mot">et</span> p % <span class="num">2</span> == joueur % <span class="num">2</span>
+            sans = jeu
+            sans[i] = <span class="num">0</span>
+            rafle(sans, i, p, <span class="num">0</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> RECORD &gt; <span class="num">0</span>
+        <span class="mot">ret</span> RAFLES                           <span class="com"># prendre est obligatoire, et le plus possible</span>
+    <span class="mot">fin</span>
+    r = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        p = jeu[i]
+        <span class="mot">si</span> p &gt; <span class="num">0</span> <span class="mot">et</span> p % <span class="num">2</span> == joueur % <span class="num">2</span>
+            <span class="mot">de</span> d <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+                <span class="mot">si</span> p &gt;= <span class="num">3</span> <span class="mot">ou</span> (p == <span class="num">1</span> <span class="mot">et</span> d &lt;= <span class="num">2</span>) <span class="mot">ou</span> (p == <span class="num">2</span> <span class="mot">et</span> d &gt;= <span class="num">3</span>)
+                    k = VOISIN[<span class="num">4</span> * i - <span class="num">4</span> + d]
+                    <span class="mot">tq</span> k &gt; <span class="num">0</span>
+                        <span class="mot">si</span> jeu[k] != <span class="num">0</span>
+                            k = <span class="num">0</span>
+                        <span class="mot">sinon</span>
+                            sans = jeu
+                            sans[i] = <span class="num">0</span>
+                            r = <span class="fon">ajoute</span>(r, arrivee(sans, k, p))
+                            <span class="mot">si</span> p &gt;= <span class="num">3</span>
+                                k = VOISIN[<span class="num">4</span> * k - <span class="num">4</span> + d]
+                            <span class="mot">sinon</span>
+                                k = <span class="num">0</span>
+                            <span class="mot">fin</span>
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- ce que vaut un jeu pour le joueur qui a la main (cerveau l&#x27;appelle à chaque fin de réflexion)</span>
+POSITIONS = <span class="num">0</span>                                <span class="com"># combien de jeux l&#x27;ordinateur a étudiés</span>
+
+<span class="com"># La pièce p, en case i, peut-elle avancer d&#x27;une case ?</span>
+<span class="mot">fn</span> avance(jeu, i, p)
+    <span class="mot">glob</span> VOISIN
+    <span class="mot">de</span> d <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        <span class="mot">si</span> p &gt;= <span class="num">3</span> <span class="mot">ou</span> (p == <span class="num">1</span> <span class="mot">et</span> d &lt;= <span class="num">2</span>) <span class="mot">ou</span> (p == <span class="num">2</span> <span class="mot">et</span> d &gt;= <span class="num">3</span>)
+            k = VOISIN[<span class="num">4</span> * i - <span class="num">4</span> + d]
+            <span class="mot">si</span> k &gt; <span class="num">0</span>
+                <span class="mot">si</span> jeu[k] == <span class="num">0</span>
+                    <span class="mot">ret</span> <span class="mot">vrai</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="mot">faux</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> note(jeu, joueur)
+    <span class="mot">glob</span> POSITIONS
+    POSITIONS = POSITIONS + <span class="num">1</span>
+    total = <span class="num">0</span>
+    libre = <span class="mot">faux</span>                             <span class="com"># le joueur a-t-il au moins un coup à jouer ?</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        p = jeu[i]
+        <span class="mot">si</span> p &gt; <span class="num">0</span>
+            <span class="mot">si</span> p &gt;= <span class="num">3</span>
+                v = <span class="num">300</span>                      <span class="com"># une dame vaut 3 pions</span>
+            <span class="mot">sinon</span>
+                rang = <span class="fon">entier</span>((i - <span class="num">1</span>) / <span class="num">5</span>)
+                <span class="mot">si</span> p == <span class="num">1</span>
+                    rang = <span class="num">9</span> - rang
+                <span class="mot">fin</span>
+                v = <span class="num">100</span> + <span class="num">2</span> * rang           <span class="com"># un pion avancé vaut un peu plus</span>
+                <span class="mot">si</span> rang == <span class="num">0</span>
+                    v = <span class="num">109</span>                  <span class="com"># un pion resté au fond empêche l&#x27;autre de faire une dame</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> p % <span class="num">2</span> == joueur % <span class="num">2</span>
+                total = total + v
+                <span class="mot">si</span> <span class="mot">non</span> libre
+                    libre = avance(jeu, i, p)
+                <span class="mot">fin</span>
+            <span class="mot">sinon</span>
+                total = total - v
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> <span class="mot">non</span> libre
+        <span class="mot">si</span> <span class="fon">taille</span>(suites(jeu, joueur)) == <span class="num">0</span>
+            <span class="mot">ret</span> -<span class="num">100000</span>                      <span class="com"># bloqué, ou plus de pièce : perdu</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> total
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- la partie</span>
+NIVEAUX = [<span class="txt">&quot;Facile&quot;</span>, <span class="txt">&quot;Moyen&quot;</span>, <span class="txt">&quot;Fort&quot;</span>, <span class="txt">&quot;À deux joueurs&quot;</span>]
+REFLEXION = [<span class="num">2</span>, <span class="num">4</span>, <span class="num">6</span>]                        <span class="com"># le nombre de coups d&#x27;avance des 3 premiers</span>
+NIVEAU = <span class="num">2</span>
+SON = <span class="mot">vrai</span>
+OBLIGEES = [<span class="num">0</span>]                               <span class="com"># les cases des pièces qui doivent prendre (0 : aucune)</span>
+
+<span class="mot">fn</span> debut()
+    jeu = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        v = <span class="num">0</span>
+        <span class="mot">si</span> i &lt;= <span class="num">20</span>
+            v = <span class="num">2</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> i &gt; <span class="num">30</span>
+            v = <span class="num">1</span>
+        <span class="mot">fin</span>
+        jeu = <span class="fon">ajoute</span>(jeu, v)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> jeu
+<span class="mot">fin</span>
+
+<span class="com"># Le coup qui mène de avant à apres : [case de départ, case d&#x27;arrivée] de la pièce du joueur</span>
+<span class="com"># ([0, 0] si une dame a fait le tour et revient à sa place).</span>
+<span class="mot">fn</span> trajet(avant, apres, joueur)
+    r = [<span class="num">0</span>, <span class="num">0</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        a = avant[i] &gt; <span class="num">0</span> <span class="mot">et</span> avant[i] % <span class="num">2</span> == joueur % <span class="num">2</span>
+        b = apres[i] &gt; <span class="num">0</span> <span class="mot">et</span> apres[i] % <span class="num">2</span> == joueur % <span class="num">2</span>
+        <span class="mot">si</span> a <span class="mot">et</span> <span class="mot">non</span> b
+            r[<span class="num">1</span>] = i
+        <span class="mot">fin</span>
+        <span class="mot">si</span> b <span class="mot">et</span> <span class="mot">non</span> a
+            r[<span class="num">2</span>] = i
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> pieces(jeu, joueur)
+    n = <span class="num">0</span>
+    <span class="mot">de</span> p jeu
+        <span class="mot">si</span> p &gt; <span class="num">0</span> <span class="mot">et</span> p % <span class="num">2</span> == joueur % <span class="num">2</span>
+            n = n + <span class="num">1</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> n
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bruit(nom)
+    <span class="mot">glob</span> SON
+    <span class="mot">si</span> SON
+        son(nom)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- le dessin : une case mesure 1 cm, le coin en bas à gauche est en (0, 0)</span>
+<span class="mot">fn</span> case_x(i)
+    rang = <span class="fon">entier</span>((i - <span class="num">1</span>) / <span class="num">5</span>)
+    <span class="mot">ret</span> <span class="num">2</span> * ((i - <span class="num">1</span>) % <span class="num">5</span>) + <span class="num">1.5</span> - rang % <span class="num">2</span>
+<span class="mot">fin</span>
+<span class="mot">fn</span> case_y(i)
+    <span class="mot">ret</span> <span class="num">9.5</span> - <span class="fon">entier</span>((i - <span class="num">1</span>) / <span class="num">5</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> carre(x, y, c)
+    <span class="fon">forme</span> [x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x - <span class="num">0.5</span>], [y - <span class="num">0.5</span>, y - <span class="num">0.5</span>, y + <span class="num">0.5</span>, y + <span class="num">0.5</span>] <span class="fon">couleur</span> c
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> piece(x, y, p)
+    face = <span class="txt">&quot;#f7ecd2&quot;</span>
+    bord_p = <span class="txt">&quot;#a8875a&quot;</span>
+    <span class="mot">si</span> p % <span class="num">2</span> == <span class="num">0</span>
+        face = <span class="txt">&quot;#4a3026&quot;</span>
+        bord_p = <span class="txt">&quot;#1f120c&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">point</span> (x + <span class="num">0.04</span>, y - <span class="num">0.06</span>) <span class="fon">rayon</span> <span class="num">0.42</span> <span class="fon">couleur</span> <span class="txt">&quot;#5a3a1e&quot;</span>
+    <span class="fon">point</span> (x, y) <span class="fon">rayon</span> <span class="num">0.41</span> <span class="fon">couleur</span> bord_p
+    <span class="fon">point</span> (x, y + <span class="num">0.02</span>) <span class="fon">rayon</span> <span class="num">0.36</span> <span class="fon">couleur</span> face
+    <span class="fon">cercle</span> (x, y + <span class="num">0.02</span>) <span class="fon">rayon</span> <span class="num">0.27</span> <span class="fon">couleur</span> bord_p
+    <span class="mot">si</span> p &gt;= <span class="num">3</span>                                <span class="com"># la couronne d&#x27;une dame</span>
+        <span class="fon">forme</span> [x - <span class="num">0.2</span>, x + <span class="num">0.2</span>, x + <span class="num">0.24</span>, x + <span class="num">0.1</span>, x, x - <span class="num">0.1</span>, x - <span class="num">0.24</span>], [y - <span class="num">0.12</span>, y - <span class="num">0.12</span>, y + <span class="num">0.16</span>, y + <span class="num">0.03</span>, y + <span class="num">0.2</span>, y + <span class="num">0.03</span>, y + <span class="num">0.16</span>] <span class="fon">couleur</span> <span class="txt">&quot;#e9a23b&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#8a5a12&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># La hauteur du bouton n° k : 1 à 4 l&#x27;adversaire, puis conseil, nouvelle partie et son.</span>
+<span class="mot">fn</span> bouton_y(k)
+    <span class="mot">si</span> k &lt;= <span class="num">4</span>
+        <span class="mot">ret</span> <span class="num">5.9</span> - <span class="num">0.8</span> * k
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="num">5.65</span> - <span class="num">0.8</span> * k
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bouton(y, libelle, actif)
+    fond_b = <span class="txt">&quot;#efe6d6&quot;</span>
+    encre = <span class="txt">&quot;#4a3026&quot;</span>
+    <span class="mot">si</span> actif
+        fond_b = <span class="txt">&quot;#0e8c8c&quot;</span>
+        encre = <span class="txt">&quot;blanc&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">forme</span> [<span class="num">11.2</span>, <span class="num">15.8</span>, <span class="num">15.8</span>, <span class="num">11.2</span>], [y - <span class="num">0.36</span>, y - <span class="num">0.36</span>, y + <span class="num">0.36</span>, y + <span class="num">0.36</span>] <span class="fon">couleur</span> fond_b <span class="fon">bord</span> <span class="txt">&quot;#b79b74&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">13.5</span>, y - <span class="num">0.12</span>) libelle <span class="fon">taille</span> <span class="num">0.36</span> <span class="fon">couleur</span> encre
+<span class="mot">fin</span>
+
+<span class="com"># Tout l&#x27;écran. marques : les cases à colorer ; teinte : leur couleur ; lignes_infos : les textes à droite.</span>
+<span class="mot">fn</span> dessine(jeu, titre, marques, teinte, lignes_infos)
+    <span class="mot">glob</span> NIVEAU, NIVEAUX, SON, OBLIGEES
+    <span class="fon">efface</span>()
+    <span class="fon">forme</span> [-<span class="num">0.9</span>, <span class="num">16.4</span>, <span class="num">16.4</span>, -<span class="num">0.9</span>], [-<span class="num">0.9</span>, -<span class="num">0.9</span>, <span class="num">10.9</span>, <span class="num">10.9</span>] <span class="fon">couleur</span> <span class="txt">&quot;#fbf7ef&quot;</span>
+    <span class="fon">forme</span> [-<span class="num">0.35</span>, <span class="num">10.35</span>, <span class="num">10.35</span>, -<span class="num">0.35</span>], [-<span class="num">0.35</span>, -<span class="num">0.35</span>, <span class="num">10.35</span>, <span class="num">10.35</span>] <span class="fon">couleur</span> <span class="txt">&quot;#6b4220&quot;</span>
+    <span class="fon">forme</span> [<span class="num">0</span>, <span class="num">10</span>, <span class="num">10</span>, <span class="num">0</span>], [<span class="num">0</span>, <span class="num">0</span>, <span class="num">10</span>, <span class="num">10</span>] <span class="fon">couleur</span> <span class="txt">&quot;#ecd3a4&quot;</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        x = case_x(i)
+        y = case_y(i)
+        carre(x, y, <span class="txt">&quot;#9a6a3c&quot;</span>)
+        <span class="fon">ecris</span> (x - <span class="num">0.34</span>, y + <span class="num">0.3</span>) <span class="fon">texte</span>(i) <span class="fon">taille</span> <span class="num">0.17</span> <span class="fon">couleur</span> <span class="txt">&quot;#e8cfa0&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i OBLIGEES                            <span class="com"># en orange : les pièces qui doivent prendre</span>
+        <span class="mot">si</span> i &gt; <span class="num">0</span>
+            carre(case_x(i), case_y(i), <span class="txt">&quot;#e0702c&quot;</span>)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i marques
+        <span class="mot">si</span> i &gt; <span class="num">0</span>
+            carre(case_x(i), case_y(i), teinte)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        <span class="mot">si</span> jeu[i] &gt; <span class="num">0</span>
+            piece(case_x(i), case_y(i), jeu[i])
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="fon">ecris</span> (<span class="num">13.5</span>, <span class="num">9.75</span>) <span class="txt">&quot;JEU DE DAMES&quot;</span> <span class="fon">taille</span> <span class="num">0.55</span> <span class="fon">couleur</span> <span class="txt">&quot;#6b4220&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">13.5</span>, <span class="num">9.05</span>) titre <span class="fon">taille</span> <span class="num">0.36</span>
+    piece(<span class="num">11.9</span>, <span class="num">8.2</span>, <span class="num">1</span>)
+    <span class="fon">ecris</span> (<span class="num">12.8</span>, <span class="num">8.07</span>) <span class="fon">texte</span>(pieces(jeu, <span class="num">1</span>)) <span class="fon">taille</span> <span class="num">0.42</span>
+    piece(<span class="num">14.2</span>, <span class="num">8.2</span>, <span class="num">2</span>)
+    <span class="fon">ecris</span> (<span class="num">15.1</span>, <span class="num">8.07</span>) <span class="fon">texte</span>(pieces(jeu, <span class="num">2</span>)) <span class="fon">taille</span> <span class="num">0.42</span>
+    y = <span class="num">7.2</span>
+    <span class="mot">de</span> t lignes_infos
+        <span class="fon">ecris</span> (<span class="num">13.5</span>, y) t <span class="fon">taille</span> <span class="num">0.28</span> <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
+        y = y - <span class="num">0.45</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>) bouton(bouton_y(k), NIVEAUX[k], k == NIVEAU)
+    bouton(bouton_y(<span class="num">5</span>), <span class="txt">&quot;Conseil&quot;</span>, <span class="mot">faux</span>)
+    bouton(bouton_y(<span class="num">6</span>), <span class="txt">&quot;Nouvelle partie&quot;</span>, <span class="mot">faux</span>)
+    <span class="mot">si</span> SON
+        bouton(bouton_y(<span class="num">7</span>), <span class="txt">&quot;Son : oui&quot;</span>, <span class="mot">faux</span>)
+    <span class="mot">sinon</span>
+        bouton(bouton_y(<span class="num">7</span>), <span class="txt">&quot;Son : non&quot;</span>, <span class="mot">faux</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># La pièce qui se déplace glisse de sa case à l&#x27;autre.</span>
+<span class="mot">fn</span> glisse(avant, t, titre, infos)
+    <span class="mot">si</span> t[<span class="num">1</span>] == <span class="num">0</span>
+        <span class="mot">ret</span>
+    <span class="mot">fin</span>
+    sans = avant
+    sans[t[<span class="num">1</span>]] = <span class="num">0</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">6</span>)
+        u = k / <span class="num">6</span>
+        dessine(sans, titre, t, <span class="txt">&quot;#c79a3a&quot;</span>, infos)
+        piece(case_x(t[<span class="num">1</span>]) + u * (case_x(t[<span class="num">2</span>]) - case_x(t[<span class="num">1</span>])), case_y(t[<span class="num">1</span>]) + u * (case_y(t[<span class="num">2</span>]) - case_y(t[<span class="num">1</span>])), avant[t[<span class="num">1</span>]])
+        montre()
+        attends(<span class="num">0.03</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le bouton cliqué (1 à 4 : l&#x27;adversaire, 5 : conseil, 6 : nouvelle partie, 7 : son), ou 0.</span>
+<span class="mot">fn</span> bouton_clique(p)
+    <span class="mot">si</span> p[<span class="num">1</span>] &gt;= <span class="num">11.2</span> <span class="mot">et</span> p[<span class="num">1</span>] &lt;= <span class="num">15.8</span>
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">7</span>)
+            y = bouton_y(k)
+            <span class="mot">si</span> p[<span class="num">2</span>] &gt;= y - <span class="num">0.36</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= y + <span class="num">0.36</span>
+                <span class="mot">ret</span> k
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="com"># La case foncée cliquée, ou 0.</span>
+<span class="mot">fn</span> case_cliquee(p)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">50</span>)
+        <span class="mot">si</span> abs(p[<span class="num">1</span>] - case_x(i)) &lt; <span class="num">0.5</span> <span class="mot">et</span> abs(p[<span class="num">2</span>] - case_y(i)) &lt; <span class="num">0.5</span>
+            <span class="mot">ret</span> i
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> avantage(v)
+    <span class="mot">si</span> v &gt; <span class="num">50000</span>
+        <span class="mot">ret</span> <span class="txt">&quot;gagne&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> v &lt; -<span class="num">50000</span>
+        <span class="mot">ret</span> <span class="txt">&quot;perd&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> abs(v) &lt; <span class="num">5</span>
+        <span class="mot">ret</span> <span class="txt">&quot;jeu égal&quot;</span>
+    <span class="mot">fin</span>
+    t = <span class="fon">texte</span>(<span class="fon">arrondi</span>(v / <span class="num">100</span>, <span class="num">1</span>))
+    <span class="mot">si</span> v &gt; <span class="num">0</span>
+        t = <span class="txt">&quot;+&quot;</span> + t
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> t + <span class="txt">&quot; pion&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le conseil : cerveau_notes donne la note de chaque coup ; on montre les 3 meilleurs.</span>
+<span class="mot">fn</span> conseil(jeu, joueur)
+    possibles = suites(jeu, joueur)
+    notes = cerveau_notes(jeu, joueur, <span class="num">4</span>)
+    r = [<span class="txt">&quot;Les meilleurs coups, 4 coups d&#x27;avance :&quot;</span>]
+    premier = [<span class="num">0</span>, <span class="num">0</span>]
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">min</span>(<span class="num">3</span>, <span class="fon">taille</span>(notes)))
+        b = <span class="num">1</span>
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(notes))
+            <span class="mot">si</span> notes[i] &gt; notes[b]
+                b = i
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        t = trajet(jeu, possibles[b], joueur)
+        <span class="mot">si</span> k == <span class="num">1</span>
+            premier = t
+        <span class="mot">fin</span>
+        r = <span class="fon">ajoute</span>(r, <span class="fon">texte</span>(t[<span class="num">1</span>]) + <span class="txt">&quot; à &quot;</span> + <span class="fon">texte</span>(t[<span class="num">2</span>]) + <span class="txt">&quot; : &quot;</span> + avantage(notes[b]))
+        notes[b] = -<span class="num">1000000.0</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+
+<span class="com"># Les cases de départ des coups possibles du joueur, sans répétition ([0] s&#x27;il n&#x27;y en a pas).</span>
+<span class="mot">fn</span> departs(jeu, possibles, joueur)
+    r = [<span class="num">0</span>]
+    <span class="mot">de</span> s possibles
+        t = trajet(jeu, s, joueur)
+        <span class="mot">si</span> <span class="mot">non</span> contient(r, t[<span class="num">1</span>])
+            r = <span class="fon">ajoute</span>(r, t[<span class="num">1</span>])
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+
+<span class="com"># Pourquoi la pièce en case c ne peut pas jouer (n : le nombre de pièces à prendre, 0 : aucune prise).</span>
+<span class="mot">fn</span> refus(jeu, c, n)
+    <span class="mot">glob</span> OBLIGEES
+    <span class="mot">si</span> n == <span class="num">0</span>
+        <span class="mot">ret</span> [<span class="txt">&quot;La pièce &quot;</span> + <span class="fon">texte</span>(c) + <span class="txt">&quot; est bloquée :&quot;</span>, <span class="txt">&quot;choisissez-en une autre.&quot;</span>]
+    <span class="mot">fin</span>
+    cases = <span class="txt">&quot;&quot;</span>
+    <span class="mot">de</span> i OBLIGEES
+        <span class="mot">si</span> i &gt; <span class="num">0</span>
+            <span class="mot">si</span> cases != <span class="txt">&quot;&quot;</span>
+                cases = cases + <span class="txt">&quot; ou &quot;</span>
+            <span class="mot">fin</span>
+            cases = cases + <span class="fon">texte</span>(i)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    s = <span class="txt">&quot;&quot;</span>
+    <span class="mot">si</span> n &gt; <span class="num">1</span>
+        s = <span class="txt">&quot;s&quot;</span>
+    <span class="mot">fin</span>
+    r = [<span class="txt">&quot;Il faut prendre &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; pièce&quot;</span> + s + <span class="txt">&quot; :&quot;</span>, <span class="txt">&quot;jouez la pièce en orange (&quot;</span> + cases + <span class="txt">&quot;).&quot;</span>]
+    <span class="mot">si</span> n &gt; <span class="num">1</span>
+        r = <span class="fon">ajoute</span>(r, <span class="txt">&quot;On prend toujours le plus possible.&quot;</span>)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+
+CAMPS = [<span class="txt">&quot;blancs&quot;</span>, <span class="txt">&quot;noirs&quot;</span>]
+
+<span class="com"># Le titre affiché quand c&#x27;est à une personne de jouer.</span>
+<span class="mot">fn</span> titre_tour(joueur, a_prendre)
+    <span class="mot">glob</span> NIVEAU, CAMPS
+    <span class="mot">si</span> NIVEAU == <span class="num">4</span>
+        <span class="mot">si</span> a_prendre &gt; <span class="num">0</span>
+            <span class="mot">ret</span> <span class="txt">&quot;Aux &quot;</span> + CAMPS[joueur] + <span class="txt">&quot; : prise obligatoire&quot;</span>
+        <span class="mot">fin</span>
+        <span class="mot">ret</span> <span class="txt">&quot;Aux &quot;</span> + CAMPS[joueur] + <span class="txt">&quot; de jouer&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> a_prendre &gt; <span class="num">0</span>
+        <span class="mot">ret</span> <span class="txt">&quot;À vous : la prise est obligatoire&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="txt">&quot;À vous de jouer&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> joue_partie()
+    <span class="mot">glob</span> CAMPS, NIVEAU, REFLEXION, SON, POSITIONS, OBLIGEES
+    OBLIGEES = [<span class="num">0</span>]
+    jeu = debut()
+    joueur = <span class="num">1</span>
+    calmes = <span class="num">0</span>                               <span class="com"># demi-coups sans prise ni pion avancé</span>
+    marques = [<span class="num">0</span>]
+    teinte = <span class="txt">&quot;#c79a3a&quot;</span>
+    infos = [<span class="txt">&quot;Cliquez sur une pièce,&quot;</span>, <span class="txt">&quot;puis sur sa case d&#x27;arrivée.&quot;</span>]
+    <span class="mot">tq</span> <span class="mot">vrai</span>
+        possibles = suites(jeu, joueur)
+        <span class="mot">si</span> <span class="fon">taille</span>(possibles) == <span class="num">0</span> <span class="mot">ou</span> calmes &gt;= <span class="num">50</span>
+            titre = <span class="txt">&quot;Partie nulle&quot;</span>
+            <span class="mot">si</span> <span class="fon">taille</span>(possibles) == <span class="num">0</span>
+                titre = <span class="txt">&quot;Bravo, vous avez gagné !&quot;</span>
+                <span class="mot">si</span> joueur == <span class="num">1</span>
+                    titre = <span class="txt">&quot;L&#x27;ordinateur a gagné&quot;</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> NIVEAU == <span class="num">4</span>
+                    titre = <span class="txt">&quot;Les &quot;</span> + CAMPS[<span class="num">3</span> - joueur] + <span class="txt">&quot; ont gagné !&quot;</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="fon">affl</span> titre
+            dessine(jeu, titre, marques, teinte, [<span class="txt">&quot;Cliquez pour rejouer.&quot;</span>])
+            montre()
+            <span class="mot">si</span> titre == <span class="txt">&quot;L&#x27;ordinateur a gagné&quot;</span>
+                bruit(<span class="txt">&quot;defaite&quot;</span>)
+            <span class="mot">sinon</span>
+                bruit(<span class="txt">&quot;victoire&quot;</span>)
+            <span class="mot">fin</span>
+            p = <span class="fon">clic</span>()
+            <span class="mot">ret</span>
+        <span class="mot">fin</span>
+        apres = jeu
+        change = <span class="mot">faux</span>                        <span class="com"># l&#x27;ordinateur prend-il les noirs en cours de tour ?</span>
+        <span class="mot">si</span> joueur == <span class="num">2</span> <span class="mot">et</span> NIVEAU &lt; <span class="num">4</span>
+            dessine(jeu, <span class="txt">&quot;L&#x27;ordinateur réfléchit…&quot;</span>, marques, teinte, infos)
+            montre()
+            attends(<span class="num">0.1</span>)
+            POSITIONS = <span class="num">0</span>
+            apres = <span class="fon">cerveau</span>(jeu, <span class="num">2</span>, REFLEXION[NIVEAU])
+            infos = [<span class="fon">texte</span>(REFLEXION[NIVEAU]) + <span class="txt">&quot; coups d&#x27;avance :&quot;</span>, <span class="fon">texte</span>(POSITIONS) + <span class="txt">&quot; positions étudiées&quot;</span>]
+            <span class="mot">si</span> <span class="fon">taille</span>(possibles) == <span class="num">1</span>
+                infos = [<span class="txt">&quot;Un seul coup possible&quot;</span>]
+            <span class="mot">fin</span>
+        <span class="mot">sinon</span>
+            a_prendre = pieces(jeu, <span class="num">3</span> - joueur) - pieces(possibles[<span class="num">1</span>], <span class="num">3</span> - joueur)
+            <span class="mot">si</span> a_prendre &gt; <span class="num">0</span>
+                OBLIGEES = departs(jeu, possibles, joueur)
+            <span class="mot">fin</span>
+            choisie = <span class="num">0</span>
+            refuse = <span class="mot">faux</span>                    <span class="com"># la dernière explication vient-elle d&#x27;un clic refusé ?</span>
+            attente = <span class="mot">vrai</span>
+            <span class="mot">tq</span> attente
+                titre = titre_tour(joueur, a_prendre)
+                dessine(jeu, titre, marques, teinte, infos)
+                montre()
+                p = <span class="fon">clic</span>()
+                b = bouton_clique(p)
+                <span class="mot">si</span> b &gt;= <span class="num">1</span> <span class="mot">et</span> b &lt;= <span class="num">4</span>
+                    NIVEAU = b
+                    bruit(<span class="txt">&quot;clic&quot;</span>)
+                    <span class="mot">si</span> joueur == <span class="num">2</span> <span class="mot">et</span> b &lt; <span class="num">4</span>  <span class="com"># c&#x27;est aux noirs : l&#x27;ordinateur les reprend tout de suite</span>
+                        change = <span class="mot">vrai</span>
+                        marques = [<span class="num">0</span>]
+                        infos = [<span class="txt">&quot;&quot;</span>]
+                        attente = <span class="mot">faux</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> b == <span class="num">5</span>
+                    dessine(jeu, <span class="txt">&quot;Je réfléchis…&quot;</span>, marques, teinte, infos)
+                    montre()
+                    attends(<span class="num">0.05</span>)
+                    infos = conseil(jeu, joueur)
+                    refuse = <span class="mot">faux</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> b == <span class="num">6</span>
+                    <span class="mot">ret</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> b == <span class="num">7</span>
+                    SON = <span class="mot">non</span> SON
+                <span class="mot">fin</span>
+                c = case_cliquee(p)
+                <span class="mot">si</span> c &gt; <span class="num">0</span>
+                    <span class="com"># une arrivée possible de la pièce choisie ? (t[1] == 0 : une prise qui fait le tour</span>
+                    <span class="com"># et revient à sa place ; on clique alors deux fois sur la pièce)</span>
+                    <span class="mot">de</span> s possibles
+                        t = trajet(jeu, s, joueur)
+                        <span class="mot">si</span> attente <span class="mot">et</span> choisie &gt; <span class="num">0</span> <span class="mot">et</span> ((t[<span class="num">1</span>] == choisie <span class="mot">et</span> t[<span class="num">2</span>] == c) <span class="mot">ou</span> (t[<span class="num">1</span>] == <span class="num">0</span> <span class="mot">et</span> c == choisie))
+                            apres = s
+                            attente = <span class="mot">faux</span>
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> attente <span class="mot">et</span> choisie &gt; <span class="num">0</span> <span class="mot">et</span> jeu[c] == <span class="num">0</span>
+                        <span class="com"># une case où la pièce choisie ne peut pas finir : on garde la pièce et on le rappelle</span>
+                        bruit(<span class="txt">&quot;erreur&quot;</span>)
+                        infos = [<span class="txt">&quot;Pièce &quot;</span> + <span class="fon">texte</span>(choisie) + <span class="txt">&quot; : cliquez sur une case verte,&quot;</span>, <span class="txt">&quot;son arrivée finale.&quot;</span>]
+                        refuse = <span class="mot">vrai</span>
+                        c = <span class="num">0</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> c &gt; <span class="num">0</span>
+                    <span class="mot">si</span> attente               <span class="com"># sinon, une pièce qui peut jouer ? On montre ses arrivées</span>
+                        choisie = <span class="num">0</span>
+                        marques = [<span class="num">0</span>]
+                        teinte = <span class="txt">&quot;#5fa85a&quot;</span>
+                        <span class="mot">de</span> s possibles
+                            t = trajet(jeu, s, joueur)
+                            <span class="mot">si</span> jeu[c] &gt; <span class="num">0</span> <span class="mot">et</span> (t[<span class="num">1</span>] == c <span class="mot">ou</span> (t[<span class="num">1</span>] == <span class="num">0</span> <span class="mot">et</span> jeu[c] % <span class="num">2</span> == joueur % <span class="num">2</span>))
+                                choisie = c
+                                marques = <span class="fon">ajoute</span>(<span class="fon">ajoute</span>(marques, c), t[<span class="num">2</span>])
+                            <span class="mot">fin</span>
+                        <span class="mot">fin</span>
+                        <span class="mot">si</span> choisie == <span class="num">0</span>
+                            bruit(<span class="txt">&quot;erreur&quot;</span>)
+                            infos = [<span class="txt">&quot;C&#x27;est aux &quot;</span> + CAMPS[joueur] + <span class="txt">&quot; de jouer.&quot;</span>]
+                            <span class="mot">si</span> jeu[c] &gt; <span class="num">0</span> <span class="mot">et</span> jeu[c] % <span class="num">2</span> == joueur % <span class="num">2</span>
+                                infos = refus(jeu, c, a_prendre)
+                            <span class="mot">fin</span>
+                            refuse = <span class="mot">vrai</span>
+                        <span class="mot">sinon</span>
+                            <span class="mot">si</span> refuse
+                                infos = [<span class="txt">&quot;Pièce &quot;</span> + <span class="fon">texte</span>(c) + <span class="txt">&quot; : cliquez sur une case verte.&quot;</span>]
+                                refuse = <span class="mot">faux</span>
+                            <span class="mot">fin</span>
+                        <span class="mot">fin</span>
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        OBLIGEES = [<span class="num">0</span>]
+        <span class="mot">si</span> <span class="mot">non</span> change
+            t = trajet(jeu, apres, joueur)
+            prises = pieces(jeu, <span class="num">3</span> - joueur) - pieces(apres, <span class="num">3</span> - joueur)
+            qui = <span class="txt">&quot;Blancs&quot;</span>
+            <span class="mot">si</span> joueur == <span class="num">2</span>
+                qui = <span class="txt">&quot;Noirs&quot;</span>
+            <span class="mot">fin</span>
+            <span class="fon">affl</span> qui, <span class="txt">&quot; : &quot;</span>, t[<span class="num">1</span>], <span class="txt">&quot; à &quot;</span>, t[<span class="num">2</span>], <span class="txt">&quot; (&quot;</span>, prises, <span class="txt">&quot; prise(s))&quot;</span>
+            glisse(jeu, t, <span class="txt">&quot;&quot;</span>, infos)
+            calmes = calmes + <span class="num">1</span>
+            <span class="mot">si</span> prises &gt; <span class="num">0</span>
+                calmes = <span class="num">0</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> t[<span class="num">1</span>] &gt; <span class="num">0</span>
+                <span class="mot">si</span> jeu[t[<span class="num">1</span>]] &lt;= <span class="num">2</span>
+                    calmes = <span class="num">0</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> prises &gt; <span class="num">0</span>
+                bruit(<span class="txt">&quot;toc&quot;</span>)
+            <span class="mot">sinon</span>
+                bruit(<span class="txt">&quot;tac&quot;</span>)
+            <span class="mot">fin</span>
+            <span class="mot">si</span> NIVEAU == <span class="num">4</span>
+                infos = [<span class="txt">&quot;Dernier coup : &quot;</span> + <span class="fon">texte</span>(t[<span class="num">1</span>]) + <span class="txt">&quot; à &quot;</span> + <span class="fon">texte</span>(t[<span class="num">2</span>])]
+                <span class="mot">si</span> t[<span class="num">1</span>] == <span class="num">0</span>                     <span class="com"># une prise qui revient à son départ</span>
+                    infos = [<span class="txt">&quot;Dernier coup : une prise en boucle&quot;</span>]
+                <span class="mot">fin</span>
+                <span class="mot">si</span> prises &gt; <span class="num">0</span>
+                    infos = <span class="fon">ajoute</span>(infos, <span class="txt">&quot;Pièces prises : &quot;</span> + <span class="fon">texte</span>(prises))
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            jeu = apres
+            marques = t
+            teinte = <span class="txt">&quot;#c79a3a&quot;</span>
+            joueur = <span class="num">3</span> - joueur
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="fon">fenetre</span>(<span class="num">1000</span>, <span class="num">700</span>)
+<span class="fon">affl</span> <span class="txt">&quot;=== Jeu de dames ===&quot;</span>
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    joue_partie()
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

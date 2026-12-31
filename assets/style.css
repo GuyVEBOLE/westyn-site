@@ -243,3 +243,22 @@ details.petit summary { cursor: pointer; color: var(--mer); font-weight: 600; }
   .defi-bande > div { flex: 1; min-width: 180px; }
   .defi-bande b { margin-left: 0; }
 }
+
+/* ---- vitrine : le moteur, en première page */
+.hero:has(+ .vitrine) { padding: 40px 0 28px; }
+.hero:has(+ .vitrine) .hero-logo { max-width: 340px; }
+.hero:has(+ .vitrine) h1 { font-size: clamp(2.2rem, 4vw, 3.1rem); }
+.vitrine { background: #fff; border: 1px solid var(--ligne); border-radius: 14px; padding: 24px 28px 28px; margin: 8px 0 32px; box-shadow: 0 12px 36px rgba(14, 42, 79, .1); }
+.vitrine-tete { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 18px; }
+.vitrine h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.vitrine-tete p { margin: 0; color: var(--gris); }
+.vitrine video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #e6ecf5; }
+.sceau { display: inline-flex; align-items: center; gap: 12px; flex: none; background: var(--nuit); color: #fff; font-size: 1.35rem; line-height: 1.2; padding: 12px 22px 12px 14px; border-radius: 999px; border: 3px solid var(--soleil); }
+.comparer pre.code.replie { max-height: 420px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+img.resultat { display: block; width: 100%; height: 320px; object-fit: contain; background: #fff; border: 1px solid var(--ligne); border-radius: 8px; padding: 8px; }
+video.dessin { display: block; max-width: 100%; height: auto; margin: 4px auto 0; border-radius: 8px; }
+@media (max-width: 860px) {
+  .vitrine { padding: 18px 14px 20px; }
+  .vitrine-tete { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .sceau { font-size: 1.1rem; }
+}

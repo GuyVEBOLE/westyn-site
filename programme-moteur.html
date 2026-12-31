@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Le moteur à explosion — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Le moteur à explosion » (833 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-moteur.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Le moteur à explosion — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Le moteur à explosion » (833 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-moteur.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#moteur">Galerie</a> ›</p>
+  <h1>Le moteur à explosion</h1>
+  <p class="chapeau">Le programme complet : 833 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/moteur.jpg"><img class="apercu-prog" src="images/moteur.jpg" alt="Le moteur à explosion"></a>
+  <p class="actions"><a class="bouton" href="programmes/moteur.wy" download>Télécharger moteur.wy</a>
+  <a class="bouton clair" href="galerie.html#moteur">Retour à la galerie</a></p>
+  
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run moteur.wy</code> ; pour en faire un programme autonome : <code>wy build moteur.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># LE MOTEUR À EXPLOSION — un moteur à quatre temps coupé en deux, en relief, qui tourne vraiment.</span>
+<span class="com"># Le piston, la bielle et le vilebrequin suivent la vraie géométrie ; l&#x27;arbre à cames tourne deux</span>
+<span class="com"># fois moins vite que le vilebrequin. La pression affichée est calculée par un modèle simplifié.</span>
+<span class="com"># Lancer :  wy build exemples/moteur.wy   puis le programme obtenu   (wy run marche aussi, moins vite)</span>
+<span class="com"># Boutons : pause, phase suivante, vitesse, tourner la vue, noms des pièces, son.</span>
+
+<span class="com"># ------------------------------------------------------------------ les mesures du moteur</span>
+MANIVELLE = <span class="num">2.0</span>                        <span class="com"># rayon du vilebrequin : la course du piston fait le double</span>
+BIELLE = <span class="num">5.4</span>                           <span class="com"># longueur de la bielle</span>
+ALESAGE = <span class="num">2.0</span>                          <span class="com"># rayon du cylindre</span>
+HAUT = <span class="num">9.0</span>                             <span class="com"># hauteur du plafond du cylindre</span>
+TETE = <span class="num">1.1</span>                             <span class="com"># du milieu de l&#x27;axe au dessus du piston</span>
+CULASSE = <span class="num">11.6</span>                         <span class="com"># hauteur du dessus de la culasse</span>
+SOUPAPE = <span class="num">1.15</span>                         <span class="com"># distance d&#x27;une soupape à l&#x27;axe du cylindre</span>
+LEVEE = <span class="num">0.6</span>                            <span class="com"># ouverture d&#x27;une soupape</span>
+GRAINS = <span class="num">110</span>                           <span class="com"># nombre de grains de gaz dessinés</span>
+
+PHASES = [<span class="txt">&quot;Admission&quot;</span>, <span class="txt">&quot;Compression&quot;</span>, <span class="txt">&quot;Explosion&quot;</span>, <span class="txt">&quot;Échappement&quot;</span>]
+TEINTES = [<span class="txt">&quot;#2f80ed&quot;</span>, <span class="txt">&quot;#7b4fd6&quot;</span>, <span class="txt">&quot;#f2541b&quot;</span>, <span class="txt">&quot;#6b7689&quot;</span>]
+ACIER = <span class="txt">&quot;#b9c3d1&quot;</span>
+ALU = <span class="txt">&quot;#dfe5ec&quot;</span>
+SOMBRE = <span class="txt">&quot;#566074&quot;</span>
+COUPE = <span class="txt">&quot;#c8372d&quot;</span>
+TEXTE = <span class="txt">&quot;#16213e&quot;</span>
+DOUX = <span class="txt">&quot;#5d6b86&quot;</span>
+
+angle = <span class="num">0.0</span>                            <span class="com"># où en est le cycle : de 0 à 720 degrés</span>
+vue_y = <span class="num">24.0</span>                           <span class="com"># rotation de la vue</span>
+cote_y = <span class="num">0.0</span>
+marche = <span class="mot">vrai</span>
+arret = <span class="num">0</span>                              <span class="com"># numéro de la phase où s&#x27;arrêter (0 : ne pas s&#x27;arrêter)</span>
+allure = <span class="num">2</span>
+avec_noms = <span class="mot">vrai</span>
+avec_son = <span class="mot">vrai</span>
+quitte_auto = <span class="mot">faux</span>                     <span class="com"># vrai dès qu&#x27;on a tourné la vue soi-même</span>
+CA = <span class="num">1.0</span>
+SA = <span class="num">0.0</span>
+CB = <span class="fon">cos</span>(<span class="num">13</span>)
+SB = <span class="fon">sin</span>(<span class="num">13</span>)
+
+<span class="com"># ------------------------------------------------------------------ la 3D</span>
+<span class="mot">fn</span> regarde(a)
+    <span class="mot">glob</span> CA, SA
+    CA = <span class="fon">cos</span>(a)
+    SA = <span class="fon">sin</span>(a)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> pj(x, y, z)                         <span class="com"># un point du moteur → sa place sur l&#x27;image</span>
+    zz = z * CA - x * SA
+    prof = y * SB + zz * CB
+    f = <span class="num">0.8</span> / (<span class="num">1.0</span> - (prof - <span class="num">1.0</span>) * <span class="num">0.012</span>)
+    <span class="mot">ret</span> [<span class="num">8.3</span> + (x * CA + z * SA) * f, <span class="num">4.15</span> + (y * CB - zz * SB) * f]
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> devant(nx, ny, nz)                  <span class="com"># cette face est-elle tournée vers nous ?</span>
+    <span class="mot">ret</span> ny * SB + (nz * CA - nx * SA) * CB &gt; <span class="num">0.0</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> eclaire(base, nx, ny, nz)           <span class="com"># la couleur d&#x27;une face selon la lumière</span>
+    ax = nx * CA + nz * SA
+    az = nz * CA - nx * SA
+    d = <span class="fon">max</span>(<span class="num">0.0</span>, <span class="num">0.62</span> * az + <span class="num">0.55</span> * ny - <span class="num">0.56</span> * ax)
+    c = <span class="fon">melange</span>(<span class="txt">&quot;#0c1220&quot;</span>, base, <span class="num">0.34</span> + <span class="num">0.72</span> * d)
+    b = <span class="fon">max</span>(<span class="num">0.0</span>, <span class="num">0.80</span> * az + <span class="num">0.35</span> * ny - <span class="num">0.48</span> * ax)
+    b = b² * b²
+    b = b² * b²
+    <span class="mot">ret</span> <span class="fon">melange</span>(c, <span class="txt">&quot;#ffffff&quot;</span>, <span class="num">0.55</span> * b)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> quad(a, b, c, d, coul)
+    <span class="fon">forme</span> [a[<span class="num">1</span>], b[<span class="num">1</span>], c[<span class="num">1</span>], d[<span class="num">1</span>]], [a[<span class="num">2</span>], b[<span class="num">2</span>], c[<span class="num">2</span>], d[<span class="num">2</span>]] <span class="fon">couleur</span> coul <span class="fon">bord</span> coul
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> plat(xs, ys, z, coul)               <span class="com"># une forme plate posée à la profondeur z</span>
+    px = [<span class="num">0.0</span>]
+    py = [<span class="num">0.0</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(xs))
+        p = pj(xs[i], ys[i], z)
+        <span class="mot">si</span> i == <span class="num">1</span>
+            px = [p[<span class="num">1</span>]]
+            py = [p[<span class="num">2</span>]]
+        <span class="mot">sinon</span>
+            px = <span class="fon">ajoute</span>(px, p[<span class="num">1</span>])
+            py = <span class="fon">ajoute</span>(py, p[<span class="num">2</span>])
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="fon">forme</span> px, py <span class="fon">couleur</span> coul <span class="fon">bord</span> coul
+<span class="mot">fin</span>
+
+<span class="com"># Pièce ronde autour d&#x27;un axe vertical : moitié avant (cote = 1) ou arrière (cote = -1).</span>
+<span class="mot">fn</span> tournee(cx, rs, ys, coul, cote, pas_a)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(rs) - <span class="num">1</span>)
+        r1 = rs[k]
+        r2 = rs[k + <span class="num">1</span>]
+        y1 = ys[k]
+        y2 = ys[k + <span class="num">1</span>]
+        long = racine((r2 - r1)² + (y2 - y1)²)
+        <span class="mot">si</span> long &gt; <span class="num">0.0001</span>
+            nr = (y2 - y1) / long
+            ny = (r1 - r2) / long
+            <span class="mot">de</span> s <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">179</span> pas pas_a)
+                a1 = s * <span class="num">1.0</span>
+                a2 = a1 + pas_a
+                am = a1 + pas_a / <span class="num">2</span>
+                nx = nr * <span class="fon">cos</span>(am)
+                nz = nr * <span class="fon">sin</span>(am) * cote
+                <span class="mot">si</span> devant(nx, ny, nz)
+                    c1 = <span class="fon">cos</span>(a1)
+                    c2 = <span class="fon">cos</span>(a2)
+                    s1 = <span class="fon">sin</span>(a1) * cote
+                    s2 = <span class="fon">sin</span>(a2) * cote
+                    quad(pj(cx + r1 * c1, y1, r1 * s1), pj(cx + r1 * c2, y1, r1 * s2), pj(cx + r2 * c2, y2, r2 * s2), pj(cx + r2 * c1, y2, r2 * s1), eclaire(coul[k], nx, ny, nz))
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Pièce découpée dans une plaque : le contour (sens inverse des aiguilles), de z1 à z2.</span>
+<span class="mot">fn</span> plaque(xs, ys, z1, z2, coul)
+    n = <span class="fon">taille</span>(xs)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)
+        j = i % n + <span class="num">1</span>
+        dx = xs[j] - xs[i]
+        dy = ys[j] - ys[i]
+        long = racine(dx² + dy²)
+        <span class="mot">si</span> long &gt; <span class="num">0.0001</span>
+            <span class="mot">si</span> devant(dy / long, -dx / long, <span class="num">0.0</span>)
+                quad(pj(xs[i], ys[i], z1), pj(xs[j], ys[j], z1), pj(xs[j], ys[j], z2), pj(xs[i], ys[i], z2), eclaire(coul, dy / long, -dx / long, <span class="num">0.0</span>))
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    plat(xs, ys, z2, eclaire(coul, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">1.0</span>))
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> arc(xs, ys, cx, cy, r, a1, a2, n)   <span class="com"># ajoute un arc aux x (rend les nouveaux x)</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a n) xs = <span class="fon">ajoute</span>(xs, cx + r * <span class="fon">cos</span>(a1 + (a2 - a1) * i / n))
+    <span class="mot">ret</span> xs
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> arcy(ys, cy, r, a1, a2, n)          <span class="com"># et aux y</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a n) ys = <span class="fon">ajoute</span>(ys, cy + r * <span class="fon">sin</span>(a1 + (a2 - a1) * i / n))
+    <span class="mot">ret</span> ys
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> disque(cx, cy, r, z1, z2, coul)
+    xs = [cx + r]
+    ys = [cy]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">23</span>)
+        xs = <span class="fon">ajoute</span>(xs, cx + r * <span class="fon">cos</span>(i * <span class="num">15</span>))
+        ys = <span class="fon">ajoute</span>(ys, cy + r * <span class="fon">sin</span>(i * <span class="num">15</span>))
+    <span class="mot">fin</span>
+    plaque(xs, ys, z1, z2, coul)
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ le mouvement</span>
+<span class="mot">fn</span> axe_piston(a)                       <span class="com"># hauteur de l&#x27;axe du piston</span>
+    <span class="mot">ret</span> MANIVELLE * <span class="fon">cos</span>(a) + racine(BIELLE² - (MANIVELLE * <span class="fon">sin</span>(a))²)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> volume(a)                           <span class="com"># hauteur libre au-dessus du piston</span>
+    <span class="mot">ret</span> HAUT - TETE - axe_piston(a)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> levee(a, debut)                     <span class="com"># ouverture d&#x27;une soupape pendant sa phase</span>
+    u = (a - debut) / <span class="num">180.0</span>
+    <span class="mot">si</span> u &lt;= <span class="num">0.0</span> <span class="mot">ou</span> u &gt;= <span class="num">1.0</span> <span class="mot">ret</span> <span class="num">0.0</span>
+    <span class="mot">ret</span> LEVEE * <span class="fon">sin</span>(<span class="num">180</span> * u)²
+<span class="mot">fin</span>
+
+<span class="com"># Pression en « fois l&#x27;air ambiant » : p × V^1,3 constant, et une combustion en 30 degrés.</span>
+<span class="mot">fn</span> pression(a)
+    <span class="mot">si</span> a &lt; <span class="num">180</span> <span class="mot">ret</span> <span class="num">0.9</span>                 <span class="com"># le piston aspire : un peu moins que dehors</span>
+    <span class="mot">si</span> a &gt;= <span class="num">540</span> <span class="mot">ret</span> <span class="num">1.1</span>                <span class="com"># il chasse les gaz : un peu plus</span>
+    p = <span class="num">0.9</span> * exp(<span class="num">1.3</span> * ln(volume(<span class="num">180</span>) / volume(a)))
+    <span class="mot">si</span> a &gt; <span class="num">360</span> p = p * (<span class="num">1.0</span> + <span class="num">2.5</span> * <span class="fon">min</span>(<span class="num">1.0</span>, (a - <span class="num">360</span>) / <span class="num">30.0</span>))
+    <span class="mot">ret</span> p
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> chaleur(a)                          <span class="com"># de 0 (froid) à 1 (flamme)</span>
+    <span class="mot">si</span> a &lt; <span class="num">180</span> <span class="mot">ret</span> <span class="num">0.0</span>
+    <span class="mot">si</span> a &lt; <span class="num">360</span> <span class="mot">ret</span> <span class="num">0.22</span> * (a - <span class="num">180</span>) / <span class="num">180.0</span>
+    <span class="mot">si</span> a &lt; <span class="num">385</span> <span class="mot">ret</span> <span class="num">0.22</span> + <span class="num">0.78</span> * (a - <span class="num">360</span>) / <span class="num">25.0</span>
+    <span class="mot">si</span> a &lt; <span class="num">540</span> <span class="mot">ret</span> <span class="num">1.0</span> - <span class="num">0.6</span> * (a - <span class="num">385</span>) / <span class="num">155.0</span>
+    <span class="mot">ret</span> <span class="num">0.4</span> - <span class="num">0.25</span> * (a - <span class="num">540</span>) / <span class="num">180.0</span>
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ les conduits</span>
+<span class="com"># Ligne du milieu du conduit : du siège de la soupape vers l&#x27;extérieur (cote -1 : à gauche).</span>
+CX = [<span class="num">1.15</span>, <span class="num">1.15</span>, <span class="num">1.19</span>, <span class="num">1.34</span>, <span class="num">1.58</span>, <span class="num">1.90</span>, <span class="num">2.30</span>, <span class="num">2.80</span>, <span class="num">3.40</span>, <span class="num">4.40</span>, <span class="num">5.60</span>]
+CH = [<span class="num">9.0</span>, <span class="num">9.62</span>, <span class="num">9.95</span>, <span class="num">10.24</span>, <span class="num">10.46</span>, <span class="num">10.60</span>, <span class="num">10.66</span>, <span class="num">10.68</span>, <span class="num">10.68</span>, <span class="num">10.68</span>, <span class="num">10.68</span>]
+RC = <span class="num">0.5</span>
+
+<span class="mot">fn</span> normale(i)                          <span class="com"># direction en travers du conduit au point i</span>
+    a = <span class="fon">max</span>(<span class="num">1</span>, i - <span class="num">1</span>)
+    b = <span class="fon">min</span>(<span class="fon">taille</span>(CX), i + <span class="num">1</span>)
+    dx = CX[b] - CX[a]
+    dy = CH[b] - CH[a]
+    l = racine(dx² + dy²)
+    <span class="mot">ret</span> [-dy / l, dx / l]
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> conduit(cote, debut, bout, r, coul, dedans)
+    <span class="mot">de</span> i <span class="fon">interv</span>(debut a bout - <span class="num">1</span>)
+        n1 = normale(i)
+        n2 = normale(i + <span class="num">1</span>)
+        <span class="mot">de</span> s <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">5</span>)
+            a1 = s * <span class="num">30.0</span>
+            a2 = a1 + <span class="num">30</span>
+            am = a1 + <span class="num">15</span>
+            nx = cote * n1[<span class="num">1</span>] * <span class="fon">cos</span>(am)
+            ny = n1[<span class="num">2</span>] * <span class="fon">cos</span>(am)
+            nz = -<span class="fon">sin</span>(am)
+            <span class="mot">si</span> dedans
+                nx = -nx
+                ny = -ny
+                nz = -nz
+            <span class="mot">fin</span>
+            <span class="mot">si</span> devant(nx, ny, nz)
+                quad(pj(cote * (CX[i] + r * n1[<span class="num">1</span>] * <span class="fon">cos</span>(a1)), CH[i] + r * n1[<span class="num">2</span>] * <span class="fon">cos</span>(a1), -r * <span class="fon">sin</span>(a1)), pj(cote * (CX[i] + r * n1[<span class="num">1</span>] * <span class="fon">cos</span>(a2)), CH[i] + r * n1[<span class="num">2</span>] * <span class="fon">cos</span>(a2), -r * <span class="fon">sin</span>(a2)), pj(cote * (CX[i + <span class="num">1</span>] + r * n2[<span class="num">1</span>] * <span class="fon">cos</span>(a2)), CH[i + <span class="num">1</span>] + r * n2[<span class="num">2</span>] * <span class="fon">cos</span>(a2), -r * <span class="fon">sin</span>(a2)), pj(cote * (CX[i + <span class="num">1</span>] + r * n2[<span class="num">1</span>] * <span class="fon">cos</span>(a1)), CH[i + <span class="num">1</span>] + r * n2[<span class="num">2</span>] * <span class="fon">cos</span>(a1), -r * <span class="fon">sin</span>(a1)), eclaire(coul, nx, ny, nz))
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bande(cote, sens, coul)             <span class="com"># le métal coupé du tuyau, hors du moteur</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">9</span> a <span class="fon">taille</span>(CX) - <span class="num">1</span>)
+        plat([cote * CX[i], cote * CX[i + <span class="num">1</span>], cote * CX[i + <span class="num">1</span>], cote * CX[i]], [CH[i] + sens * RC, CH[i] + sens * RC, CH[i] + sens * (RC + <span class="num">0.14</span>), CH[i] + sens * (RC + <span class="num">0.14</span>)], <span class="num">0.0</span>, coul)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ les gaz</span>
+gx = [<span class="num">0.0</span>]
+gy = [<span class="num">0.0</span>]
+gt = [<span class="num">0.0</span>]
+<span class="mot">fn</span> seme()                              <span class="com"># la place de chaque grain dans le cylindre, et son heure d&#x27;entrée</span>
+    <span class="mot">glob</span> gx, gy, gt
+    gx = []
+    gy = []
+    gt = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a GRAINS)
+        gx = <span class="fon">ajoute</span>(gx, <span class="num">2</span> * <span class="fon">hasard</span>() - <span class="num">1</span>)
+        gy = <span class="fon">ajoute</span>(gy, <span class="num">0.03</span> + <span class="num">0.94</span> * <span class="fon">hasard</span>())
+        gt = <span class="fon">ajoute</span>(gt, <span class="num">0.08</span> + <span class="num">0.74</span> * (i - <span class="num">1</span>) / GRAINS)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> chemin(cote, u, xf, yf, ouverture)  <span class="com"># u de 0 (bout du tuyau) à 1 (place dans le cylindre)</span>
+    n = <span class="fon">taille</span>(CX)
+    <span class="mot">si</span> u &lt; <span class="num">0.72</span>
+        q = n - (n - <span class="num">1</span>) * u / <span class="num">0.72</span>
+        i = <span class="fon">max</span>(<span class="num">1</span>, <span class="fon">min</span>(n - <span class="num">1</span>, <span class="fon">entier</span>(q)))
+        f = q - i
+        <span class="mot">ret</span> [cote * (CX[i] + (CX[i + <span class="num">1</span>] - CX[i]) * f), CH[i] + (CH[i + <span class="num">1</span>] - CH[i]) * f]
+    <span class="mot">fin</span>
+    f = (u - <span class="num">0.72</span>) / <span class="num">0.28</span>
+    <span class="com"># les gaz contournent la tête de la soupape</span>
+    bx = cote * <span class="num">1.15</span> - cote * <span class="num">0.72</span>
+    by = HAUT - ouverture / <span class="num">2</span>
+    <span class="mot">si</span> f &lt; <span class="num">0.4</span> <span class="mot">ret</span> [cote * <span class="num">1.15</span> + (bx - cote * <span class="num">1.15</span>) * f / <span class="num">0.4</span>, HAUT + (by - HAUT) * f / <span class="num">0.4</span>]
+    g = (f - <span class="num">0.4</span>) / <span class="num">0.6</span>
+    <span class="mot">ret</span> [bx + (xf - bx) * g, by + (yf - by) * g]
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> grains(a)
+    h = volume(a)
+    bas = HAUT - h
+    froid = <span class="txt">&quot;#4aa3ff&quot;</span>
+    c = froid
+    <span class="mot">si</span> a &gt;= <span class="num">180</span> c = <span class="fon">melange</span>(froid, <span class="txt">&quot;#9b6bff&quot;</span>, (a - <span class="num">180</span>) / <span class="num">180.0</span>)
+    <span class="mot">si</span> a &gt;= <span class="num">360</span> c = <span class="fon">melange</span>(<span class="txt">&quot;#fff1a8&quot;</span>, <span class="txt">&quot;#ff8a2a&quot;</span>, (a - <span class="num">360</span>) / <span class="num">120.0</span>)
+    <span class="mot">si</span> a &gt;= <span class="num">480</span> c = <span class="fon">melange</span>(<span class="txt">&quot;#ff8a2a&quot;</span>, <span class="txt">&quot;#8d95a5&quot;</span>, (a - <span class="num">480</span>) / <span class="num">70.0</span>)
+    vif = <span class="num">1.0</span> + <span class="num">5</span> * chaleur(a)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a GRAINS)
+        x = gx[i] * <span class="num">1.82</span> + <span class="num">0.03</span> * vif * <span class="fon">sin</span>(a * <span class="num">7</span> + i * <span class="num">47</span>)
+        x = <span class="fon">max</span>(-<span class="num">1.9</span>, <span class="fon">min</span>(<span class="num">1.9</span>, x))
+        y = bas + h * gy[i] + <span class="num">0.015</span> * vif * <span class="fon">sin</span>(a * <span class="num">9</span> + i * <span class="num">71</span>)
+        y = <span class="fon">max</span>(bas + <span class="num">0.05</span>, <span class="fon">min</span>(HAUT - <span class="num">0.05</span>, y))
+        visible = <span class="mot">vrai</span>
+        <span class="mot">si</span> a &lt; <span class="num">180</span>
+            u = (a / <span class="num">180.0</span> - gt[i]) / <span class="num">0.16</span> + <span class="num">1.0</span>
+            <span class="mot">si</span> u &lt; <span class="num">0.0</span>
+                visible = <span class="mot">faux</span>
+            <span class="mot">sinon</span> <span class="mot">si</span> u &lt; <span class="num">1.0</span>
+                p = chemin(-<span class="num">1.0</span>, u, x, y, levee(a, <span class="num">0.0</span>))
+                x = p[<span class="num">1</span>] + <span class="num">0.22</span> * gx[i] * (<span class="num">1.0</span> - u)
+                y = p[<span class="num">2</span>] + <span class="num">0.5</span> * (gy[i] - <span class="num">0.5</span>) * (<span class="num">1.0</span> - u)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> a &gt;= <span class="num">540</span>
+            u = <span class="num">1.0</span> - ((a - <span class="num">540</span>) / <span class="num">180.0</span> - gt[i]) / <span class="num">0.16</span>
+            <span class="mot">si</span> u &lt; <span class="num">0.0</span>
+                visible = <span class="mot">faux</span>
+            <span class="mot">sinon</span> <span class="mot">si</span> u &lt; <span class="num">1.0</span>
+                p = chemin(<span class="num">1.0</span>, u, x, y, levee(a, <span class="num">540.0</span>))
+                x = p[<span class="num">1</span>] + <span class="num">0.22</span> * gx[i] * (<span class="num">1.0</span> - u)
+                y = p[<span class="num">2</span>] + <span class="num">0.5</span> * (gy[i] - <span class="num">0.5</span>) * (<span class="num">1.0</span> - u)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> visible
+            p = pj(x, y, -<span class="num">0.25</span>)
+            cc = c
+            <span class="mot">si</span> i % <span class="num">7</span> == <span class="num">0</span> <span class="mot">et</span> a &lt; <span class="num">360</span> cc = <span class="txt">&quot;#ffb703&quot;</span>        <span class="com"># les gouttes d&#x27;essence</span>
+            <span class="fon">point</span> (p[<span class="num">1</span>], p[<span class="num">2</span>]) <span class="fon">rayon</span> <span class="num">0.075</span> <span class="fon">couleur</span> cc
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> flamme(a)                           <span class="com"># le feu part de la bougie et remplit le cylindre</span>
+    <span class="mot">si</span> a &lt; <span class="num">360</span> <span class="mot">ou</span> a &gt; <span class="num">500</span> <span class="mot">ret</span> <span class="num">0</span>
+    bas = HAUT - volume(a)
+    cs = [<span class="txt">&quot;#d9360b&quot;</span>, <span class="txt">&quot;#ff6a13&quot;</span>, <span class="txt">&quot;#ffa51f&quot;</span>, <span class="txt">&quot;#ffe27a&quot;</span>, <span class="txt">&quot;#fffbe6&quot;</span>]
+    ks = [<span class="num">1.0</span>, <span class="num">0.84</span>, <span class="num">0.64</span>, <span class="num">0.42</span>, <span class="num">0.2</span>]
+    feu = <span class="fon">min</span>(<span class="num">1.0</span>, (a - <span class="num">360</span>) / <span class="num">28.0</span>) * <span class="num">5.2</span>
+    fane = <span class="fon">max</span>(<span class="num">0.0</span>, (a - <span class="num">400</span>) / <span class="num">100.0</span>)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">5</span>)
+        r = feu * ks[k] * (<span class="num">1.0</span> - <span class="num">0.75</span> * fane)
+        <span class="mot">si</span> r &gt; <span class="num">0.05</span>
+            xs = [<span class="num">0.0</span>]
+            ys = [HAUT - <span class="num">0.02</span>]
+            <span class="mot">de</span> s <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">24</span>)
+                b = <span class="num">180</span> + s * <span class="num">7.5</span>
+                l = r * (<span class="num">1.0</span> + <span class="num">0.09</span> * <span class="fon">sin</span>(b * <span class="num">9</span> + a * <span class="num">11</span> + k * <span class="num">50</span>))
+                dx = <span class="fon">cos</span>(b)
+                dy = <span class="fon">sin</span>(b)
+                <span class="mot">si</span> dx² &gt; <span class="num">0.00001</span> l = <span class="fon">min</span>(l, <span class="num">1.96</span> / racine(dx²))
+                <span class="mot">si</span> dy &lt; -<span class="num">0.001</span> l = <span class="fon">min</span>(l, (HAUT - bas) / (<span class="num">0.0</span> - dy))
+                xs = <span class="fon">ajoute</span>(xs, l * dx)
+                ys = <span class="fon">ajoute</span>(ys, HAUT - <span class="num">0.02</span> + l * dy)
+            <span class="mot">fin</span>
+            plat(xs, ys, -<span class="num">0.3</span>, <span class="fon">melange</span>(cs[k], <span class="txt">&quot;#b5522a&quot;</span>, fane * <span class="num">0.7</span>))
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ les pièces fixes</span>
+<span class="mot">fn</span> fond_moteur(a)
+    <span class="com"># le volant, derrière : c&#x27;est lui qui garde l&#x27;élan</span>
+    disque(<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">4.25</span>, -<span class="num">4.5</span>, -<span class="num">3.7</span>, <span class="txt">&quot;#8a95a8&quot;</span>)
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">23</span>)
+        b = k * <span class="num">15.0</span> - a
+        plat([<span class="num">4.25</span> * <span class="fon">cos</span>(b), <span class="num">4.25</span> * <span class="fon">cos</span>(b + <span class="num">5</span>), <span class="num">4.02</span> * <span class="fon">cos</span>(b + <span class="num">5</span>), <span class="num">4.02</span> * <span class="fon">cos</span>(b)], [<span class="num">4.25</span> * <span class="fon">sin</span>(b), <span class="num">4.25</span> * <span class="fon">sin</span>(b + <span class="num">5</span>), <span class="num">4.02</span> * <span class="fon">sin</span>(b + <span class="num">5</span>), <span class="num">4.02</span> * <span class="fon">sin</span>(b)], -<span class="num">3.7</span>, <span class="txt">&quot;#3a4358&quot;</span>)
+    <span class="mot">fin</span>
+    b = <span class="num">90.0</span> - a
+    plat([<span class="num">4.0</span> * <span class="fon">cos</span>(b - <span class="num">6</span>), <span class="num">4.0</span> * <span class="fon">cos</span>(b + <span class="num">6</span>), <span class="num">3.5</span> * <span class="fon">cos</span>(b + <span class="num">6</span>), <span class="num">3.5</span> * <span class="fon">cos</span>(b - <span class="num">6</span>)], [<span class="num">4.0</span> * <span class="fon">sin</span>(b - <span class="num">6</span>), <span class="num">4.0</span> * <span class="fon">sin</span>(b + <span class="num">6</span>), <span class="num">3.5</span> * <span class="fon">sin</span>(b + <span class="num">6</span>), <span class="num">3.5</span> * <span class="fon">sin</span>(b - <span class="num">6</span>)], -<span class="num">3.7</span>, <span class="txt">&quot;#ffb703&quot;</span>)
+    <span class="com"># le bloc : contour extérieur</span>
+    xs = arc([<span class="num">3.4</span>], [<span class="num">0.0</span>], <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">3.4</span>, -<span class="num">165.0</span>, <span class="num">0.0</span>, <span class="num">14</span>)
+    ys = arcy([CULASSE], <span class="num">0.0</span>, <span class="num">3.4</span>, -<span class="num">165.0</span>, <span class="num">0.0</span>, <span class="num">14</span>)
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">3.4</span>)
+    ys = <span class="fon">ajoute</span>(ys, CULASSE)
+    xs[<span class="num">1</span>] = -<span class="num">3.4</span>
+    ys[<span class="num">1</span>] = <span class="num">0.0</span>
+    xs = <span class="fon">ajoute</span>(xs, -<span class="num">3.4</span>)
+    ys = <span class="fon">ajoute</span>(ys, CULASSE)
+    conduit(-<span class="num">1.0</span>, <span class="num">9</span>, <span class="num">11</span>, RC + <span class="num">0.14</span>, <span class="txt">&quot;#8fa3bd&quot;</span>, <span class="mot">faux</span>)
+    conduit(<span class="num">1.0</span>, <span class="num">9</span>, <span class="num">11</span>, RC + <span class="num">0.14</span>, <span class="txt">&quot;#a08b80&quot;</span>, <span class="mot">faux</span>)
+    plaque(xs, ys, -<span class="num">3.2</span>, -<span class="num">2.95</span>, <span class="txt">&quot;#7d899d&quot;</span>)
+    n = <span class="fon">taille</span>(xs)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)                 <span class="com"># les flancs, jusqu&#x27;à la coupe</span>
+        j = i % n + <span class="num">1</span>
+        dx = xs[j] - xs[i]
+        dy = ys[j] - ys[i]
+        l = racine(dx² + dy²)
+        <span class="mot">si</span> l &gt; <span class="num">0.0001</span> <span class="mot">et</span> devant(dy / l, -dx / l, <span class="num">0.0</span>)
+            quad(pj(xs[i], ys[i], -<span class="num">3.2</span>), pj(xs[j], ys[j], -<span class="num">3.2</span>), pj(xs[j], ys[j], <span class="num">0.0</span>), pj(xs[i], ys[i], <span class="num">0.0</span>), eclaire(<span class="txt">&quot;#8d99ad&quot;</span>, dy / l, -dx / l, <span class="num">0.0</span>))
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="com"># l&#x27;intérieur du carter</span>
+    ca = <span class="num">46.4</span>
+    xs = arc([<span class="num">2.0</span>], [<span class="num">0.0</span>], <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">2.9</span>, ca, -<span class="num">180.0</span> - ca, <span class="num">24</span>)
+    ys = arcy([<span class="num">2.1</span>], <span class="num">0.0</span>, <span class="num">2.9</span>, ca, -<span class="num">180.0</span> - ca, <span class="num">24</span>)
+    plat(xs, ys, -<span class="num">2.2</span>, <span class="txt">&quot;#39435a&quot;</span>)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(xs) - <span class="num">1</span>)
+        dx = xs[i + <span class="num">1</span>] - xs[i]
+        dy = ys[i + <span class="num">1</span>] - ys[i]
+        l = racine(dx² + dy²)
+        <span class="mot">si</span> l &gt; <span class="num">0.0001</span> <span class="mot">et</span> devant(dy / l, -dx / l, <span class="num">0.0</span>)
+            quad(pj(xs[i], ys[i], -<span class="num">2.2</span>), pj(xs[i + <span class="num">1</span>], ys[i + <span class="num">1</span>], -<span class="num">2.2</span>), pj(xs[i + <span class="num">1</span>], ys[i + <span class="num">1</span>], <span class="num">0.0</span>), pj(xs[i], ys[i], <span class="num">0.0</span>), eclaire(<span class="txt">&quot;#76839a&quot;</span>, dy / l, -dx / l, <span class="num">0.0</span>))
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="com"># l&#x27;huile, au fond</span>
+    xs = arc([-<span class="num">1.35</span>], [<span class="num">0.0</span>], <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">2.88</span>, <span class="num">242.0</span>, <span class="num">298.0</span>, <span class="num">8</span>)
+    ys = arcy([-<span class="num">2.54</span>], <span class="num">0.0</span>, <span class="num">2.88</span>, <span class="num">242.0</span>, <span class="num">298.0</span>, <span class="num">8</span>)
+    quad(pj(-<span class="num">1.35</span>, -<span class="num">2.54</span>, -<span class="num">2.2</span>), pj(<span class="num">1.35</span>, -<span class="num">2.54</span>, -<span class="num">2.2</span>), pj(<span class="num">1.35</span>, -<span class="num">2.54</span>, <span class="num">0.0</span>), pj(-<span class="num">1.35</span>, -<span class="num">2.54</span>, <span class="num">0.0</span>), <span class="txt">&quot;#d99a2b&quot;</span>)
+    plat(xs, ys, <span class="num">0.0</span>, <span class="txt">&quot;#a86f14&quot;</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> chemise(a)                          <span class="com"># l&#x27;intérieur du cylindre : sa couleur suit la chaleur des gaz</span>
+    dessus = HAUT - volume(a)
+    q = chaleur(a)
+    chaud = <span class="fon">melange</span>(<span class="txt">&quot;#9fb4cf&quot;</span>, <span class="txt">&quot;#ff7a2e&quot;</span>, q)
+    <span class="mot">si</span> a &lt; <span class="num">180</span> chaud = <span class="txt">&quot;#a9c4e6&quot;</span>
+    <span class="mot">de</span> s <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">11</span>)
+        a1 = <span class="num">180</span> + s * <span class="num">15.0</span>
+        am = a1 + <span class="num">7.5</span>
+        <span class="mot">si</span> devant(<span class="num">0.0</span> - <span class="fon">cos</span>(am), <span class="num">0.0</span>, <span class="num">0.0</span> - <span class="fon">sin</span>(am))
+            <span class="mot">de</span> m <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">2</span>)
+                y1 = <span class="num">2.1</span>
+                y2 = dessus
+                c = <span class="txt">&quot;#8d99ad&quot;</span>
+                <span class="mot">si</span> m == <span class="num">2</span>
+                    y1 = dessus
+                    y2 = HAUT
+                    c = chaud
+                <span class="mot">fin</span>
+                quad(pj(<span class="num">2</span> * <span class="fon">cos</span>(a1), y1, <span class="num">2</span> * <span class="fon">sin</span>(a1)), pj(<span class="num">2</span> * <span class="fon">cos</span>(a1 + <span class="num">15</span>), y1, <span class="num">2</span> * <span class="fon">sin</span>(a1 + <span class="num">15</span>)), pj(<span class="num">2</span> * <span class="fon">cos</span>(a1 + <span class="num">15</span>), y2, <span class="num">2</span> * <span class="fon">sin</span>(a1 + <span class="num">15</span>)), pj(<span class="num">2</span> * <span class="fon">cos</span>(a1), y2, <span class="num">2</span> * <span class="fon">sin</span>(a1)), eclaire(c, <span class="num">0.0</span> - <span class="fon">cos</span>(am), <span class="num">0.0</span>, <span class="num">0.0</span> - <span class="fon">sin</span>(am)))
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> coupe()                             <span class="com"># le métal coupé, peint en rouge comme dans les musées</span>
+    ca = <span class="num">46.4</span>
+    <span class="com"># les deux parois et le carter, d&#x27;un seul tenant</span>
+    xs = arc([<span class="num">2.0</span>], [<span class="num">0.0</span>], <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">2.9</span>, ca, -<span class="num">180.0</span> - ca, <span class="num">24</span>)
+    ys = arcy([HAUT], <span class="num">0.0</span>, <span class="num">2.9</span>, ca, -<span class="num">180.0</span> - ca, <span class="num">24</span>)
+    xs = <span class="fon">ajoute</span>(xs, -<span class="num">2.0</span>)
+    ys = <span class="fon">ajoute</span>(ys, HAUT)
+    xs = <span class="fon">ajoute</span>(xs, -<span class="num">3.4</span>)
+    ys = <span class="fon">ajoute</span>(ys, HAUT)
+    xs = arc(xs, ys, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">3.4</span>, <span class="num">180.0</span>, <span class="num">360.0</span>, <span class="num">20</span>)
+    ys = arcy(ys, <span class="num">0.0</span>, <span class="num">3.4</span>, <span class="num">180.0</span>, <span class="num">360.0</span>, <span class="num">20</span>)
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">3.4</span>)
+    ys = <span class="fon">ajoute</span>(ys, HAUT)
+    plat(xs, ys, <span class="num">0.0</span>, COUPE)
+    <span class="com"># la culasse : le milieu, puis les deux coins sous les conduits</span>
+    xs = [-<span class="num">3.4</span>]
+    ys = [CULASSE]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">8</span>)
+        n = normale(<span class="num">9</span> - i)
+        xs = <span class="fon">ajoute</span>(xs, <span class="num">0.0</span> - (CX[<span class="num">9</span> - i] + RC * n[<span class="num">1</span>]))
+        ys = <span class="fon">ajoute</span>(ys, CH[<span class="num">9</span> - i] + RC * n[<span class="num">2</span>])
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">9</span>)
+        n = normale(i)
+        xs = <span class="fon">ajoute</span>(xs, CX[i] + RC * n[<span class="num">1</span>])
+        ys = <span class="fon">ajoute</span>(ys, CH[i] + RC * n[<span class="num">2</span>])
+    <span class="mot">fin</span>
+    xs = <span class="fon">ajoute</span>(xs, <span class="num">3.4</span>)
+    ys = <span class="fon">ajoute</span>(ys, CULASSE)
+    plat(xs, ys, <span class="num">0.0</span>, <span class="txt">&quot;#d4483c&quot;</span>)
+    <span class="mot">de</span> m <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">1</span>)
+        cote = <span class="num">2.0</span> * m - <span class="num">1</span>
+        xs = [cote * <span class="num">3.4</span>]
+        ys = [HAUT]
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">9</span>)
+            n = normale(i)
+            xs = <span class="fon">ajoute</span>(xs, cote * (CX[i] - RC * n[<span class="num">1</span>]))
+            ys = <span class="fon">ajoute</span>(ys, CH[i] - RC * n[<span class="num">2</span>])
+        <span class="mot">fin</span>
+        plat(xs, ys, <span class="num">0.0</span>, <span class="txt">&quot;#d4483c&quot;</span>)
+        <span class="com"># l&#x27;eau qui refroidit</span>
+        plat([cote * <span class="num">2.45</span>, cote * <span class="num">3.05</span>, cote * <span class="num">3.05</span>, cote * <span class="num">2.45</span>], [<span class="num">4.4</span>, <span class="num">4.4</span>, <span class="num">8.6</span>, <span class="num">8.6</span>], <span class="num">0.0</span>, <span class="txt">&quot;#1f6fb5&quot;</span>)
+        plat([cote * <span class="num">2.53</span>, cote * <span class="num">3.05</span>, cote * <span class="num">3.05</span>, cote * <span class="num">2.53</span>], [<span class="num">4.4</span>, <span class="num">4.4</span>, <span class="num">8.5</span>, <span class="num">8.5</span>], <span class="num">0.0</span>, <span class="txt">&quot;#4fa8e0&quot;</span>)
+        plat([cote * <span class="num">2.0</span>, cote * <span class="num">3.4</span>, cote * <span class="num">3.4</span>, cote * <span class="num">2.0</span>], [<span class="num">8.96</span>, <span class="num">8.96</span>, <span class="num">9.04</span>, <span class="num">9.04</span>], <span class="num">0.0</span>, <span class="txt">&quot;#2b2f3a&quot;</span>)
+    <span class="mot">fin</span>
+    bande(-<span class="num">1.0</span>, <span class="num">1.0</span>, <span class="txt">&quot;#5e7ba3&quot;</span>)
+    bande(-<span class="num">1.0</span>, -<span class="num">1.0</span>, <span class="txt">&quot;#5e7ba3&quot;</span>)
+    bande(<span class="num">1.0</span>, <span class="num">1.0</span>, <span class="txt">&quot;#8a6a5c&quot;</span>)
+    bande(<span class="num">1.0</span>, -<span class="num">1.0</span>, <span class="txt">&quot;#8a6a5c&quot;</span>)
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ les pièces mobiles</span>
+<span class="mot">fn</span> piston(a, cote)
+    y = axe_piston(a)
+    r = <span class="num">1.97</span>
+    rs = [r, r, r, r, r, r, r, r, <span class="num">1.5</span>, <span class="num">0.0</span>]
+    hs = [-<span class="num">0.7</span>, <span class="num">0.32</span>, <span class="num">0.42</span>, <span class="num">0.57</span>, <span class="num">0.64</span>, <span class="num">0.79</span>, <span class="num">0.86</span>, <span class="num">1.1</span>, <span class="num">1.1</span>, <span class="num">1.1</span>]
+    ys = [<span class="num">0.0</span>]
+    ys[<span class="num">1</span>] = y + hs[<span class="num">1</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a <span class="num">10</span>) ys = <span class="fon">ajoute</span>(ys, y + hs[i])
+    dessus = <span class="fon">melange</span>(<span class="txt">&quot;#c3cbd6&quot;</span>, <span class="txt">&quot;#ff9a4a&quot;</span>, chaleur(a) * <span class="num">0.8</span>)
+    cs = [ALU, <span class="txt">&quot;#3b4252&quot;</span>, ALU, <span class="txt">&quot;#3b4252&quot;</span>, ALU, <span class="txt">&quot;#3b4252&quot;</span>, ALU, dessus, dessus]
+    tournee(<span class="num">0.0</span>, rs, ys, cs, cote, <span class="num">10</span>)
+    <span class="mot">si</span> cote &gt; <span class="num">0</span>
+        <span class="com"># l&#x27;axe du piston, qui tient la bielle</span>
+        disque(<span class="num">0.0</span>, y - <span class="num">0.12</span>, <span class="num">0.44</span>, <span class="num">1.85</span>, <span class="num">1.95</span>, <span class="txt">&quot;#6d788c&quot;</span>)
+        disque(<span class="num">0.0</span>, y - <span class="num">0.12</span>, <span class="num">0.3</span>, <span class="num">1.95</span>, <span class="num">1.99</span>, <span class="txt">&quot;#c9d1dc&quot;</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> soupape(cx, ouverture, cote, coul)
+    y = HAUT - <span class="num">0.12</span> - ouverture
+    rs = [<span class="num">0.0</span>, <span class="num">0.62</span>, <span class="num">0.62</span>, <span class="num">0.2</span>, <span class="num">0.09</span>, <span class="num">0.09</span>]
+    ys = [y, y, y + <span class="num">0.12</span>, y + <span class="num">0.42</span>, y + <span class="num">0.72</span>, <span class="num">12.75</span> - ouverture]
+    tournee(cx, rs, ys, [coul, coul, coul, coul, coul], cote, <span class="num">30</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> ressort(cx, ouverture)
+    bas = CULASSE + <span class="num">0.05</span>
+    haut = <span class="num">12.62</span> - ouverture
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">5</span>)
+        y1 = bas + (haut - bas) * k / <span class="num">6.0</span>
+        y2 = bas + (haut - bas) * (k + <span class="num">0.6</span>) / <span class="num">6.0</span>
+        a = pj(cx - <span class="num">0.36</span>, y1, <span class="num">0.0</span>)
+        b = pj(cx + <span class="num">0.36</span>, y2, <span class="num">0.2</span>)
+        <span class="fon">ligne</span> (a[<span class="num">1</span>], a[<span class="num">2</span>]) a (b[<span class="num">1</span>], b[<span class="num">2</span>]) <span class="fon">epaisseur</span> <span class="num">0.13</span> <span class="fon">couleur</span> <span class="txt">&quot;#4a5468&quot;</span>
+        <span class="fon">ligne</span> (a[<span class="num">1</span>], a[<span class="num">2</span>]) a (b[<span class="num">1</span>], b[<span class="num">2</span>]) <span class="fon">epaisseur</span> <span class="num">0.07</span> <span class="fon">couleur</span> <span class="txt">&quot;#a3adbd&quot;</span>
+    <span class="mot">fin</span>
+    y = <span class="num">12.62</span> - ouverture
+    tournee(cx, [<span class="num">0.42</span>, <span class="num">0.42</span>, <span class="num">0.0</span>], [y, y + <span class="num">0.16</span>, y + <span class="num">0.16</span>], [ACIER, ACIER], <span class="num">1</span>, <span class="num">30</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> came(cx, ouverture, tour)           <span class="com"># tour : où regarde la bosse (0 : vers le bas)</span>
+    cy = <span class="num">13.33</span>
+    xs = []
+    ys = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">35</span>)
+        b = i * <span class="num">10.0</span>
+        d = b - (<span class="num">270</span> + tour)
+        <span class="mot">tq</span> d &lt; -<span class="num">180</span> d = d + <span class="num">360</span>
+        <span class="mot">tq</span> d &gt; <span class="num">180</span> d = d - <span class="num">360</span>
+        r = <span class="num">0.45</span>
+        <span class="mot">si</span> d &gt; -<span class="num">45</span> <span class="mot">et</span> d &lt; <span class="num">45</span> r = <span class="num">0.45</span> + LEVEE * <span class="fon">cos</span>(<span class="num">2</span> * d)²
+        xs = <span class="fon">ajoute</span>(xs, cx + r * <span class="fon">cos</span>(b))
+        ys = <span class="fon">ajoute</span>(ys, cy + r * <span class="fon">sin</span>(b))
+    <span class="mot">fin</span>
+    disque(cx, cy, <span class="num">0.22</span>, -<span class="num">2.6</span>, -<span class="num">0.45</span>, <span class="txt">&quot;#8d98aa&quot;</span>)
+    plaque(xs, ys, -<span class="num">0.45</span>, <span class="num">0.3</span>, <span class="txt">&quot;#a9b4c4&quot;</span>)
+    disque(cx, cy, <span class="num">0.22</span>, <span class="num">0.3</span>, <span class="num">0.75</span>, <span class="txt">&quot;#c5cdd9&quot;</span>)
+    <span class="com"># le poussoir, entre la came et la soupape</span>
+    y = <span class="num">12.78</span> - ouverture
+    plaque([cx - <span class="num">0.12</span>, cx + <span class="num">0.12</span>, cx + <span class="num">0.12</span>, cx - <span class="num">0.12</span>], [y, y, y + <span class="num">0.12</span>, y + <span class="num">0.12</span>], -<span class="num">0.2</span>, <span class="num">0.32</span>, <span class="txt">&quot;#e8edf3&quot;</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bougie(a)
+    tournee(<span class="num">0.0</span>, [<span class="num">0.05</span>, <span class="num">0.05</span>, <span class="num">0.17</span>, <span class="num">0.17</span>, <span class="num">0.34</span>, <span class="num">0.34</span>, <span class="num">0.2</span>, <span class="num">0.2</span>, <span class="num">0.15</span>, <span class="num">0.08</span>, <span class="num">0.08</span>, <span class="num">0.0</span>], [<span class="num">8.8</span>, <span class="num">9.0</span>, <span class="num">9.0</span>, <span class="num">11.6</span>, <span class="num">11.6</span>, <span class="num">12.0</span>, <span class="num">12.05</span>, <span class="num">13.0</span>, <span class="num">13.5</span>, <span class="num">13.5</span>, <span class="num">13.8</span>, <span class="num">13.8</span>], [<span class="txt">&quot;#3a3f4a&quot;</span>, <span class="txt">&quot;#8a93a3&quot;</span>, <span class="txt">&quot;#8a93a3&quot;</span>, <span class="txt">&quot;#c9a227&quot;</span>, <span class="txt">&quot;#c9a227&quot;</span>, <span class="txt">&quot;#c9a227&quot;</span>, <span class="txt">&quot;#ffffff&quot;</span>, <span class="txt">&quot;#ffffff&quot;</span>, <span class="txt">&quot;#ffffff&quot;</span>, <span class="txt">&quot;#8a93a3&quot;</span>, <span class="txt">&quot;#8a93a3&quot;</span>], <span class="num">1</span>, <span class="num">30</span>)
+    <span class="mot">si</span> a &gt; <span class="num">352</span> <span class="mot">et</span> a &lt; <span class="num">372</span>               <span class="com"># l&#x27;étincelle</span>
+        p = pj(<span class="num">0.0</span>, <span class="num">8.75</span>, <span class="num">0.1</span>)
+        xs = []
+        ys = []
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">15</span>)
+            r = <span class="num">0.16</span>
+            <span class="mot">si</span> i % <span class="num">2</span> == <span class="num">0</span> r = <span class="num">0.55</span> + <span class="num">0.15</span> * <span class="fon">sin</span>(a * <span class="num">40</span> + i * <span class="num">77</span>)
+            xs = <span class="fon">ajoute</span>(xs, p[<span class="num">1</span>] + r * <span class="fon">cos</span>(i * <span class="num">22.5</span>))
+            ys = <span class="fon">ajoute</span>(ys, p[<span class="num">2</span>] + r * <span class="fon">sin</span>(i * <span class="num">22.5</span>))
+        <span class="mot">fin</span>
+        <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#59c3ff&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> vilebrequin(a)
+    ux = <span class="fon">sin</span>(a)
+    uy = <span class="fon">cos</span>(a)
+    lx = [<span class="num">2.0</span>]
+    lv = [-<span class="num">0.62</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">8</span>)
+        lx = <span class="fon">ajoute</span>(lx, <span class="num">2</span> + <span class="num">0.62</span> * <span class="fon">cos</span>(-<span class="num">90</span> + i * <span class="num">22.5</span>))
+        lv = <span class="fon">ajoute</span>(lv, <span class="num">0.62</span> * <span class="fon">sin</span>(-<span class="num">90</span> + i * <span class="num">22.5</span>))
+    <span class="mot">fin</span>
+    lx = <span class="fon">ajoute</span>(lx, <span class="num">0.3</span>)
+    lv = <span class="fon">ajoute</span>(lv, <span class="num">0.8</span>)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">10</span>)
+        lx = <span class="fon">ajoute</span>(lx, <span class="num">2.35</span> * <span class="fon">cos</span>(<span class="num">118</span> + i * <span class="num">12.4</span>))
+        lv = <span class="fon">ajoute</span>(lv, <span class="num">2.35</span> * <span class="fon">sin</span>(<span class="num">118</span> + i * <span class="num">12.4</span>))
+    <span class="mot">fin</span>
+    lx = <span class="fon">ajoute</span>(lx, <span class="num">0.3</span>)
+    lv = <span class="fon">ajoute</span>(lv, -<span class="num">0.8</span>)
+    xs = []
+    ys = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(lx))
+        xs = <span class="fon">ajoute</span>(xs, lx[i] * ux - lv[i] * uy)
+        ys = <span class="fon">ajoute</span>(ys, lx[i] * uy + lv[i] * ux)
+    <span class="mot">fin</span>
+    plaque(xs, ys, -<span class="num">1.45</span>, -<span class="num">0.75</span>, <span class="txt">&quot;#97a3b6&quot;</span>)
+    disque(<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.5</span>, -<span class="num">0.75</span>, -<span class="num">0.6</span>, <span class="txt">&quot;#c3ccd8&quot;</span>)
+    disque(<span class="num">2</span> * ux, <span class="num">2</span> * uy, <span class="num">0.45</span>, -<span class="num">0.75</span>, -<span class="num">0.35</span>, <span class="txt">&quot;#c3ccd8&quot;</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> bielle(a)
+    bx = MANIVELLE * <span class="fon">sin</span>(a)
+    by = MANIVELLE * <span class="fon">cos</span>(a)
+    y = axe_piston(a)
+    ux = (<span class="num">0.0</span> - bx) / BIELLE
+    uy = (y - by) / BIELLE
+    lu = []
+    lv = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">12</span>)                <span class="com"># la tête, autour du vilebrequin</span>
+        lu = <span class="fon">ajoute</span>(lu, <span class="num">0.82</span> * <span class="fon">cos</span>(<span class="num">28</span> + i * <span class="num">25.33</span>))
+        lv = <span class="fon">ajoute</span>(lv, <span class="num">0.82</span> * <span class="fon">sin</span>(<span class="num">28</span> + i * <span class="num">25.33</span>))
+    <span class="mot">fin</span>
+    lu = <span class="fon">ajoute</span>(lu, <span class="num">1.3</span>)
+    lv = <span class="fon">ajoute</span>(lv, -<span class="num">0.3</span>)
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">8</span>)                 <span class="com"># le pied, dans le piston</span>
+        lu = <span class="fon">ajoute</span>(lu, BIELLE + <span class="num">0.48</span> * <span class="fon">cos</span>(-<span class="num">150</span> + i * <span class="num">37.5</span>))
+        lv = <span class="fon">ajoute</span>(lv, <span class="num">0.48</span> * <span class="fon">sin</span>(-<span class="num">150</span> + i * <span class="num">37.5</span>))
+    <span class="mot">fin</span>
+    lu = <span class="fon">ajoute</span>(lu, <span class="num">1.3</span>)
+    lv = <span class="fon">ajoute</span>(lv, <span class="num">0.3</span>)
+    xs = []
+    ys = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(lu))
+        xs = <span class="fon">ajoute</span>(xs, bx + lu[i] * ux - lv[i] * uy)
+        ys = <span class="fon">ajoute</span>(ys, by + lu[i] * uy + lv[i] * ux)
+    <span class="mot">fin</span>
+    plaque(xs, ys, -<span class="num">0.35</span>, <span class="num">0.35</span>, <span class="txt">&quot;#cdd5df&quot;</span>)
+    <span class="com"># le creux de la bielle</span>
+    lu = [<span class="num">1.25</span>, <span class="num">4.7</span>, <span class="num">4.7</span>, <span class="num">1.25</span>]
+    lv = [-<span class="num">0.15</span>, -<span class="num">0.11</span>, <span class="num">0.11</span>, <span class="num">0.15</span>]
+    xs = []
+    ys = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        xs = <span class="fon">ajoute</span>(xs, bx + lu[i] * ux - lv[i] * uy)
+        ys = <span class="fon">ajoute</span>(ys, by + lu[i] * uy + lv[i] * ux)
+    <span class="mot">fin</span>
+    plat(xs, ys, <span class="num">0.35</span>, <span class="txt">&quot;#8994a6&quot;</span>)
+    disque(bx, by, <span class="num">0.52</span>, <span class="num">0.35</span>, <span class="num">0.38</span>, <span class="txt">&quot;#4a5468&quot;</span>)
+    disque(bx, by, <span class="num">0.45</span>, <span class="num">0.38</span>, <span class="num">0.5</span>, COUPE)      <span class="com"># le vilebrequin, coupé lui aussi</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> moteur(a)
+    oa = levee(a, <span class="num">0.0</span>)
+    oe = levee(a, <span class="num">540.0</span>)
+    fond_moteur(a)
+    chemise(a)
+    conduit(-<span class="num">1.0</span>, <span class="num">1</span>, <span class="num">11</span>, RC, <span class="txt">&quot;#b9d0ec&quot;</span>, <span class="mot">vrai</span>)
+    conduit(<span class="num">1.0</span>, <span class="num">1</span>, <span class="num">11</span>, RC, <span class="fon">melange</span>(<span class="txt">&quot;#a39a96&quot;</span>, <span class="txt">&quot;#d98a5c&quot;</span>, oe / LEVEE), <span class="mot">vrai</span>)
+    vilebrequin(a)
+    piston(a, -<span class="num">1</span>)
+    soupape(-SOUPAPE, oa, -<span class="num">1</span>, <span class="txt">&quot;#7fb2f0&quot;</span>)
+    soupape(SOUPAPE, oe, -<span class="num">1</span>, <span class="txt">&quot;#c79a86&quot;</span>)
+    grains(a)
+    f = flamme(a)
+    coupe()
+    bielle(a)
+    piston(a, <span class="num">1</span>)
+    soupape(-SOUPAPE, oa, <span class="num">1</span>, <span class="txt">&quot;#7fb2f0&quot;</span>)
+    soupape(SOUPAPE, oe, <span class="num">1</span>, <span class="txt">&quot;#c79a86&quot;</span>)
+    ressort(-SOUPAPE, oa)
+    ressort(SOUPAPE, oe)
+    bougie(a)
+    came(-SOUPAPE, oa, (<span class="num">90.0</span> - a) / <span class="num">2</span>)
+    came(SOUPAPE, oe, (<span class="num">630.0</span> - a) / <span class="num">2</span>)
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ le tableau d&#x27;explication</span>
+<span class="mot">fn</span> nom(t, x, y, cote, px, py, pz)      <span class="com"># un nom de pièce et son trait</span>
+    p = pj(px, py, pz)
+    <span class="fon">ligne</span> (x, y + <span class="num">0.12</span>) a (p[<span class="num">1</span>], p[<span class="num">2</span>]) <span class="fon">couleur</span> <span class="txt">&quot;#16213e&quot;</span>
+    <span class="fon">point</span> (p[<span class="num">1</span>], p[<span class="num">2</span>]) <span class="fon">rayon</span> <span class="num">0.09</span> <span class="fon">couleur</span> <span class="txt">&quot;#16213e&quot;</span>
+    <span class="mot">si</span> cote &lt; <span class="num">0</span>
+        <span class="fon">ecris</span> (x - <span class="num">0.12</span>, y) t <span class="fon">taille</span> <span class="num">0.36</span> <span class="fon">couleur</span> TEXTE aligne <span class="txt">&quot;droite&quot;</span>
+    <span class="mot">sinon</span>
+        <span class="fon">ecris</span> (x + <span class="num">0.12</span>, y) t <span class="fon">taille</span> <span class="num">0.36</span> <span class="fon">couleur</span> TEXTE aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> <span class="fon">noms</span>(a)
+    y = axe_piston(a)
+    nom(<span class="txt">&quot;arbre à cames&quot;</span>, <span class="num">4.9</span>, <span class="num">15.75</span>, -<span class="num">1</span>, -<span class="num">1.35</span>, <span class="num">13.4</span>, <span class="num">0.75</span>)
+    nom(<span class="txt">&quot;soupape&quot;</span>, <span class="num">4.9</span>, <span class="num">14.75</span>, -<span class="num">1</span>, -<span class="num">1.45</span>, <span class="num">12.7</span> - levee(a, <span class="num">0.0</span>), <span class="num">0.3</span>)
+    nom(<span class="txt">&quot;d&#x27;admission&quot;</span>, <span class="num">4.9</span>, <span class="num">14.32</span>, -<span class="num">1</span>, -<span class="num">1.45</span>, <span class="num">12.7</span> - levee(a, <span class="num">0.0</span>), <span class="num">0.3</span>)
+    nom(<span class="txt">&quot;bougie&quot;</span>, <span class="num">9.2</span>, <span class="num">16.35</span>, <span class="num">1</span>, <span class="num">0.0</span>, <span class="num">13.6</span>, <span class="num">0.1</span>)
+    nom(<span class="txt">&quot;soupape&quot;</span>, <span class="num">11.9</span>, <span class="num">15.15</span>, <span class="num">1</span>, <span class="num">1.45</span>, <span class="num">12.7</span> - levee(a, <span class="num">540.0</span>), <span class="num">0.3</span>)
+    nom(<span class="txt">&quot;d&#x27;échappement&quot;</span>, <span class="num">11.9</span>, <span class="num">14.72</span>, <span class="num">1</span>, <span class="num">1.45</span>, <span class="num">12.7</span> - levee(a, <span class="num">540.0</span>), <span class="num">0.3</span>)
+    nom(<span class="txt">&quot;eau&quot;</span>, <span class="num">4.3</span>, <span class="num">9.0</span>, -<span class="num">1</span>, -<span class="num">2.8</span>, <span class="num">6.6</span>, <span class="num">0.0</span>)
+    nom(<span class="txt">&quot;cylindre&quot;</span>, <span class="num">12.6</span>, <span class="num">9.9</span>, <span class="num">1</span>, <span class="num">2.2</span>, <span class="num">7.6</span>, <span class="num">0.0</span>)
+    nom(<span class="txt">&quot;piston&quot;</span>, <span class="num">12.6</span>, <span class="num">8.2</span>, <span class="num">1</span>, <span class="num">1.3</span>, y, <span class="num">1.5</span>)
+    nom(<span class="txt">&quot;bielle&quot;</span>, <span class="num">12.6</span>, <span class="num">6.6</span>, <span class="num">1</span>, MANIVELLE * <span class="fon">sin</span>(a) * <span class="num">0.45</span>, y + (MANIVELLE * <span class="fon">cos</span>(a) - y) * <span class="num">0.45</span>, <span class="num">0.35</span>)
+    nom(<span class="txt">&quot;vilebrequin&quot;</span>, <span class="num">12.6</span>, <span class="num">5.0</span>, <span class="num">1</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, -<span class="num">0.6</span>)
+    <span class="mot">si</span> SA &gt; <span class="num">0</span>
+        nom(<span class="txt">&quot;volant&quot;</span>, <span class="num">3.6</span>, <span class="num">4.4</span>, -<span class="num">1</span>, -<span class="num">4.0</span>, -<span class="num">0.9</span>, -<span class="num">3.7</span>)
+    <span class="mot">sinon</span>
+        nom(<span class="txt">&quot;volant&quot;</span>, <span class="num">12.9</span>, <span class="num">2.2</span>, <span class="num">1</span>, <span class="num">4.0</span>, -<span class="num">0.9</span>, -<span class="num">3.7</span>)
+    <span class="mot">fin</span>
+    nom(<span class="txt">&quot;huile&quot;</span>, <span class="num">3.6</span>, <span class="num">1.3</span>, -<span class="num">1</span>, -<span class="num">0.6</span>, -<span class="num">2.7</span>, <span class="num">0.0</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> etat(y, quoi, valeur, c)
+    <span class="fon">point</span> (<span class="num">18.2</span>, y + <span class="num">0.14</span>) <span class="fon">rayon</span> <span class="num">0.13</span> <span class="fon">couleur</span> c
+    <span class="fon">ecris</span> (<span class="num">18.6</span>, y) quoi <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> DOUX aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">31.0</span>, y) valeur <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> TEXTE aligne <span class="txt">&quot;droite&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> panneau(a, k)
+    <span class="fon">rectangle</span> (<span class="num">17.3</span>, <span class="num">0.4</span>) a (<span class="num">31.7</span>, <span class="num">17.6</span>) <span class="fon">coins</span> <span class="num">0.22</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)                 <span class="com"># les quatre temps, et l&#x27;avancement</span>
+        x = <span class="num">17.7</span> + (i - <span class="num">1</span>) * <span class="num">3.45</span>
+        c = <span class="txt">&quot;#dfe5ee&quot;</span>
+        ct = <span class="txt">&quot;#5d6b86&quot;</span>
+        <span class="mot">si</span> i == k
+            c = TEINTES[i]
+            ct = <span class="txt">&quot;#ffffff&quot;</span>
+        <span class="mot">fin</span>
+        <span class="fon">rectangle</span> (x, <span class="num">16.1</span>) a (x + <span class="num">3.25</span>, <span class="num">17.2</span>) <span class="fon">coins</span> <span class="num">0.22</span> <span class="fon">couleur</span> c
+        <span class="fon">ecris</span> (x + <span class="num">1.62</span>, <span class="num">16.5</span>) <span class="fon">texte</span>(i) + <span class="txt">&quot;. &quot;</span> + PHASES[i] <span class="fon">taille</span> <span class="num">0.38</span> <span class="fon">couleur</span> ct
+        <span class="fon">rectangle</span> (x, <span class="num">15.8</span>) a (x + <span class="num">3.25</span>, <span class="num">15.92</span>) <span class="fon">couleur</span> <span class="txt">&quot;#dfe5ee&quot;</span>
+        f = <span class="fon">min</span>(<span class="num">1.0</span>, <span class="fon">max</span>(<span class="num">0.0</span>, (a - (i - <span class="num">1</span>) * <span class="num">180</span>) / <span class="num">180.0</span>))
+        <span class="mot">si</span> f &gt; <span class="num">0.0</span> <span class="fon">rectangle</span> (x, <span class="num">15.8</span>) a (x + <span class="num">3.25</span> * f, <span class="num">15.92</span>) <span class="fon">couleur</span> TEINTES[i]
+    <span class="mot">fin</span>
+    gros = [<span class="txt">&quot;Le moteur aspire&quot;</span>, <span class="txt">&quot;Le moteur comprime&quot;</span>, <span class="txt">&quot;Le mélange explose et pousse&quot;</span>, <span class="txt">&quot;Le moteur recrache&quot;</span>]
+    <span class="com"># 52 lettres au plus par ligne, pour rester dans la carte</span>
+    l1 = [<span class="txt">&quot;Le piston descend et fait le vide au-dessus de lui.&quot;</span>, <span class="txt">&quot;Les deux soupapes sont fermées : rien ne sort.&quot;</span>, <span class="txt">&quot;La bougie fait une étincelle : l&#x27;essence brûle.&quot;</span>, <span class="txt">&quot;La soupape d&#x27;échappement s&#x27;ouvre.&quot;</span>]
+    l2 = [<span class="txt">&quot;La soupape d&#x27;admission s&#x27;ouvre : l&#x27;air et l&#x27;essence&quot;</span>, <span class="txt">&quot;Le piston remonte et écrase le mélange.&quot;</span>, <span class="txt">&quot;Les gaz très chauds poussent fort le piston.&quot;</span>, <span class="txt">&quot;Le piston remonte et chasse les gaz brûlés&quot;</span>]
+    l3 = [<span class="txt">&quot;(points jaunes) entrent dans le cylindre.&quot;</span>, <span class="txt">&quot;Plus il est serré, plus l&#x27;explosion sera forte.&quot;</span>, <span class="txt">&quot;C&#x27;est le seul temps qui fait avancer la voiture !&quot;</span>, <span class="txt">&quot;vers le pot. Puis tout recommence.&quot;</span>]
+    <span class="fon">ecris</span> (<span class="num">17.8</span>, <span class="num">14.6</span>) gros[k] <span class="fon">taille</span> <span class="num">0.78</span> <span class="fon">couleur</span> TEINTES[k] aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">17.8</span>, <span class="num">13.75</span>) l1[k] <span class="fon">taille</span> <span class="num">0.44</span> <span class="fon">couleur</span> TEXTE aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">17.8</span>, <span class="num">13.1</span>) l2[k] <span class="fon">taille</span> <span class="num">0.44</span> <span class="fon">couleur</span> TEXTE aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">17.8</span>, <span class="num">12.45</span>) l3[k] <span class="fon">taille</span> <span class="num">0.44</span> <span class="fon">couleur</span> TEXTE aligne <span class="txt">&quot;gauche&quot;</span>
+    sens = <span class="txt">&quot;monte&quot;</span>
+    <span class="mot">si</span> k == <span class="num">1</span> <span class="mot">ou</span> k == <span class="num">3</span> sens = <span class="txt">&quot;descend&quot;</span>
+    qui = <span class="txt">&quot;l&#x27;élan du volant&quot;</span>
+    <span class="mot">si</span> k == <span class="num">3</span> qui = <span class="txt">&quot;l&#x27;explosion&quot;</span>
+    adm = <span class="txt">&quot;fermée&quot;</span>
+    ech = <span class="txt">&quot;fermée&quot;</span>
+    <span class="mot">si</span> k == <span class="num">1</span> adm = <span class="txt">&quot;ouverte&quot;</span>
+    <span class="mot">si</span> k == <span class="num">4</span> ech = <span class="txt">&quot;ouverte&quot;</span>
+    etat(<span class="num">11.4</span>, <span class="txt">&quot;le piston&quot;</span>, sens, TEINTES[k])
+    etat(<span class="num">10.8</span>, <span class="txt">&quot;ce qui le fait bouger&quot;</span>, qui, TEINTES[k])
+    ca = <span class="txt">&quot;#c3ccd9&quot;</span>
+    ce = <span class="txt">&quot;#c3ccd9&quot;</span>
+    <span class="mot">si</span> k == <span class="num">1</span> ca = <span class="txt">&quot;#2a9d8f&quot;</span>
+    <span class="mot">si</span> k == <span class="num">4</span> ce = <span class="txt">&quot;#2a9d8f&quot;</span>
+    etat(<span class="num">10.2</span>, <span class="txt">&quot;soupape d&#x27;admission&quot;</span>, adm, ca)
+    etat(<span class="num">9.6</span>, <span class="txt">&quot;soupape d&#x27;échappement&quot;</span>, ech, ce)
+    <span class="com"># la pression au fil du cycle</span>
+    x0 = <span class="num">18.0</span>
+    larg = <span class="num">13.0</span>
+    y0 = <span class="num">4.5</span>
+    ech_y = <span class="num">3.4</span> / <span class="num">38.0</span>
+    <span class="fon">ecris</span> (<span class="num">17.8</span>, <span class="num">8.65</span>) <span class="txt">&quot;Pression dans le cylindre&quot;</span> <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> DOUX aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">31.0</span>, <span class="num">8.65</span>) <span class="fon">remplace</span>(<span class="fon">texte</span>(<span class="fon">arrondi</span>(pression(a), <span class="num">1</span>)), <span class="txt">&quot;.&quot;</span>, <span class="txt">&quot;,&quot;</span>) + <span class="txt">&quot; × l&#x27;air ambiant&quot;</span> <span class="fon">taille</span> <span class="num">0.46</span> <span class="fon">couleur</span> TEINTES[k] aligne <span class="txt">&quot;droite&quot;</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>) <span class="fon">rectangle</span> (x0 + (i - <span class="num">1</span>) * larg / <span class="num">4</span>, y0) a (x0 + i * larg / <span class="num">4</span>, y0 + <span class="num">3.75</span>) <span class="fon">couleur</span> <span class="fon">melange</span>(TEINTES[i], <span class="txt">&quot;#ffffff&quot;</span>, <span class="num">0.88</span>)
+    n = <span class="fon">entier</span>(a / <span class="num">6</span>)
+    <span class="mot">si</span> n &gt; <span class="num">0</span>
+        xs = [x0]
+        ys = [y0]
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a n)
+            xs = <span class="fon">ajoute</span>(xs, x0 + larg * i / <span class="num">120.0</span>)
+            ys = <span class="fon">ajoute</span>(ys, y0 + ech_y * pression(i * <span class="num">6.0</span>))
+        <span class="mot">fin</span>
+        xs = <span class="fon">ajoute</span>(xs, x0 + larg * a / <span class="num">720</span>)
+        ys = <span class="fon">ajoute</span>(ys, y0 + ech_y * pression(a))
+        xs = <span class="fon">ajoute</span>(xs, x0 + larg * a / <span class="num">720</span>)
+        ys = <span class="fon">ajoute</span>(ys, y0)
+        <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> <span class="fon">melange</span>(TEINTES[k], <span class="txt">&quot;#ffffff&quot;</span>, <span class="num">0.55</span>)
+    <span class="mot">fin</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">120</span>) <span class="fon">ligne</span> (x0 + larg * (i - <span class="num">1</span>) / <span class="num">120.0</span>, y0 + ech_y * pression((i - <span class="num">1</span>) * <span class="num">6.0</span>)) a (x0 + larg * i / <span class="num">120.0</span>, y0 + ech_y * pression(i * <span class="num">6.0</span>)) <span class="fon">couleur</span> TEXTE
+    <span class="fon">ligne</span> (x0, y0) a (x0 + larg, y0) <span class="fon">couleur</span> TEXTE
+    <span class="fon">point</span> (x0 + larg * a / <span class="num">720</span>, y0 + ech_y * pression(a)) <span class="fon">rayon</span> <span class="num">0.15</span> <span class="fon">couleur</span> TEINTES[k]
+    tour = <span class="num">1</span>
+    <span class="mot">si</span> a &gt;= <span class="num">360</span> tour = <span class="num">2</span>
+    <span class="fon">ecris</span> (<span class="num">17.8</span>, <span class="num">3.85</span>) <span class="txt">&quot;tour de vilebrequin : &quot;</span> + <span class="fon">texte</span>(tour) + <span class="txt">&quot; sur 2&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span> <span class="fon">couleur</span> DOUX aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">31.0</span>, <span class="num">3.85</span>) <span class="txt">&quot;pression calculée, modèle simplifié&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#8a96ab&quot;</span> aligne <span class="txt">&quot;droite&quot;</span>
+<span class="mot">fin</span>
+
+BX = [<span class="num">17.7</span>, <span class="num">22.35</span>, <span class="num">27.0</span>]
+<span class="mot">fn</span> bouton(i, j, t, c)
+    x = BX[i]
+    y = <span class="num">2.2</span> - (j - <span class="num">1</span>) * <span class="num">1.25</span>
+    <span class="fon">rectangle</span> (x, y) a (x + <span class="num">4.35</span>, y + <span class="num">1.05</span>) <span class="fon">coins</span> <span class="num">0.22</span> <span class="fon">couleur</span> c
+    <span class="fon">ecris</span> (x + <span class="num">2.17</span>, y + <span class="num">0.36</span>) t <span class="fon">taille</span> <span class="num">0.4</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> boutons()
+    t = <span class="txt">&quot;Marche&quot;</span>
+    <span class="mot">si</span> marche t = <span class="txt">&quot;Pause&quot;</span>
+    bouton(<span class="num">1</span>, <span class="num">1</span>, t, <span class="txt">&quot;#2a9d8f&quot;</span>)
+    bouton(<span class="num">2</span>, <span class="num">1</span>, <span class="txt">&quot;Phase suivante&quot;</span>, <span class="txt">&quot;#2f80ed&quot;</span>)
+    vs = [<span class="txt">&quot;Vitesse : lente&quot;</span>, <span class="txt">&quot;Vitesse : normale&quot;</span>, <span class="txt">&quot;Vitesse : rapide&quot;</span>]
+    bouton(<span class="num">3</span>, <span class="num">1</span>, vs[allure], <span class="txt">&quot;#22305c&quot;</span>)
+    bouton(<span class="num">1</span>, <span class="num">2</span>, <span class="txt">&quot;Tourner la vue&quot;</span>, <span class="txt">&quot;#22305c&quot;</span>)
+    t = <span class="txt">&quot;Noms : non&quot;</span>
+    <span class="mot">si</span> avec_noms t = <span class="txt">&quot;Noms : oui&quot;</span>
+    bouton(<span class="num">2</span>, <span class="num">2</span>, t, <span class="txt">&quot;#22305c&quot;</span>)
+    t = <span class="txt">&quot;Son : non&quot;</span>
+    <span class="mot">si</span> avec_son t = <span class="txt">&quot;Son : oui&quot;</span>
+    bouton(<span class="num">3</span>, <span class="num">2</span>, t, <span class="txt">&quot;#22305c&quot;</span>)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> actionne(p)
+    <span class="mot">glob</span> marche, arret, allure, vue_y, quitte_auto, avec_noms, avec_son
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">2</span>)
+        y = <span class="num">2.2</span> - (j - <span class="num">1</span>) * <span class="num">1.25</span>
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
+            <span class="mot">si</span> <span class="fon">dans</span>(p, BX[i], y, BX[i] + <span class="num">4.35</span>, y + <span class="num">1.05</span>)
+                n = (j - <span class="num">1</span>) * <span class="num">3</span> + i
+                <span class="mot">si</span> n == <span class="num">1</span>
+                    marche = <span class="mot">non</span> marche
+                    arret = <span class="num">0</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> n == <span class="num">2</span>
+                    arret = (<span class="fon">entier</span>(angle / <span class="num">180</span>) + <span class="num">1</span>) % <span class="num">4</span> + <span class="num">1</span>
+                    marche = <span class="mot">vrai</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> n == <span class="num">3</span> allure = allure % <span class="num">3</span> + <span class="num">1</span>
+                <span class="mot">si</span> n == <span class="num">4</span>
+                    quitte_auto = <span class="mot">vrai</span>
+                    vue_y = vue_y + <span class="num">12</span>
+                    <span class="mot">si</span> vue_y &gt; <span class="num">33</span> vue_y = -<span class="num">28.0</span>
+                <span class="mot">fin</span>
+                <span class="mot">si</span> n == <span class="num">5</span> avec_noms = <span class="mot">non</span> avec_noms
+                <span class="mot">si</span> n == <span class="num">6</span> avec_son = <span class="mot">non</span> avec_son
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ------------------------------------------------------------------ en marche !</span>
+<span class="fon">fenetre</span>(<span class="num">1280</span>, <span class="num">760</span>)
+seme()
+pas_par_image = [<span class="num">1.2</span>, <span class="num">3.0</span>, <span class="num">12.0</span>]
+temps = <span class="num">0</span>
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    temps = temps + <span class="num">1</span>
+    <span class="mot">si</span> <span class="mot">non</span> quitte_auto vue_y = <span class="num">24.0</span> * <span class="fon">cos</span>(temps * <span class="num">0.7</span>)       <span class="com"># la vue se balance doucement</span>
+    regarde(vue_y)
+    phase = <span class="fon">min</span>(<span class="num">4</span>, <span class="fon">entier</span>(angle / <span class="num">180</span>) + <span class="num">1</span>)
+    <span class="fon">efface</span>()
+    <span class="fon">rectangle</span> (<span class="num">0.0</span>, <span class="num">0.0</span>) a (<span class="num">32.0</span>, <span class="num">18.0</span>) <span class="fon">couleur</span> <span class="txt">&quot;#e6ecf5&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">0.5</span>, <span class="num">17.05</span>) <span class="txt">&quot;Le moteur à explosion&quot;</span> <span class="fon">taille</span> <span class="num">0.68</span> <span class="fon">couleur</span> TEXTE aligne <span class="txt">&quot;gauche&quot;</span>
+    moteur(angle)
+    <span class="mot">si</span> avec_noms <span class="fon">noms</span>(angle)
+    panneau(angle, phase)
+    boutons()
+    p = <span class="fon">clic</span>(<span class="num">0.02</span>)
+    actionne(p)
+    <span class="mot">si</span> marche
+        avant = angle
+        angle = angle + pas_par_image[allure]
+        <span class="mot">si</span> avant &lt; <span class="num">360</span> <span class="mot">et</span> angle &gt;= <span class="num">360</span> <span class="mot">et</span> avec_son son(<span class="txt">&quot;toc&quot;</span>)
+        <span class="mot">si</span> angle &gt;= <span class="num">720</span>
+            angle = angle - <span class="num">720</span>
+            seme()
+        <span class="mot">fin</span>
+        <span class="mot">si</span> arret &gt; <span class="num">0</span> <span class="mot">et</span> <span class="fon">entier</span>(angle / <span class="num">180</span>) + <span class="num">1</span> == arret
+            angle = (arret - <span class="num">1</span>) * <span class="num">180.0</span> + <span class="num">1</span>
+            marche = <span class="mot">faux</span>
+            arret = <span class="num">0</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/fleur.jpg"><img class="apercu-prog" src="images/fleur.jpg" alt="Fleur"></a>
   <p class="actions"><a class="bouton" href="programmes/fleur.wy" download>Télécharger fleur.wy</a>
   <a class="bouton clair" href="galerie.html#fleur">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run fleur.wy</code> ; pour en faire un programme autonome : <code>wy build fleur.wy</code>.
@@ -67,13 +68,13 @@ formes = <span class="num">0</span>
             ys = <span class="fon">ajoute</span>(ys, cy + lx * <span class="fon">sin</span>(ang) + ly * <span class="fon">cos</span>(ang))
         <span class="mot">fin</span>
         <span class="mot">si</span> n == <span class="num">0</span>
-            forme xs, ys couleur clair bord fonce
+            <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> clair <span class="fon">bord</span> fonce
         <span class="mot">sinon</span>
-            forme xs, ys couleur <span class="fon">melange</span>(clair, fonce, n / <span class="num">8.0</span>)
+            <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> <span class="fon">melange</span>(clair, fonce, n / <span class="num">8.0</span>)
         <span class="mot">fin</span>
         formes = formes + <span class="num">1</span>
     <span class="mot">fin</span>
-    <span class="fon">ligne</span> (cx, cy) a (cx + L * <span class="num">0.75</span> * <span class="fon">cos</span>(ang), cy + L * <span class="num">0.75</span> * <span class="fon">sin</span>(ang)) couleur <span class="fon">melange</span>(clair, fonce, <span class="num">0.6</span>)
+    <span class="fon">ligne</span> (cx, cy) a (cx + L * <span class="num">0.75</span> * <span class="fon">cos</span>(ang), cy + L * <span class="num">0.75</span> * <span class="fon">sin</span>(ang)) <span class="fon">couleur</span> <span class="fon">melange</span>(clair, fonce, <span class="num">0.6</span>)
 <span class="mot">fin</span>
 
 <span class="com"># ---------- la tige : une bande courbe, bord gauche puis bord droit ----------</span>
@@ -87,7 +88,7 @@ ys = []
     xs = <span class="fon">ajoute</span>(xs, <span class="num">1.2</span> * <span class="fon">sin</span>(i / <span class="num">60.0</span> * <span class="num">140</span>) + <span class="num">0.1</span>)
     ys = <span class="fon">ajoute</span>(ys, <span class="num">0.0</span> - i / <span class="num">5.0</span>)
 <span class="mot">fin</span>
-forme xs, ys couleur rgb(<span class="num">50</span>, <span class="num">120</span>, <span class="num">50</span>) bord rgb(<span class="num">20</span>, <span class="num">70</span>, <span class="num">30</span>)
+<span class="fon">forme</span> xs, ys <span class="fon">couleur</span> rgb(<span class="num">50</span>, <span class="num">120</span>, <span class="num">50</span>) <span class="fon">bord</span> rgb(<span class="num">20</span>, <span class="num">70</span>, <span class="num">30</span>)
 formes = formes + <span class="num">1</span>
 
 <span class="com"># ---------- deux feuilles accrochées à la tige ----------</span>
@@ -113,11 +114,11 @@ ANGLE_OR = <span class="num">360</span> / (PHI * PHI)              <span class="
 GRAINES = <span class="num">450</span>
 <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a GRAINES)
     r = <span class="num">0.058</span> * racine(i)
-    <span class="fon">point</span> (r * <span class="fon">cos</span>(i * ANGLE_OR), r * <span class="fon">sin</span>(i * ANGLE_OR)) rayon <span class="num">0.065</span> couleur <span class="fon">melange</span>(<span class="txt">&quot;#ffe13c&quot;</span>, <span class="txt">&quot;#823c0a&quot;</span>, i / GRAINES)
+    <span class="fon">point</span> (r * <span class="fon">cos</span>(i * ANGLE_OR), r * <span class="fon">sin</span>(i * ANGLE_OR)) <span class="fon">rayon</span> <span class="num">0.065</span> <span class="fon">couleur</span> <span class="fon">melange</span>(<span class="txt">&quot;#ffe13c&quot;</span>, <span class="txt">&quot;#823c0a&quot;</span>, i / GRAINES)
 <span class="mot">fin</span>
 
-ecris (<span class="num">0</span>, -<span class="num">13.4</span>) <span class="txt">&quot;Fleur en Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.7</span> couleur <span class="txt">&quot;#7a1047&quot;</span>
-ecris (<span class="num">0</span>, -<span class="num">14.2</span>) <span class="txt">&quot;3 couronnes, 28 pétales, &quot;</span> + <span class="fon">texte</span>(GRAINES) + <span class="txt">&quot; graines — Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;gris&quot;</span>
+<span class="fon">ecris</span> (<span class="num">0</span>, -<span class="num">13.4</span>) <span class="txt">&quot;Fleur en Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.7</span> <span class="fon">couleur</span> <span class="txt">&quot;#7a1047&quot;</span>
+<span class="fon">ecris</span> (<span class="num">0</span>, -<span class="num">14.2</span>) <span class="txt">&quot;3 couronnes, 28 pétales, &quot;</span> + <span class="fon">texte</span>(GRAINES) + <span class="txt">&quot; graines — Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
 <span class="fon">affl</span> <span class="txt">&quot;Fleur : 28 pétales, 2 feuilles, &quot;</span>, GRAINES, <span class="txt">&quot; graines, &quot;</span>, formes, <span class="txt">&quot; formes&quot;</span></pre>
 </section>
 

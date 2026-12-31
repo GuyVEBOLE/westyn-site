@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/vitrine5.jpg"><img class="apercu-prog" src="images/vitrine5.jpg" alt="Papillon et ensembles de Julia"></a>
   <p class="actions"><a class="bouton" href="programmes/vitrine5.wy" download>Télécharger vitrine5.wy</a>
   <a class="bouton clair" href="galerie.html#vitrine5">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run vitrine5.wy</code> ; pour en faire un programme autonome : <code>wy build vitrine5.wy</code>.
@@ -77,11 +78,11 @@ PAS_P = <span class="num">2400</span>
     r = rayon_papillon(t)
     x1 = bx + ECH_P * r * <span class="fon">sin</span>(t)
     y1 = by + ECH_P * r * <span class="fon">cos</span>(t)
-    <span class="fon">ligne</span> (x0, y0) a (x1, y1) couleur <span class="fon">melange</span>(<span class="num">230</span>, <span class="num">40</span>, <span class="num">120</span>, <span class="num">60</span>, <span class="num">40</span>, <span class="num">200</span>, i / PAS_P)
+    <span class="fon">ligne</span> (x0, y0) a (x1, y1) <span class="fon">couleur</span> <span class="fon">melange</span>(<span class="num">230</span>, <span class="num">40</span>, <span class="num">120</span>, <span class="num">60</span>, <span class="num">40</span>, <span class="num">200</span>, i / PAS_P)
     x0 = x1
     y0 = y1
 <span class="mot">fin</span>
-ecris (bx, <span class="num">0.4</span>) <span class="txt">&quot;Courbe du papillon&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span>
+<span class="fon">ecris</span> (bx, <span class="num">0.4</span>) <span class="txt">&quot;Courbe du papillon&quot;</span> <span class="fon">taille</span> <span class="num">0.6</span>
 <span class="fon">affl</span> <span class="txt">&quot;1. Courbe du papillon : &quot;</span>, PAS_P, <span class="txt">&quot; segments, 6 tours, exp(cos t) dans l&#x27;équation&quot;</span>
 
 <span class="com"># ---------- 2. Ensembles de Julia : z → z² + c ----------</span>
@@ -110,16 +111,16 @@ ECH_J = <span class="num">2.6</span>                      <span class="com"># cm
             px = centre_x + zx * ECH_J
             py = <span class="num">4.4</span> + zy * ECH_J
             <span class="mot">si</span> n == ITER
-                <span class="fon">point</span> (px, py) rayon <span class="num">0.034</span> couleur <span class="txt">&quot;#000000&quot;</span>
+                <span class="fon">point</span> (px, py) <span class="fon">rayon</span> <span class="num">0.034</span> <span class="fon">couleur</span> <span class="txt">&quot;#000000&quot;</span>
                 dedans = dedans + <span class="num">1</span>
             <span class="mot">sinon</span>
                 t = racine(n / ITER)           <span class="com"># racine : plus de nuances près du bord</span>
-                <span class="fon">point</span> (px, py) rayon <span class="num">0.034</span> couleur <span class="fon">melange</span>(<span class="num">10</span>, <span class="num">20</span>, <span class="num">70</span>, <span class="num">255</span>, <span class="num">205</span>, <span class="num">40</span>, t)
+                <span class="fon">point</span> (px, py) <span class="fon">rayon</span> <span class="num">0.034</span> <span class="fon">couleur</span> <span class="fon">melange</span>(<span class="num">10</span>, <span class="num">20</span>, <span class="num">70</span>, <span class="num">255</span>, <span class="num">205</span>, <span class="num">40</span>, t)
             <span class="mot">fin</span>
         <span class="mot">fin</span>
     <span class="mot">fin</span>
-    ecris (centre_x, <span class="num">0.4</span>) nom <span class="fon">taille</span> <span class="num">0.55</span>
-    ecris (centre_x, -<span class="num">0.3</span>) <span class="txt">&quot;c = &quot;</span> + <span class="fon">texte</span>(cx) + <span class="txt">&quot; + &quot;</span> + <span class="fon">texte</span>(cy) + <span class="txt">&quot; i&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;gris&quot;</span>
+    <span class="fon">ecris</span> (centre_x, <span class="num">0.4</span>) nom <span class="fon">taille</span> <span class="num">0.55</span>
+    <span class="fon">ecris</span> (centre_x, -<span class="num">0.3</span>) <span class="txt">&quot;c = &quot;</span> + <span class="fon">texte</span>(cx) + <span class="txt">&quot; + &quot;</span> + <span class="fon">texte</span>(cy) + <span class="txt">&quot; i&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
     <span class="mot">ret</span> dedans
 <span class="mot">fin</span>
 d1 = julia(<span class="num">14.5</span>, -<span class="num">0.8</span>, <span class="num">0.156</span>, <span class="txt">&quot;Julia « dendrite »&quot;</span>)
@@ -129,8 +130,8 @@ d3 = julia(<span class="num">32.5</span>, -<span class="num">0.4</span>, <span c
 <span class="fon">affl</span> <span class="txt">&quot;   points dans l&#x27;ensemble : &quot;</span>, d1, <span class="txt">&quot; ; &quot;</span>, d2, <span class="txt">&quot; ; &quot;</span>, d3
 
 <span class="com"># ---------- signature ----------</span>
-<span class="fon">ligne</span> (-<span class="num">0.5</span>, -<span class="num">1.0</span>) a (<span class="num">37.5</span>, -<span class="num">1.0</span>) couleur <span class="txt">&quot;gris&quot;</span>
-ecris (<span class="num">18.5</span>, -<span class="num">1.8</span>) <span class="txt">&quot;Westyn — créé par Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="fon">ligne</span> (-<span class="num">0.5</span>, -<span class="num">1.0</span>) a (<span class="num">37.5</span>, -<span class="num">1.0</span>) <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+<span class="fon">ecris</span> (<span class="num">18.5</span>, -<span class="num">1.8</span>) <span class="txt">&quot;Westyn — créé par Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> <span class="fon">couleur</span> <span class="txt">&quot;#12355b&quot;</span>
 <span class="fon">affl</span> <span class="txt">&quot;==============================================&quot;</span></pre>
 </section>
 

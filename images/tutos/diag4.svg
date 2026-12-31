@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28cm" height="17.1cm" viewBox="-2 -14.5 28 17.1">
+<path fill="#f3f6fb" d="M24.6 1.6l0.078 -0.008l0.075 -0.022l0.069 -0.037l0.061 -0.05l0.05 -0.061l0.037 -0.069l0.022 -0.075l0.008 -0.078l0 -14.3l-0.008 -0.078l-0.022 -0.075l-0.037 -0.069l-0.05 -0.061l-0.061 -0.05l-0.069 -0.037l-0.075 -0.022l-0.078 -0.008l-25.2 0l-0.078 0.008l-0.075 0.022l-0.069 0.037l-0.061 0.05l-0.05 0.061l-0.037 0.069l-0.022 0.075l-0.008 0.078l0 14.3l0.008 0.078l0.022 0.075l0.037 0.069l0.05 0.061l0.061 0.05l0.069 0.037l0.075 0.022l0.078 0.008z"/>
+<text x="12" y="-12.4" font-size="0.8" font-family="sans-serif" text-anchor="middle" fill="#0e2a4f">La boulangerie, premier semestre</text>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M0 -6.7l2 0l0 -2.624l-2 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M2 -6.7l2 0l0 -3.008l-2 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M4 -6.7l2 0l0 -2.432l-2 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M6 -6.7l2 0l0 -3.52l-2 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M8 -6.7l2 0l0 -4l-2 0z"/>
+<path fill="#0e8c8c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M10 -6.7l2 0l0 -3.776l-2 0z"/>
+<text x="1" y="-9.474" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">820</text>
+<text x="3" y="-9.858" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">940</text>
+<text x="5" y="-9.282" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">760</text>
+<text x="7" y="-10.37" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">1100</text>
+<text x="9" y="-10.85" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">1250</text>
+<text x="11" y="-10.626" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">1180</text>
+<text x="1" y="-5.9" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">jan</text>
+<text x="3" y="-5.9" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">fév</text>
+<text x="5" y="-5.9" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mar</text>
+<text x="7" y="-5.9" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">avr</text>
+<text x="9" y="-5.9" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mai</text>
+<text x="11" y="-5.9" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">juin</text>
+<path fill="none" stroke="black" stroke-width="0.03" stroke-linejoin="round" d="M0 -6.7l12 0M0 0l12 0"/>
+<path fill="none" stroke="#c8372d" stroke-width="0.03" stroke-linejoin="round" d="M1 -2.216l2 -0.595l2 0.757l2 -1.189l2 -0.757l2 0.27"/>
+<g fill="#c8372d">
+<circle cx="1" cy="-2.216" r="0.08"/>
+<circle cx="3" cy="-2.811" r="0.08"/>
+<circle cx="5" cy="-2.054" r="0.08"/>
+<circle cx="7" cy="-3.243" r="0.08"/>
+<circle cx="9" cy="-4" r="0.08"/>
+<circle cx="11" cy="-3.73" r="0.08"/>
+</g>
+<text x="1" y="-2.366" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">41</text>
+<text x="3" y="-2.961" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">52</text>
+<text x="5" y="-2.204" font-size="0.4" font-family="sans-serif" text-anchor="end" fill="black">38</text>
+<text x="7" y="-3.393" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">60</text>
+<text x="9" y="-4.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">74</text>
+<text x="11" y="-3.88" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">69</text>
+<text x="1" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">jan</text>
+<text x="3" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">fév</text>
+<text x="5" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mar</text>
+<text x="7" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">avr</text>
+<text x="9" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mai</text>
+<text x="11" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">juin</text>
+<path fill="#1f77b4" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M19 -5.5l0 -3.4l0.118 0.002l0.117 0.006l0.117 0.01l0.117 0.015l0.117 0.018l0.115 0.022l0.115 0.026l0.114 0.031l0.112 0.034l0.112 0.038l0.11 0.042l0.108 0.045l0.107 0.05l0.105 0.053l0.103 0.056l0.101 0.06l0.099 0.064l0.097 0.067l0.095 0.07l0.091 0.074l0.09 0.077l0.086 0.079l0.084 0.083l0.081 0.086l0.078 0.088l0.074 0.091l0.072 0.093l0.068 0.096l0.065 0.098l0.062 0.101l0.058 0.102l0.054 0.104l0.051 0.107l0.047 0.107l0.043 0.11l0.04 0.111l0.035 0.112l0.032 0.113l0.028 0.115l0.023 0.115l0.02 0.116l0.016 0.117l0.012 0.117l0.007 0.117l0.004 0.118l-0.001 0.118l-0.004 0.117l-0.009 0.118l-0.013 0.117l-0.016 0.116l-0.021 0.116l-0.025 0.115l-0.029 0.114l-0.032 0.113l-0.037 0.112l-0.04 0.111l-0.045 0.109l-0.048 0.107l-0.051 0.106l-0.056 0.104l-0.058 0.102l-0.063 0.1l-0.065 0.097l-0.07 0.095l-0.072 0.093l-0.075 0.091l-0.079 0.087l-0.082 0.085l-0.084 0.082l-0.087 0.079l-0.09 0.076l-0.093 0.073l-0.095 0.069l-0.097 0.066l-0.1 0.063l-0.101 0.059l-0.104 0.056l-0.106 0.052l-0.107 0.049l-0.109 0.044l-0.11 0.041l-0.112 0.037l-0.113 0.033l-0.114 0.03l-0.115 0.025l-0.115 0.021l-0.117 0.017z"/>
+<path fill="#ff9f1c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M19 -5.5l0.44 3.371l-0.118 0.014l-0.118 0.009l-0.118 0.005l-0.119 0.001l-0.119 -0.003l-0.118 -0.008l-0.118 -0.011l-0.118 -0.016l-0.117 -0.02l-0.116 -0.023l-0.115 -0.028l-0.114 -0.032l-0.114 -0.036l-0.111 -0.039l-0.111 -0.044l-0.108 -0.047l-0.107 -0.051l-0.106 -0.055l-0.103 -0.059l-0.101 -0.062l-0.099 -0.065l-0.096 -0.069l-0.094 -0.073l-0.092 -0.075l-0.089 -0.079l-0.086 -0.081l-0.083 -0.085l-0.08 -0.088l-0.077 -0.09l-0.074 -0.093l-0.07 -0.095l-0.067 -0.098l-0.064 -0.1l-0.06 -0.102l-0.057 -0.104l-0.052 -0.107l-0.05 -0.108l-0.045 -0.109l-0.041 -0.111l-0.038 -0.113l-0.034 -0.114l-0.029 -0.114l-0.026 -0.116l-0.022 -0.117l-0.017 -0.117l-0.013 -0.118l-0.01 -0.118l-0.005 -0.119l-0.001 -0.118l0.003 -0.119l0.008 -0.118l0.011 -0.118l0.015 -0.118l0.02 -0.117l0.024 -0.116l0.027 -0.116l0.032 -0.114l0.036 -0.113l0.039 -0.112l0.044 -0.11l0.047 -0.109l0.051 -0.107l0.055 -0.105l0.058 -0.103z"/>
+<path fill="#2ca02c" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M19 -5.5l-2.93 -1.725l0.062 -0.101l0.065 -0.098l0.068 -0.096l0.072 -0.093l0.074 -0.091l0.078 -0.088l0.081 -0.086l0.084 -0.083l0.086 -0.079l0.09 -0.077l0.091 -0.074l0.095 -0.07l0.097 -0.067l0.099 -0.064l0.101 -0.06l0.103 -0.056l0.105 -0.053l0.107 -0.05l0.108 -0.045l0.11 -0.042l0.112 -0.038l0.112 -0.034l0.114 -0.031l0.115 -0.026l0.115 -0.022l0.117 -0.018l0.117 -0.015l0.117 -0.01l0.117 -0.006l0.118 -0.002z"/>
+<text x="21.205" y="-5.393" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="white">2900</text>
+<text x="17.156" y="-4.031" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">2150</text>
+<text x="17.903" y="-7.169" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="white">1000</text>
+<text x="22.642" y="-5.503" font-size="0.5" font-family="sans-serif" text-anchor="start" fill="black">pain</text>
+<text x="15.955" y="-3.099" font-size="0.5" font-family="sans-serif" text-anchor="end" fill="black">gâteaux</text>
+<text x="17.189" y="-8.636" font-size="0.5" font-family="sans-serif" text-anchor="end" fill="black">boissons</text>
+<text x="6" y="-11.5" font-size="0.45" font-family="sans-serif" text-anchor="middle" fill="gray">recettes, en euros</text>
+<text x="6" y="-5" font-size="0.45" font-family="sans-serif" text-anchor="middle" fill="gray">visiteurs par jour</text>
+<text x="19" y="-11.2" font-size="0.45" font-family="sans-serif" text-anchor="middle" fill="gray">ce qui se vend, en euros</text>
+</svg>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barres, courbe et camembert — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : dessiner un histogramme, une courbe et un camembert à partir de listes, puis un tableau de bord complet, en français.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-diagrammes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Barres, courbe et camembert — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : dessiner un histogramme, une courbe et un camembert à partir de listes, puis un tableau de bord complet, en français.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-diagrammes.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>Barres, courbe et camembert</h1>
+  <p class="chapeau">Une liste de nombres, un mot, un diagramme. Niveau : débutant.</p>
+</section>
+<article class="tuto">
+
+<h2>1. Une barre par nombre</h2>
+<p><code>histo ventes</code> dessine une barre par valeur de la liste et écrit la valeur au-dessus. <code>noms</code> donne la liste des noms, <code>largeur</code> et <code>hauteur</code> règlent la taille en cm.</p>
+<div class="exemple"><pre class="code">jours = [<span class="txt">&quot;lun&quot;</span>, <span class="txt">&quot;mar&quot;</span>, <span class="txt">&quot;mer&quot;</span>, <span class="txt">&quot;jeu&quot;</span>, <span class="txt">&quot;ven&quot;</span>]
+ventes = [<span class="num">12</span>, <span class="num">8</span>, <span class="num">15</span>, <span class="num">6</span>, <span class="num">20</span>]
+<span class="fon">histo</span> ventes <span class="fon">noms</span> jours <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">hauteur</span> <span class="num">6</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e8c8c&quot;</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/diag1.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>2. Une courbe par-dessus</h2>
+<p><code>courbe</code> relie les valeurs par des traits droits. Avec la même <code>largeur</code> que l'histogramme, chaque point tombe au milieu de sa barre. La pluie et la température n'ont pas la même unité : ici on les compare à l'œil, pas au centimètre.</p>
+<div class="exemple"><pre class="code">jours = [<span class="txt">&quot;lun&quot;</span>, <span class="txt">&quot;mar&quot;</span>, <span class="txt">&quot;mer&quot;</span>, <span class="txt">&quot;jeu&quot;</span>, <span class="txt">&quot;ven&quot;</span>, <span class="txt">&quot;sam&quot;</span>, <span class="txt">&quot;dim&quot;</span>]
+pluie = [<span class="num">2</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">0</span>, <span class="num">1</span>]
+temperature = [<span class="num">6</span>, <span class="num">9</span>, <span class="num">8</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">11</span>, <span class="num">10</span>]
+<span class="fon">histo</span> pluie <span class="fon">noms</span> jours <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">couleur</span> <span class="txt">&quot;cyan&quot;</span>
+<span class="fon">courbe</span> temperature <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">couleur</span> <span class="txt">&quot;rouge&quot;</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/diag2.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>3. Des parts : le camembert</h2>
+<p><code>camembert</code> partage un disque : le plus grand nombre prend la plus grande part. Le programme calcule aussi les pourcentages, arrondis à un chiffre après la virgule.</p>
+<div class="exemple"><pre class="code">postes = [<span class="txt">&quot;loyer&quot;</span>, <span class="txt">&quot;courses&quot;</span>, <span class="txt">&quot;voiture&quot;</span>, <span class="txt">&quot;loisirs&quot;</span>]
+budget = [<span class="num">600</span>, <span class="num">320</span>, <span class="num">150</span>, <span class="num">90</span>]
+<span class="fon">camembert</span> budget <span class="fon">rayon</span> <span class="num">3</span> <span class="fon">noms</span> postes
+
+total = <span class="num">0</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(budget)) total = total + budget[i]
+<span class="fon">affl</span> <span class="txt">&quot;Total : &quot;</span>, total, <span class="txt">&quot; euros&quot;</span>
+<span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(budget)) <span class="fon">affl</span> postes[i], <span class="txt">&quot; : &quot;</span>, <span class="fon">arrondi</span>(<span class="num">100</span> * budget[i] / total, <span class="num">1</span>), <span class="txt">&quot; %&quot;</span></pre><div class="res-titre">Ce qui s'affiche</div><pre class="res">Total : 1160 euros
+loyer : 51.7 %
+courses : 27.6 %
+voiture : 12.9 %
+loisirs : 7.8 %</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/diag3.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>4. Tout sur la même page</h2>
+<p>Avec un point <code>(x, y)</code> juste après le mot, on pose chaque diagramme où l'on veut. Un fond, un titre, et c'est un tableau de bord (les chiffres sont inventés pour l'exemple).</p>
+<div class="exemple"><pre class="code">mois = [<span class="txt">&quot;jan&quot;</span>, <span class="txt">&quot;fév&quot;</span>, <span class="txt">&quot;mar&quot;</span>, <span class="txt">&quot;avr&quot;</span>, <span class="txt">&quot;mai&quot;</span>, <span class="txt">&quot;juin&quot;</span>]
+recettes = [<span class="num">820</span>, <span class="num">940</span>, <span class="num">760</span>, <span class="num">1100</span>, <span class="num">1250</span>, <span class="num">1180</span>]
+visiteurs = [<span class="num">41</span>, <span class="num">52</span>, <span class="num">38</span>, <span class="num">60</span>, <span class="num">74</span>, <span class="num">69</span>]
+rayons = [<span class="txt">&quot;pain&quot;</span>, <span class="txt">&quot;gâteaux&quot;</span>, <span class="txt">&quot;boissons&quot;</span>]
+parts = [<span class="num">2900</span>, <span class="num">2150</span>, <span class="num">1000</span>]
+
+<span class="fon">rectangle</span> (-<span class="num">1</span>, -<span class="num">1.6</span>) a (<span class="num">25</span>, <span class="num">13.5</span>) <span class="fon">coins</span> <span class="num">0.4</span> <span class="fon">couleur</span> <span class="txt">&quot;#f3f6fb&quot;</span>
+<span class="fon">ecris</span> (<span class="num">12</span>, <span class="num">12.4</span>) <span class="txt">&quot;La boulangerie, premier semestre&quot;</span> <span class="fon">taille</span> <span class="num">0.8</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e2a4f&quot;</span>
+<span class="fon">histo</span> (<span class="num">0</span>, <span class="num">6.7</span>) recettes <span class="fon">noms</span> mois <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">hauteur</span> <span class="num">4</span> <span class="fon">couleur</span> <span class="txt">&quot;#0e8c8c&quot;</span>
+<span class="fon">courbe</span> (<span class="num">0</span>, <span class="num">0</span>) visiteurs <span class="fon">noms</span> mois <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">hauteur</span> <span class="num">4</span> <span class="fon">couleur</span> <span class="txt">&quot;#c8372d&quot;</span>
+<span class="fon">camembert</span> (<span class="num">19</span>, <span class="num">5.5</span>) parts <span class="fon">rayon</span> <span class="num">3.4</span> <span class="fon">noms</span> rayons
+<span class="fon">ecris</span> (<span class="num">6</span>, <span class="num">11.5</span>) <span class="txt">&quot;recettes, en euros&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+<span class="fon">ecris</span> (<span class="num">6</span>, <span class="num">5.0</span>) <span class="txt">&quot;visiteurs par jour&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+<span class="fon">ecris</span> (<span class="num">19</span>, <span class="num">11.2</span>) <span class="txt">&quot;ce qui se vend, en euros&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/diag4.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>À vous</h2>
+<ul><li>Mettez une barre en rouge quand la valeur est négative : <code>couleur</code> accepte une liste de couleurs.</li>
+<li>Ajoutez <code>decimales 0</code> après une courbe de températures.</li>
+<li>Enregistrez la page avec <code>pdf("bilan.pdf")</code>, ou en image avec <code>png("bilan.png")</code>.</li></ul>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

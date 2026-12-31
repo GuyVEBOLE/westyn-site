@@ -1,0 +1,833 @@
+# LE MOTEUR À EXPLOSION — un moteur à quatre temps coupé en deux, en relief, qui tourne vraiment.
+# Le piston, la bielle et le vilebrequin suivent la vraie géométrie ; l'arbre à cames tourne deux
+# fois moins vite que le vilebrequin. La pression affichée est calculée par un modèle simplifié.
+# Lancer :  wy build exemples/moteur.wy   puis le programme obtenu   (wy run marche aussi, moins vite)
+# Boutons : pause, phase suivante, vitesse, tourner la vue, noms des pièces, son.
+
+# ------------------------------------------------------------------ les mesures du moteur
+MANIVELLE = 2.0                        # rayon du vilebrequin : la course du piston fait le double
+BIELLE = 5.4                           # longueur de la bielle
+ALESAGE = 2.0                          # rayon du cylindre
+HAUT = 9.0                             # hauteur du plafond du cylindre
+TETE = 1.1                             # du milieu de l'axe au dessus du piston
+CULASSE = 11.6                         # hauteur du dessus de la culasse
+SOUPAPE = 1.15                         # distance d'une soupape à l'axe du cylindre
+LEVEE = 0.6                            # ouverture d'une soupape
+GRAINS = 110                           # nombre de grains de gaz dessinés
+
+PHASES = ["Admission", "Compression", "Explosion", "Échappement"]
+TEINTES = ["#2f80ed", "#7b4fd6", "#f2541b", "#6b7689"]
+ACIER = "#b9c3d1"
+ALU = "#dfe5ec"
+SOMBRE = "#566074"
+COUPE = "#c8372d"
+TEXTE = "#16213e"
+DOUX = "#5d6b86"
+
+angle = 0.0                            # où en est le cycle : de 0 à 720 degrés
+vue_y = 24.0                           # rotation de la vue
+cote_y = 0.0
+marche = vrai
+arret = 0                              # numéro de la phase où s'arrêter (0 : ne pas s'arrêter)
+allure = 2
+avec_noms = vrai
+avec_son = vrai
+quitte_auto = faux                     # vrai dès qu'on a tourné la vue soi-même
+CA = 1.0
+SA = 0.0
+CB = cos(13)
+SB = sin(13)
+
+# ------------------------------------------------------------------ la 3D
+fn regarde(a)
+    glob CA, SA
+    CA = cos(a)
+    SA = sin(a)
+fin
+
+fn pj(x, y, z)                         # un point du moteur → sa place sur l'image
+    zz = z * CA - x * SA
+    prof = y * SB + zz * CB
+    f = 0.8 / (1.0 - (prof - 1.0) * 0.012)
+    ret [8.3 + (x * CA + z * SA) * f, 4.15 + (y * CB - zz * SB) * f]
+fin
+
+fn devant(nx, ny, nz)                  # cette face est-elle tournée vers nous ?
+    ret ny * SB + (nz * CA - nx * SA) * CB > 0.0
+fin
+
+fn eclaire(base, nx, ny, nz)           # la couleur d'une face selon la lumière
+    ax = nx * CA + nz * SA
+    az = nz * CA - nx * SA
+    d = max(0.0, 0.62 * az + 0.55 * ny - 0.56 * ax)
+    c = melange("#0c1220", base, 0.34 + 0.72 * d)
+    b = max(0.0, 0.80 * az + 0.35 * ny - 0.48 * ax)
+    b = b² * b²
+    b = b² * b²
+    ret melange(c, "#ffffff", 0.55 * b)
+fin
+
+fn quad(a, b, c, d, coul)
+    forme [a[1], b[1], c[1], d[1]], [a[2], b[2], c[2], d[2]] couleur coul bord coul
+fin
+
+fn plat(xs, ys, z, coul)               # une forme plate posée à la profondeur z
+    px = [0.0]
+    py = [0.0]
+    de i interv(1 a taille(xs))
+        p = pj(xs[i], ys[i], z)
+        si i == 1
+            px = [p[1]]
+            py = [p[2]]
+        sinon
+            px = ajoute(px, p[1])
+            py = ajoute(py, p[2])
+        fin
+    fin
+    forme px, py couleur coul bord coul
+fin
+
+# Pièce ronde autour d'un axe vertical : moitié avant (cote = 1) ou arrière (cote = -1).
+fn tournee(cx, rs, ys, coul, cote, pas_a)
+    de k interv(1 a taille(rs) - 1)
+        r1 = rs[k]
+        r2 = rs[k + 1]
+        y1 = ys[k]
+        y2 = ys[k + 1]
+        long = racine((r2 - r1)² + (y2 - y1)²)
+        si long > 0.0001
+            nr = (y2 - y1) / long
+            ny = (r1 - r2) / long
+            de s interv(0 a 179 pas pas_a)
+                a1 = s * 1.0
+                a2 = a1 + pas_a
+                am = a1 + pas_a / 2
+                nx = nr * cos(am)
+                nz = nr * sin(am) * cote
+                si devant(nx, ny, nz)
+                    c1 = cos(a1)
+                    c2 = cos(a2)
+                    s1 = sin(a1) * cote
+                    s2 = sin(a2) * cote
+                    quad(pj(cx + r1 * c1, y1, r1 * s1), pj(cx + r1 * c2, y1, r1 * s2), pj(cx + r2 * c2, y2, r2 * s2), pj(cx + r2 * c1, y2, r2 * s1), eclaire(coul[k], nx, ny, nz))
+                fin
+            fin
+        fin
+    fin
+fin
+
+# Pièce découpée dans une plaque : le contour (sens inverse des aiguilles), de z1 à z2.
+fn plaque(xs, ys, z1, z2, coul)
+    n = taille(xs)
+    de i interv(1 a n)
+        j = i % n + 1
+        dx = xs[j] - xs[i]
+        dy = ys[j] - ys[i]
+        long = racine(dx² + dy²)
+        si long > 0.0001
+            si devant(dy / long, -dx / long, 0.0)
+                quad(pj(xs[i], ys[i], z1), pj(xs[j], ys[j], z1), pj(xs[j], ys[j], z2), pj(xs[i], ys[i], z2), eclaire(coul, dy / long, -dx / long, 0.0))
+            fin
+        fin
+    fin
+    plat(xs, ys, z2, eclaire(coul, 0.0, 0.0, 1.0))
+fin
+
+fn arc(xs, ys, cx, cy, r, a1, a2, n)   # ajoute un arc aux x (rend les nouveaux x)
+    de i interv(0 a n) xs = ajoute(xs, cx + r * cos(a1 + (a2 - a1) * i / n))
+    ret xs
+fin
+
+fn arcy(ys, cy, r, a1, a2, n)          # et aux y
+    de i interv(0 a n) ys = ajoute(ys, cy + r * sin(a1 + (a2 - a1) * i / n))
+    ret ys
+fin
+
+fn disque(cx, cy, r, z1, z2, coul)
+    xs = [cx + r]
+    ys = [cy]
+    de i interv(1 a 23)
+        xs = ajoute(xs, cx + r * cos(i * 15))
+        ys = ajoute(ys, cy + r * sin(i * 15))
+    fin
+    plaque(xs, ys, z1, z2, coul)
+fin
+
+# ------------------------------------------------------------------ le mouvement
+fn axe_piston(a)                       # hauteur de l'axe du piston
+    ret MANIVELLE * cos(a) + racine(BIELLE² - (MANIVELLE * sin(a))²)
+fin
+
+fn volume(a)                           # hauteur libre au-dessus du piston
+    ret HAUT - TETE - axe_piston(a)
+fin
+
+fn levee(a, debut)                     # ouverture d'une soupape pendant sa phase
+    u = (a - debut) / 180.0
+    si u <= 0.0 ou u >= 1.0 ret 0.0
+    ret LEVEE * sin(180 * u)²
+fin
+
+# Pression en « fois l'air ambiant » : p × V^1,3 constant, et une combustion en 30 degrés.
+fn pression(a)
+    si a < 180 ret 0.9                 # le piston aspire : un peu moins que dehors
+    si a >= 540 ret 1.1                # il chasse les gaz : un peu plus
+    p = 0.9 * exp(1.3 * ln(volume(180) / volume(a)))
+    si a > 360 p = p * (1.0 + 2.5 * min(1.0, (a - 360) / 30.0))
+    ret p
+fin
+
+fn chaleur(a)                          # de 0 (froid) à 1 (flamme)
+    si a < 180 ret 0.0
+    si a < 360 ret 0.22 * (a - 180) / 180.0
+    si a < 385 ret 0.22 + 0.78 * (a - 360) / 25.0
+    si a < 540 ret 1.0 - 0.6 * (a - 385) / 155.0
+    ret 0.4 - 0.25 * (a - 540) / 180.0
+fin
+
+# ------------------------------------------------------------------ les conduits
+# Ligne du milieu du conduit : du siège de la soupape vers l'extérieur (cote -1 : à gauche).
+CX = [1.15, 1.15, 1.19, 1.34, 1.58, 1.90, 2.30, 2.80, 3.40, 4.40, 5.60]
+CH = [9.0, 9.62, 9.95, 10.24, 10.46, 10.60, 10.66, 10.68, 10.68, 10.68, 10.68]
+RC = 0.5
+
+fn normale(i)                          # direction en travers du conduit au point i
+    a = max(1, i - 1)
+    b = min(taille(CX), i + 1)
+    dx = CX[b] - CX[a]
+    dy = CH[b] - CH[a]
+    l = racine(dx² + dy²)
+    ret [-dy / l, dx / l]
+fin
+
+fn conduit(cote, debut, bout, r, coul, dedans)
+    de i interv(debut a bout - 1)
+        n1 = normale(i)
+        n2 = normale(i + 1)
+        de s interv(0 a 5)
+            a1 = s * 30.0
+            a2 = a1 + 30
+            am = a1 + 15
+            nx = cote * n1[1] * cos(am)
+            ny = n1[2] * cos(am)
+            nz = -sin(am)
+            si dedans
+                nx = -nx
+                ny = -ny
+                nz = -nz
+            fin
+            si devant(nx, ny, nz)
+                quad(pj(cote * (CX[i] + r * n1[1] * cos(a1)), CH[i] + r * n1[2] * cos(a1), -r * sin(a1)), pj(cote * (CX[i] + r * n1[1] * cos(a2)), CH[i] + r * n1[2] * cos(a2), -r * sin(a2)), pj(cote * (CX[i + 1] + r * n2[1] * cos(a2)), CH[i + 1] + r * n2[2] * cos(a2), -r * sin(a2)), pj(cote * (CX[i + 1] + r * n2[1] * cos(a1)), CH[i + 1] + r * n2[2] * cos(a1), -r * sin(a1)), eclaire(coul, nx, ny, nz))
+            fin
+        fin
+    fin
+fin
+
+fn bande(cote, sens, coul)             # le métal coupé du tuyau, hors du moteur
+    de i interv(9 a taille(CX) - 1)
+        plat([cote * CX[i], cote * CX[i + 1], cote * CX[i + 1], cote * CX[i]], [CH[i] + sens * RC, CH[i] + sens * RC, CH[i] + sens * (RC + 0.14), CH[i] + sens * (RC + 0.14)], 0.0, coul)
+    fin
+fin
+
+# ------------------------------------------------------------------ les gaz
+gx = [0.0]
+gy = [0.0]
+gt = [0.0]
+fn seme()                              # la place de chaque grain dans le cylindre, et son heure d'entrée
+    glob gx, gy, gt
+    gx = []
+    gy = []
+    gt = []
+    de i interv(1 a GRAINS)
+        gx = ajoute(gx, 2 * hasard() - 1)
+        gy = ajoute(gy, 0.03 + 0.94 * hasard())
+        gt = ajoute(gt, 0.08 + 0.74 * (i - 1) / GRAINS)
+    fin
+fin
+
+fn chemin(cote, u, xf, yf, ouverture)  # u de 0 (bout du tuyau) à 1 (place dans le cylindre)
+    n = taille(CX)
+    si u < 0.72
+        q = n - (n - 1) * u / 0.72
+        i = max(1, min(n - 1, entier(q)))
+        f = q - i
+        ret [cote * (CX[i] + (CX[i + 1] - CX[i]) * f), CH[i] + (CH[i + 1] - CH[i]) * f]
+    fin
+    f = (u - 0.72) / 0.28
+    # les gaz contournent la tête de la soupape
+    bx = cote * 1.15 - cote * 0.72
+    by = HAUT - ouverture / 2
+    si f < 0.4 ret [cote * 1.15 + (bx - cote * 1.15) * f / 0.4, HAUT + (by - HAUT) * f / 0.4]
+    g = (f - 0.4) / 0.6
+    ret [bx + (xf - bx) * g, by + (yf - by) * g]
+fin
+
+fn grains(a)
+    h = volume(a)
+    bas = HAUT - h
+    froid = "#4aa3ff"
+    c = froid
+    si a >= 180 c = melange(froid, "#9b6bff", (a - 180) / 180.0)
+    si a >= 360 c = melange("#fff1a8", "#ff8a2a", (a - 360) / 120.0)
+    si a >= 480 c = melange("#ff8a2a", "#8d95a5", (a - 480) / 70.0)
+    vif = 1.0 + 5 * chaleur(a)
+    de i interv(1 a GRAINS)
+        x = gx[i] * 1.82 + 0.03 * vif * sin(a * 7 + i * 47)
+        x = max(-1.9, min(1.9, x))
+        y = bas + h * gy[i] + 0.015 * vif * sin(a * 9 + i * 71)
+        y = max(bas + 0.05, min(HAUT - 0.05, y))
+        visible = vrai
+        si a < 180
+            u = (a / 180.0 - gt[i]) / 0.16 + 1.0
+            si u < 0.0
+                visible = faux
+            sinon si u < 1.0
+                p = chemin(-1.0, u, x, y, levee(a, 0.0))
+                x = p[1] + 0.22 * gx[i] * (1.0 - u)
+                y = p[2] + 0.5 * (gy[i] - 0.5) * (1.0 - u)
+            fin
+        fin
+        si a >= 540
+            u = 1.0 - ((a - 540) / 180.0 - gt[i]) / 0.16
+            si u < 0.0
+                visible = faux
+            sinon si u < 1.0
+                p = chemin(1.0, u, x, y, levee(a, 540.0))
+                x = p[1] + 0.22 * gx[i] * (1.0 - u)
+                y = p[2] + 0.5 * (gy[i] - 0.5) * (1.0 - u)
+            fin
+        fin
+        si visible
+            p = pj(x, y, -0.25)
+            cc = c
+            si i % 7 == 0 et a < 360 cc = "#ffb703"        # les gouttes d'essence
+            point (p[1], p[2]) rayon 0.075 couleur cc
+        fin
+    fin
+fin
+
+fn flamme(a)                           # le feu part de la bougie et remplit le cylindre
+    si a < 360 ou a > 500 ret 0
+    bas = HAUT - volume(a)
+    cs = ["#d9360b", "#ff6a13", "#ffa51f", "#ffe27a", "#fffbe6"]
+    ks = [1.0, 0.84, 0.64, 0.42, 0.2]
+    feu = min(1.0, (a - 360) / 28.0) * 5.2
+    fane = max(0.0, (a - 400) / 100.0)
+    de k interv(1 a 5)
+        r = feu * ks[k] * (1.0 - 0.75 * fane)
+        si r > 0.05
+            xs = [0.0]
+            ys = [HAUT - 0.02]
+            de s interv(0 a 24)
+                b = 180 + s * 7.5
+                l = r * (1.0 + 0.09 * sin(b * 9 + a * 11 + k * 50))
+                dx = cos(b)
+                dy = sin(b)
+                si dx² > 0.00001 l = min(l, 1.96 / racine(dx²))
+                si dy < -0.001 l = min(l, (HAUT - bas) / (0.0 - dy))
+                xs = ajoute(xs, l * dx)
+                ys = ajoute(ys, HAUT - 0.02 + l * dy)
+            fin
+            plat(xs, ys, -0.3, melange(cs[k], "#b5522a", fane * 0.7))
+        fin
+    fin
+    ret 0
+fin
+
+# ------------------------------------------------------------------ les pièces fixes
+fn fond_moteur(a)
+    # le volant, derrière : c'est lui qui garde l'élan
+    disque(0.0, 0.0, 4.25, -4.5, -3.7, "#8a95a8")
+    de k interv(0 a 23)
+        b = k * 15.0 - a
+        plat([4.25 * cos(b), 4.25 * cos(b + 5), 4.02 * cos(b + 5), 4.02 * cos(b)], [4.25 * sin(b), 4.25 * sin(b + 5), 4.02 * sin(b + 5), 4.02 * sin(b)], -3.7, "#3a4358")
+    fin
+    b = 90.0 - a
+    plat([4.0 * cos(b - 6), 4.0 * cos(b + 6), 3.5 * cos(b + 6), 3.5 * cos(b - 6)], [4.0 * sin(b - 6), 4.0 * sin(b + 6), 3.5 * sin(b + 6), 3.5 * sin(b - 6)], -3.7, "#ffb703")
+    # le bloc : contour extérieur
+    xs = arc([3.4], [0.0], 0.0, 0.0, 3.4, -165.0, 0.0, 14)
+    ys = arcy([CULASSE], 0.0, 3.4, -165.0, 0.0, 14)
+    xs = ajoute(xs, 3.4)
+    ys = ajoute(ys, CULASSE)
+    xs[1] = -3.4
+    ys[1] = 0.0
+    xs = ajoute(xs, -3.4)
+    ys = ajoute(ys, CULASSE)
+    conduit(-1.0, 9, 11, RC + 0.14, "#8fa3bd", faux)
+    conduit(1.0, 9, 11, RC + 0.14, "#a08b80", faux)
+    plaque(xs, ys, -3.2, -2.95, "#7d899d")
+    n = taille(xs)
+    de i interv(1 a n)                 # les flancs, jusqu'à la coupe
+        j = i % n + 1
+        dx = xs[j] - xs[i]
+        dy = ys[j] - ys[i]
+        l = racine(dx² + dy²)
+        si l > 0.0001 et devant(dy / l, -dx / l, 0.0)
+            quad(pj(xs[i], ys[i], -3.2), pj(xs[j], ys[j], -3.2), pj(xs[j], ys[j], 0.0), pj(xs[i], ys[i], 0.0), eclaire("#8d99ad", dy / l, -dx / l, 0.0))
+        fin
+    fin
+    # l'intérieur du carter
+    ca = 46.4
+    xs = arc([2.0], [0.0], 0.0, 0.0, 2.9, ca, -180.0 - ca, 24)
+    ys = arcy([2.1], 0.0, 2.9, ca, -180.0 - ca, 24)
+    plat(xs, ys, -2.2, "#39435a")
+    de i interv(1 a taille(xs) - 1)
+        dx = xs[i + 1] - xs[i]
+        dy = ys[i + 1] - ys[i]
+        l = racine(dx² + dy²)
+        si l > 0.0001 et devant(dy / l, -dx / l, 0.0)
+            quad(pj(xs[i], ys[i], -2.2), pj(xs[i + 1], ys[i + 1], -2.2), pj(xs[i + 1], ys[i + 1], 0.0), pj(xs[i], ys[i], 0.0), eclaire("#76839a", dy / l, -dx / l, 0.0))
+        fin
+    fin
+    # l'huile, au fond
+    xs = arc([-1.35], [0.0], 0.0, 0.0, 2.88, 242.0, 298.0, 8)
+    ys = arcy([-2.54], 0.0, 2.88, 242.0, 298.0, 8)
+    quad(pj(-1.35, -2.54, -2.2), pj(1.35, -2.54, -2.2), pj(1.35, -2.54, 0.0), pj(-1.35, -2.54, 0.0), "#d99a2b")
+    plat(xs, ys, 0.0, "#a86f14")
+fin
+
+fn chemise(a)                          # l'intérieur du cylindre : sa couleur suit la chaleur des gaz
+    dessus = HAUT - volume(a)
+    q = chaleur(a)
+    chaud = melange("#9fb4cf", "#ff7a2e", q)
+    si a < 180 chaud = "#a9c4e6"
+    de s interv(0 a 11)
+        a1 = 180 + s * 15.0
+        am = a1 + 7.5
+        si devant(0.0 - cos(am), 0.0, 0.0 - sin(am))
+            de m interv(1 a 2)
+                y1 = 2.1
+                y2 = dessus
+                c = "#8d99ad"
+                si m == 2
+                    y1 = dessus
+                    y2 = HAUT
+                    c = chaud
+                fin
+                quad(pj(2 * cos(a1), y1, 2 * sin(a1)), pj(2 * cos(a1 + 15), y1, 2 * sin(a1 + 15)), pj(2 * cos(a1 + 15), y2, 2 * sin(a1 + 15)), pj(2 * cos(a1), y2, 2 * sin(a1)), eclaire(c, 0.0 - cos(am), 0.0, 0.0 - sin(am)))
+            fin
+        fin
+    fin
+fin
+
+fn coupe()                             # le métal coupé, peint en rouge comme dans les musées
+    ca = 46.4
+    # les deux parois et le carter, d'un seul tenant
+    xs = arc([2.0], [0.0], 0.0, 0.0, 2.9, ca, -180.0 - ca, 24)
+    ys = arcy([HAUT], 0.0, 2.9, ca, -180.0 - ca, 24)
+    xs = ajoute(xs, -2.0)
+    ys = ajoute(ys, HAUT)
+    xs = ajoute(xs, -3.4)
+    ys = ajoute(ys, HAUT)
+    xs = arc(xs, ys, 0.0, 0.0, 3.4, 180.0, 360.0, 20)
+    ys = arcy(ys, 0.0, 3.4, 180.0, 360.0, 20)
+    xs = ajoute(xs, 3.4)
+    ys = ajoute(ys, HAUT)
+    plat(xs, ys, 0.0, COUPE)
+    # la culasse : le milieu, puis les deux coins sous les conduits
+    xs = [-3.4]
+    ys = [CULASSE]
+    de i interv(0 a 8)
+        n = normale(9 - i)
+        xs = ajoute(xs, 0.0 - (CX[9 - i] + RC * n[1]))
+        ys = ajoute(ys, CH[9 - i] + RC * n[2])
+    fin
+    de i interv(1 a 9)
+        n = normale(i)
+        xs = ajoute(xs, CX[i] + RC * n[1])
+        ys = ajoute(ys, CH[i] + RC * n[2])
+    fin
+    xs = ajoute(xs, 3.4)
+    ys = ajoute(ys, CULASSE)
+    plat(xs, ys, 0.0, "#d4483c")
+    de m interv(0 a 1)
+        cote = 2.0 * m - 1
+        xs = [cote * 3.4]
+        ys = [HAUT]
+        de i interv(1 a 9)
+            n = normale(i)
+            xs = ajoute(xs, cote * (CX[i] - RC * n[1]))
+            ys = ajoute(ys, CH[i] - RC * n[2])
+        fin
+        plat(xs, ys, 0.0, "#d4483c")
+        # l'eau qui refroidit
+        plat([cote * 2.45, cote * 3.05, cote * 3.05, cote * 2.45], [4.4, 4.4, 8.6, 8.6], 0.0, "#1f6fb5")
+        plat([cote * 2.53, cote * 3.05, cote * 3.05, cote * 2.53], [4.4, 4.4, 8.5, 8.5], 0.0, "#4fa8e0")
+        plat([cote * 2.0, cote * 3.4, cote * 3.4, cote * 2.0], [8.96, 8.96, 9.04, 9.04], 0.0, "#2b2f3a")
+    fin
+    bande(-1.0, 1.0, "#5e7ba3")
+    bande(-1.0, -1.0, "#5e7ba3")
+    bande(1.0, 1.0, "#8a6a5c")
+    bande(1.0, -1.0, "#8a6a5c")
+fin
+
+# ------------------------------------------------------------------ les pièces mobiles
+fn piston(a, cote)
+    y = axe_piston(a)
+    r = 1.97
+    rs = [r, r, r, r, r, r, r, r, 1.5, 0.0]
+    hs = [-0.7, 0.32, 0.42, 0.57, 0.64, 0.79, 0.86, 1.1, 1.1, 1.1]
+    ys = [0.0]
+    ys[1] = y + hs[1]
+    de i interv(2 a 10) ys = ajoute(ys, y + hs[i])
+    dessus = melange("#c3cbd6", "#ff9a4a", chaleur(a) * 0.8)
+    cs = [ALU, "#3b4252", ALU, "#3b4252", ALU, "#3b4252", ALU, dessus, dessus]
+    tournee(0.0, rs, ys, cs, cote, 10)
+    si cote > 0
+        # l'axe du piston, qui tient la bielle
+        disque(0.0, y - 0.12, 0.44, 1.85, 1.95, "#6d788c")
+        disque(0.0, y - 0.12, 0.3, 1.95, 1.99, "#c9d1dc")
+    fin
+fin
+
+fn soupape(cx, ouverture, cote, coul)
+    y = HAUT - 0.12 - ouverture
+    rs = [0.0, 0.62, 0.62, 0.2, 0.09, 0.09]
+    ys = [y, y, y + 0.12, y + 0.42, y + 0.72, 12.75 - ouverture]
+    tournee(cx, rs, ys, [coul, coul, coul, coul, coul], cote, 30)
+fin
+
+fn ressort(cx, ouverture)
+    bas = CULASSE + 0.05
+    haut = 12.62 - ouverture
+    de k interv(0 a 5)
+        y1 = bas + (haut - bas) * k / 6.0
+        y2 = bas + (haut - bas) * (k + 0.6) / 6.0
+        a = pj(cx - 0.36, y1, 0.0)
+        b = pj(cx + 0.36, y2, 0.2)
+        ligne (a[1], a[2]) a (b[1], b[2]) epaisseur 0.13 couleur "#4a5468"
+        ligne (a[1], a[2]) a (b[1], b[2]) epaisseur 0.07 couleur "#a3adbd"
+    fin
+    y = 12.62 - ouverture
+    tournee(cx, [0.42, 0.42, 0.0], [y, y + 0.16, y + 0.16], [ACIER, ACIER], 1, 30)
+fin
+
+fn came(cx, ouverture, tour)           # tour : où regarde la bosse (0 : vers le bas)
+    cy = 13.33
+    xs = []
+    ys = []
+    de i interv(0 a 35)
+        b = i * 10.0
+        d = b - (270 + tour)
+        tq d < -180 d = d + 360
+        tq d > 180 d = d - 360
+        r = 0.45
+        si d > -45 et d < 45 r = 0.45 + LEVEE * cos(2 * d)²
+        xs = ajoute(xs, cx + r * cos(b))
+        ys = ajoute(ys, cy + r * sin(b))
+    fin
+    disque(cx, cy, 0.22, -2.6, -0.45, "#8d98aa")
+    plaque(xs, ys, -0.45, 0.3, "#a9b4c4")
+    disque(cx, cy, 0.22, 0.3, 0.75, "#c5cdd9")
+    # le poussoir, entre la came et la soupape
+    y = 12.78 - ouverture
+    plaque([cx - 0.12, cx + 0.12, cx + 0.12, cx - 0.12], [y, y, y + 0.12, y + 0.12], -0.2, 0.32, "#e8edf3")
+fin
+
+fn bougie(a)
+    tournee(0.0, [0.05, 0.05, 0.17, 0.17, 0.34, 0.34, 0.2, 0.2, 0.15, 0.08, 0.08, 0.0], [8.8, 9.0, 9.0, 11.6, 11.6, 12.0, 12.05, 13.0, 13.5, 13.5, 13.8, 13.8], ["#3a3f4a", "#8a93a3", "#8a93a3", "#c9a227", "#c9a227", "#c9a227", "#ffffff", "#ffffff", "#ffffff", "#8a93a3", "#8a93a3"], 1, 30)
+    si a > 352 et a < 372               # l'étincelle
+        p = pj(0.0, 8.75, 0.1)
+        xs = []
+        ys = []
+        de i interv(0 a 15)
+            r = 0.16
+            si i % 2 == 0 r = 0.55 + 0.15 * sin(a * 40 + i * 77)
+            xs = ajoute(xs, p[1] + r * cos(i * 22.5))
+            ys = ajoute(ys, p[2] + r * sin(i * 22.5))
+        fin
+        forme xs, ys couleur "#ffffff" bord "#59c3ff"
+    fin
+fin
+
+fn vilebrequin(a)
+    ux = sin(a)
+    uy = cos(a)
+    lx = [2.0]
+    lv = [-0.62]
+    de i interv(1 a 8)
+        lx = ajoute(lx, 2 + 0.62 * cos(-90 + i * 22.5))
+        lv = ajoute(lv, 0.62 * sin(-90 + i * 22.5))
+    fin
+    lx = ajoute(lx, 0.3)
+    lv = ajoute(lv, 0.8)
+    de i interv(0 a 10)
+        lx = ajoute(lx, 2.35 * cos(118 + i * 12.4))
+        lv = ajoute(lv, 2.35 * sin(118 + i * 12.4))
+    fin
+    lx = ajoute(lx, 0.3)
+    lv = ajoute(lv, -0.8)
+    xs = []
+    ys = []
+    de i interv(1 a taille(lx))
+        xs = ajoute(xs, lx[i] * ux - lv[i] * uy)
+        ys = ajoute(ys, lx[i] * uy + lv[i] * ux)
+    fin
+    plaque(xs, ys, -1.45, -0.75, "#97a3b6")
+    disque(0.0, 0.0, 0.5, -0.75, -0.6, "#c3ccd8")
+    disque(2 * ux, 2 * uy, 0.45, -0.75, -0.35, "#c3ccd8")
+fin
+
+fn bielle(a)
+    bx = MANIVELLE * sin(a)
+    by = MANIVELLE * cos(a)
+    y = axe_piston(a)
+    ux = (0.0 - bx) / BIELLE
+    uy = (y - by) / BIELLE
+    lu = []
+    lv = []
+    de i interv(0 a 12)                # la tête, autour du vilebrequin
+        lu = ajoute(lu, 0.82 * cos(28 + i * 25.33))
+        lv = ajoute(lv, 0.82 * sin(28 + i * 25.33))
+    fin
+    lu = ajoute(lu, 1.3)
+    lv = ajoute(lv, -0.3)
+    de i interv(0 a 8)                 # le pied, dans le piston
+        lu = ajoute(lu, BIELLE + 0.48 * cos(-150 + i * 37.5))
+        lv = ajoute(lv, 0.48 * sin(-150 + i * 37.5))
+    fin
+    lu = ajoute(lu, 1.3)
+    lv = ajoute(lv, 0.3)
+    xs = []
+    ys = []
+    de i interv(1 a taille(lu))
+        xs = ajoute(xs, bx + lu[i] * ux - lv[i] * uy)
+        ys = ajoute(ys, by + lu[i] * uy + lv[i] * ux)
+    fin
+    plaque(xs, ys, -0.35, 0.35, "#cdd5df")
+    # le creux de la bielle
+    lu = [1.25, 4.7, 4.7, 1.25]
+    lv = [-0.15, -0.11, 0.11, 0.15]
+    xs = []
+    ys = []
+    de i interv(1 a 4)
+        xs = ajoute(xs, bx + lu[i] * ux - lv[i] * uy)
+        ys = ajoute(ys, by + lu[i] * uy + lv[i] * ux)
+    fin
+    plat(xs, ys, 0.35, "#8994a6")
+    disque(bx, by, 0.52, 0.35, 0.38, "#4a5468")
+    disque(bx, by, 0.45, 0.38, 0.5, COUPE)      # le vilebrequin, coupé lui aussi
+fin
+
+fn moteur(a)
+    oa = levee(a, 0.0)
+    oe = levee(a, 540.0)
+    fond_moteur(a)
+    chemise(a)
+    conduit(-1.0, 1, 11, RC, "#b9d0ec", vrai)
+    conduit(1.0, 1, 11, RC, melange("#a39a96", "#d98a5c", oe / LEVEE), vrai)
+    vilebrequin(a)
+    piston(a, -1)
+    soupape(-SOUPAPE, oa, -1, "#7fb2f0")
+    soupape(SOUPAPE, oe, -1, "#c79a86")
+    grains(a)
+    f = flamme(a)
+    coupe()
+    bielle(a)
+    piston(a, 1)
+    soupape(-SOUPAPE, oa, 1, "#7fb2f0")
+    soupape(SOUPAPE, oe, 1, "#c79a86")
+    ressort(-SOUPAPE, oa)
+    ressort(SOUPAPE, oe)
+    bougie(a)
+    came(-SOUPAPE, oa, (90.0 - a) / 2)
+    came(SOUPAPE, oe, (630.0 - a) / 2)
+fin
+
+# ------------------------------------------------------------------ le tableau d'explication
+fn nom(t, x, y, cote, px, py, pz)      # un nom de pièce et son trait
+    p = pj(px, py, pz)
+    ligne (x, y + 0.12) a (p[1], p[2]) couleur "#16213e"
+    point (p[1], p[2]) rayon 0.09 couleur "#16213e"
+    si cote < 0
+        ecris (x - 0.12, y) t taille 0.36 couleur TEXTE aligne "droite"
+    sinon
+        ecris (x + 0.12, y) t taille 0.36 couleur TEXTE aligne "gauche"
+    fin
+fin
+
+fn noms(a)
+    y = axe_piston(a)
+    nom("arbre à cames", 4.9, 15.75, -1, -1.35, 13.4, 0.75)
+    nom("soupape", 4.9, 14.75, -1, -1.45, 12.7 - levee(a, 0.0), 0.3)
+    nom("d'admission", 4.9, 14.32, -1, -1.45, 12.7 - levee(a, 0.0), 0.3)
+    nom("bougie", 9.2, 16.35, 1, 0.0, 13.6, 0.1)
+    nom("soupape", 11.9, 15.15, 1, 1.45, 12.7 - levee(a, 540.0), 0.3)
+    nom("d'échappement", 11.9, 14.72, 1, 1.45, 12.7 - levee(a, 540.0), 0.3)
+    nom("eau", 4.3, 9.0, -1, -2.8, 6.6, 0.0)
+    nom("cylindre", 12.6, 9.9, 1, 2.2, 7.6, 0.0)
+    nom("piston", 12.6, 8.2, 1, 1.3, y, 1.5)
+    nom("bielle", 12.6, 6.6, 1, MANIVELLE * sin(a) * 0.45, y + (MANIVELLE * cos(a) - y) * 0.45, 0.35)
+    nom("vilebrequin", 12.6, 5.0, 1, 0.0, 0.0, -0.6)
+    si SA > 0
+        nom("volant", 3.6, 4.4, -1, -4.0, -0.9, -3.7)
+    sinon
+        nom("volant", 12.9, 2.2, 1, 4.0, -0.9, -3.7)
+    fin
+    nom("huile", 3.6, 1.3, -1, -0.6, -2.7, 0.0)
+fin
+
+fn etat(y, quoi, valeur, c)
+    point (18.2, y + 0.14) rayon 0.13 couleur c
+    ecris (18.6, y) quoi taille 0.42 couleur DOUX aligne "gauche"
+    ecris (31.0, y) valeur taille 0.42 couleur TEXTE aligne "droite"
+fin
+
+fn panneau(a, k)
+    rectangle (17.3, 0.4) a (31.7, 17.6) coins 0.22 couleur "#ffffff"
+    de i interv(1 a 4)                 # les quatre temps, et l'avancement
+        x = 17.7 + (i - 1) * 3.45
+        c = "#dfe5ee"
+        ct = "#5d6b86"
+        si i == k
+            c = TEINTES[i]
+            ct = "#ffffff"
+        fin
+        rectangle (x, 16.1) a (x + 3.25, 17.2) coins 0.22 couleur c
+        ecris (x + 1.62, 16.5) texte(i) + ". " + PHASES[i] taille 0.38 couleur ct
+        rectangle (x, 15.8) a (x + 3.25, 15.92) couleur "#dfe5ee"
+        f = min(1.0, max(0.0, (a - (i - 1) * 180) / 180.0))
+        si f > 0.0 rectangle (x, 15.8) a (x + 3.25 * f, 15.92) couleur TEINTES[i]
+    fin
+    gros = ["Le moteur aspire", "Le moteur comprime", "Le mélange explose et pousse", "Le moteur recrache"]
+    # 52 lettres au plus par ligne, pour rester dans la carte
+    l1 = ["Le piston descend et fait le vide au-dessus de lui.", "Les deux soupapes sont fermées : rien ne sort.", "La bougie fait une étincelle : l'essence brûle.", "La soupape d'échappement s'ouvre."]
+    l2 = ["La soupape d'admission s'ouvre : l'air et l'essence", "Le piston remonte et écrase le mélange.", "Les gaz très chauds poussent fort le piston.", "Le piston remonte et chasse les gaz brûlés"]
+    l3 = ["(points jaunes) entrent dans le cylindre.", "Plus il est serré, plus l'explosion sera forte.", "C'est le seul temps qui fait avancer la voiture !", "vers le pot. Puis tout recommence."]
+    ecris (17.8, 14.6) gros[k] taille 0.78 couleur TEINTES[k] aligne "gauche"
+    ecris (17.8, 13.75) l1[k] taille 0.44 couleur TEXTE aligne "gauche"
+    ecris (17.8, 13.1) l2[k] taille 0.44 couleur TEXTE aligne "gauche"
+    ecris (17.8, 12.45) l3[k] taille 0.44 couleur TEXTE aligne "gauche"
+    sens = "monte"
+    si k == 1 ou k == 3 sens = "descend"
+    qui = "l'élan du volant"
+    si k == 3 qui = "l'explosion"
+    adm = "fermée"
+    ech = "fermée"
+    si k == 1 adm = "ouverte"
+    si k == 4 ech = "ouverte"
+    etat(11.4, "le piston", sens, TEINTES[k])
+    etat(10.8, "ce qui le fait bouger", qui, TEINTES[k])
+    ca = "#c3ccd9"
+    ce = "#c3ccd9"
+    si k == 1 ca = "#2a9d8f"
+    si k == 4 ce = "#2a9d8f"
+    etat(10.2, "soupape d'admission", adm, ca)
+    etat(9.6, "soupape d'échappement", ech, ce)
+    # la pression au fil du cycle
+    x0 = 18.0
+    larg = 13.0
+    y0 = 4.5
+    ech_y = 3.4 / 38.0
+    ecris (17.8, 8.65) "Pression dans le cylindre" taille 0.42 couleur DOUX aligne "gauche"
+    ecris (31.0, 8.65) remplace(texte(arrondi(pression(a), 1)), ".", ",") + " × l'air ambiant" taille 0.46 couleur TEINTES[k] aligne "droite"
+    de i interv(1 a 4) rectangle (x0 + (i - 1) * larg / 4, y0) a (x0 + i * larg / 4, y0 + 3.75) couleur melange(TEINTES[i], "#ffffff", 0.88)
+    n = entier(a / 6)
+    si n > 0
+        xs = [x0]
+        ys = [y0]
+        de i interv(0 a n)
+            xs = ajoute(xs, x0 + larg * i / 120.0)
+            ys = ajoute(ys, y0 + ech_y * pression(i * 6.0))
+        fin
+        xs = ajoute(xs, x0 + larg * a / 720)
+        ys = ajoute(ys, y0 + ech_y * pression(a))
+        xs = ajoute(xs, x0 + larg * a / 720)
+        ys = ajoute(ys, y0)
+        forme xs, ys couleur melange(TEINTES[k], "#ffffff", 0.55)
+    fin
+    de i interv(1 a 120) ligne (x0 + larg * (i - 1) / 120.0, y0 + ech_y * pression((i - 1) * 6.0)) a (x0 + larg * i / 120.0, y0 + ech_y * pression(i * 6.0)) couleur TEXTE
+    ligne (x0, y0) a (x0 + larg, y0) couleur TEXTE
+    point (x0 + larg * a / 720, y0 + ech_y * pression(a)) rayon 0.15 couleur TEINTES[k]
+    tour = 1
+    si a >= 360 tour = 2
+    ecris (17.8, 3.85) "tour de vilebrequin : " + texte(tour) + " sur 2" taille 0.38 couleur DOUX aligne "gauche"
+    ecris (31.0, 3.85) "pression calculée, modèle simplifié" taille 0.3 couleur "#8a96ab" aligne "droite"
+fin
+
+BX = [17.7, 22.35, 27.0]
+fn bouton(i, j, t, c)
+    x = BX[i]
+    y = 2.2 - (j - 1) * 1.25
+    rectangle (x, y) a (x + 4.35, y + 1.05) coins 0.22 couleur c
+    ecris (x + 2.17, y + 0.36) t taille 0.4 couleur "#ffffff"
+fin
+
+fn boutons()
+    t = "Marche"
+    si marche t = "Pause"
+    bouton(1, 1, t, "#2a9d8f")
+    bouton(2, 1, "Phase suivante", "#2f80ed")
+    vs = ["Vitesse : lente", "Vitesse : normale", "Vitesse : rapide"]
+    bouton(3, 1, vs[allure], "#22305c")
+    bouton(1, 2, "Tourner la vue", "#22305c")
+    t = "Noms : non"
+    si avec_noms t = "Noms : oui"
+    bouton(2, 2, t, "#22305c")
+    t = "Son : non"
+    si avec_son t = "Son : oui"
+    bouton(3, 2, t, "#22305c")
+fin
+
+fn actionne(p)
+    glob marche, arret, allure, vue_y, quitte_auto, avec_noms, avec_son
+    de j interv(1 a 2)
+        y = 2.2 - (j - 1) * 1.25
+        de i interv(1 a 3)
+            si dans(p, BX[i], y, BX[i] + 4.35, y + 1.05)
+                n = (j - 1) * 3 + i
+                si n == 1
+                    marche = non marche
+                    arret = 0
+                fin
+                si n == 2
+                    arret = (entier(angle / 180) + 1) % 4 + 1
+                    marche = vrai
+                fin
+                si n == 3 allure = allure % 3 + 1
+                si n == 4
+                    quitte_auto = vrai
+                    vue_y = vue_y + 12
+                    si vue_y > 33 vue_y = -28.0
+                fin
+                si n == 5 avec_noms = non avec_noms
+                si n == 6 avec_son = non avec_son
+            fin
+        fin
+    fin
+fin
+
+# ------------------------------------------------------------------ en marche !
+fenetre(1280, 760)
+seme()
+pas_par_image = [1.2, 3.0, 12.0]
+temps = 0
+tq vrai
+    temps = temps + 1
+    si non quitte_auto vue_y = 24.0 * cos(temps * 0.7)       # la vue se balance doucement
+    regarde(vue_y)
+    phase = min(4, entier(angle / 180) + 1)
+    efface()
+    rectangle (0.0, 0.0) a (32.0, 18.0) couleur "#e6ecf5"
+    ecris (0.5, 17.05) "Le moteur à explosion" taille 0.68 couleur TEXTE aligne "gauche"
+    moteur(angle)
+    si avec_noms noms(angle)
+    panneau(angle, phase)
+    boutons()
+    p = clic(0.02)
+    actionne(p)
+    si marche
+        avant = angle
+        angle = angle + pas_par_image[allure]
+        si avant < 360 et angle >= 360 et avec_son son("toc")
+        si angle >= 720
+            angle = angle - 720
+            seme()
+        fin
+        si arret > 0 et entier(angle / 180) + 1 == arret
+            angle = (arret - 1) * 180.0 + 1
+            marche = faux
+            arret = 0
+        fin
+    fin
+fin

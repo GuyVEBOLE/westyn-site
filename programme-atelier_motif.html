@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : L'atelier des motifs — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « L&#x27;atelier des motifs » (208 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-atelier_motif.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : L&#x27;atelier des motifs — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « L&#x27;atelier des motifs » (208 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-atelier_motif.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#atelier_motif">Galerie</a> ›</p>
+  <h1>L&#x27;atelier des motifs</h1>
+  <p class="chapeau">Le programme complet : 208 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/atelier_motif.jpg"><img class="apercu-prog" src="images/atelier_motif.jpg" alt="L&#x27;atelier des motifs"></a>
+  <p class="actions"><a class="bouton" href="programmes/atelier_motif.wy" download>Télécharger atelier_motif.wy</a>
+  <a class="bouton clair" href="galerie.html#atelier_motif">Retour à la galerie</a></p>
+  
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run atelier_motif.wy</code> ; pour en faire un programme autonome : <code>wy build atelier_motif.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># ─────────────────────────────────────────────────────────────</span>
+<span class="com">#  L&#x27;ATELIER DES MOTIFS</span>
+<span class="com">#  1. pose tes images (PNG, JPEG…) dans le même dossier que ce programme</span>
+<span class="com">#  2. clique sur deux coins opposés dans l&#x27;image : c&#x27;est ton morceau</span>
+<span class="com">#  3. choisis la forme, la taille et la façon de répéter</span>
+<span class="com">#  4. « Fond d&#x27;écran » enregistre motif_fond.png (1920 × 1080),</span>
+<span class="com">#     « Imprimer » enregistre motif_a4.pdf</span>
+<span class="com">#  La ligne Westyn qui fabrique le motif est écrite en bas : recopie-la.</span>
+<span class="com"># ─────────────────────────────────────────────────────────────</span>
+
+NUIT = <span class="txt">&quot;#1f2d50&quot;</span>
+BLEU = <span class="txt">&quot;#2f7de1&quot;</span>
+VERT = <span class="txt">&quot;#2a9d8f&quot;</span>
+FOND = <span class="txt">&quot;#e6ecf5&quot;</span>
+FORMES = [<span class="txt">&quot;plateau de jeu&quot;</span>, <span class="txt">&quot;rectangle&quot;</span>, <span class="txt">&quot;cercle&quot;</span>, <span class="txt">&quot;triangle&quot;</span>, <span class="txt">&quot;étoile&quot;</span>, <span class="txt">&quot;lettres&quot;</span>]
+STYLES = [<span class="txt">&quot;répété&quot;</span>, <span class="txt">&quot;miroir&quot;</span>, <span class="txt">&quot;quinconce&quot;</span>]
+
+<span class="com"># ── les images du dossier ──</span>
+<span class="mot">fn</span> images()
+    r = []
+    <span class="mot">de</span> f fichiers(<span class="txt">&quot;&quot;</span>)
+        <span class="mot">si</span> <span class="fon">taille</span>(f) &gt; <span class="num">4</span> <span class="mot">et</span> morceau(f, <span class="num">1</span>, <span class="num">6</span>) != <span class="txt">&quot;motif_&quot;</span>
+            fin_nom = morceau(f, <span class="fon">taille</span>(f) - <span class="num">3</span>, <span class="fon">taille</span>(f))
+            <span class="mot">si</span> contient([<span class="txt">&quot;.png&quot;</span>, <span class="txt">&quot;.jpg&quot;</span>, <span class="txt">&quot;jpeg&quot;</span>, <span class="txt">&quot;.gif&quot;</span>, <span class="txt">&quot;webp&quot;</span>, <span class="txt">&quot;.PNG&quot;</span>, <span class="txt">&quot;.JPG&quot;</span>], fin_nom) r = <span class="fon">ajoute</span>(r, f)
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> <span class="fon">taille</span>(r) == <span class="num">0</span>
+        <span class="com"># aucune image : on en fabrique une</span>
+        s = <span class="txt">&quot;&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 400 300&#x27;&gt;&lt;rect width=&#x27;400&#x27; height=&#x27;300&#x27; fill=&#x27;#8ecae6&#x27;/&gt;&quot;</span>
+        s = s + <span class="txt">&quot;&lt;circle cx=&#x27;110&#x27; cy=&#x27;90&#x27; r=&#x27;50&#x27; fill=&#x27;#ffb703&#x27;/&gt;&lt;path d=&#x27;M0 300L150 130L250 230L310 170L400 300z&#x27; fill=&#x27;#2a9d8f&#x27;/&gt;&lt;/svg&gt;&quot;</span>
+        ecris_fichier(<span class="txt">&quot;image_exemple.svg&quot;</span>, s)
+        r = [<span class="txt">&quot;image_exemple.svg&quot;</span>]
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> r
+<span class="mot">fin</span>
+
+liste = images()
+num = <span class="num">1</span>
+forme_n = <span class="num">1</span>
+style_n = <span class="num">1</span>
+larg = <span class="num">1.5</span>
+coin = []                 <span class="com"># premier coin cliqué, en attendant le second</span>
+zone = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>]
+message = <span class="txt">&quot;Clique sur deux coins opposés dans l&#x27;image.&quot;</span>
+
+<span class="com"># place de l&#x27;image à l&#x27;écran : dans le cadre (1, 5) – (17, 16)</span>
+EX = <span class="num">1.0</span>
+EY = <span class="num">16.0</span>
+ECH = <span class="num">1.0</span>                 <span class="com"># cm par pixel</span>
+
+<span class="mot">fn</span> ouvre_image()
+    <span class="mot">glob</span> EX, EY, ECH, zone, coin
+    t = <span class="fon">taille_image</span>(liste[num])
+    ECH = <span class="fon">min</span>(<span class="num">16.0</span> / t[<span class="num">1</span>], <span class="num">11.0</span> / t[<span class="num">2</span>])
+    EX = <span class="num">9</span> - ECH * t[<span class="num">1</span>] / <span class="num">2</span>
+    EY = <span class="num">10.5</span> + ECH * t[<span class="num">2</span>] / <span class="num">2</span>
+    zone = [<span class="fon">plancher</span>(t[<span class="num">1</span>] * <span class="num">0.4</span>), <span class="fon">plancher</span>(t[<span class="num">2</span>] * <span class="num">0.4</span>), <span class="fon">plafond</span>(t[<span class="num">1</span>] * <span class="num">0.6</span>), <span class="fon">plafond</span>(t[<span class="num">2</span>] * <span class="num">0.6</span>)]
+    coin = []
+<span class="mot">fin</span>
+
+<span class="com"># le motif choisi, avec des morceaux de l cm de large</span>
+<span class="mot">fn</span> mon_motif(l)
+    <span class="mot">si</span> style_n == <span class="num">1</span> <span class="mot">ret</span> <span class="fon">motif</span>(liste[num], zone, l)
+    <span class="mot">ret</span> <span class="fon">motif</span>(liste[num], zone, l, STYLES[style_n])
+<span class="mot">fin</span>
+
+<span class="com"># la forme choisie, dans un carré de côté c dont (x, y) est le coin</span>
+<span class="mot">fn</span> dessine_forme(x, y, c)
+    m = mon_motif(larg)
+    <span class="mot">si</span> forme_n == <span class="num">1</span>
+        <span class="com"># une case sur deux porte le morceau, bien centré : les autres sont unies</span>
+        k = c / <span class="num">8</span>
+        <span class="fon">rectangle</span> (x - <span class="num">0.3</span>, y - <span class="num">0.3</span>) a (x + c + <span class="num">0.3</span>, y + c + <span class="num">0.3</span>) <span class="fon">coins</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#5b3a1e&quot;</span>
+        <span class="fon">rectangle</span> (x, y) a (x + c, y + c) <span class="fon">couleur</span> <span class="txt">&quot;#f4e3c1&quot;</span>
+        image_case = <span class="fon">motif</span>(liste[num], zone)
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">7</span>)
+            <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">7</span>)
+                <span class="mot">si</span> (i + j) % <span class="num">2</span> == <span class="num">0</span> <span class="fon">rectangle</span> (x + i * k, y + j * k) a (x + i * k + k, y + j * k + k) <span class="fon">couleur</span> image_case
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">sinon</span> <span class="mot">si</span> forme_n == <span class="num">2</span>
+        <span class="fon">rectangle</span> (x, y) a (x + c, y + c) <span class="fon">coins</span> <span class="num">0.6</span> <span class="fon">couleur</span> m <span class="fon">bord</span> NUIT
+    <span class="mot">sinon</span> <span class="mot">si</span> forme_n == <span class="num">3</span>
+        <span class="fon">cercle</span> (x + c / <span class="num">2</span>, y + c / <span class="num">2</span>) <span class="fon">rayon</span> c / <span class="num">2</span> <span class="fon">couleur</span> m
+        <span class="fon">cercle</span> (x + c / <span class="num">2</span>, y + c / <span class="num">2</span>) <span class="fon">rayon</span> c / <span class="num">2</span> <span class="fon">couleur</span> NUIT
+    <span class="mot">sinon</span> <span class="mot">si</span> forme_n == <span class="num">4</span>
+        <span class="fon">forme</span> [x, x + c, x + c / <span class="num">2</span>], [y, y, y + c] <span class="fon">couleur</span> m <span class="fon">bord</span> NUIT
+    <span class="mot">sinon</span> <span class="mot">si</span> forme_n == <span class="num">5</span>
+        xs = []
+        ys = []
+        <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">9</span>)
+            r = c / <span class="num">2</span>
+            <span class="mot">si</span> i % <span class="num">2</span> == <span class="num">1</span> r = c / <span class="num">4.5</span>
+            xs = <span class="fon">ajoute</span>(xs, x + c / <span class="num">2</span> + r * <span class="fon">sin</span>(<span class="num">36</span> * i))
+            ys = <span class="fon">ajoute</span>(ys, y + c / <span class="num">2</span> + r * <span class="fon">cos</span>(<span class="num">36</span> * i))
+        <span class="mot">fin</span>
+        <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> m <span class="fon">bord</span> NUIT
+    <span class="mot">sinon</span>
+        <span class="fon">ecris</span> (x + c / <span class="num">2</span>, y + c * <span class="num">0.55</span>) <span class="txt">&quot;JEU&quot;</span> <span class="fon">taille</span> c * <span class="num">0.45</span> <span class="fon">couleur</span> m
+        <span class="fon">ecris</span> (x + c / <span class="num">2</span>, y + c * <span class="num">0.08</span>) <span class="txt">&quot;2027&quot;</span> <span class="fon">taille</span> c * <span class="num">0.36</span> <span class="fon">couleur</span> m
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+BX = [<span class="num">1.0</span>, <span class="num">7.3</span>, <span class="num">13.6</span>, <span class="num">19.9</span>, <span class="num">26.2</span>]
+<span class="mot">fn</span> bouton(i, y, t, c)
+    <span class="fon">rectangle</span> (BX[i], y) a (BX[i] + <span class="num">5.8</span>, y + <span class="num">1</span>) <span class="fon">coins</span> <span class="num">0.25</span> <span class="fon">couleur</span> c
+    <span class="fon">ecris</span> (BX[i] + <span class="num">2.9</span>, y + <span class="num">0.34</span>) t <span class="fon">taille</span> <span class="num">0.38</span> <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> ligne_westyn()
+    t = <span class="txt">&quot;motif(\&quot;</span><span class="txt">&quot; + liste[num] + &quot;</span>\<span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(zone)
+    <span class="mot">si</span> forme_n &gt; <span class="num">1</span> t = t + <span class="txt">&quot;, &quot;</span> + <span class="fon">texte</span>(larg)
+    <span class="mot">si</span> forme_n &gt; <span class="num">1</span> <span class="mot">et</span> style_n &gt; <span class="num">1</span> t = t + <span class="txt">&quot;, \&quot;</span><span class="txt">&quot; + STYLES[style_n] + &quot;</span>\<span class="txt">&quot;&quot;</span>
+    <span class="mot">ret</span> t + <span class="txt">&quot;)&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> page()
+    <span class="fon">efface</span>()
+    <span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">33</span>, <span class="num">19</span>) <span class="fon">couleur</span> FOND
+    <span class="fon">ecris</span> (<span class="num">1</span>, <span class="num">17.6</span>) <span class="txt">&quot;L&#x27;atelier des motifs&quot;</span> <span class="fon">taille</span> <span class="num">0.85</span> <span class="fon">couleur</span> NUIT aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">1</span>, <span class="num">16.8</span>) message <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> BLEU aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">rectangle</span> (<span class="num">0.7</span>, <span class="num">4.7</span>) a (<span class="num">17.3</span>, <span class="num">16.3</span>) <span class="fon">coins</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+    <span class="fon">rectangle</span> (<span class="num">18</span>, <span class="num">4.7</span>) a (<span class="num">32.3</span>, <span class="num">16.3</span>) <span class="fon">coins</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+    <span class="com"># l&#x27;image, puis le cadre du morceau choisi</span>
+    t = <span class="fon">taille_image</span>(liste[num])
+    <span class="fon">rectangle</span> (EX, EY - ECH * t[<span class="num">2</span>]) a (EX + ECH * t[<span class="num">1</span>], EY) <span class="fon">couleur</span> <span class="fon">motif</span>(liste[num])
+    x1 = EX + ECH * zone[<span class="num">1</span>]
+    y1 = EY - ECH * zone[<span class="num">2</span>]
+    x2 = EX + ECH * zone[<span class="num">3</span>]
+    y2 = EY - ECH * zone[<span class="num">4</span>]
+    <span class="fon">ligne</span> (x1, y1) a (x2, y1) <span class="fon">epaisseur</span> <span class="num">0.1</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffb703&quot;</span>
+    <span class="fon">ligne</span> (x2, y1) a (x2, y2) <span class="fon">epaisseur</span> <span class="num">0.1</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffb703&quot;</span>
+    <span class="fon">ligne</span> (x2, y2) a (x1, y2) <span class="fon">epaisseur</span> <span class="num">0.1</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffb703&quot;</span>
+    <span class="fon">ligne</span> (x1, y2) a (x1, y1) <span class="fon">epaisseur</span> <span class="num">0.1</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffb703&quot;</span>
+    <span class="mot">si</span> <span class="fon">taille</span>(coin) == <span class="num">2</span> <span class="fon">point</span> (EX + ECH * coin[<span class="num">1</span>], EY - ECH * coin[<span class="num">2</span>]) <span class="fon">rayon</span> <span class="num">0.16</span> <span class="fon">couleur</span> <span class="txt">&quot;rouge&quot;</span>
+    dessine_forme(<span class="num">20.2</span>, <span class="num">5.5</span>, <span class="num">10</span>)
+    <span class="com"># les boutons</span>
+    bouton(<span class="num">1</span>, <span class="num">3.2</span>, <span class="txt">&quot;Image suivante&quot;</span>, NUIT)
+    bouton(<span class="num">2</span>, <span class="num">3.2</span>, <span class="txt">&quot;Forme : &quot;</span> + FORMES[forme_n], BLEU)
+    bouton(<span class="num">3</span>, <span class="num">3.2</span>, <span class="txt">&quot;Façon : &quot;</span> + STYLES[style_n], BLEU)
+    bouton(<span class="num">4</span>, <span class="num">3.2</span>, <span class="txt">&quot;Morceaux plus petits&quot;</span>, BLEU)
+    bouton(<span class="num">5</span>, <span class="num">3.2</span>, <span class="txt">&quot;Morceaux plus grands&quot;</span>, BLEU)
+    <span class="fon">ecris</span> (<span class="num">1</span>, <span class="num">2.25</span>) <span class="txt">&quot;À recopier dans ton programme :&quot;</span> <span class="fon">taille</span> <span class="num">0.36</span> <span class="fon">couleur</span> <span class="txt">&quot;#5b6785&quot;</span> aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">1</span>, <span class="num">1.3</span>) <span class="txt">&quot;couleur &quot;</span> + ligne_westyn() <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> NUIT aligne <span class="txt">&quot;gauche&quot;</span>
+    bouton(<span class="num">4</span>, <span class="num">1.3</span>, <span class="txt">&quot;Fond d&#x27;écran (PNG)&quot;</span>, VERT)
+    bouton(<span class="num">5</span>, <span class="num">1.3</span>, <span class="txt">&quot;Imprimer (PDF)&quot;</span>, VERT)
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> clic_image(p)
+    <span class="mot">glob</span> coin, zone, message
+    t = <span class="fon">taille_image</span>(liste[num])
+    x = <span class="fon">max</span>(<span class="num">0</span>, <span class="fon">min</span>(t[<span class="num">1</span>], <span class="fon">arrondi</span>((p[<span class="num">1</span>] - EX) / ECH)))
+    y = <span class="fon">max</span>(<span class="num">0</span>, <span class="fon">min</span>(t[<span class="num">2</span>], <span class="fon">arrondi</span>((EY - p[<span class="num">2</span>]) / ECH)))
+    <span class="mot">si</span> <span class="fon">taille</span>(coin) == <span class="num">0</span>
+        coin = [x, y]
+        message = <span class="txt">&quot;Maintenant, clique sur le coin opposé.&quot;</span>
+    <span class="mot">sinon</span>
+        <span class="mot">si</span> abs(x - coin[<span class="num">1</span>]) &lt; <span class="num">4</span> <span class="mot">ou</span> abs(y - coin[<span class="num">2</span>]) &lt; <span class="num">4</span>
+            message = <span class="txt">&quot;Trop petit : recommence, avec deux coins plus éloignés.&quot;</span>
+        <span class="mot">sinon</span>
+            zone = [<span class="fon">min</span>(x, coin[<span class="num">1</span>]), <span class="fon">min</span>(y, coin[<span class="num">2</span>]), <span class="fon">max</span>(x, coin[<span class="num">1</span>]), <span class="fon">max</span>(y, coin[<span class="num">2</span>])]
+            message = <span class="txt">&quot;Voilà ton morceau. Tu peux en choisir un autre quand tu veux.&quot;</span>
+        <span class="mot">fin</span>
+        coin = []
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> enregistre(sorte)
+    <span class="mot">glob</span> message
+    <span class="mot">essaie</span>
+        <span class="fon">efface</span>()
+        <span class="mot">si</span> sorte == <span class="txt">&quot;png&quot;</span>
+            <span class="mot">si</span> forme_n == <span class="num">1</span>
+                <span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">32</span>, <span class="num">18</span>) <span class="fon">couleur</span> <span class="txt">&quot;#5b3a1e&quot;</span>
+                dessine_forme(<span class="num">8.5</span>, <span class="num">1.5</span>, <span class="num">15</span>)
+            <span class="mot">sinon</span>
+                <span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">32</span>, <span class="num">18</span>) <span class="fon">couleur</span> mon_motif(larg)
+            <span class="mot">fin</span>
+            <span class="fon">png</span>(<span class="txt">&quot;motif_fond.png&quot;</span>, <span class="num">1920</span>, <span class="num">1080</span>)
+            message = <span class="txt">&quot;Enregistré : motif_fond.png, à côté du programme.&quot;</span>
+        <span class="mot">sinon</span>
+            dessine_forme(<span class="num">1.5</span>, <span class="num">5.85</span>, <span class="num">18</span>)
+            pdf(<span class="txt">&quot;motif_a4.pdf&quot;</span>, <span class="num">21</span>, <span class="num">29.7</span>)
+            message = <span class="txt">&quot;Enregistré : motif_a4.pdf, à côté du programme.&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">sinon</span>
+        message = <span class="txt">&quot;Pas enregistré. Le PDF n&#x27;accepte que les images PNG et JPEG.&quot;</span>
+        <span class="mot">si</span> sorte == <span class="txt">&quot;png&quot;</span> message = <span class="txt">&quot;Pas enregistré : le navigateur n&#x27;a pas répondu.&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="fon">fenetre</span>(<span class="num">1280</span>, <span class="num">780</span>)
+ouvre_image()
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    page()
+    p = <span class="fon">clic</span>()
+    <span class="mot">si</span> <span class="fon">dans</span>(p, <span class="num">1</span>, <span class="num">5</span>, <span class="num">17</span>, <span class="num">16</span>) clic_image(p)
+    <span class="mot">si</span> <span class="fon">dans</span>(p, BX[<span class="num">1</span>], <span class="num">3.2</span>, BX[<span class="num">1</span>] + <span class="num">5.8</span>, <span class="num">4.2</span>)
+        num = num % <span class="fon">taille</span>(liste) + <span class="num">1</span>
+        ouvre_image()
+    <span class="mot">fin</span>
+    <span class="mot">si</span> <span class="fon">dans</span>(p, BX[<span class="num">2</span>], <span class="num">3.2</span>, BX[<span class="num">2</span>] + <span class="num">5.8</span>, <span class="num">4.2</span>) forme_n = forme_n % <span class="num">6</span> + <span class="num">1</span>
+    <span class="mot">si</span> <span class="fon">dans</span>(p, BX[<span class="num">3</span>], <span class="num">3.2</span>, BX[<span class="num">3</span>] + <span class="num">5.8</span>, <span class="num">4.2</span>) style_n = style_n % <span class="num">3</span> + <span class="num">1</span>
+    <span class="mot">si</span> <span class="fon">dans</span>(p, BX[<span class="num">4</span>], <span class="num">3.2</span>, BX[<span class="num">4</span>] + <span class="num">5.8</span>, <span class="num">4.2</span>) larg = <span class="fon">max</span>(<span class="num">0.5</span>, larg - <span class="num">0.5</span>)
+    <span class="mot">si</span> <span class="fon">dans</span>(p, BX[<span class="num">5</span>], <span class="num">3.2</span>, BX[<span class="num">5</span>] + <span class="num">5.8</span>, <span class="num">4.2</span>) larg = <span class="fon">min</span>(<span class="num">8.0</span>, larg + <span class="num">0.5</span>)
+    <span class="mot">si</span> <span class="fon">dans</span>(p, BX[<span class="num">4</span>], <span class="num">1.3</span>, BX[<span class="num">4</span>] + <span class="num">5.8</span>, <span class="num">2.3</span>) enregistre(<span class="txt">&quot;png&quot;</span>)
+    <span class="mot">si</span> <span class="fon">dans</span>(p, BX[<span class="num">5</span>], <span class="num">1.3</span>, BX[<span class="num">5</span>] + <span class="num">5.8</span>, <span class="num">2.3</span>) enregistre(<span class="txt">&quot;pdf&quot;</span>)
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

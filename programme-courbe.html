@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Température et pluie — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Température et pluie » (7 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-courbe.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Température et pluie — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Température et pluie » (7 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-courbe.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#courbe">Galerie</a> ›</p>
+  <h1>Température et pluie</h1>
+  <p class="chapeau">Le programme complet : 7 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/courbe.jpg"><img class="apercu-prog" src="images/courbe.jpg" alt="Température et pluie"></a>
+  <p class="actions"><a class="bouton" href="programmes/courbe.wy" download>Télécharger courbe.wy</a>
+  <a class="bouton clair" href="galerie.html#courbe">Retour à la galerie</a></p>
+  
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run courbe.wy</code> ; pour en faire un programme autonome : <code>wy build courbe.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># COURBE — la température de la semaine, posée sur la pluie</span>
+jours = [<span class="txt">&quot;lun&quot;</span>, <span class="txt">&quot;mar&quot;</span>, <span class="txt">&quot;mer&quot;</span>, <span class="txt">&quot;jeu&quot;</span>, <span class="txt">&quot;ven&quot;</span>, <span class="txt">&quot;sam&quot;</span>, <span class="txt">&quot;dim&quot;</span>]
+pluie = [<span class="num">2</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">0</span>, <span class="num">1</span>]
+temperature = [<span class="num">6</span>, <span class="num">9</span>, <span class="num">8</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">11</span>, <span class="num">10</span>]
+
+<span class="fon">histo</span> pluie <span class="fon">noms</span> jours <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">couleur</span> <span class="txt">&quot;cyan&quot;</span>
+<span class="fon">courbe</span> temperature <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">couleur</span> <span class="txt">&quot;rouge&quot;</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

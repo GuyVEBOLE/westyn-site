@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,13 +38,14 @@
   <a href="images/labyrinthe.jpg"><img class="apercu-prog" src="images/labyrinthe.jpg" alt="Labyrinthe"></a>
   <p class="actions"><a class="bouton" href="programmes/labyrinthe.wy" download>Télécharger labyrinthe.wy</a>
   <a class="bouton clair" href="galerie.html#labyrinthe">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run labyrinthe.wy</code> ; pour en faire un programme autonome : <code>wy build labyrinthe.wy</code>.
   Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
   <pre class="code"><span class="com"># Labyrinthe : l&#x27;abeille butine tout le pollen sans se faire piquer par les trois frelons.</span>
 <span class="com"># Flèches du clavier (ou Z Q S D). Une fleur rend les frelons peureux : l&#x27;abeille peut alors les chasser.</span>
-fenetre(<span class="num">620</span>, <span class="num">720</span>)
+<span class="fon">fenetre</span>(<span class="num">620</span>, <span class="num">720</span>)
 
 <span class="com"># vitesse du jeu : touches 1 (lente) à 5 (rapide) pendant la partie ;</span>
 <span class="com"># PAUSES donne le temps d&#x27;une étape en secondes pour chaque vitesse (plus grand = plus lent)</span>
@@ -181,62 +182,62 @@ effraye = [<span class="mot">faux</span>, <span class="mot">faux</span>, <span c
 <span class="mot">fin</span>
 
 <span class="com"># ---- le décor fixe : fond, bandeau, haies et nid (gardés d&#x27;une image à l&#x27;autre)</span>
-forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">19.9</span>, -<span class="num">19.9</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] couleur <span class="txt">&quot;#13221a&quot;</span>
-forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">19.9</span>, -<span class="num">19.9</span>, -<span class="num">18.5</span>, -<span class="num">18.5</span>] couleur <span class="txt">&quot;#0c1610&quot;</span>
-forme [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [<span class="num">0.6</span>, <span class="num">0.6</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] couleur <span class="txt">&quot;#0c1610&quot;</span>
+<span class="fon">forme</span> [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">19.9</span>, -<span class="num">19.9</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] <span class="fon">couleur</span> <span class="txt">&quot;#13221a&quot;</span>
+<span class="fon">forme</span> [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [-<span class="num">19.9</span>, -<span class="num">19.9</span>, -<span class="num">18.5</span>, -<span class="num">18.5</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0c1610&quot;</span>
+<span class="fon">forme</span> [-<span class="num">0.5</span>, <span class="num">18.5</span>, <span class="num">18.5</span>, -<span class="num">0.5</span>], [<span class="num">0.6</span>, <span class="num">0.6</span>, <span class="num">2.4</span>, <span class="num">2.4</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0c1610&quot;</span>
 <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a H)
     <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a L)
         x = (c - <span class="num">1</span>) * <span class="num">1.0</span>
         y = <span class="num">0.0</span> - (r - <span class="num">1</span>)
         ch = CARTE[r][c]
         <span class="mot">si</span> ch == <span class="txt">&quot;#&quot;</span>
-            forme [x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x - <span class="num">0.5</span>], [y - <span class="num">0.5</span>, y - <span class="num">0.5</span>, y + <span class="num">0.5</span>, y + <span class="num">0.5</span>] couleur <span class="txt">&quot;#2f8f46&quot;</span> bord <span class="txt">&quot;#24703a&quot;</span>
-            <span class="fon">point</span> (x - <span class="num">0.15</span>, y + <span class="num">0.15</span>) rayon <span class="num">0.12</span> couleur <span class="txt">&quot;#3fae5a&quot;</span>
+            <span class="fon">forme</span> [x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x - <span class="num">0.5</span>], [y - <span class="num">0.5</span>, y - <span class="num">0.5</span>, y + <span class="num">0.5</span>, y + <span class="num">0.5</span>] <span class="fon">couleur</span> <span class="txt">&quot;#2f8f46&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#24703a&quot;</span>
+            <span class="fon">point</span> (x - <span class="num">0.15</span>, y + <span class="num">0.15</span>) <span class="fon">rayon</span> <span class="num">0.12</span> <span class="fon">couleur</span> <span class="txt">&quot;#3fae5a&quot;</span>
         <span class="mot">fin</span>
         <span class="mot">si</span> ch == <span class="txt">&quot;N&quot;</span>
-            forme [x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x - <span class="num">0.5</span>], [y - <span class="num">0.5</span>, y - <span class="num">0.5</span>, y + <span class="num">0.5</span>, y + <span class="num">0.5</span>] couleur <span class="txt">&quot;#4a3412&quot;</span>
+            <span class="fon">forme</span> [x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x - <span class="num">0.5</span>], [y - <span class="num">0.5</span>, y - <span class="num">0.5</span>, y + <span class="num">0.5</span>, y + <span class="num">0.5</span>] <span class="fon">couleur</span> <span class="txt">&quot;#4a3412&quot;</span>
         <span class="mot">fin</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
-<span class="fon">ligne</span> (<span class="num">7.5</span>, -<span class="num">7.5</span>) a (<span class="num">10.5</span>, -<span class="num">7.5</span>) couleur <span class="txt">&quot;#d9a441&quot;</span>
+<span class="fon">ligne</span> (<span class="num">7.5</span>, -<span class="num">7.5</span>) a (<span class="num">10.5</span>, -<span class="num">7.5</span>) <span class="fon">couleur</span> <span class="txt">&quot;#d9a441&quot;</span>
 garde()
 
 <span class="mot">fn</span> fleur(x, y)
     <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">4</span>)
-        <span class="fon">point</span> (x + <span class="num">0.2</span> * <span class="fon">cos</span>(k * <span class="num">72</span>), y + <span class="num">0.2</span> * <span class="fon">sin</span>(k * <span class="num">72</span>)) rayon <span class="num">0.14</span> couleur <span class="txt">&quot;#ff7eb6&quot;</span>
+        <span class="fon">point</span> (x + <span class="num">0.2</span> * <span class="fon">cos</span>(k * <span class="num">72</span>), y + <span class="num">0.2</span> * <span class="fon">sin</span>(k * <span class="num">72</span>)) <span class="fon">rayon</span> <span class="num">0.14</span> <span class="fon">couleur</span> <span class="txt">&quot;#ff7eb6&quot;</span>
     <span class="mot">fin</span>
-    <span class="fon">point</span> (x, y) rayon <span class="num">0.1</span> couleur <span class="txt">&quot;#ffd54f&quot;</span>
+    <span class="fon">point</span> (x, y) <span class="fon">rayon</span> <span class="num">0.1</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffd54f&quot;</span>
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> dessiner()
-    efface()
+    <span class="fon">efface</span>()
     <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a H)
         <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a L)
             v = pollen[r][c]
-            <span class="mot">si</span> v == <span class="num">1</span> <span class="fon">point</span> (c - <span class="num">1</span>, <span class="num">1</span> - r) rayon <span class="num">0.09</span> couleur <span class="txt">&quot;#ffe082&quot;</span>
+            <span class="mot">si</span> v == <span class="num">1</span> <span class="fon">point</span> (c - <span class="num">1</span>, <span class="num">1</span> - r) <span class="fon">rayon</span> <span class="num">0.09</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffe082&quot;</span>
             <span class="mot">si</span> v == <span class="num">2</span> <span class="mot">et</span> <span class="fon">entier</span>(tic / <span class="num">3</span>) % <span class="num">2</span> == <span class="num">0</span> fleur(c - <span class="num">1</span>, <span class="num">1</span> - r)
         <span class="mot">fin</span>
     <span class="mot">fin</span>
     sens = <span class="txt">&quot;droite&quot;</span>
     <span class="mot">si</span> bd &gt; <span class="num">0</span> sens = NOMS[bd]
-    image (bc, <span class="num">0</span> - br) <span class="txt">&quot;abeille_&quot;</span> + sens + <span class="txt">&quot;.svg&quot;</span> largeur <span class="num">1.05</span>
+    image (bc, <span class="num">0</span> - br) <span class="txt">&quot;abeille_&quot;</span> + sens + <span class="txt">&quot;.svg&quot;</span> <span class="fon">largeur</span> <span class="num">1.05</span>
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">3</span>)
         f = <span class="txt">&quot;frelon.svg&quot;</span>
         <span class="mot">si</span> effraye[i]
             f = <span class="txt">&quot;frelon_peur.svg&quot;</span>
             <span class="mot">si</span> peur &lt; <span class="num">16</span> <span class="mot">et</span> tic % <span class="num">2</span> == <span class="num">0</span> f = <span class="txt">&quot;frelon_blanc.svg&quot;</span>
         <span class="mot">fin</span>
-        image (fc[i], <span class="num">0</span> - fr[i]) f largeur <span class="num">1.0</span>
+        image (fc[i], <span class="num">0</span> - fr[i]) f <span class="fon">largeur</span> <span class="num">1.0</span>
     <span class="mot">fin</span>
-    ecris (<span class="num">3.2</span>, <span class="num">1.2</span>) <span class="txt">&quot;Score &quot;</span> + <span class="fon">texte</span>(score) <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#ffe082&quot;</span>
-    ecris (<span class="num">9</span>, <span class="num">1.2</span>) <span class="txt">&quot;Niveau &quot;</span> + <span class="fon">texte</span>(niveau) <span class="fon">taille</span> <span class="num">0.6</span> couleur <span class="txt">&quot;#ffffff&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">3.2</span>, <span class="num">1.2</span>) <span class="txt">&quot;Score &quot;</span> + <span class="fon">texte</span>(score) <span class="fon">taille</span> <span class="num">0.6</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffe082&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">9</span>, <span class="num">1.2</span>) <span class="txt">&quot;Niveau &quot;</span> + <span class="fon">texte</span>(niveau) <span class="fon">taille</span> <span class="num">0.6</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
     <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a vies)
-        image (<span class="num">13.4</span> + k * <span class="num">1.1</span>, <span class="num">1.5</span>) <span class="txt">&quot;abeille_droite.svg&quot;</span> largeur <span class="num">0.85</span>
+        image (<span class="num">13.4</span> + k * <span class="num">1.1</span>, <span class="num">1.5</span>) <span class="txt">&quot;abeille_droite.svg&quot;</span> <span class="fon">largeur</span> <span class="num">0.85</span>
     <span class="mot">fin</span>
-    ecris (<span class="num">9</span>, -<span class="num">19.2</span>) <span class="txt">&quot;Vitesse &quot;</span> + <span class="fon">texte</span>(vitesse) + <span class="txt">&quot;   (touches 1 lente … 5 rapide)&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> couleur <span class="txt">&quot;#ffe082&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">9</span>, -<span class="num">19.2</span>) <span class="txt">&quot;Vitesse &quot;</span> + <span class="fon">texte</span>(vitesse) + <span class="txt">&quot;   (touches 1 lente … 5 rapide)&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffe082&quot;</span>
     <span class="mot">si</span> message != <span class="txt">&quot;&quot;</span>
-        forme [<span class="num">2.5</span>, <span class="num">15.5</span>, <span class="num">15.5</span>, <span class="num">2.5</span>], [-<span class="num">11.85</span>, -<span class="num">11.85</span>, -<span class="num">10.15</span>, -<span class="num">10.15</span>] couleur <span class="txt">&quot;#0c1610&quot;</span> bord <span class="txt">&quot;#d9a441&quot;</span>
-        ecris (<span class="num">9</span>, -<span class="num">11.2</span>) message <span class="fon">taille</span> <span class="num">0.55</span> couleur <span class="txt">&quot;#ffffff&quot;</span>
+        <span class="fon">forme</span> [<span class="num">2.5</span>, <span class="num">15.5</span>, <span class="num">15.5</span>, <span class="num">2.5</span>], [-<span class="num">11.85</span>, -<span class="num">11.85</span>, -<span class="num">10.15</span>, -<span class="num">10.15</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0c1610&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#d9a441&quot;</span>
+        <span class="fon">ecris</span> (<span class="num">9</span>, -<span class="num">11.2</span>) message <span class="fon">taille</span> <span class="num">0.55</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
 

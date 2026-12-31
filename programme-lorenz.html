@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/lorenz.jpg"><img class="apercu-prog" src="images/lorenz.jpg" alt="L&#x27;attracteur de Lorenz"></a>
   <p class="actions"><a class="bouton" href="programmes/lorenz.wy" download>Télécharger lorenz.wy</a>
   <a class="bouton clair" href="galerie.html#lorenz">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run lorenz.wy</code> ; pour en faire un programme autonome : <code>wy build lorenz.wy</code>.
@@ -53,7 +54,7 @@ BETA = <span class="num">8.0</span> / <span class="num">3.0</span>
 <span class="mot">fn</span> plus(v, k, h)
     <span class="mot">ret</span> [v[<span class="num">1</span>] + h * k[<span class="num">1</span>], v[<span class="num">2</span>] + h * k[<span class="num">2</span>], v[<span class="num">3</span>] + h * k[<span class="num">3</span>]]
 <span class="mot">fin</span>
-forme [-<span class="num">16</span>, <span class="num">16</span>, <span class="num">16</span>, -<span class="num">16</span>], [-<span class="num">12</span>, -<span class="num">12</span>, <span class="num">12</span>, <span class="num">12</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+<span class="fon">forme</span> [-<span class="num">16</span>, <span class="num">16</span>, <span class="num">16</span>, -<span class="num">16</span>], [-<span class="num">12</span>, -<span class="num">12</span>, <span class="num">12</span>, <span class="num">12</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0b1020&quot;</span>
 h = <span class="num">0.002</span>
 v = [<span class="num">1.0</span>, <span class="num">1.0</span>, <span class="num">1.0</span>]
 px = <span class="num">0.0</span>
@@ -68,13 +69,13 @@ n = <span class="num">0</span>
     x = v[<span class="num">1</span>] * <span class="num">0.5</span>
     y = (v[<span class="num">3</span>] - <span class="num">25</span>) * <span class="num">0.42</span>
     <span class="mot">si</span> t &gt; <span class="num">1</span>
-        <span class="fon">ligne</span> (px, py) a (x, y) couleur <span class="fon">melange</span>(<span class="txt">&quot;#2ec4b6&quot;</span>, <span class="txt">&quot;#ff5d8f&quot;</span>, (v[<span class="num">3</span>] - <span class="num">5</span>) / <span class="num">40</span>)
+        <span class="fon">ligne</span> (px, py) a (x, y) <span class="fon">couleur</span> <span class="fon">melange</span>(<span class="txt">&quot;#2ec4b6&quot;</span>, <span class="txt">&quot;#ff5d8f&quot;</span>, (v[<span class="num">3</span>] - <span class="num">5</span>) / <span class="num">40</span>)
         n = n + <span class="num">1</span>
     <span class="mot">fin</span>
     px = x
     py = y
 <span class="mot">fin</span>
-ecris -<span class="num">9</span>, -<span class="num">11</span>, <span class="txt">&quot;Lorenz, Runge-Kutta 4 : &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; segments&quot;</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+<span class="fon">ecris</span> -<span class="num">9</span>, -<span class="num">11</span>, <span class="txt">&quot;Lorenz, Runge-Kutta 4 : &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; segments&quot;</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span></pre>
 </section>
 
 </main>

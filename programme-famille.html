@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/famille.jpg"><img class="apercu-prog" src="images/famille.jpg" alt="Une famille d&#x27;équations"></a>
   <p class="actions"><a class="bouton" href="programmes/famille.wy" download>Télécharger famille.wy</a>
   <a class="bouton clair" href="galerie.html#famille">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run famille.wy</code> ; pour en faire un programme autonome : <code>wy build famille.wy</code>.
@@ -92,13 +93,13 @@ NB = <span class="num">90</span>
         r = <span class="num">7.0</span> / puissance(mu, th / <span class="num">90</span>)
         x1 = CX + r * <span class="fon">cos</span>(depart + th)
         y1 = CY + r * <span class="fon">sin</span>(depart + th)
-        <span class="fon">ligne</span> (x0, y0) a (x1, y1) couleur coul
+        <span class="fon">ligne</span> (x0, y0) a (x1, y1) <span class="fon">couleur</span> coul
         x0 = x1
         y0 = y1
         traits = traits + <span class="num">1</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
-<span class="fon">cercle</span> (CX, CY) rayon <span class="num">7.15</span> couleur <span class="txt">&quot;#5a3a7a&quot;</span>
+<span class="fon">cercle</span> (CX, CY) <span class="fon">rayon</span> <span class="num">7.15</span> <span class="fon">couleur</span> <span class="txt">&quot;#5a3a7a&quot;</span>
 
 <span class="com"># =====================================================================</span>
 <span class="com"># 2. Étoiles des racines : x² = mx + c, 201 valeurs de m, pour c = 0,5 ; 1,5 ; 3</span>
@@ -112,9 +113,9 @@ C45 = <span class="fon">cos</span>(<span class="num">45</span>)
 <span class="mot">fn</span> fil(u1, v1, u2, v2, tourne, coul)
     <span class="mot">glob</span> traits, EX, EY, C45
     <span class="mot">si</span> tourne
-        <span class="fon">ligne</span> (EX + (u1 - v1) * C45, EY + (u1 + v1) * C45) a (EX + (u2 - v2) * C45, EY + (u2 + v2) * C45) couleur coul
+        <span class="fon">ligne</span> (EX + (u1 - v1) * C45, EY + (u1 + v1) * C45) a (EX + (u2 - v2) * C45, EY + (u2 + v2) * C45) <span class="fon">couleur</span> coul
     <span class="mot">sinon</span>
-        <span class="fon">ligne</span> (EX + u1, EY + v1) a (EX + u2, EY + v2) couleur coul
+        <span class="fon">ligne</span> (EX + u1, EY + v1) a (EX + u2, EY + v2) <span class="fon">couleur</span> coul
     <span class="mot">fin</span>
     traits = traits + <span class="num">1</span>
 <span class="mot">fin</span>
@@ -145,11 +146,11 @@ CS = [<span class="num">3.0</span>, <span class="num">1.5</span>, <span class="n
 <span class="mot">fin</span>
 
 <span class="com"># ---------- légendes ----------</span>
-ecris (CX, -<span class="num">8.3</span>) <span class="txt">&quot;Tourbillon : 90 spirales, μ = solution de x² = mx + 1, m de 0,25 à 4&quot;</span> <span class="fon">taille</span> <span class="num">0.42</span> couleur <span class="txt">&quot;#5a3a7a&quot;</span>
-ecris (CX, -<span class="num">9.0</span>) <span class="txt">&quot;or μ1 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">1</span>])) + <span class="txt">&quot; · argent μ2 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">2</span>])) + <span class="txt">&quot; · bronze μ3 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">3</span>])) <span class="fon">taille</span> <span class="num">0.34</span> couleur <span class="txt">&quot;gris&quot;</span>
-ecris (EX, -<span class="num">8.3</span>) <span class="txt">&quot;Étoiles des racines : x² = mx + c, 201 valeurs de m, c = 0,5 ; 1,5 ; 3&quot;</span> <span class="fon">taille</span> <span class="num">0.42</span> couleur <span class="txt">&quot;#1e5a8c&quot;</span>
-ecris (EX, -<span class="num">9.0</span>) <span class="txt">&quot;fils de (x1, 0) à (0, x2) ; x1 × x2 = -c pour tout m : les fils dessinent les étoiles&quot;</span> <span class="fon">taille</span> <span class="num">0.34</span> couleur <span class="txt">&quot;gris&quot;</span>
-ecris (<span class="num">0</span>, <span class="num">8.4</span>) <span class="txt">&quot;Une famille d&#x27;équations, résolue dans des boucles — Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.75</span> couleur <span class="txt">&quot;#333333&quot;</span>
+<span class="fon">ecris</span> (CX, -<span class="num">8.3</span>) <span class="txt">&quot;Tourbillon : 90 spirales, μ = solution de x² = mx + 1, m de 0,25 à 4&quot;</span> <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> <span class="txt">&quot;#5a3a7a&quot;</span>
+<span class="fon">ecris</span> (CX, -<span class="num">9.0</span>) <span class="txt">&quot;or μ1 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">1</span>])) + <span class="txt">&quot; · argent μ2 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">2</span>])) + <span class="txt">&quot; · bronze μ3 ≈ &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(MU[<span class="num">3</span>])) <span class="fon">taille</span> <span class="num">0.34</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+<span class="fon">ecris</span> (EX, -<span class="num">8.3</span>) <span class="txt">&quot;Étoiles des racines : x² = mx + c, 201 valeurs de m, c = 0,5 ; 1,5 ; 3&quot;</span> <span class="fon">taille</span> <span class="num">0.42</span> <span class="fon">couleur</span> <span class="txt">&quot;#1e5a8c&quot;</span>
+<span class="fon">ecris</span> (EX, -<span class="num">9.0</span>) <span class="txt">&quot;fils de (x1, 0) à (0, x2) ; x1 × x2 = -c pour tout m : les fils dessinent les étoiles&quot;</span> <span class="fon">taille</span> <span class="num">0.34</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+<span class="fon">ecris</span> (<span class="num">0</span>, <span class="num">8.4</span>) <span class="txt">&quot;Une famille d&#x27;équations, résolue dans des boucles — Westyn&quot;</span> <span class="fon">taille</span> <span class="num">0.75</span> <span class="fon">couleur</span> <span class="txt">&quot;#333333&quot;</span>
 
 k = <span class="num">1</span>
 p = solutions(<span class="txt">&quot;x² = kx + 1&quot;</span>)

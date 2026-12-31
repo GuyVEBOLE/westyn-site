@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/bifurcation.jpg"><img class="apercu-prog" src="images/bifurcation.jpg" alt="Bifurcation de la suite logistique"></a>
   <p class="actions"><a class="bouton" href="programmes/bifurcation.wy" download>Télécharger bifurcation.wy</a>
   <a class="bouton clair" href="galerie.html#bifurcation">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run bifurcation.wy</code> ; pour en faire un programme autonome : <code>wy build bifurcation.wy</code>.
@@ -45,7 +46,7 @@
   <pre class="code"><span class="com"># Diagramme de bifurcation de la suite logistique x ↦ r·x·(1 − x)</span>
 <span class="com"># Pour chaque r de 2,8 à 4 (pas 0,002) : 400 itérations pour oublier le départ,</span>
 <span class="com"># puis les 80 valeurs suivantes, placées en points : la période double, double encore… puis le chaos.</span>
-forme [-<span class="num">13</span>, <span class="num">13</span>, <span class="num">13</span>, -<span class="num">13</span>], [-<span class="num">9.5</span>, -<span class="num">9.5</span>, <span class="num">9.5</span>, <span class="num">9.5</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+<span class="fon">forme</span> [-<span class="num">13</span>, <span class="num">13</span>, <span class="num">13</span>, -<span class="num">13</span>], [-<span class="num">9.5</span>, -<span class="num">9.5</span>, <span class="num">9.5</span>, <span class="num">9.5</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0b1020&quot;</span>
 nb = <span class="num">0</span>
 <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">2.8</span> a <span class="num">4</span> pas <span class="num">0.002</span>)
     x = <span class="num">0.5</span>
@@ -56,7 +57,7 @@ nb = <span class="num">0</span>
     c = <span class="fon">melange</span>(<span class="txt">&quot;#2ec4b6&quot;</span>, <span class="txt">&quot;#ff5d8f&quot;</span>, (r - <span class="num">2.8</span>) / <span class="num">1.2</span>)
     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">80</span>)
         x = r * x * (<span class="num">1</span> - x)
-        <span class="fon">point</span> (gx, x * <span class="num">15</span> - <span class="num">7.5</span>) rayon <span class="num">0.02</span> couleur c
+        <span class="fon">point</span> (gx, x * <span class="num">15</span> - <span class="num">7.5</span>) <span class="fon">rayon</span> <span class="num">0.02</span> <span class="fon">couleur</span> c
         nb = nb + <span class="num">1</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
@@ -65,12 +66,12 @@ REPERES = [<span class="num">3.0</span>, <span class="num">3.44949</span>, <span
 NOMS = [<span class="txt">&quot;3 : période 2&quot;</span>, <span class="txt">&quot;3,449 : 4&quot;</span>, <span class="txt">&quot;3,570 : chaos&quot;</span>, <span class="txt">&quot;3,828 : période 3&quot;</span>]
 <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
     gx = (REPERES[k] - <span class="num">2.8</span>) / <span class="num">1.2</span> * <span class="num">22</span> - <span class="num">11</span>
-    <span class="fon">ligne</span> (gx, -<span class="num">8</span>) a (gx, <span class="num">7.8</span>) couleur <span class="txt">&quot;#3a4560&quot;</span>
-    ecris gx, -<span class="num">8.6</span> - (k % <span class="num">2</span>) * <span class="num">0.5</span>, NOMS[k] <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
+    <span class="fon">ligne</span> (gx, -<span class="num">8</span>) a (gx, <span class="num">7.8</span>) <span class="fon">couleur</span> <span class="txt">&quot;#3a4560&quot;</span>
+    <span class="fon">ecris</span> gx, -<span class="num">8.6</span> - (k % <span class="num">2</span>) * <span class="num">0.5</span>, NOMS[k] <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
 <span class="mot">fin</span>
-ecris -<span class="num">11</span>, -<span class="num">8.6</span>, <span class="txt">&quot;r = 2,8&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">11</span>, -<span class="num">8.6</span>, <span class="txt">&quot;r = 4&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0</span>, <span class="num">8.4</span>, <span class="txt">&quot;Suite logistique x ↦ r·x·(1 − x) : &quot;</span> + <span class="fon">texte</span>(nb) + <span class="txt">&quot; points&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+<span class="fon">ecris</span> -<span class="num">11</span>, -<span class="num">8.6</span>, <span class="txt">&quot;r = 2,8&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">11</span>, -<span class="num">8.6</span>, <span class="txt">&quot;r = 4&quot;</span> <span class="fon">taille</span> <span class="num">0.35</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, <span class="num">8.4</span>, <span class="txt">&quot;Suite logistique x ↦ r·x·(1 − x) : &quot;</span> + <span class="fon">texte</span>(nb) + <span class="txt">&quot; points&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span></pre>
 </section>
 
 </main>

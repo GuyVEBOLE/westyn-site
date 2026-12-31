@@ -1,0 +1,208 @@
+# ─────────────────────────────────────────────────────────────
+#  L'ATELIER DES MOTIFS
+#  1. pose tes images (PNG, JPEG…) dans le même dossier que ce programme
+#  2. clique sur deux coins opposés dans l'image : c'est ton morceau
+#  3. choisis la forme, la taille et la façon de répéter
+#  4. « Fond d'écran » enregistre motif_fond.png (1920 × 1080),
+#     « Imprimer » enregistre motif_a4.pdf
+#  La ligne Westyn qui fabrique le motif est écrite en bas : recopie-la.
+# ─────────────────────────────────────────────────────────────
+
+NUIT = "#1f2d50"
+BLEU = "#2f7de1"
+VERT = "#2a9d8f"
+FOND = "#e6ecf5"
+FORMES = ["plateau de jeu", "rectangle", "cercle", "triangle", "étoile", "lettres"]
+STYLES = ["répété", "miroir", "quinconce"]
+
+# ── les images du dossier ──
+fn images()
+    r = []
+    de f fichiers("")
+        si taille(f) > 4 et morceau(f, 1, 6) != "motif_"
+            fin_nom = morceau(f, taille(f) - 3, taille(f))
+            si contient([".png", ".jpg", "jpeg", ".gif", "webp", ".PNG", ".JPG"], fin_nom) r = ajoute(r, f)
+        fin
+    fin
+    si taille(r) == 0
+        # aucune image : on en fabrique une
+        s = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='#8ecae6'/>"
+        s = s + "<circle cx='110' cy='90' r='50' fill='#ffb703'/><path d='M0 300L150 130L250 230L310 170L400 300z' fill='#2a9d8f'/></svg>"
+        ecris_fichier("image_exemple.svg", s)
+        r = ["image_exemple.svg"]
+    fin
+    ret r
+fin
+
+liste = images()
+num = 1
+forme_n = 1
+style_n = 1
+larg = 1.5
+coin = []                 # premier coin cliqué, en attendant le second
+zone = [0, 0, 1, 1]
+message = "Clique sur deux coins opposés dans l'image."
+
+# place de l'image à l'écran : dans le cadre (1, 5) – (17, 16)
+EX = 1.0
+EY = 16.0
+ECH = 1.0                 # cm par pixel
+
+fn ouvre_image()
+    glob EX, EY, ECH, zone, coin
+    t = taille_image(liste[num])
+    ECH = min(16.0 / t[1], 11.0 / t[2])
+    EX = 9 - ECH * t[1] / 2
+    EY = 10.5 + ECH * t[2] / 2
+    zone = [plancher(t[1] * 0.4), plancher(t[2] * 0.4), plafond(t[1] * 0.6), plafond(t[2] * 0.6)]
+    coin = []
+fin
+
+# le motif choisi, avec des morceaux de l cm de large
+fn mon_motif(l)
+    si style_n == 1 ret motif(liste[num], zone, l)
+    ret motif(liste[num], zone, l, STYLES[style_n])
+fin
+
+# la forme choisie, dans un carré de côté c dont (x, y) est le coin
+fn dessine_forme(x, y, c)
+    m = mon_motif(larg)
+    si forme_n == 1
+        # une case sur deux porte le morceau, bien centré : les autres sont unies
+        k = c / 8
+        rectangle (x - 0.3, y - 0.3) a (x + c + 0.3, y + c + 0.3) coins 0.3 couleur "#5b3a1e"
+        rectangle (x, y) a (x + c, y + c) couleur "#f4e3c1"
+        image_case = motif(liste[num], zone)
+        de i interv(0 a 7)
+            de j interv(0 a 7)
+                si (i + j) % 2 == 0 rectangle (x + i * k, y + j * k) a (x + i * k + k, y + j * k + k) couleur image_case
+            fin
+        fin
+    sinon si forme_n == 2
+        rectangle (x, y) a (x + c, y + c) coins 0.6 couleur m bord NUIT
+    sinon si forme_n == 3
+        cercle (x + c / 2, y + c / 2) rayon c / 2 couleur m
+        cercle (x + c / 2, y + c / 2) rayon c / 2 couleur NUIT
+    sinon si forme_n == 4
+        forme [x, x + c, x + c / 2], [y, y, y + c] couleur m bord NUIT
+    sinon si forme_n == 5
+        xs = []
+        ys = []
+        de i interv(0 a 9)
+            r = c / 2
+            si i % 2 == 1 r = c / 4.5
+            xs = ajoute(xs, x + c / 2 + r * sin(36 * i))
+            ys = ajoute(ys, y + c / 2 + r * cos(36 * i))
+        fin
+        forme xs, ys couleur m bord NUIT
+    sinon
+        ecris (x + c / 2, y + c * 0.55) "JEU" taille c * 0.45 couleur m
+        ecris (x + c / 2, y + c * 0.08) "2027" taille c * 0.36 couleur m
+    fin
+fin
+
+BX = [1.0, 7.3, 13.6, 19.9, 26.2]
+fn bouton(i, y, t, c)
+    rectangle (BX[i], y) a (BX[i] + 5.8, y + 1) coins 0.25 couleur c
+    ecris (BX[i] + 2.9, y + 0.34) t taille 0.38 couleur "blanc"
+fin
+
+fn ligne_westyn()
+    t = "motif(\"" + liste[num] + "\", " + texte(zone)
+    si forme_n > 1 t = t + ", " + texte(larg)
+    si forme_n > 1 et style_n > 1 t = t + ", \"" + STYLES[style_n] + "\""
+    ret t + ")"
+fin
+
+fn page()
+    efface()
+    rectangle (0, 0) a (33, 19) couleur FOND
+    ecris (1, 17.6) "L'atelier des motifs" taille 0.85 couleur NUIT aligne "gauche"
+    ecris (1, 16.8) message taille 0.42 couleur BLEU aligne "gauche"
+    rectangle (0.7, 4.7) a (17.3, 16.3) coins 0.3 couleur "blanc"
+    rectangle (18, 4.7) a (32.3, 16.3) coins 0.3 couleur "blanc"
+    # l'image, puis le cadre du morceau choisi
+    t = taille_image(liste[num])
+    rectangle (EX, EY - ECH * t[2]) a (EX + ECH * t[1], EY) couleur motif(liste[num])
+    x1 = EX + ECH * zone[1]
+    y1 = EY - ECH * zone[2]
+    x2 = EX + ECH * zone[3]
+    y2 = EY - ECH * zone[4]
+    ligne (x1, y1) a (x2, y1) epaisseur 0.1 couleur "#ffb703"
+    ligne (x2, y1) a (x2, y2) epaisseur 0.1 couleur "#ffb703"
+    ligne (x2, y2) a (x1, y2) epaisseur 0.1 couleur "#ffb703"
+    ligne (x1, y2) a (x1, y1) epaisseur 0.1 couleur "#ffb703"
+    si taille(coin) == 2 point (EX + ECH * coin[1], EY - ECH * coin[2]) rayon 0.16 couleur "rouge"
+    dessine_forme(20.2, 5.5, 10)
+    # les boutons
+    bouton(1, 3.2, "Image suivante", NUIT)
+    bouton(2, 3.2, "Forme : " + FORMES[forme_n], BLEU)
+    bouton(3, 3.2, "Façon : " + STYLES[style_n], BLEU)
+    bouton(4, 3.2, "Morceaux plus petits", BLEU)
+    bouton(5, 3.2, "Morceaux plus grands", BLEU)
+    ecris (1, 2.25) "À recopier dans ton programme :" taille 0.36 couleur "#5b6785" aligne "gauche"
+    ecris (1, 1.3) "couleur " + ligne_westyn() taille 0.42 couleur NUIT aligne "gauche"
+    bouton(4, 1.3, "Fond d'écran (PNG)", VERT)
+    bouton(5, 1.3, "Imprimer (PDF)", VERT)
+fin
+
+fn clic_image(p)
+    glob coin, zone, message
+    t = taille_image(liste[num])
+    x = max(0, min(t[1], arrondi((p[1] - EX) / ECH)))
+    y = max(0, min(t[2], arrondi((EY - p[2]) / ECH)))
+    si taille(coin) == 0
+        coin = [x, y]
+        message = "Maintenant, clique sur le coin opposé."
+    sinon
+        si abs(x - coin[1]) < 4 ou abs(y - coin[2]) < 4
+            message = "Trop petit : recommence, avec deux coins plus éloignés."
+        sinon
+            zone = [min(x, coin[1]), min(y, coin[2]), max(x, coin[1]), max(y, coin[2])]
+            message = "Voilà ton morceau. Tu peux en choisir un autre quand tu veux."
+        fin
+        coin = []
+    fin
+fin
+
+fn enregistre(sorte)
+    glob message
+    essaie
+        efface()
+        si sorte == "png"
+            si forme_n == 1
+                rectangle (0, 0) a (32, 18) couleur "#5b3a1e"
+                dessine_forme(8.5, 1.5, 15)
+            sinon
+                rectangle (0, 0) a (32, 18) couleur mon_motif(larg)
+            fin
+            png("motif_fond.png", 1920, 1080)
+            message = "Enregistré : motif_fond.png, à côté du programme."
+        sinon
+            dessine_forme(1.5, 5.85, 18)
+            pdf("motif_a4.pdf", 21, 29.7)
+            message = "Enregistré : motif_a4.pdf, à côté du programme."
+        fin
+    sinon
+        message = "Pas enregistré. Le PDF n'accepte que les images PNG et JPEG."
+        si sorte == "png" message = "Pas enregistré : le navigateur n'a pas répondu."
+    fin
+fin
+
+fenetre(1280, 780)
+ouvre_image()
+tq vrai
+    page()
+    p = clic()
+    si dans(p, 1, 5, 17, 16) clic_image(p)
+    si dans(p, BX[1], 3.2, BX[1] + 5.8, 4.2)
+        num = num % taille(liste) + 1
+        ouvre_image()
+    fin
+    si dans(p, BX[2], 3.2, BX[2] + 5.8, 4.2) forme_n = forme_n % 6 + 1
+    si dans(p, BX[3], 3.2, BX[3] + 5.8, 4.2) style_n = style_n % 3 + 1
+    si dans(p, BX[4], 3.2, BX[4] + 5.8, 4.2) larg = max(0.5, larg - 0.5)
+    si dans(p, BX[5], 3.2, BX[5] + 5.8, 4.2) larg = min(8.0, larg + 0.5)
+    si dans(p, BX[4], 1.3, BX[4] + 5.8, 2.3) enregistre("png")
+    si dans(p, BX[5], 1.3, BX[5] + 5.8, 2.3) enregistre("pdf")
+fin

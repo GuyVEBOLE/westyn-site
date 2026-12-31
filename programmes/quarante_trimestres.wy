@@ -1,0 +1,1095 @@
+# QUARANTE TRIMESTRES — un jeu de parcours jusqu'à la retraite, de 2 à 4 joueurs (humains ou ordinateur).
+# Lancer :  wy run exemples/quarante_trimestres.wy
+#
+# Règles :
+# - Chaque joueur tire un métier au sort et commence avec un mois de salaire.
+# - À son tour, on lance le dé et on avance d'autant de cases. Le plateau a 40 cases : 40 trimestres.
+# - Les cases : SALAIRE (une sur cinq, en s'y arrêtant ou en la dépassant : 3 mois de salaire, moins
+#   les dépenses courantes du trimestre : loyer, courses, factures), IMPÔTS, BANQUE (remboursement du
+#   crédit, plus des agios si l'on est à découvert), VOITURE (entretien, réparation), SANTÉ, AMENDE
+#   (excès de vitesse), CONGÉS (on relance le dé et on passe autant de tours ; les vacances coûtent),
+#   CHÔMAGE (on perd son emploi : à chaque tour, un examen au dé, 5 ou 6 pour retrouver un métier et
+#   repartir), CHANCE (une carte, plus souvent mauvaise que bonne).
+# - Le premier qui arrive à la retraite (case 40) arrête la partie et touche une prime.
+#   Le joueur le plus riche gagne.
+# Le parcours va de la ville à la mer, en passant par la campagne.
+# Chaque joueur humain tape son nom (clavier à l'écran) ; il est gardé d'une partie à l'autre dans
+# le fichier quarante_trimestres_noms.txt, à côté du programme. Les ordinateurs reçoivent un prénom
+# tiré au sort. Chaque pion (voiture, étoile, cœur, bonhomme) a son propre bruit quand il avance.
+# Tout se joue à la souris ; la note (en bas à gauche) coupe la musique, le haut-parleur (en bas à
+# droite) coupe le son. Fermer la fenêtre arrête le programme.
+
+PAUSE = 1.0                  # durée des animations (1.0 : normal ; 0 : instantané)
+
+# ---------------- les métiers et leur salaire net par mois, en euros
+# Seuls les deux premiers salaires ont été donnés par l'auteur du jeu.
+# LES AUTRES SONT PROVISOIRES : à corriger avec des chiffres réels.
+METIERS = ["Médecin généraliste", "Éboueur", "Infirmier", "Professeur des écoles", "Boulanger", "Ingénieur",
+           "Caissier", "Plombier", "Avocat", "Aide-soignant", "Pilote de ligne", "Agriculteur"]
+SALAIRES = [10000, 1400, 2300, 2200, 1900, 4000,
+            1450, 2400, 5000, 1700, 8000, 1600]
+
+# ---------------- les montants (provisoires eux aussi, sauf l'amende)
+CHARGES_FIXES = 900          # dépenses courantes par mois : cette somme fixe…
+CHARGES_TAUX = 35            # … plus ce pourcentage du salaire (on dépense plus quand on gagne plus)
+IMPOT_TAUX = 50              # case IMPÔTS : ce pourcentage d'un mois de salaire
+CREDIT = 800                 # case BANQUE : remboursement du crédit
+AGIOS = 10                   # case BANQUE, si l'on est à découvert : ce pourcentage du découvert en plus
+VOITURE = 700                # case VOITURE : entretien ou réparation
+SANTE = 350                  # case SANTÉ : dentiste, lunettes, dépassements d'honoraires
+VACANCES = 500               # case CONGÉS : le prix des vacances
+AMENDE = 135                 # case AMENDE : amende forfaitaire pour un petit excès de vitesse
+PRIME_RETRAITE = 5000        # pour le premier arrivé à la retraite
+
+# Les cartes CHANCE : le texte et la somme gagnée (positive) ou perdue (négative) : 4 bonnes, 8 mauvaises
+CARTES = ["Prime exceptionnelle", "Remboursement de la mutuelle", "Héritage d'une vieille tante",
+          "Trop-perçu d'impôts remboursé",
+          "Panne de voiture", "Dégât des eaux", "Anniversaire des enfants", "Le lave-linge rend l'âme",
+          "Le vétérinaire pour le chat", "Hausse du loyer", "Lunettes cassées", "Facture d'énergie salée"]
+MONTANTS = [1500, 300, 3000, 600, -900, -1200, -400, -500, -250, -600, -350, -450]
+
+# ---------------- le plateau : le type de chacune des 40 cases
+# 1 salaire, 2 impôts, 3 banque, 4 congés, 5 amende, 6 chômage, 7 chance, 8 retraite, 9 voiture, 10 santé
+TYPES = [7, 5, 2, 3, 1,   9, 4, 6, 10, 1,   2, 7, 3, 5, 1,   9, 10, 2, 6, 1,
+         7, 4, 3, 5, 1,   2, 9, 7, 10, 1,   6, 3, 5, 7, 1,   9, 2, 4, 7, 8]
+LIBELLES = ["SALAIRE", "IMPÔTS", "BANQUE", "CONGÉS", "AMENDE", "CHÔMAGE", "CHANCE", "RETRAITE", "VOITURE", "SANTÉ"]
+TEINTES = ["#7fcf8e", "#ef8f8f", "#b39ddb", "#81d4fa", "#ffb36b", "#b0bec5", "#fff176", "#ffd54f", "#f48fb1", "#80cbc4"]
+RC = 0.4                     # rayon d'une case
+PLATEAU = "quarante_trimestres_plateau.jpg"   # la photo du plateau, à côté du programme
+PHOTO = existe(PLATEAU)
+# Le parcours : de la ville (en bas à droite) à la mer (en haut à gauche), en passant par la campagne.
+# Ces points de passage sont reliés par une courbe lisse ; les 41 cases (départ compris) y sont posées
+# à égale distance. Déplacer un point suffit à changer le parcours.
+PX = [12.4, 10.6, 9.4, 10.6, 12.3, 12.4, 11.0, 9.3, 8.6, 9.6, 8.4, 7.0, 6.6, 5.0, 4.0, 5.0, 6.2, 6.9, 5.6, 4.3, 3.4, 2.6, 1.9, 1.7]
+PY = [0.7, 0.9, 2.1, 3.3, 3.9, 5.8, 7.4, 7.6, 6.1, 4.9, 3.9, 4.7, 6.6, 7.7, 6.4, 5.1, 3.2, 1.4, 0.6, 1.6, 3.0, 4.6, 6.2, 7.9]
+SX = [0.0]                   # la courbe, point par point (calculée au début)
+SY = [0.0]
+CX = [0.0]                   # le centre de chaque case : CX[k + 1] pour la case k (0 : départ)
+CY = [0.0]
+BX = [0.0]                   # le contour de la route (un polygone)
+BY = [0.0]
+
+# ---------------- les joueurs (4 au plus)
+NOMS = ["", "", "", ""]     # le nom de chaque joueur pendant la partie
+HUMAINS = ["", "", "", ""]   # les noms tapés par les joueurs humains (gardés dans le fichier)
+FICHIER_NOMS = "quarante_trimestres_noms.txt"
+FILLES = ["Léa", "Emma", "Chloé", "Inès", "Manon", "Jade", "Camille", "Sarah", "Zoé", "Louise"]
+GARCONS = ["Lucas", "Hugo", "Nathan", "Louis", "Adam", "Gabriel", "Arthur", "Jules", "Théo", "Raphaël"]
+COULEURS = ["#1e6fd9", "#2e9e44", "#f08a1c", "#8e44ad"]
+PIONS = ["voiture", "étoile", "cœur", "bonhomme"]
+SONS_PIONS = ["klaxon", "clochette", "pop", "boing"]   # le bruit de chaque pion quand il avance
+NB = 2                       # nombre de joueurs
+ORDI = [0, 1, 1, 1]          # 1 : joué par l'ordinateur
+POS = [0, 0, 0, 0]           # case de chaque joueur (0 : départ)
+ARGENT = [0, 0, 0, 0]
+METIER = [0, 0, 0, 0]        # n° du métier, 0 : au chômage
+CONGES = [0, 0, 0, 0]        # tours de congés qui restent
+RANG = [0, 0, 0, 0]          # classement final
+
+# ---------------- l'écran
+JOUEUR = 1
+FINI = faux
+MSG = ""
+DETAIL = ""
+CONSEIL = ""
+DE = 6
+SALAIRES_PASSES = 0          # cases SALAIRE atteintes pendant le dernier déplacement
+SON = vrai
+MUSIQUE = vrai
+MORCEAU = "joyeuse"
+
+# Une somme en euros, avec les milliers séparés : 12500 -> « 12 500 € », -900 -> « -900 € ».
+fn euros(n)
+    signe = ""
+    si n < 0
+        signe = "-"
+        n = -n
+    fin
+    t = ""
+    tq n >= 1000
+        r = n - entier(n / 1000) * 1000
+        z = texte(r)
+        tq taille(z) < 3
+            z = "0" + z
+        fin
+        t = " " + z + t
+        n = entier(n / 1000)
+    fin
+    ret signe + texte(n) + t + " €"
+fin
+
+# La même, avec son signe : « +1 500 € » ou « -900 € ».
+fn somme(n)
+    si n >= 0
+        ret "+" + euros(n)
+    fin
+    ret euros(n)
+fin
+
+# Le salaire mensuel du joueur j (0 s'il est au chômage).
+fn salaire(j)
+    glob METIER, SALAIRES
+    si METIER[j] == 0
+        ret 0
+    fin
+    ret SALAIRES[METIER[j]]
+fin
+
+fn nom(j)
+    glob NOMS
+    ret NOMS[j]
+fin
+
+# Le centre de la case k (0 : départ).
+fn case_x(k)
+    glob CX
+    ret CX[k + 1]
+fin
+fn case_y(k)
+    glob CY
+    ret CY[k + 1]
+fin
+
+# Une coordonnée de la courbe de Catmull-Rom entre b et c (a et d : les points voisins), t de 0 à 1.
+fn courbe(a, b, c, d, t)
+    ret 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t)
+fin
+
+# Calcule une fois pour toutes la courbe, la position des 41 cases et le contour de la route.
+fn construire_parcours()
+    glob PX, PY, SX, SY, CX, CY, BX, BY
+    n = taille(PX)
+    SX = []
+    SY = []
+    de i interv(1 a n - 1)
+        a = i - 1
+        si a < 1
+            a = 1
+        fin
+        d = i + 2
+        si d > n
+            d = n
+        fin
+        de k interv(0 a 11)
+            t = k / 12
+            SX = ajoute(SX, courbe(PX[a], PX[i], PX[i + 1], PX[d], t))
+            SY = ajoute(SY, courbe(PY[a], PY[i], PY[i + 1], PY[d], t))
+        fin
+    fin
+    SX = ajoute(SX, PX[n])
+    SY = ajoute(SY, PY[n])
+    m = taille(SX)
+    lg = [0.0]                           # longueur parcourue jusqu'à chaque point
+    de i interv(2 a m)
+        lg = ajoute(lg, lg[i - 1] + racine((SX[i] - SX[i - 1]) * (SX[i] - SX[i - 1]) + (SY[i] - SY[i - 1]) * (SY[i] - SY[i - 1])))
+    fin
+    CX = []
+    CY = []
+    j = 1
+    de k interv(0 a 40)                  # les cases, à égale distance le long de la courbe
+        dist = lg[m] * k / 40
+        tq j < m - 1 et lg[j + 1] < dist
+            j = j + 1
+        fin
+        f = (dist - lg[j]) / (lg[j + 1] - lg[j])
+        CX = ajoute(CX, SX[j] + f * (SX[j + 1] - SX[j]))
+        CY = ajoute(CY, SY[j] + f * (SY[j + 1] - SY[j]))
+    fin
+    gx = []                              # les deux bords de la route, à 0,55 cm de la courbe
+    gy = []
+    dx = []
+    dy = []
+    de i interv(1 a m)
+        i1 = i - 1
+        si i1 < 1
+            i1 = 1
+        fin
+        i2 = i + 1
+        si i2 > m
+            i2 = m
+        fin
+        ux = SX[i2] - SX[i1]
+        uy = SY[i2] - SY[i1]
+        u = racine(ux * ux + uy * uy)
+        gx = ajoute(gx, SX[i] - 0.55 * uy / u)
+        gy = ajoute(gy, SY[i] + 0.55 * ux / u)
+        dx = ajoute(dx, SX[i] + 0.55 * uy / u)
+        dy = ajoute(dy, SY[i] - 0.55 * ux / u)
+    fin
+    BX = gx
+    BY = gy
+    de i interv(m a 1)
+        BX = ajoute(BX, dx[i])
+        BY = ajoute(BY, dy[i])
+    fin
+fin
+
+# ---------------- les sons et la musique (on/off)
+fn bruit(n)
+    glob SON
+    si SON
+        son(n)
+    fin
+fin
+fn fond(n)
+    glob MUSIQUE, MORCEAU
+    MORCEAU = n
+    si MUSIQUE
+        musique(n)
+    fin
+fin
+
+# Le haut-parleur en (x, y) : des ondes si le son est allumé, une croix rouge sinon.
+fn haut_parleur(x, y)
+    glob SON
+    forme [x, x + 0.2, x + 0.45, x + 0.45, x + 0.2, x], [y - 0.1, y - 0.1, y - 0.32, y + 0.32, y + 0.1, y + 0.1] couleur "#4a5260"
+    si SON
+        de ra [0.18, 0.32]
+            de k interv(-2 a 1)
+                a1 = k * 20
+                a2 = a1 + 20
+                ligne (x + 0.4 + ra * cos(a1), y + ra * sin(a1)) a (x + 0.4 + ra * cos(a2), y + ra * sin(a2)) couleur "#4a5260"
+            fin
+        fin
+    sinon
+        ligne (x + 0.55, y - 0.2) a (x + 0.85, y + 0.2) couleur "#d0202a"
+        ligne (x + 0.55, y + 0.2) a (x + 0.85, y - 0.2) couleur "#d0202a"
+    fin
+fin
+
+# La note de musique en (x, y) : barrée de rouge si la musique est coupée.
+fn note_musique(x, y)
+    glob MUSIQUE
+    point (x - 0.25, y - 0.2) rayon 0.09 couleur "#4a5260"
+    point (x + 0.15, y - 0.1) rayon 0.09 couleur "#4a5260"
+    ligne (x - 0.17, y - 0.18) a (x - 0.17, y + 0.27) couleur "#4a5260"
+    ligne (x + 0.23, y - 0.08) a (x + 0.23, y + 0.37) couleur "#4a5260"
+    forme [x - 0.17, x + 0.23, x + 0.23, x - 0.17], [y + 0.27, y + 0.37, y + 0.27, y + 0.17] couleur "#4a5260"
+    si non MUSIQUE
+        ligne (x - 0.4, y - 0.35) a (x + 0.4, y + 0.45) couleur "#d0202a"
+    fin
+fin
+
+# Un clic sur la note ou le haut-parleur ? On bascule le réglage et on renvoie vrai.
+fn reglage(p)
+    glob SON, MUSIQUE, MORCEAU
+    si p[1] >= -1.6 et p[1] <= -0.4 et p[2] >= -1.3 et p[2] <= -0.2
+        MUSIQUE = non MUSIQUE
+        si MUSIQUE
+            musique(MORCEAU)
+        sinon
+            musique("")
+        fin
+        ret vrai
+    fin
+    si p[1] >= 18.7 et p[1] <= 19.9 et p[2] >= -1.3 et p[2] <= -0.3
+        SON = non SON
+        bruit("clic")
+        ret vrai
+    fin
+    ret faux
+fin
+
+# ---------------- le dessin
+# Le fond (toujours le même : la fenêtre garde la même échelle), les réglages.
+fn table()
+    forme [-1.8, 20.1, 20.1, -1.8], [-1.4, -1.4, 9.8, 9.8] couleur "#f7f3ea"
+    note_musique(-1.0, -0.8)
+    haut_parleur(18.9, -0.8)
+fin
+
+# Le dé, centré en (x, y), qui montre v.
+fn dessine_de(x, y, v)
+    forme [x - 0.45, x + 0.45, x + 0.45, x - 0.45], [y - 0.45, y - 0.45, y + 0.45, y + 0.45] couleur "blanc" bord "#555555"
+    d = 0.24
+    si v == 1 ou v == 3 ou v == 5
+        point (x, y) rayon 0.08 couleur "#222222"
+    fin
+    si v >= 2
+        point (x - d, y + d) rayon 0.08 couleur "#222222"
+        point (x + d, y - d) rayon 0.08 couleur "#222222"
+    fin
+    si v >= 4
+        point (x + d, y + d) rayon 0.08 couleur "#222222"
+        point (x - d, y - d) rayon 0.08 couleur "#222222"
+    fin
+    si v == 6
+        point (x - d, y) rayon 0.08 couleur "#222222"
+        point (x + d, y) rayon 0.08 couleur "#222222"
+    fin
+fin
+
+# ---------------- le décor : la mer à gauche, la campagne au milieu, la ville à droite
+fn arbre(x, y, t)
+    ligne (x, y) a (x, y + 0.25 * t) couleur "#7a5230"
+    point (x, y + 0.35 * t) rayon 0.25 * t couleur "#3f8f3a"
+    point (x - 0.08 * t, y + 0.42 * t) rayon 0.12 * t couleur "#5cb34f"
+fin
+
+fn immeuble(x, l, h, c)
+    forme [x, x + l, x + l, x], [9.15 - h - 0.6, 9.15 - h - 0.6, 8.55, 8.55] couleur c
+fin
+
+fn voilier(x, y)
+    forme [x - 0.35, x + 0.35, x + 0.25, x - 0.25], [y, y, y - 0.15, y - 0.15] couleur "#8d5a2b"
+    forme [x, x, x + 0.3], [y + 0.05, y + 0.65, y + 0.05] couleur "blanc"
+    forme [x - 0.04, x - 0.04, x - 0.28], [y + 0.05, y + 0.5, y + 0.05] couleur "#e74c3c"
+fin
+
+fn parasol(x, y, c)
+    ligne (x, y) a (x, y + 0.35) couleur "#555555"
+    forme [x - 0.3, x + 0.3, x], [y + 0.35, y + 0.35, y + 0.55] couleur c
+fin
+
+# Le nom d'une région, en blanc sur une plaque sombre, lisible sur la photo.
+fn plaque(x, y, t)
+    l = taille(t) * 0.1 + 0.1
+    forme [x - l, x + l, x + l, x - l], [y - 0.13, y - 0.13, y + 0.32, y + 0.32] couleur "#0e2a4f"
+    ecris (x, y) t taille 0.3 couleur "blanc"
+fin
+
+# Le décor en photo : la mer à Hossegor, la campagne du pays d'Auge et la ville de Lyon, vues d'avion.
+# Pour jouer sur un autre plateau, remplacer l'image (13,4 × 8,9 cm : 1608 × 1068 points).
+fn decor_photo()
+    glob PLATEAU
+    forme [-0.26, 13.26, 13.26, -0.26], [-0.26, -0.26, 8.76, 8.76] couleur "#8d6e3f"
+    image (6.5, 4.25) PLATEAU largeur 13.4 hauteur 8.9
+    plaque(0.65, 4.3, "LA MER")
+    plaque(7.2, 8.25, "LA CAMPAGNE")
+    plaque(11.05, 4.6, "LA VILLE")
+    ecris (11.9, -0.5) "Photos : IGN" taille 0.18 couleur "gris"
+fin
+
+# Le décor dessiné, si la photo n'est pas à côté du programme
+fn decor()
+    forme [-0.2, 13.2, 13.2, -0.2], [-0.2, -0.2, 8.7, 8.7] couleur "#bfe39a" bord "#8fb873"
+    # la mer et sa plage, le long d'une côte découpée
+    forme [-0.2, 3.9, 3.5, 4.1, 3.4, 3.8, 3.3, 3.7, -0.2], [-0.2, -0.2, 1.2, 2.6, 4.0, 5.4, 6.8, 8.7, 8.7] couleur "#f2dc9b"
+    forme [-0.2, 2.9, 2.5, 3.1, 2.4, 2.8, 2.3, 2.7, -0.2], [-0.2, -0.2, 1.2, 2.6, 4.0, 5.4, 6.8, 8.7, 8.7] couleur "#4fb0e3"
+    vx = [0.5, 1.4, 0.6, 1.6, 0.7, 1.2]       # les vagues
+    vy = [1.0, 2.3, 3.6, 5.2, 6.4, 0.3]
+    de i interv(1 a taille(vx))
+        ligne (vx[i], vy[i]) a (vx[i] + 0.25, vy[i] + 0.1) couleur "#d9f1fb"
+        ligne (vx[i] + 0.25, vy[i] + 0.1) a (vx[i] + 0.5, vy[i]) couleur "#d9f1fb"
+    fin
+    voilier(0.9, 2.6)
+    voilier(0.6, 5.6)
+    parasol(3.0, 6.1, "#e74c3c")
+    parasol(2.9, 2.7, "#f1c40f")
+    # la campagne : des champs, une ferme, des arbres
+    forme [4.6, 6.0, 5.8, 4.4], [2.2, 2.4, 3.4, 3.2] couleur "#f3d36b"
+    de k interv(0 a 4)
+        ligne (4.5 + k * 0.28, 2.25 + k * 0.04) a (4.32 + k * 0.28, 3.2 + k * 0.04) couleur "#d8b445"
+    fin
+    forme [7.3, 8.4, 8.3, 7.2], [5.7, 5.8, 6.9, 6.8] couleur "#8fc96a"
+    forme [3.9, 4.7, 4.7, 3.9], [7.9, 7.9, 8.4, 8.4] couleur "#f5f0e6" bord "#8d6e63"
+    forme [3.8, 4.8, 4.3], [8.4, 8.4, 8.65] couleur "#c0392b"
+    ax = [4.3, 7.6, 5.5, 3.8, 7.9, 5.6, 8.0]  # les arbres : position et taille
+    ay = [0.2, 0.3, 4.2, 4.8, 2.6, 6.0, 7.6]
+    at = [1.0, 1.1, 0.9, 0.8, 1.0, 0.9, 0.8]
+    de i interv(1 a taille(ax))
+        arbre(ax[i], ay[i], at[i])
+    fin
+    # la ville : des immeubles en haut, des rues et des maisons
+    forme [8.9, 13.2, 13.2, 8.9], [-0.2, -0.2, 8.7, 8.7] couleur "#d5d8dc"
+    immeuble(9.0, 0.7, 1.0, "#a3b1c2")
+    immeuble(9.8, 0.6, 1.6, "#c8a27a")
+    immeuble(10.5, 0.8, 0.8, "#8e9eb3")
+    immeuble(11.4, 0.6, 1.4, "#b38f8f")
+    immeuble(12.1, 1.0, 1.1, "#9fb6a0")
+    ligne (8.9, 2.75) a (13.2, 2.75) couleur "#9aa0a6"
+    ligne (11.4, -0.2) a (11.4, 2.75) couleur "#9aa0a6"
+    mx = [9.1, 12.4, 8.95, 12.6, 10.0]        # les maisons
+    my = [0.1, 1.6, 4.0, 6.6, 5.6]
+    de i interv(1 a taille(mx))
+        x = mx[i]
+        y = my[i]
+        forme [x, x + 0.5, x + 0.5, x], [y, y, y + 0.45, y + 0.45] couleur "#f0e3c8" bord "#8d6e63"
+        forme [x - 0.05, x + 0.55, x + 0.25], [y + 0.45, y + 0.45, y + 0.7] couleur "#a0522d"
+    fin
+    ecris (1.2, 4.3) "LA MER" taille 0.3 couleur "#1d6fa3"
+    ecris (6.6, 8.3) "LA CAMPAGNE" taille 0.3 couleur "#3d7a2a"
+    ecris (10.9, 4.6) "LA VILLE" taille 0.3 couleur "#555b63"
+fin
+
+# ---------------- les pions : une voiture, une étoile, un cœur, un bonhomme (t : la taille)
+fn pion(j, x, y, t)
+    glob COULEURS
+    c = COULEURS[j]
+    f = melange(c, "#000000", 0.45)      # un bord plus foncé
+    si j == 1                            # la voiture
+        forme [x - 0.18 * t, x + 0.18 * t, x + 0.18 * t, x + 0.1 * t, x + 0.05 * t, x - 0.08 * t, x - 0.13 * t, x - 0.18 * t], [y - 0.05 * t, y - 0.05 * t, y + 0.04 * t, y + 0.05 * t, y + 0.13 * t, y + 0.13 * t, y + 0.05 * t, y + 0.04 * t] couleur c bord f
+        forme [x - 0.07 * t, x + 0.03 * t, x + 0.07 * t, x - 0.11 * t], [y + 0.11 * t, y + 0.11 * t, y + 0.055 * t, y + 0.055 * t] couleur "#d6ecff"
+        point (x - 0.1 * t, y - 0.06 * t) rayon 0.05 * t couleur "#222222"
+        point (x + 0.1 * t, y - 0.06 * t) rayon 0.05 * t couleur "#222222"
+        point (x - 0.1 * t, y - 0.06 * t) rayon 0.02 * t couleur "#bbbbbb"
+        point (x + 0.1 * t, y - 0.06 * t) rayon 0.02 * t couleur "#bbbbbb"
+    fin
+    si j == 2                            # l'étoile à 5 branches
+        xs = []
+        ys = []
+        de k interv(0 a 9)
+            ra = 0.19 * t
+            si k % 2 == 1                # une pointe sur deux est rentrée
+                ra = 0.08 * t
+            fin
+            xs = ajoute(xs, x + ra * cos(90 + k * 36))
+            ys = ajoute(ys, y + ra * sin(90 + k * 36))
+        fin
+        forme xs, ys couleur c bord f
+        point (x - 0.03 * t, y + 0.03 * t) rayon 0.03 * t couleur "#ffffff"
+    fin
+    si j == 3                            # le cœur (courbe du cœur, 24 points)
+        xs = []
+        ys = []
+        de k interv(0 a 23)
+            a = k * 15
+            s = sin(a)
+            xs = ajoute(xs, x + 0.0115 * t * 16 * s * s * s)
+            ys = ajoute(ys, y + 0.0115 * t * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)))
+        fin
+        forme xs, ys couleur c bord f
+        point (x - 0.08 * t, y + 0.07 * t) rayon 0.03 * t couleur "#ffffff"
+    fin
+    si j == 4                            # le bonhomme (un pion de jeu, avec sa tête)
+        forme [x - 0.13 * t, x + 0.13 * t, x + 0.13 * t, x - 0.13 * t], [y - 0.19 * t, y - 0.19 * t, y - 0.13 * t, y - 0.13 * t] couleur c bord f
+        forme [x - 0.1 * t, x + 0.1 * t, x + 0.04 * t, x - 0.04 * t], [y - 0.13 * t, y - 0.13 * t, y + 0.06 * t, y + 0.06 * t] couleur c bord f
+        point (x, y + 0.1 * t) rayon 0.075 * t couleur f
+        point (x, y + 0.1 * t) rayon 0.06 * t couleur c
+        point (x - 0.02 * t, y + 0.12 * t) rayon 0.02 * t couleur "#ffffff"
+    fin
+fin
+
+# Une petite flèche en (x, y) dans la direction (dx, dy) : le sens de la marche.
+fn fleche(x, y, dx, dy)
+    forme [x + 0.1 * dx, x - 0.07 * dx - 0.09 * dy, x - 0.07 * dx + 0.09 * dy], [y + 0.1 * dy, y - 0.07 * dy + 0.09 * dx, y - 0.07 * dy - 0.09 * dx] couleur "#8d6e3f"
+fin
+
+# Le plateau : le décor, la route, le départ, les 40 cases rondes et les flèches entre elles.
+fn plateau()
+    glob TYPES, LIBELLES, TEINTES, RC, BX, BY, PHOTO
+    si PHOTO
+        decor_photo()
+    sinon
+        decor()
+    fin
+    forme BX, BY couleur "#f6ecd2" bord "#c4a86e"
+    de k interv(0 a 39)
+        ux = case_x(k + 1) - case_x(k)
+        uy = case_y(k + 1) - case_y(k)
+        u = racine(ux * ux + uy * uy)
+        fleche((case_x(k) + case_x(k + 1)) / 2, (case_y(k) + case_y(k + 1)) / 2, ux / u, uy / u)
+    fin
+    x0 = case_x(0)
+    y0 = case_y(0)
+    forme [x0 - 0.55, x0 + 0.55, x0 + 0.55, x0 - 0.55], [y0 - 0.35, y0 - 0.35, y0 + 0.35, y0 + 0.35] couleur "#ffffff" bord "#8d6e3f"
+    ecris (x0, y0 - 0.06) "DÉPART" taille 0.19 couleur "#5d4037"
+    de k interv(1 a 40)
+        x = case_x(k)
+        y = case_y(k)
+        rk = RC
+        si k == 40
+            rk = 0.58
+        fin
+        point (x + 0.03, y - 0.04) rayon rk + 0.03 couleur "#9e8f6a"
+        point (x, y) rayon rk + 0.03 couleur "#ffffff"
+        point (x, y) rayon rk - 0.02 couleur TEINTES[TYPES[k]]
+        ecris (x, y - 0.06) LIBELLES[TYPES[k]] taille 0.13 couleur "#333333"
+        ecris (x, y + 0.15) texte(k) taille 0.15 couleur "#555555"
+    fin
+fin
+
+# La fiche du joueur j, à droite : métier, salaire, argent, état.
+fn fiche(j)
+    glob NB, ORDI, COULEURS, METIERS, METIER, ARGENT, CONGES, JOUEUR, FINI, RANG
+    cy = 7.8 - (j - 1) * 1.3
+    fondf = "#ffffff"
+    bordf = "#bbbbbb"
+    si j == JOUEUR et non FINI
+        fondf = "#fff8e1"
+        bordf = "#e0a800"
+    fin
+    forme [14.0, 19.6, 19.6, 14.0], [cy - 0.58, cy - 0.58, cy + 0.58, cy + 0.58] couleur fondf bord bordf
+    pion(j, 14.45, cy + 0.15, 1.6)
+    titre = nom(j)
+    si ORDI[j] == 1
+        titre = titre + " (ordinateur)"
+    fin
+    ecris (16.8, cy + 0.2) titre taille 0.3
+    si METIER[j] == 0
+        m = "Au chômage"
+    sinon
+        m = METIERS[METIER[j]] + " · " + euros(salaire(j)) + " par mois"
+    fin
+    ecris (16.8, cy - 0.1) m taille 0.22 couleur "#555555"
+    e = euros(ARGENT[j])
+    si CONGES[j] > 0
+        e = e + " · en congés (" + texte(CONGES[j]) + ")"
+    fin
+    c = "#333333"
+    si ARGENT[j] < 0
+        c = "#c62828"
+        e = e + " · à découvert"
+    fin
+    ecris (16.8, cy - 0.42) e taille 0.24 couleur c
+    si FINI
+        r = texte(RANG[j]) + "e"
+        si RANG[j] == 1
+            r = "1er"
+        fin
+        ecris (19.15, cy + 0.2) r taille 0.3 couleur "#b8860b"
+    fin
+fin
+
+# Tout l'écran.
+fn dessine()
+    glob NB, POS, COULEURS, JOUEUR, MSG, DETAIL, CONSEIL, DE
+    efface()
+    table()
+    plateau()
+    ox = [-0.2, 0.2, -0.2, 0.2]          # chaque pion a sa place dans la case
+    oy = [-0.16, -0.16, 0.2, 0.2]
+    de j interv(1 a NB)
+        x = case_x(POS[j]) + ox[j]
+        y = case_y(POS[j]) + oy[j]
+        si j == JOUEUR
+            point (x, y) rayon 0.3 couleur "#fffbe6"
+        fin
+        pion(j, x, y, 1.4)
+    fin
+    de j interv(1 a NB)
+        fiche(j)
+    fin
+    dessine_de(16.8, 1.0, DE)
+    ecris (9.15, 9.35) MSG taille 0.4
+    ecris (9.15, 8.95) DETAIL taille 0.27 couleur "#444444"
+    ecris (6.5, -0.85) CONSEIL taille 0.3 couleur "gris"
+    montre()
+fin
+
+# Attend un clic pour continuer (les clics sur la note et le haut-parleur les basculent).
+fn attendre_clic()
+    p = clic()
+    tq reglage(p)
+        dessine()
+        p = clic()
+    fin
+fin
+
+# Le dé roule un instant, puis s'arrête : renvoie le résultat (de 1 à 6).
+fn lancer_de()
+    glob DE, PAUSE
+    de k interv(1 a 6)
+        DE = alea(1, 6)
+        bruit("clic")
+        dessine()
+        attends(PAUSE * 0.07)
+    fin
+    DE = alea(1, 6)
+    dessine()
+    ret DE
+fin
+
+# ---------------- le menu : nombre de joueurs, humain ou ordinateur pour chacun
+fn bouton(x1, x2, y1, y2, libelle, actif)
+    c = "#d7d2c8"
+    tc = "#888888"
+    si actif
+        c = "#5d4037"
+        tc = "blanc"
+    fin
+    forme [x1, x2, x2, x1], [y1, y1, y2, y2] couleur c bord "#5d4037"
+    ecris ((x1 + x2) / 2, y1 + (y2 - y1) * 0.3) libelle taille 0.3 couleur tc
+fin
+
+# ---------------- les noms : clavier à l'écran, fichier des noms
+CLAVIER = ["A", "Z", "E", "R", "T", "Y", "U", "I", "O", "P", "Q", "S", "D", "F", "G", "H", "J", "K", "L", "M",
+           "W", "X", "C", "V", "B", "N", "É", "È", "Ç", "-"]
+MINUSCULES = ["a", "z", "e", "r", "t", "y", "u", "i", "o", "p", "q", "s", "d", "f", "g", "h", "j", "k", "l", "m",
+              "w", "x", "c", "v", "b", "n", "é", "è", "ç", "-"]
+
+# Le coin bas-gauche de la touche n° k (10 touches par rangée).
+fn touche_x(k)
+    ret 4.4 + (k - 1 - entier((k - 1) / 10) * 10) * 0.97
+fin
+fn touche_y(k)
+    ret 5.2 - entier((k - 1) / 10) * 0.9
+fin
+
+# La dernière lettre d'un texte ("" s'il est vide).
+fn derniere(t)
+    ret morceau(t, taille(t), taille(t))
+fin
+
+# Demande le nom du joueur j avec un clavier à l'écran ; actuel : le nom déjà connu (modifiable).
+fn demander_nom(j, actuel)
+    glob CLAVIER, MINUSCULES
+    nom_tape = actuel
+    tq vrai
+        efface()
+        table()
+        pion(j, 5.0, 7.45, 2.2)
+        ecris (9.15, 7.3) "Joueur " + texte(j) + " : quel est ton nom ?" taille 0.5
+        forme [5.4, 12.9, 12.9, 5.4], [6.1, 6.1, 6.9, 6.9] couleur "blanc" bord "#5d4037"
+        ecris (9.15, 6.35) nom_tape + "_" taille 0.45
+        de k interv(1 a 30)
+            x = touche_x(k)
+            y = touche_y(k)
+            forme [x, x + 0.85, x + 0.85, x], [y, y, y + 0.72, y + 0.72] couleur "#fffaf0" bord "#8d6e63"
+            ecris (x + 0.425, y + 0.2) CLAVIER[k] taille 0.34
+        fin
+        bouton(4.4, 7.9, 2.4, 3.1, "Espace", vrai)
+        bouton(8.1, 10.5, 2.4, 3.1, "Effacer", vrai)
+        bouton(10.7, 13.95, 2.4, 3.1, "Valider", taille(nom_tape) > 0)
+        ecris (9.15, 1.5) "Le nom est gardé pour les prochaines parties" taille 0.28 couleur "gris"
+        p = clic()
+        si non reglage(p)
+            x = p[1]
+            y = p[2]
+            de k interv(1 a 30)
+                si x >= touche_x(k) et x <= touche_x(k) + 0.85 et y >= touche_y(k) et y <= touche_y(k) + 0.72 et taille(nom_tape) < 12
+                    # une majuscule au début du nom et après un espace ou un tiret
+                    si nom_tape == "" ou contient([" ", "-"], derniere(nom_tape))
+                        nom_tape = nom_tape + CLAVIER[k]
+                    sinon
+                        nom_tape = nom_tape + MINUSCULES[k]
+                    fin
+                    bruit("clic")
+                fin
+            fin
+            si y >= 2.4 et y <= 3.1
+                si x >= 4.4 et x <= 7.9 et taille(nom_tape) > 0 et taille(nom_tape) < 12 et derniere(nom_tape) != " "
+                    nom_tape = nom_tape + " "
+                    bruit("clic")
+                fin
+                si x >= 8.1 et x <= 10.5 et taille(nom_tape) > 0
+                    nom_tape = morceau(nom_tape, 1, taille(nom_tape) - 1)    # sans la dernière lettre
+                    bruit("clic")
+                fin
+                si x >= 10.7 et x <= 13.95 et taille(nom_tape) > 0
+                    si derniere(nom_tape) == " "                             # pas d'espace à la fin
+                        nom_tape = morceau(nom_tape, 1, taille(nom_tape) - 1)
+                    fin
+                    bruit("bip")
+                    ret nom_tape
+                fin
+            fin
+        fin
+    fin
+fin
+
+# Relit les noms et les réglages de la dernière fois (s'il y en a) : 4 noms, le nombre de joueurs,
+# puis pour chaque joueur 1 (ordinateur) ou 0 (humain).
+fn lire_noms()
+    glob HUMAINS, NB, ORDI, FICHIER_NOMS
+    essaie
+        l = lignes(lis_fichier(FICHIER_NOMS))
+        de k interv(1 a 4)
+            si k <= taille(l)
+                HUMAINS[k] = l[k]
+            fin
+        fin
+        si taille(l) >= 6
+            n = entier(l[5])
+            si n >= 2 et n <= 4
+                NB = n
+            fin
+            r = l[6]
+            si taille(r) == 4
+                de k interv(1 a 4)
+                    ORDI[k] = entier(r[k])
+                fin
+            fin
+        fin
+    sinon
+        NB = 2                           # pas encore de fichier : les réglages de départ
+    fin
+fin
+
+fn garder_noms()
+    glob HUMAINS, NB, ORDI, FICHIER_NOMS
+    t = ""
+    de k interv(1 a 4)
+        t = t + HUMAINS[k] + "\n"
+    fin
+    t = t + texte(NB) + "\n"
+    de k interv(1 a 4)
+        t = t + texte(ORDI[k])
+    fin
+    ecris_fichier(FICHIER_NOMS, t + "\n")
+fin
+
+# ---------------- le menu : nombre de joueurs, humain ou ordinateur, le nom de chacun
+fn menu()
+    glob NB, ORDI, HUMAINS
+    tq vrai
+        efface()
+        table()
+        ecris (9.1, 7.3) "Quarante trimestres" taille 0.65
+        ecris (9.1, 6.65) "Chaque case est un trimestre : le premier à la retraite (case 40) arrête la partie." taille 0.26 couleur "#555555"
+        ecris (9.1, 6.3) "Chacun tire un métier au sort. Le joueur le plus riche gagne." taille 0.26 couleur "#555555"
+        ecris (6.9, 5.4) "Nombre de joueurs" taille 0.32
+        de n interv(2 a 4)
+            x = 9.3 + (n - 2) * 1.3
+            bouton(x - 0.5, x + 0.5, 5.2, 5.9, texte(n), n == NB)
+        fin
+        de k interv(1 a 4)
+            y = 4.55 - (k - 1) * 0.75
+            actif = k <= NB
+            si actif
+                pion(k, 5.6, y, 1.6)
+            fin
+            qui = "prénom tiré au sort"
+            si ORDI[k] == 0
+                qui = HUMAINS[k]
+                si qui == ""
+                    qui = "(nom à taper)"
+                fin
+            fin
+            c = "#333333"
+            si non actif
+                c = "#bbbbbb"
+            fin
+            ecris (7.6, y - 0.1) qui taille 0.3 couleur c
+            l = "Humain"
+            si ORDI[k] == 1
+                l = "Ordinateur"
+            fin
+            bouton(9.2, 11.6, y - 0.27, y + 0.28, l, actif)
+            si actif et ORDI[k] == 0
+                bouton(11.8, 13.4, y - 0.27, y + 0.28, "Nom", vrai)
+            fin
+        fin
+        bouton(7.6, 10.6, 1.15, 1.85, "Commencer", vrai)
+        ecris (9.1, 0.6) "Cliquez sur les choix, puis sur Commencer" taille 0.28 couleur "gris"
+        p = clic()
+        si non reglage(p)
+            x = p[1]
+            y = p[2]
+            si y >= 5.2 et y <= 5.9
+                de n interv(2 a 4)
+                    si abs(x - (9.3 + (n - 2) * 1.3)) <= 0.5
+                        NB = n
+                        bruit("clic")
+                    fin
+                fin
+            fin
+            de k interv(1 a NB)
+                yk = 4.55 - (k - 1) * 0.75
+                si y >= yk - 0.27 et y <= yk + 0.28
+                    si x >= 9.2 et x <= 11.6
+                        ORDI[k] = 1 - ORDI[k]
+                        bruit("clic")
+                    fin
+                    si x >= 11.8 et x <= 13.4 et ORDI[k] == 0
+                        bruit("clic")
+                        HUMAINS[k] = demander_nom(k, HUMAINS[k])
+                        garder_noms()
+                    fin
+                fin
+            fin
+            si x >= 7.6 et x <= 10.6 et y >= 1.15 et y <= 1.85
+                bruit("clic")
+                de k interv(1 a NB)              # les humains sans nom le tapent maintenant
+                    si ORDI[k] == 0 et HUMAINS[k] == ""
+                        HUMAINS[k] = demander_nom(k, "")
+                    fin
+                fin
+                garder_noms()
+                ret 0
+            fin
+        fin
+    fin
+fin
+
+# ---------------- la partie
+fn nouvelle_partie()
+    glob NB, POS, ARGENT, METIER, CONGES, METIERS, JOUEUR, FINI, MSG, DETAIL, CONSEIL
+    glob NOMS, HUMAINS, ORDI, FILLES, GARCONS, PIONS
+    de j interv(1 a 4)
+        POS[j] = 0
+        CONGES[j] = 0
+        METIER[j] = alea(1, taille(METIERS))
+        ARGENT[j] = salaire(j)
+    fin
+    de j interv(1 a 4)                   # d'abord les noms des joueurs humains
+        NOMS[j] = ""
+        si ORDI[j] == 0
+            NOMS[j] = HUMAINS[j]
+        fin
+    fin
+    de j interv(1 a 4)                   # puis un prénom au hasard, pas encore pris, pour les ordinateurs
+        tq NOMS[j] == ""
+            si alea(1, 2) == 1
+                n = FILLES[alea(1, taille(FILLES))]
+            sinon
+                n = GARCONS[alea(1, taille(GARCONS))]
+            fin
+            si non contient(NOMS, n)
+                NOMS[j] = n
+            fin
+        fin
+    fin
+    de j interv(1 a NB)
+        affl nom(j), " (", PIONS[j], ") tire le métier : ", METIERS[METIER[j]], " (", euros(salaire(j)), " par mois)"
+    fin
+    JOUEUR = 1
+    FINI = faux
+    MSG = "Les métiers sont tirés au sort"
+    DETAIL = "Chacun commence avec un mois de salaire"
+    CONSEIL = ""
+fin
+
+# Les dépenses courantes d'un mois (loyer, courses, factures) pour le joueur j.
+fn charges(j)
+    glob CHARGES_FIXES, CHARGES_TAUX
+    ret CHARGES_FIXES + entier(salaire(j) * CHARGES_TAUX / 100)
+fin
+
+# Le pion du joueur j avance de d cases, une à une. Une case SALAIRE atteinte ou dépassée
+# rapporte 3 mois de salaire, moins 3 mois de dépenses courantes. Renvoie le total gagné ou perdu,
+# et compte les cases SALAIRE passées dans SALAIRES_PASSES.
+fn avancer(j, d)
+    glob POS, ARGENT, PAUSE, TYPES, SALAIRES_PASSES, SONS_PIONS
+    gains = 0
+    SALAIRES_PASSES = 0
+    k = 0
+    tq k < d et POS[j] < 40
+        POS[j] = POS[j] + 1
+        k = k + 1
+        si TYPES[POS[j]] == 1 et salaire(j) > 0
+            g = 3 * (salaire(j) - charges(j))
+            gains = gains + g
+            ARGENT[j] = ARGENT[j] + g
+            SALAIRES_PASSES = SALAIRES_PASSES + 1
+            bruit("bip")
+        sinon
+            bruit(SONS_PIONS[j])
+        fin
+        dessine()
+        attends(PAUSE * 0.2)
+    fin
+    ret gains
+fin
+
+# L'effet de la case où le joueur j s'est arrêté ; renvoie l'explication.
+fn effet_case(j)
+    glob POS, ARGENT, METIER, CONGES, METIERS, TYPES, CARTES, MONTANTS
+    glob IMPOT_TAUX, CREDIT, AGIOS, AMENDE, VOITURE, SANTE, VACANCES
+    t = TYPES[POS[j]]
+    si t == 1
+        si salaire(j) == 0
+            ret "Au chômage : pas de salaire"
+        fin
+        ret ""
+    fin
+    si t == 2
+        p = entier(salaire(j) * IMPOT_TAUX / 100)
+        ARGENT[j] = ARGENT[j] - p
+        bruit("toc")
+        ret "Impôts : " + somme(-p) + " (" + texte(IMPOT_TAUX) + " % d'un mois de salaire)"
+    fin
+    si t == 3
+        e = "Banque : remboursement du crédit " + somme(-CREDIT)
+        p = CREDIT
+        si ARGENT[j] < 0
+            a = entier(-ARGENT[j] * AGIOS / 100)
+            p = p + a
+            e = e + ", agios du découvert " + somme(-a)
+        fin
+        ARGENT[j] = ARGENT[j] - p
+        bruit("toc")
+        ret e
+    fin
+    si t == 4
+        n = lancer_de()
+        CONGES[j] = n
+        ARGENT[j] = ARGENT[j] - VACANCES
+        ret "Congés : le dé fait " + texte(n) + ", " + nom(j) + " passe " + texte(n) + " tour(s) ; vacances " + somme(-VACANCES)
+    fin
+    si t == 9
+        ARGENT[j] = ARGENT[j] - VOITURE
+        bruit("toc")
+        ret "Voiture : entretien et réparation " + somme(-VOITURE)
+    fin
+    si t == 10
+        ARGENT[j] = ARGENT[j] - SANTE
+        bruit("toc")
+        ret "Santé : dentiste et lunettes " + somme(-SANTE)
+    fin
+    si t == 5
+        ARGENT[j] = ARGENT[j] - AMENDE
+        bruit("erreur")
+        ret "Excès de vitesse : amende de " + euros(AMENDE)
+    fin
+    si t == 6
+        si METIER[j] == 0
+            ret "Chômage : déjà sans emploi"
+        fin
+        e = "Chômage : " + nom(j) + " perd son emploi de " + METIERS[METIER[j]] + " (examen : 5 ou 6 au dé)"
+        METIER[j] = 0
+        bruit("erreur")
+        ret e
+    fin
+    si t == 7
+        k = alea(1, taille(CARTES))
+        ARGENT[j] = ARGENT[j] + MONTANTS[k]
+        si MONTANTS[k] > 0
+            bruit("bip")
+        sinon
+            bruit("toc")
+        fin
+        ret "Carte chance : " + CARTES[k] + " " + somme(MONTANTS[k])
+    fin
+    ret ""
+fin
+
+# Le tour du joueur JOUEUR.
+fn tour()
+    glob JOUEUR, ORDI, POS, ARGENT, METIER, CONGES, METIERS, TYPES, LIBELLES
+    glob MSG, DETAIL, CONSEIL, FINI, PAUSE, PRIME_RETRAITE, SALAIRES_PASSES
+    j = JOUEUR
+    si CONGES[j] > 0
+        CONGES[j] = CONGES[j] - 1
+        MSG = nom(j) + " est en congés"
+        DETAIL = "Encore " + texte(CONGES[j]) + " tour(s) après celui-ci"
+        si CONGES[j] == 0
+            DETAIL = "Dernier tour de congés"
+        fin
+        CONSEIL = ""
+        affl MSG, " : ", DETAIL
+        dessine()
+        attends(PAUSE * 1.2)
+        ret 0
+    fin
+    MSG = "Au tour de " + nom(j)
+    si METIER[j] == 0
+        CONSEIL = "Au chômage : examen, il faut 5 ou 6 pour retrouver un emploi"
+    sinon
+        CONSEIL = "Cliquez pour lancer le dé"
+    fin
+    si ORDI[j] == 1
+        CONSEIL = "L'ordinateur lance le dé…"
+        dessine()
+        attends(PAUSE * 0.8)
+    sinon
+        dessine()
+        attendre_clic()
+    fin
+    CONSEIL = ""
+    d = lancer_de()
+    si METIER[j] == 0
+        si d >= 5
+            METIER[j] = alea(1, taille(METIERS))
+            MSG = nom(j) + " réussit l'examen avec un " + texte(d)
+            DETAIL = "Nouveau métier : " + METIERS[METIER[j]] + " (" + euros(salaire(j)) + " par mois)"
+            affl MSG, " : ", DETAIL
+            bruit("bip")
+            dessine()
+            attends(PAUSE * 1.2)
+        sinon
+            MSG = nom(j) + " rate l'examen avec un " + texte(d)
+            DETAIL = "Il faut 5 ou 6 : " + nom(j) + " reste sur place"
+            affl MSG, " : ", DETAIL
+            bruit("erreur")
+            dessine()
+            attends(PAUSE * 1.2)
+            ret 0
+        fin
+    fin
+    MSG = nom(j) + " fait " + texte(d)
+    DETAIL = ""
+    gains = avancer(j, d)
+    si POS[j] >= 40
+        ARGENT[j] = ARGENT[j] + PRIME_RETRAITE
+        MSG = nom(j) + " part à la retraite !"
+        DETAIL = "Prime de départ " + somme(PRIME_RETRAITE) + " : la partie est finie"
+        affl MSG, " ", DETAIL
+        FINI = vrai
+        ret 0
+    fin
+    e = ""
+    si SALAIRES_PASSES > 0
+        n = 3 * SALAIRES_PASSES
+        e = "Salaire " + euros(n * salaire(j)) + " − dépenses courantes " + euros(n * charges(j)) + " = " + somme(gains)
+    fin
+    f = effet_case(j)
+    si f != ""
+        si e != ""
+            e = e + " · "
+        fin
+        e = e + f
+    fin
+    MSG = nom(j) + " fait " + texte(d) + " : case " + texte(POS[j]) + ", " + LIBELLES[TYPES[POS[j]]]
+    DETAIL = e
+    affl MSG, " — ", DETAIL
+    dessine()
+    attends(PAUSE * 1.5)
+    ret 0
+fin
+
+# Fin de partie : classement du plus riche au moins riche.
+fn fin_partie()
+    glob NB, ARGENT, RANG, ORDI, MSG, DETAIL, CONSEIL
+    de j interv(1 a NB)
+        RANG[j] = 0
+    fin
+    de r interv(1 a NB)
+        m = 0
+        de j interv(1 a NB)
+            si RANG[j] == 0
+                si m == 0
+                    m = j
+                sinon
+                    si ARGENT[j] > ARGENT[m]
+                        m = j
+                    fin
+                fin
+            fin
+        fin
+        RANG[m] = r
+        affl r, ". ", nom(m), " : ", euros(ARGENT[m])
+        si r == 1
+            g = m
+        fin
+    fin
+    MSG = nom(g) + " gagne avec " + euros(ARGENT[g]) + " !"
+    CONSEIL = "Cliquez pour revenir au menu"
+    affl MSG
+    humain = faux
+    de j interv(1 a NB)
+        si ORDI[j] == 0
+            humain = vrai
+        fin
+    fin
+    si ORDI[g] == 1 et humain
+        bruit("defaite")
+    sinon
+        bruit("victoire")
+    fin
+    dessine()
+fin
+
+construire_parcours()
+lire_noms()
+fenetre(1150, 680)
+affl "=== Quarante trimestres ==="
+tq vrai
+    fond("joyeuse")
+    menu()
+    fond("calme")
+    nouvelle_partie()
+    dessine()
+    attends(PAUSE * 1.5)
+    tq non FINI
+        tour()
+        si non FINI
+            JOUEUR = JOUEUR + 1
+            si JOUEUR > NB
+                JOUEUR = 1
+            fin
+        fin
+    fin
+    fin_partie()
+    attendre_clic()
+fin

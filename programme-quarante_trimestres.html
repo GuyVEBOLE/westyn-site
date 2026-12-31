@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Quarante trimestres — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Quarante trimestres » (1095 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-quarante_trimestres.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Quarante trimestres — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Quarante trimestres » (1095 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-quarante_trimestres.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#quarante_trimestres">Galerie</a> ›</p>
+  <h1>Quarante trimestres</h1>
+  <p class="chapeau">Le programme complet : 1095 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/quarante_trimestres.jpg"><img class="apercu-prog" src="images/quarante_trimestres.jpg" alt="Quarante trimestres"></a>
+  <p class="actions"><a class="bouton" href="programmes/quarante_trimestres.wy" download>Télécharger quarante_trimestres.wy</a>
+  <a class="bouton clair" href="galerie.html#quarante_trimestres">Retour à la galerie</a></p>
+  <p>À mettre dans le même dossier que le programme : <a href="programmes/quarante_trimestres_plateau.jpg" download>quarante_trimestres_plateau.jpg</a>.</p>
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run quarante_trimestres.wy</code> ; pour en faire un programme autonome : <code>wy build quarante_trimestres.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># QUARANTE TRIMESTRES — un jeu de parcours jusqu&#x27;à la retraite, de 2 à 4 joueurs (humains ou ordinateur).</span>
+<span class="com"># Lancer :  wy run exemples/quarante_trimestres.wy</span>
+<span class="com">#</span>
+<span class="com"># Règles :</span>
+<span class="com"># - Chaque joueur tire un métier au sort et commence avec un mois de salaire.</span>
+<span class="com"># - À son tour, on lance le dé et on avance d&#x27;autant de cases. Le plateau a 40 cases : 40 trimestres.</span>
+<span class="com"># - Les cases : SALAIRE (une sur cinq, en s&#x27;y arrêtant ou en la dépassant : 3 mois de salaire, moins</span>
+<span class="com">#   les dépenses courantes du trimestre : loyer, courses, factures), IMPÔTS, BANQUE (remboursement du</span>
+<span class="com">#   crédit, plus des agios si l&#x27;on est à découvert), VOITURE (entretien, réparation), SANTÉ, AMENDE</span>
+<span class="com">#   (excès de vitesse), CONGÉS (on relance le dé et on passe autant de tours ; les vacances coûtent),</span>
+<span class="com">#   CHÔMAGE (on perd son emploi : à chaque tour, un examen au dé, 5 ou 6 pour retrouver un métier et</span>
+<span class="com">#   repartir), CHANCE (une carte, plus souvent mauvaise que bonne).</span>
+<span class="com"># - Le premier qui arrive à la retraite (case 40) arrête la partie et touche une prime.</span>
+<span class="com">#   Le joueur le plus riche gagne.</span>
+<span class="com"># Le parcours va de la ville à la mer, en passant par la campagne.</span>
+<span class="com"># Chaque joueur humain tape son nom (clavier à l&#x27;écran) ; il est gardé d&#x27;une partie à l&#x27;autre dans</span>
+<span class="com"># le fichier quarante_trimestres_noms.txt, à côté du programme. Les ordinateurs reçoivent un prénom</span>
+<span class="com"># tiré au sort. Chaque pion (voiture, étoile, cœur, bonhomme) a son propre bruit quand il avance.</span>
+<span class="com"># Tout se joue à la souris ; la note (en bas à gauche) coupe la musique, le haut-parleur (en bas à</span>
+<span class="com"># droite) coupe le son. Fermer la fenêtre arrête le programme.</span>
+
+PAUSE = <span class="num">1.0</span>                  <span class="com"># durée des animations (1.0 : normal ; 0 : instantané)</span>
+
+<span class="com"># ---------------- les métiers et leur salaire net par mois, en euros</span>
+<span class="com"># Seuls les deux premiers salaires ont été donnés par l&#x27;auteur du jeu.</span>
+<span class="com"># LES AUTRES SONT PROVISOIRES : à corriger avec des chiffres réels.</span>
+METIERS = [<span class="txt">&quot;Médecin généraliste&quot;</span>, <span class="txt">&quot;Éboueur&quot;</span>, <span class="txt">&quot;Infirmier&quot;</span>, <span class="txt">&quot;Professeur des écoles&quot;</span>, <span class="txt">&quot;Boulanger&quot;</span>, <span class="txt">&quot;Ingénieur&quot;</span>,
+           <span class="txt">&quot;Caissier&quot;</span>, <span class="txt">&quot;Plombier&quot;</span>, <span class="txt">&quot;Avocat&quot;</span>, <span class="txt">&quot;Aide-soignant&quot;</span>, <span class="txt">&quot;Pilote de ligne&quot;</span>, <span class="txt">&quot;Agriculteur&quot;</span>]
+SALAIRES = [<span class="num">10000</span>, <span class="num">1400</span>, <span class="num">2300</span>, <span class="num">2200</span>, <span class="num">1900</span>, <span class="num">4000</span>,
+            <span class="num">1450</span>, <span class="num">2400</span>, <span class="num">5000</span>, <span class="num">1700</span>, <span class="num">8000</span>, <span class="num">1600</span>]
+
+<span class="com"># ---------------- les montants (provisoires eux aussi, sauf l&#x27;amende)</span>
+CHARGES_FIXES = <span class="num">900</span>          <span class="com"># dépenses courantes par mois : cette somme fixe…</span>
+CHARGES_TAUX = <span class="num">35</span>            <span class="com"># … plus ce pourcentage du salaire (on dépense plus quand on gagne plus)</span>
+IMPOT_TAUX = <span class="num">50</span>              <span class="com"># case IMPÔTS : ce pourcentage d&#x27;un mois de salaire</span>
+CREDIT = <span class="num">800</span>                 <span class="com"># case BANQUE : remboursement du crédit</span>
+AGIOS = <span class="num">10</span>                   <span class="com"># case BANQUE, si l&#x27;on est à découvert : ce pourcentage du découvert en plus</span>
+VOITURE = <span class="num">700</span>                <span class="com"># case VOITURE : entretien ou réparation</span>
+SANTE = <span class="num">350</span>                  <span class="com"># case SANTÉ : dentiste, lunettes, dépassements d&#x27;honoraires</span>
+VACANCES = <span class="num">500</span>               <span class="com"># case CONGÉS : le prix des vacances</span>
+AMENDE = <span class="num">135</span>                 <span class="com"># case AMENDE : amende forfaitaire pour un petit excès de vitesse</span>
+PRIME_RETRAITE = <span class="num">5000</span>        <span class="com"># pour le premier arrivé à la retraite</span>
+
+<span class="com"># Les cartes CHANCE : le texte et la somme gagnée (positive) ou perdue (négative) : 4 bonnes, 8 mauvaises</span>
+CARTES = [<span class="txt">&quot;Prime exceptionnelle&quot;</span>, <span class="txt">&quot;Remboursement de la mutuelle&quot;</span>, <span class="txt">&quot;Héritage d&#x27;une vieille tante&quot;</span>,
+          <span class="txt">&quot;Trop-perçu d&#x27;impôts remboursé&quot;</span>,
+          <span class="txt">&quot;Panne de voiture&quot;</span>, <span class="txt">&quot;Dégât des eaux&quot;</span>, <span class="txt">&quot;Anniversaire des enfants&quot;</span>, <span class="txt">&quot;Le lave-linge rend l&#x27;âme&quot;</span>,
+          <span class="txt">&quot;Le vétérinaire pour le chat&quot;</span>, <span class="txt">&quot;Hausse du loyer&quot;</span>, <span class="txt">&quot;Lunettes cassées&quot;</span>, <span class="txt">&quot;Facture d&#x27;énergie salée&quot;</span>]
+MONTANTS = [<span class="num">1500</span>, <span class="num">300</span>, <span class="num">3000</span>, <span class="num">600</span>, -<span class="num">900</span>, -<span class="num">1200</span>, -<span class="num">400</span>, -<span class="num">500</span>, -<span class="num">250</span>, -<span class="num">600</span>, -<span class="num">350</span>, -<span class="num">450</span>]
+
+<span class="com"># ---------------- le plateau : le type de chacune des 40 cases</span>
+<span class="com"># 1 salaire, 2 impôts, 3 banque, 4 congés, 5 amende, 6 chômage, 7 chance, 8 retraite, 9 voiture, 10 santé</span>
+TYPES = [<span class="num">7</span>, <span class="num">5</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">1</span>,   <span class="num">9</span>, <span class="num">4</span>, <span class="num">6</span>, <span class="num">10</span>, <span class="num">1</span>,   <span class="num">2</span>, <span class="num">7</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">1</span>,   <span class="num">9</span>, <span class="num">10</span>, <span class="num">2</span>, <span class="num">6</span>, <span class="num">1</span>,
+         <span class="num">7</span>, <span class="num">4</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">1</span>,   <span class="num">2</span>, <span class="num">9</span>, <span class="num">7</span>, <span class="num">10</span>, <span class="num">1</span>,   <span class="num">6</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">1</span>,   <span class="num">9</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">7</span>, <span class="num">8</span>]
+LIBELLES = [<span class="txt">&quot;SALAIRE&quot;</span>, <span class="txt">&quot;IMPÔTS&quot;</span>, <span class="txt">&quot;BANQUE&quot;</span>, <span class="txt">&quot;CONGÉS&quot;</span>, <span class="txt">&quot;AMENDE&quot;</span>, <span class="txt">&quot;CHÔMAGE&quot;</span>, <span class="txt">&quot;CHANCE&quot;</span>, <span class="txt">&quot;RETRAITE&quot;</span>, <span class="txt">&quot;VOITURE&quot;</span>, <span class="txt">&quot;SANTÉ&quot;</span>]
+TEINTES = [<span class="txt">&quot;#7fcf8e&quot;</span>, <span class="txt">&quot;#ef8f8f&quot;</span>, <span class="txt">&quot;#b39ddb&quot;</span>, <span class="txt">&quot;#81d4fa&quot;</span>, <span class="txt">&quot;#ffb36b&quot;</span>, <span class="txt">&quot;#b0bec5&quot;</span>, <span class="txt">&quot;#fff176&quot;</span>, <span class="txt">&quot;#ffd54f&quot;</span>, <span class="txt">&quot;#f48fb1&quot;</span>, <span class="txt">&quot;#80cbc4&quot;</span>]
+RC = <span class="num">0.4</span>                     <span class="com"># rayon d&#x27;une case</span>
+PLATEAU = <span class="txt">&quot;quarante_trimestres_plateau.jpg&quot;</span>   <span class="com"># la photo du plateau, à côté du programme</span>
+PHOTO = existe(PLATEAU)
+<span class="com"># Le parcours : de la ville (en bas à droite) à la mer (en haut à gauche), en passant par la campagne.</span>
+<span class="com"># Ces points de passage sont reliés par une courbe lisse ; les 41 cases (départ compris) y sont posées</span>
+<span class="com"># à égale distance. Déplacer un point suffit à changer le parcours.</span>
+PX = [<span class="num">12.4</span>, <span class="num">10.6</span>, <span class="num">9.4</span>, <span class="num">10.6</span>, <span class="num">12.3</span>, <span class="num">12.4</span>, <span class="num">11.0</span>, <span class="num">9.3</span>, <span class="num">8.6</span>, <span class="num">9.6</span>, <span class="num">8.4</span>, <span class="num">7.0</span>, <span class="num">6.6</span>, <span class="num">5.0</span>, <span class="num">4.0</span>, <span class="num">5.0</span>, <span class="num">6.2</span>, <span class="num">6.9</span>, <span class="num">5.6</span>, <span class="num">4.3</span>, <span class="num">3.4</span>, <span class="num">2.6</span>, <span class="num">1.9</span>, <span class="num">1.7</span>]
+PY = [<span class="num">0.7</span>, <span class="num">0.9</span>, <span class="num">2.1</span>, <span class="num">3.3</span>, <span class="num">3.9</span>, <span class="num">5.8</span>, <span class="num">7.4</span>, <span class="num">7.6</span>, <span class="num">6.1</span>, <span class="num">4.9</span>, <span class="num">3.9</span>, <span class="num">4.7</span>, <span class="num">6.6</span>, <span class="num">7.7</span>, <span class="num">6.4</span>, <span class="num">5.1</span>, <span class="num">3.2</span>, <span class="num">1.4</span>, <span class="num">0.6</span>, <span class="num">1.6</span>, <span class="num">3.0</span>, <span class="num">4.6</span>, <span class="num">6.2</span>, <span class="num">7.9</span>]
+SX = [<span class="num">0.0</span>]                   <span class="com"># la courbe, point par point (calculée au début)</span>
+SY = [<span class="num">0.0</span>]
+CX = [<span class="num">0.0</span>]                   <span class="com"># le centre de chaque case : CX[k + 1] pour la case k (0 : départ)</span>
+CY = [<span class="num">0.0</span>]
+BX = [<span class="num">0.0</span>]                   <span class="com"># le contour de la route (un polygone)</span>
+BY = [<span class="num">0.0</span>]
+
+<span class="com"># ---------------- les joueurs (4 au plus)</span>
+NOMS = [<span class="txt">&quot;&quot;</span>, <span class="txt">&quot;&quot;</span>, <span class="txt">&quot;&quot;</span>, <span class="txt">&quot;&quot;</span>]     <span class="com"># le nom de chaque joueur pendant la partie</span>
+HUMAINS = [<span class="txt">&quot;&quot;</span>, <span class="txt">&quot;&quot;</span>, <span class="txt">&quot;&quot;</span>, <span class="txt">&quot;&quot;</span>]   <span class="com"># les noms tapés par les joueurs humains (gardés dans le fichier)</span>
+FICHIER_NOMS = <span class="txt">&quot;quarante_trimestres_noms.txt&quot;</span>
+FILLES = [<span class="txt">&quot;Léa&quot;</span>, <span class="txt">&quot;Emma&quot;</span>, <span class="txt">&quot;Chloé&quot;</span>, <span class="txt">&quot;Inès&quot;</span>, <span class="txt">&quot;Manon&quot;</span>, <span class="txt">&quot;Jade&quot;</span>, <span class="txt">&quot;Camille&quot;</span>, <span class="txt">&quot;Sarah&quot;</span>, <span class="txt">&quot;Zoé&quot;</span>, <span class="txt">&quot;Louise&quot;</span>]
+GARCONS = [<span class="txt">&quot;Lucas&quot;</span>, <span class="txt">&quot;Hugo&quot;</span>, <span class="txt">&quot;Nathan&quot;</span>, <span class="txt">&quot;Louis&quot;</span>, <span class="txt">&quot;Adam&quot;</span>, <span class="txt">&quot;Gabriel&quot;</span>, <span class="txt">&quot;Arthur&quot;</span>, <span class="txt">&quot;Jules&quot;</span>, <span class="txt">&quot;Théo&quot;</span>, <span class="txt">&quot;Raphaël&quot;</span>]
+COULEURS = [<span class="txt">&quot;#1e6fd9&quot;</span>, <span class="txt">&quot;#2e9e44&quot;</span>, <span class="txt">&quot;#f08a1c&quot;</span>, <span class="txt">&quot;#8e44ad&quot;</span>]
+PIONS = [<span class="txt">&quot;voiture&quot;</span>, <span class="txt">&quot;étoile&quot;</span>, <span class="txt">&quot;cœur&quot;</span>, <span class="txt">&quot;bonhomme&quot;</span>]
+SONS_PIONS = [<span class="txt">&quot;klaxon&quot;</span>, <span class="txt">&quot;clochette&quot;</span>, <span class="txt">&quot;pop&quot;</span>, <span class="txt">&quot;boing&quot;</span>]   <span class="com"># le bruit de chaque pion quand il avance</span>
+NB = <span class="num">2</span>                       <span class="com"># nombre de joueurs</span>
+ORDI = [<span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">1</span>]          <span class="com"># 1 : joué par l&#x27;ordinateur</span>
+POS = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]           <span class="com"># case de chaque joueur (0 : départ)</span>
+ARGENT = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]
+METIER = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]        <span class="com"># n° du métier, 0 : au chômage</span>
+CONGES = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]        <span class="com"># tours de congés qui restent</span>
+RANG = [<span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>]          <span class="com"># classement final</span>
+
+<span class="com"># ---------------- l&#x27;écran</span>
+JOUEUR = <span class="num">1</span>
+FINI = <span class="mot">faux</span>
+MSG = <span class="txt">&quot;&quot;</span>
+DETAIL = <span class="txt">&quot;&quot;</span>
+CONSEIL = <span class="txt">&quot;&quot;</span>
+DE = <span class="num">6</span>
+SALAIRES_PASSES = <span class="num">0</span>          <span class="com"># cases SALAIRE atteintes pendant le dernier déplacement</span>
+SON = <span class="mot">vrai</span>
+MUSIQUE = <span class="mot">vrai</span>
+MORCEAU = <span class="txt">&quot;joyeuse&quot;</span>
+
+<span class="com"># Une somme en euros, avec les milliers séparés : 12500 -&gt; « 12 500 € », -900 -&gt; « -900 € ».</span>
+<span class="mot">fn</span> euros(n)
+    signe = <span class="txt">&quot;&quot;</span>
+    <span class="mot">si</span> n &lt; <span class="num">0</span>
+        signe = <span class="txt">&quot;-&quot;</span>
+        n = -n
+    <span class="mot">fin</span>
+    t = <span class="txt">&quot;&quot;</span>
+    <span class="mot">tq</span> n &gt;= <span class="num">1000</span>
+        r = n - <span class="fon">entier</span>(n / <span class="num">1000</span>) * <span class="num">1000</span>
+        z = <span class="fon">texte</span>(r)
+        <span class="mot">tq</span> <span class="fon">taille</span>(z) &lt; <span class="num">3</span>
+            z = <span class="txt">&quot;0&quot;</span> + z
+        <span class="mot">fin</span>
+        t = <span class="txt">&quot; &quot;</span> + z + t
+        n = <span class="fon">entier</span>(n / <span class="num">1000</span>)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> signe + <span class="fon">texte</span>(n) + t + <span class="txt">&quot; €&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># La même, avec son signe : « +1 500 € » ou « -900 € ».</span>
+<span class="mot">fn</span> somme(n)
+    <span class="mot">si</span> n &gt;= <span class="num">0</span>
+        <span class="mot">ret</span> <span class="txt">&quot;+&quot;</span> + euros(n)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> euros(n)
+<span class="mot">fin</span>
+
+<span class="com"># Le salaire mensuel du joueur j (0 s&#x27;il est au chômage).</span>
+<span class="mot">fn</span> salaire(j)
+    <span class="mot">glob</span> METIER, SALAIRES
+    <span class="mot">si</span> METIER[j] == <span class="num">0</span>
+        <span class="mot">ret</span> <span class="num">0</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> SALAIRES[METIER[j]]
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> nom(j)
+    <span class="mot">glob</span> NOMS
+    <span class="mot">ret</span> NOMS[j]
+<span class="mot">fin</span>
+
+<span class="com"># Le centre de la case k (0 : départ).</span>
+<span class="mot">fn</span> case_x(k)
+    <span class="mot">glob</span> CX
+    <span class="mot">ret</span> CX[k + <span class="num">1</span>]
+<span class="mot">fin</span>
+<span class="mot">fn</span> case_y(k)
+    <span class="mot">glob</span> CY
+    <span class="mot">ret</span> CY[k + <span class="num">1</span>]
+<span class="mot">fin</span>
+
+<span class="com"># Une coordonnée de la courbe de Catmull-Rom entre b et c (a et d : les points voisins), t de 0 à 1.</span>
+<span class="mot">fn</span> <span class="fon">courbe</span>(a, b, c, d, t)
+    <span class="mot">ret</span> <span class="num">0.5</span> * (<span class="num">2</span> * b + (c - a) * t + (<span class="num">2</span> * a - <span class="num">5</span> * b + <span class="num">4</span> * c - d) * t * t + (<span class="num">3</span> * b - a - <span class="num">3</span> * c + d) * t * t * t)
+<span class="mot">fin</span>
+
+<span class="com"># Calcule une fois pour toutes la courbe, la position des 41 cases et le contour de la route.</span>
+<span class="mot">fn</span> construire_parcours()
+    <span class="mot">glob</span> PX, PY, SX, SY, CX, CY, BX, BY
+    n = <span class="fon">taille</span>(PX)
+    SX = []
+    SY = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n - <span class="num">1</span>)
+        a = i - <span class="num">1</span>
+        <span class="mot">si</span> a &lt; <span class="num">1</span>
+            a = <span class="num">1</span>
+        <span class="mot">fin</span>
+        d = i + <span class="num">2</span>
+        <span class="mot">si</span> d &gt; n
+            d = n
+        <span class="mot">fin</span>
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">11</span>)
+            t = k / <span class="num">12</span>
+            SX = <span class="fon">ajoute</span>(SX, <span class="fon">courbe</span>(PX[a], PX[i], PX[i + <span class="num">1</span>], PX[d], t))
+            SY = <span class="fon">ajoute</span>(SY, <span class="fon">courbe</span>(PY[a], PY[i], PY[i + <span class="num">1</span>], PY[d], t))
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    SX = <span class="fon">ajoute</span>(SX, PX[n])
+    SY = <span class="fon">ajoute</span>(SY, PY[n])
+    m = <span class="fon">taille</span>(SX)
+    lg = [<span class="num">0.0</span>]                           <span class="com"># longueur parcourue jusqu&#x27;à chaque point</span>
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">2</span> a m)
+        lg = <span class="fon">ajoute</span>(lg, lg[i - <span class="num">1</span>] + racine((SX[i] - SX[i - <span class="num">1</span>]) * (SX[i] - SX[i - <span class="num">1</span>]) + (SY[i] - SY[i - <span class="num">1</span>]) * (SY[i] - SY[i - <span class="num">1</span>])))
+    <span class="mot">fin</span>
+    CX = []
+    CY = []
+    j = <span class="num">1</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">40</span>)                  <span class="com"># les cases, à égale distance le long de la courbe</span>
+        dist = lg[m] * k / <span class="num">40</span>
+        <span class="mot">tq</span> j &lt; m - <span class="num">1</span> <span class="mot">et</span> lg[j + <span class="num">1</span>] &lt; dist
+            j = j + <span class="num">1</span>
+        <span class="mot">fin</span>
+        f = (dist - lg[j]) / (lg[j + <span class="num">1</span>] - lg[j])
+        CX = <span class="fon">ajoute</span>(CX, SX[j] + f * (SX[j + <span class="num">1</span>] - SX[j]))
+        CY = <span class="fon">ajoute</span>(CY, SY[j] + f * (SY[j + <span class="num">1</span>] - SY[j]))
+    <span class="mot">fin</span>
+    gx = []                              <span class="com"># les deux bords de la route, à 0,55 cm de la courbe</span>
+    gy = []
+    dx = []
+    dy = []
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a m)
+        i1 = i - <span class="num">1</span>
+        <span class="mot">si</span> i1 &lt; <span class="num">1</span>
+            i1 = <span class="num">1</span>
+        <span class="mot">fin</span>
+        i2 = i + <span class="num">1</span>
+        <span class="mot">si</span> i2 &gt; m
+            i2 = m
+        <span class="mot">fin</span>
+        ux = SX[i2] - SX[i1]
+        uy = SY[i2] - SY[i1]
+        u = racine(ux * ux + uy * uy)
+        gx = <span class="fon">ajoute</span>(gx, SX[i] - <span class="num">0.55</span> * uy / u)
+        gy = <span class="fon">ajoute</span>(gy, SY[i] + <span class="num">0.55</span> * ux / u)
+        dx = <span class="fon">ajoute</span>(dx, SX[i] + <span class="num">0.55</span> * uy / u)
+        dy = <span class="fon">ajoute</span>(dy, SY[i] - <span class="num">0.55</span> * ux / u)
+    <span class="mot">fin</span>
+    BX = gx
+    BY = gy
+    <span class="mot">de</span> i <span class="fon">interv</span>(m a <span class="num">1</span>)
+        BX = <span class="fon">ajoute</span>(BX, dx[i])
+        BY = <span class="fon">ajoute</span>(BY, dy[i])
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- les sons et la musique (on/off)</span>
+<span class="mot">fn</span> bruit(n)
+    <span class="mot">glob</span> SON
+    <span class="mot">si</span> SON
+        son(n)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+<span class="mot">fn</span> fond(n)
+    <span class="mot">glob</span> MUSIQUE, MORCEAU
+    MORCEAU = n
+    <span class="mot">si</span> MUSIQUE
+        musique(n)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le haut-parleur en (x, y) : des ondes si le son est allumé, une croix rouge sinon.</span>
+<span class="mot">fn</span> haut_parleur(x, y)
+    <span class="mot">glob</span> SON
+    <span class="fon">forme</span> [x, x + <span class="num">0.2</span>, x + <span class="num">0.45</span>, x + <span class="num">0.45</span>, x + <span class="num">0.2</span>, x], [y - <span class="num">0.1</span>, y - <span class="num">0.1</span>, y - <span class="num">0.32</span>, y + <span class="num">0.32</span>, y + <span class="num">0.1</span>, y + <span class="num">0.1</span>] <span class="fon">couleur</span> <span class="txt">&quot;#4a5260&quot;</span>
+    <span class="mot">si</span> SON
+        <span class="mot">de</span> ra [<span class="num">0.18</span>, <span class="num">0.32</span>]
+            <span class="mot">de</span> k <span class="fon">interv</span>(-<span class="num">2</span> a <span class="num">1</span>)
+                a1 = k * <span class="num">20</span>
+                a2 = a1 + <span class="num">20</span>
+                <span class="fon">ligne</span> (x + <span class="num">0.4</span> + ra * <span class="fon">cos</span>(a1), y + ra * <span class="fon">sin</span>(a1)) a (x + <span class="num">0.4</span> + ra * <span class="fon">cos</span>(a2), y + ra * <span class="fon">sin</span>(a2)) <span class="fon">couleur</span> <span class="txt">&quot;#4a5260&quot;</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">sinon</span>
+        <span class="fon">ligne</span> (x + <span class="num">0.55</span>, y - <span class="num">0.2</span>) a (x + <span class="num">0.85</span>, y + <span class="num">0.2</span>) <span class="fon">couleur</span> <span class="txt">&quot;#d0202a&quot;</span>
+        <span class="fon">ligne</span> (x + <span class="num">0.55</span>, y + <span class="num">0.2</span>) a (x + <span class="num">0.85</span>, y - <span class="num">0.2</span>) <span class="fon">couleur</span> <span class="txt">&quot;#d0202a&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># La note de musique en (x, y) : barrée de rouge si la musique est coupée.</span>
+<span class="mot">fn</span> note_musique(x, y)
+    <span class="mot">glob</span> MUSIQUE
+    <span class="fon">point</span> (x - <span class="num">0.25</span>, y - <span class="num">0.2</span>) <span class="fon">rayon</span> <span class="num">0.09</span> <span class="fon">couleur</span> <span class="txt">&quot;#4a5260&quot;</span>
+    <span class="fon">point</span> (x + <span class="num">0.15</span>, y - <span class="num">0.1</span>) <span class="fon">rayon</span> <span class="num">0.09</span> <span class="fon">couleur</span> <span class="txt">&quot;#4a5260&quot;</span>
+    <span class="fon">ligne</span> (x - <span class="num">0.17</span>, y - <span class="num">0.18</span>) a (x - <span class="num">0.17</span>, y + <span class="num">0.27</span>) <span class="fon">couleur</span> <span class="txt">&quot;#4a5260&quot;</span>
+    <span class="fon">ligne</span> (x + <span class="num">0.23</span>, y - <span class="num">0.08</span>) a (x + <span class="num">0.23</span>, y + <span class="num">0.37</span>) <span class="fon">couleur</span> <span class="txt">&quot;#4a5260&quot;</span>
+    <span class="fon">forme</span> [x - <span class="num">0.17</span>, x + <span class="num">0.23</span>, x + <span class="num">0.23</span>, x - <span class="num">0.17</span>], [y + <span class="num">0.27</span>, y + <span class="num">0.37</span>, y + <span class="num">0.27</span>, y + <span class="num">0.17</span>] <span class="fon">couleur</span> <span class="txt">&quot;#4a5260&quot;</span>
+    <span class="mot">si</span> <span class="mot">non</span> MUSIQUE
+        <span class="fon">ligne</span> (x - <span class="num">0.4</span>, y - <span class="num">0.35</span>) a (x + <span class="num">0.4</span>, y + <span class="num">0.45</span>) <span class="fon">couleur</span> <span class="txt">&quot;#d0202a&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Un clic sur la note ou le haut-parleur ? On bascule le réglage et on renvoie vrai.</span>
+<span class="mot">fn</span> reglage(p)
+    <span class="mot">glob</span> SON, MUSIQUE, MORCEAU
+    <span class="mot">si</span> p[<span class="num">1</span>] &gt;= -<span class="num">1.6</span> <span class="mot">et</span> p[<span class="num">1</span>] &lt;= -<span class="num">0.4</span> <span class="mot">et</span> p[<span class="num">2</span>] &gt;= -<span class="num">1.3</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= -<span class="num">0.2</span>
+        MUSIQUE = <span class="mot">non</span> MUSIQUE
+        <span class="mot">si</span> MUSIQUE
+            musique(MORCEAU)
+        <span class="mot">sinon</span>
+            musique(<span class="txt">&quot;&quot;</span>)
+        <span class="mot">fin</span>
+        <span class="mot">ret</span> <span class="mot">vrai</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> p[<span class="num">1</span>] &gt;= <span class="num">18.7</span> <span class="mot">et</span> p[<span class="num">1</span>] &lt;= <span class="num">19.9</span> <span class="mot">et</span> p[<span class="num">2</span>] &gt;= -<span class="num">1.3</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= -<span class="num">0.3</span>
+        SON = <span class="mot">non</span> SON
+        bruit(<span class="txt">&quot;clic&quot;</span>)
+        <span class="mot">ret</span> <span class="mot">vrai</span>
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="mot">faux</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- le dessin</span>
+<span class="com"># Le fond (toujours le même : la fenêtre garde la même échelle), les réglages.</span>
+<span class="mot">fn</span> table()
+    <span class="fon">forme</span> [-<span class="num">1.8</span>, <span class="num">20.1</span>, <span class="num">20.1</span>, -<span class="num">1.8</span>], [-<span class="num">1.4</span>, -<span class="num">1.4</span>, <span class="num">9.8</span>, <span class="num">9.8</span>] <span class="fon">couleur</span> <span class="txt">&quot;#f7f3ea&quot;</span>
+    note_musique(-<span class="num">1.0</span>, -<span class="num">0.8</span>)
+    haut_parleur(<span class="num">18.9</span>, -<span class="num">0.8</span>)
+<span class="mot">fin</span>
+
+<span class="com"># Le dé, centré en (x, y), qui montre v.</span>
+<span class="mot">fn</span> dessine_de(x, y, v)
+    <span class="fon">forme</span> [x - <span class="num">0.45</span>, x + <span class="num">0.45</span>, x + <span class="num">0.45</span>, x - <span class="num">0.45</span>], [y - <span class="num">0.45</span>, y - <span class="num">0.45</span>, y + <span class="num">0.45</span>, y + <span class="num">0.45</span>] <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#555555&quot;</span>
+    d = <span class="num">0.24</span>
+    <span class="mot">si</span> v == <span class="num">1</span> <span class="mot">ou</span> v == <span class="num">3</span> <span class="mot">ou</span> v == <span class="num">5</span>
+        <span class="fon">point</span> (x, y) <span class="fon">rayon</span> <span class="num">0.08</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> v &gt;= <span class="num">2</span>
+        <span class="fon">point</span> (x - d, y + d) <span class="fon">rayon</span> <span class="num">0.08</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+        <span class="fon">point</span> (x + d, y - d) <span class="fon">rayon</span> <span class="num">0.08</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> v &gt;= <span class="num">4</span>
+        <span class="fon">point</span> (x + d, y + d) <span class="fon">rayon</span> <span class="num">0.08</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+        <span class="fon">point</span> (x - d, y - d) <span class="fon">rayon</span> <span class="num">0.08</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> v == <span class="num">6</span>
+        <span class="fon">point</span> (x - d, y) <span class="fon">rayon</span> <span class="num">0.08</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+        <span class="fon">point</span> (x + d, y) <span class="fon">rayon</span> <span class="num">0.08</span> <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- le décor : la mer à gauche, la campagne au milieu, la ville à droite</span>
+<span class="mot">fn</span> arbre(x, y, t)
+    <span class="fon">ligne</span> (x, y) a (x, y + <span class="num">0.25</span> * t) <span class="fon">couleur</span> <span class="txt">&quot;#7a5230&quot;</span>
+    <span class="fon">point</span> (x, y + <span class="num">0.35</span> * t) <span class="fon">rayon</span> <span class="num">0.25</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#3f8f3a&quot;</span>
+    <span class="fon">point</span> (x - <span class="num">0.08</span> * t, y + <span class="num">0.42</span> * t) <span class="fon">rayon</span> <span class="num">0.12</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#5cb34f&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> immeuble(x, l, h, c)
+    <span class="fon">forme</span> [x, x + l, x + l, x], [<span class="num">9.15</span> - h - <span class="num">0.6</span>, <span class="num">9.15</span> - h - <span class="num">0.6</span>, <span class="num">8.55</span>, <span class="num">8.55</span>] <span class="fon">couleur</span> c
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> voilier(x, y)
+    <span class="fon">forme</span> [x - <span class="num">0.35</span>, x + <span class="num">0.35</span>, x + <span class="num">0.25</span>, x - <span class="num">0.25</span>], [y, y, y - <span class="num">0.15</span>, y - <span class="num">0.15</span>] <span class="fon">couleur</span> <span class="txt">&quot;#8d5a2b&quot;</span>
+    <span class="fon">forme</span> [x, x, x + <span class="num">0.3</span>], [y + <span class="num">0.05</span>, y + <span class="num">0.65</span>, y + <span class="num">0.05</span>] <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+    <span class="fon">forme</span> [x - <span class="num">0.04</span>, x - <span class="num">0.04</span>, x - <span class="num">0.28</span>], [y + <span class="num">0.05</span>, y + <span class="num">0.5</span>, y + <span class="num">0.05</span>] <span class="fon">couleur</span> <span class="txt">&quot;#e74c3c&quot;</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> parasol(x, y, c)
+    <span class="fon">ligne</span> (x, y) a (x, y + <span class="num">0.35</span>) <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
+    <span class="fon">forme</span> [x - <span class="num">0.3</span>, x + <span class="num">0.3</span>, x], [y + <span class="num">0.35</span>, y + <span class="num">0.35</span>, y + <span class="num">0.55</span>] <span class="fon">couleur</span> c
+<span class="mot">fin</span>
+
+<span class="com"># Le nom d&#x27;une région, en blanc sur une plaque sombre, lisible sur la photo.</span>
+<span class="mot">fn</span> plaque(x, y, t)
+    l = <span class="fon">taille</span>(t) * <span class="num">0.1</span> + <span class="num">0.1</span>
+    <span class="fon">forme</span> [x - l, x + l, x + l, x - l], [y - <span class="num">0.13</span>, y - <span class="num">0.13</span>, y + <span class="num">0.32</span>, y + <span class="num">0.32</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0e2a4f&quot;</span>
+    <span class="fon">ecris</span> (x, y) t <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le décor en photo : la mer à Hossegor, la campagne du pays d&#x27;Auge et la ville de Lyon, vues d&#x27;avion.</span>
+<span class="com"># Pour jouer sur un autre plateau, remplacer l&#x27;image (13,4 × 8,9 cm : 1608 × 1068 points).</span>
+<span class="mot">fn</span> decor_photo()
+    <span class="mot">glob</span> PLATEAU
+    <span class="fon">forme</span> [-<span class="num">0.26</span>, <span class="num">13.26</span>, <span class="num">13.26</span>, -<span class="num">0.26</span>], [-<span class="num">0.26</span>, -<span class="num">0.26</span>, <span class="num">8.76</span>, <span class="num">8.76</span>] <span class="fon">couleur</span> <span class="txt">&quot;#8d6e3f&quot;</span>
+    image (<span class="num">6.5</span>, <span class="num">4.25</span>) PLATEAU <span class="fon">largeur</span> <span class="num">13.4</span> <span class="fon">hauteur</span> <span class="num">8.9</span>
+    plaque(<span class="num">0.65</span>, <span class="num">4.3</span>, <span class="txt">&quot;LA MER&quot;</span>)
+    plaque(<span class="num">7.2</span>, <span class="num">8.25</span>, <span class="txt">&quot;LA CAMPAGNE&quot;</span>)
+    plaque(<span class="num">11.05</span>, <span class="num">4.6</span>, <span class="txt">&quot;LA VILLE&quot;</span>)
+    <span class="fon">ecris</span> (<span class="num">11.9</span>, -<span class="num">0.5</span>) <span class="txt">&quot;Photos : IGN&quot;</span> <span class="fon">taille</span> <span class="num">0.18</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le décor dessiné, si la photo n&#x27;est pas à côté du programme</span>
+<span class="mot">fn</span> decor()
+    <span class="fon">forme</span> [-<span class="num">0.2</span>, <span class="num">13.2</span>, <span class="num">13.2</span>, -<span class="num">0.2</span>], [-<span class="num">0.2</span>, -<span class="num">0.2</span>, <span class="num">8.7</span>, <span class="num">8.7</span>] <span class="fon">couleur</span> <span class="txt">&quot;#bfe39a&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#8fb873&quot;</span>
+    <span class="com"># la mer et sa plage, le long d&#x27;une côte découpée</span>
+    <span class="fon">forme</span> [-<span class="num">0.2</span>, <span class="num">3.9</span>, <span class="num">3.5</span>, <span class="num">4.1</span>, <span class="num">3.4</span>, <span class="num">3.8</span>, <span class="num">3.3</span>, <span class="num">3.7</span>, -<span class="num">0.2</span>], [-<span class="num">0.2</span>, -<span class="num">0.2</span>, <span class="num">1.2</span>, <span class="num">2.6</span>, <span class="num">4.0</span>, <span class="num">5.4</span>, <span class="num">6.8</span>, <span class="num">8.7</span>, <span class="num">8.7</span>] <span class="fon">couleur</span> <span class="txt">&quot;#f2dc9b&quot;</span>
+    <span class="fon">forme</span> [-<span class="num">0.2</span>, <span class="num">2.9</span>, <span class="num">2.5</span>, <span class="num">3.1</span>, <span class="num">2.4</span>, <span class="num">2.8</span>, <span class="num">2.3</span>, <span class="num">2.7</span>, -<span class="num">0.2</span>], [-<span class="num">0.2</span>, -<span class="num">0.2</span>, <span class="num">1.2</span>, <span class="num">2.6</span>, <span class="num">4.0</span>, <span class="num">5.4</span>, <span class="num">6.8</span>, <span class="num">8.7</span>, <span class="num">8.7</span>] <span class="fon">couleur</span> <span class="txt">&quot;#4fb0e3&quot;</span>
+    vx = [<span class="num">0.5</span>, <span class="num">1.4</span>, <span class="num">0.6</span>, <span class="num">1.6</span>, <span class="num">0.7</span>, <span class="num">1.2</span>]       <span class="com"># les vagues</span>
+    vy = [<span class="num">1.0</span>, <span class="num">2.3</span>, <span class="num">3.6</span>, <span class="num">5.2</span>, <span class="num">6.4</span>, <span class="num">0.3</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(vx))
+        <span class="fon">ligne</span> (vx[i], vy[i]) a (vx[i] + <span class="num">0.25</span>, vy[i] + <span class="num">0.1</span>) <span class="fon">couleur</span> <span class="txt">&quot;#d9f1fb&quot;</span>
+        <span class="fon">ligne</span> (vx[i] + <span class="num">0.25</span>, vy[i] + <span class="num">0.1</span>) a (vx[i] + <span class="num">0.5</span>, vy[i]) <span class="fon">couleur</span> <span class="txt">&quot;#d9f1fb&quot;</span>
+    <span class="mot">fin</span>
+    voilier(<span class="num">0.9</span>, <span class="num">2.6</span>)
+    voilier(<span class="num">0.6</span>, <span class="num">5.6</span>)
+    parasol(<span class="num">3.0</span>, <span class="num">6.1</span>, <span class="txt">&quot;#e74c3c&quot;</span>)
+    parasol(<span class="num">2.9</span>, <span class="num">2.7</span>, <span class="txt">&quot;#f1c40f&quot;</span>)
+    <span class="com"># la campagne : des champs, une ferme, des arbres</span>
+    <span class="fon">forme</span> [<span class="num">4.6</span>, <span class="num">6.0</span>, <span class="num">5.8</span>, <span class="num">4.4</span>], [<span class="num">2.2</span>, <span class="num">2.4</span>, <span class="num">3.4</span>, <span class="num">3.2</span>] <span class="fon">couleur</span> <span class="txt">&quot;#f3d36b&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">4</span>)
+        <span class="fon">ligne</span> (<span class="num">4.5</span> + k * <span class="num">0.28</span>, <span class="num">2.25</span> + k * <span class="num">0.04</span>) a (<span class="num">4.32</span> + k * <span class="num">0.28</span>, <span class="num">3.2</span> + k * <span class="num">0.04</span>) <span class="fon">couleur</span> <span class="txt">&quot;#d8b445&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">forme</span> [<span class="num">7.3</span>, <span class="num">8.4</span>, <span class="num">8.3</span>, <span class="num">7.2</span>], [<span class="num">5.7</span>, <span class="num">5.8</span>, <span class="num">6.9</span>, <span class="num">6.8</span>] <span class="fon">couleur</span> <span class="txt">&quot;#8fc96a&quot;</span>
+    <span class="fon">forme</span> [<span class="num">3.9</span>, <span class="num">4.7</span>, <span class="num">4.7</span>, <span class="num">3.9</span>], [<span class="num">7.9</span>, <span class="num">7.9</span>, <span class="num">8.4</span>, <span class="num">8.4</span>] <span class="fon">couleur</span> <span class="txt">&quot;#f5f0e6&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#8d6e63&quot;</span>
+    <span class="fon">forme</span> [<span class="num">3.8</span>, <span class="num">4.8</span>, <span class="num">4.3</span>], [<span class="num">8.4</span>, <span class="num">8.4</span>, <span class="num">8.65</span>] <span class="fon">couleur</span> <span class="txt">&quot;#c0392b&quot;</span>
+    ax = [<span class="num">4.3</span>, <span class="num">7.6</span>, <span class="num">5.5</span>, <span class="num">3.8</span>, <span class="num">7.9</span>, <span class="num">5.6</span>, <span class="num">8.0</span>]  <span class="com"># les arbres : position et taille</span>
+    ay = [<span class="num">0.2</span>, <span class="num">0.3</span>, <span class="num">4.2</span>, <span class="num">4.8</span>, <span class="num">2.6</span>, <span class="num">6.0</span>, <span class="num">7.6</span>]
+    at = [<span class="num">1.0</span>, <span class="num">1.1</span>, <span class="num">0.9</span>, <span class="num">0.8</span>, <span class="num">1.0</span>, <span class="num">0.9</span>, <span class="num">0.8</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(ax))
+        arbre(ax[i], ay[i], at[i])
+    <span class="mot">fin</span>
+    <span class="com"># la ville : des immeubles en haut, des rues et des maisons</span>
+    <span class="fon">forme</span> [<span class="num">8.9</span>, <span class="num">13.2</span>, <span class="num">13.2</span>, <span class="num">8.9</span>], [-<span class="num">0.2</span>, -<span class="num">0.2</span>, <span class="num">8.7</span>, <span class="num">8.7</span>] <span class="fon">couleur</span> <span class="txt">&quot;#d5d8dc&quot;</span>
+    immeuble(<span class="num">9.0</span>, <span class="num">0.7</span>, <span class="num">1.0</span>, <span class="txt">&quot;#a3b1c2&quot;</span>)
+    immeuble(<span class="num">9.8</span>, <span class="num">0.6</span>, <span class="num">1.6</span>, <span class="txt">&quot;#c8a27a&quot;</span>)
+    immeuble(<span class="num">10.5</span>, <span class="num">0.8</span>, <span class="num">0.8</span>, <span class="txt">&quot;#8e9eb3&quot;</span>)
+    immeuble(<span class="num">11.4</span>, <span class="num">0.6</span>, <span class="num">1.4</span>, <span class="txt">&quot;#b38f8f&quot;</span>)
+    immeuble(<span class="num">12.1</span>, <span class="num">1.0</span>, <span class="num">1.1</span>, <span class="txt">&quot;#9fb6a0&quot;</span>)
+    <span class="fon">ligne</span> (<span class="num">8.9</span>, <span class="num">2.75</span>) a (<span class="num">13.2</span>, <span class="num">2.75</span>) <span class="fon">couleur</span> <span class="txt">&quot;#9aa0a6&quot;</span>
+    <span class="fon">ligne</span> (<span class="num">11.4</span>, -<span class="num">0.2</span>) a (<span class="num">11.4</span>, <span class="num">2.75</span>) <span class="fon">couleur</span> <span class="txt">&quot;#9aa0a6&quot;</span>
+    mx = [<span class="num">9.1</span>, <span class="num">12.4</span>, <span class="num">8.95</span>, <span class="num">12.6</span>, <span class="num">10.0</span>]        <span class="com"># les maisons</span>
+    my = [<span class="num">0.1</span>, <span class="num">1.6</span>, <span class="num">4.0</span>, <span class="num">6.6</span>, <span class="num">5.6</span>]
+    <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(mx))
+        x = mx[i]
+        y = my[i]
+        <span class="fon">forme</span> [x, x + <span class="num">0.5</span>, x + <span class="num">0.5</span>, x], [y, y, y + <span class="num">0.45</span>, y + <span class="num">0.45</span>] <span class="fon">couleur</span> <span class="txt">&quot;#f0e3c8&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#8d6e63&quot;</span>
+        <span class="fon">forme</span> [x - <span class="num">0.05</span>, x + <span class="num">0.55</span>, x + <span class="num">0.25</span>], [y + <span class="num">0.45</span>, y + <span class="num">0.45</span>, y + <span class="num">0.7</span>] <span class="fon">couleur</span> <span class="txt">&quot;#a0522d&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">ecris</span> (<span class="num">1.2</span>, <span class="num">4.3</span>) <span class="txt">&quot;LA MER&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#1d6fa3&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">6.6</span>, <span class="num">8.3</span>) <span class="txt">&quot;LA CAMPAGNE&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#3d7a2a&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">10.9</span>, <span class="num">4.6</span>) <span class="txt">&quot;LA VILLE&quot;</span> <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#555b63&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- les pions : une voiture, une étoile, un cœur, un bonhomme (t : la taille)</span>
+<span class="mot">fn</span> pion(j, x, y, t)
+    <span class="mot">glob</span> COULEURS
+    c = COULEURS[j]
+    f = <span class="fon">melange</span>(c, <span class="txt">&quot;#000000&quot;</span>, <span class="num">0.45</span>)      <span class="com"># un bord plus foncé</span>
+    <span class="mot">si</span> j == <span class="num">1</span>                            <span class="com"># la voiture</span>
+        <span class="fon">forme</span> [x - <span class="num">0.18</span> * t, x + <span class="num">0.18</span> * t, x + <span class="num">0.18</span> * t, x + <span class="num">0.1</span> * t, x + <span class="num">0.05</span> * t, x - <span class="num">0.08</span> * t, x - <span class="num">0.13</span> * t, x - <span class="num">0.18</span> * t], [y - <span class="num">0.05</span> * t, y - <span class="num">0.05</span> * t, y + <span class="num">0.04</span> * t, y + <span class="num">0.05</span> * t, y + <span class="num">0.13</span> * t, y + <span class="num">0.13</span> * t, y + <span class="num">0.05</span> * t, y + <span class="num">0.04</span> * t] <span class="fon">couleur</span> c <span class="fon">bord</span> f
+        <span class="fon">forme</span> [x - <span class="num">0.07</span> * t, x + <span class="num">0.03</span> * t, x + <span class="num">0.07</span> * t, x - <span class="num">0.11</span> * t], [y + <span class="num">0.11</span> * t, y + <span class="num">0.11</span> * t, y + <span class="num">0.055</span> * t, y + <span class="num">0.055</span> * t] <span class="fon">couleur</span> <span class="txt">&quot;#d6ecff&quot;</span>
+        <span class="fon">point</span> (x - <span class="num">0.1</span> * t, y - <span class="num">0.06</span> * t) <span class="fon">rayon</span> <span class="num">0.05</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+        <span class="fon">point</span> (x + <span class="num">0.1</span> * t, y - <span class="num">0.06</span> * t) <span class="fon">rayon</span> <span class="num">0.05</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#222222&quot;</span>
+        <span class="fon">point</span> (x - <span class="num">0.1</span> * t, y - <span class="num">0.06</span> * t) <span class="fon">rayon</span> <span class="num">0.02</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#bbbbbb&quot;</span>
+        <span class="fon">point</span> (x + <span class="num">0.1</span> * t, y - <span class="num">0.06</span> * t) <span class="fon">rayon</span> <span class="num">0.02</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#bbbbbb&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> j == <span class="num">2</span>                            <span class="com"># l&#x27;étoile à 5 branches</span>
+        xs = []
+        ys = []
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">9</span>)
+            ra = <span class="num">0.19</span> * t
+            <span class="mot">si</span> k % <span class="num">2</span> == <span class="num">1</span>                <span class="com"># une pointe sur deux est rentrée</span>
+                ra = <span class="num">0.08</span> * t
+            <span class="mot">fin</span>
+            xs = <span class="fon">ajoute</span>(xs, x + ra * <span class="fon">cos</span>(<span class="num">90</span> + k * <span class="num">36</span>))
+            ys = <span class="fon">ajoute</span>(ys, y + ra * <span class="fon">sin</span>(<span class="num">90</span> + k * <span class="num">36</span>))
+        <span class="mot">fin</span>
+        <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> c <span class="fon">bord</span> f
+        <span class="fon">point</span> (x - <span class="num">0.03</span> * t, y + <span class="num">0.03</span> * t) <span class="fon">rayon</span> <span class="num">0.03</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> j == <span class="num">3</span>                            <span class="com"># le cœur (courbe du cœur, 24 points)</span>
+        xs = []
+        ys = []
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">23</span>)
+            a = k * <span class="num">15</span>
+            s = <span class="fon">sin</span>(a)
+            xs = <span class="fon">ajoute</span>(xs, x + <span class="num">0.0115</span> * t * <span class="num">16</span> * s * s * s)
+            ys = <span class="fon">ajoute</span>(ys, y + <span class="num">0.0115</span> * t * (<span class="num">13</span> * <span class="fon">cos</span>(a) - <span class="num">5</span> * <span class="fon">cos</span>(<span class="num">2</span> * a) - <span class="num">2</span> * <span class="fon">cos</span>(<span class="num">3</span> * a) - <span class="fon">cos</span>(<span class="num">4</span> * a)))
+        <span class="mot">fin</span>
+        <span class="fon">forme</span> xs, ys <span class="fon">couleur</span> c <span class="fon">bord</span> f
+        <span class="fon">point</span> (x - <span class="num">0.08</span> * t, y + <span class="num">0.07</span> * t) <span class="fon">rayon</span> <span class="num">0.03</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> j == <span class="num">4</span>                            <span class="com"># le bonhomme (un pion de jeu, avec sa tête)</span>
+        <span class="fon">forme</span> [x - <span class="num">0.13</span> * t, x + <span class="num">0.13</span> * t, x + <span class="num">0.13</span> * t, x - <span class="num">0.13</span> * t], [y - <span class="num">0.19</span> * t, y - <span class="num">0.19</span> * t, y - <span class="num">0.13</span> * t, y - <span class="num">0.13</span> * t] <span class="fon">couleur</span> c <span class="fon">bord</span> f
+        <span class="fon">forme</span> [x - <span class="num">0.1</span> * t, x + <span class="num">0.1</span> * t, x + <span class="num">0.04</span> * t, x - <span class="num">0.04</span> * t], [y - <span class="num">0.13</span> * t, y - <span class="num">0.13</span> * t, y + <span class="num">0.06</span> * t, y + <span class="num">0.06</span> * t] <span class="fon">couleur</span> c <span class="fon">bord</span> f
+        <span class="fon">point</span> (x, y + <span class="num">0.1</span> * t) <span class="fon">rayon</span> <span class="num">0.075</span> * t <span class="fon">couleur</span> f
+        <span class="fon">point</span> (x, y + <span class="num">0.1</span> * t) <span class="fon">rayon</span> <span class="num">0.06</span> * t <span class="fon">couleur</span> c
+        <span class="fon">point</span> (x - <span class="num">0.02</span> * t, y + <span class="num">0.12</span> * t) <span class="fon">rayon</span> <span class="num">0.02</span> * t <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Une petite flèche en (x, y) dans la direction (dx, dy) : le sens de la marche.</span>
+<span class="mot">fn</span> fleche(x, y, dx, dy)
+    <span class="fon">forme</span> [x + <span class="num">0.1</span> * dx, x - <span class="num">0.07</span> * dx - <span class="num">0.09</span> * dy, x - <span class="num">0.07</span> * dx + <span class="num">0.09</span> * dy], [y + <span class="num">0.1</span> * dy, y - <span class="num">0.07</span> * dy + <span class="num">0.09</span> * dx, y - <span class="num">0.07</span> * dy - <span class="num">0.09</span> * dx] <span class="fon">couleur</span> <span class="txt">&quot;#8d6e3f&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le plateau : le décor, la route, le départ, les 40 cases rondes et les flèches entre elles.</span>
+<span class="mot">fn</span> plateau()
+    <span class="mot">glob</span> TYPES, LIBELLES, TEINTES, RC, BX, BY, PHOTO
+    <span class="mot">si</span> PHOTO
+        decor_photo()
+    <span class="mot">sinon</span>
+        decor()
+    <span class="mot">fin</span>
+    <span class="fon">forme</span> BX, BY <span class="fon">couleur</span> <span class="txt">&quot;#f6ecd2&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#c4a86e&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">39</span>)
+        ux = case_x(k + <span class="num">1</span>) - case_x(k)
+        uy = case_y(k + <span class="num">1</span>) - case_y(k)
+        u = racine(ux * ux + uy * uy)
+        fleche((case_x(k) + case_x(k + <span class="num">1</span>)) / <span class="num">2</span>, (case_y(k) + case_y(k + <span class="num">1</span>)) / <span class="num">2</span>, ux / u, uy / u)
+    <span class="mot">fin</span>
+    x0 = case_x(<span class="num">0</span>)
+    y0 = case_y(<span class="num">0</span>)
+    <span class="fon">forme</span> [x0 - <span class="num">0.55</span>, x0 + <span class="num">0.55</span>, x0 + <span class="num">0.55</span>, x0 - <span class="num">0.55</span>], [y0 - <span class="num">0.35</span>, y0 - <span class="num">0.35</span>, y0 + <span class="num">0.35</span>, y0 + <span class="num">0.35</span>] <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#8d6e3f&quot;</span>
+    <span class="fon">ecris</span> (x0, y0 - <span class="num">0.06</span>) <span class="txt">&quot;DÉPART&quot;</span> <span class="fon">taille</span> <span class="num">0.19</span> <span class="fon">couleur</span> <span class="txt">&quot;#5d4037&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">40</span>)
+        x = case_x(k)
+        y = case_y(k)
+        rk = RC
+        <span class="mot">si</span> k == <span class="num">40</span>
+            rk = <span class="num">0.58</span>
+        <span class="mot">fin</span>
+        <span class="fon">point</span> (x + <span class="num">0.03</span>, y - <span class="num">0.04</span>) <span class="fon">rayon</span> rk + <span class="num">0.03</span> <span class="fon">couleur</span> <span class="txt">&quot;#9e8f6a&quot;</span>
+        <span class="fon">point</span> (x, y) <span class="fon">rayon</span> rk + <span class="num">0.03</span> <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
+        <span class="fon">point</span> (x, y) <span class="fon">rayon</span> rk - <span class="num">0.02</span> <span class="fon">couleur</span> TEINTES[TYPES[k]]
+        <span class="fon">ecris</span> (x, y - <span class="num">0.06</span>) LIBELLES[TYPES[k]] <span class="fon">taille</span> <span class="num">0.13</span> <span class="fon">couleur</span> <span class="txt">&quot;#333333&quot;</span>
+        <span class="fon">ecris</span> (x, y + <span class="num">0.15</span>) <span class="fon">texte</span>(k) <span class="fon">taille</span> <span class="num">0.15</span> <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># La fiche du joueur j, à droite : métier, salaire, argent, état.</span>
+<span class="mot">fn</span> fiche(j)
+    <span class="mot">glob</span> NB, ORDI, COULEURS, METIERS, METIER, ARGENT, CONGES, JOUEUR, FINI, RANG
+    cy = <span class="num">7.8</span> - (j - <span class="num">1</span>) * <span class="num">1.3</span>
+    fondf = <span class="txt">&quot;#ffffff&quot;</span>
+    bordf = <span class="txt">&quot;#bbbbbb&quot;</span>
+    <span class="mot">si</span> j == JOUEUR <span class="mot">et</span> <span class="mot">non</span> FINI
+        fondf = <span class="txt">&quot;#fff8e1&quot;</span>
+        bordf = <span class="txt">&quot;#e0a800&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">forme</span> [<span class="num">14.0</span>, <span class="num">19.6</span>, <span class="num">19.6</span>, <span class="num">14.0</span>], [cy - <span class="num">0.58</span>, cy - <span class="num">0.58</span>, cy + <span class="num">0.58</span>, cy + <span class="num">0.58</span>] <span class="fon">couleur</span> fondf <span class="fon">bord</span> bordf
+    pion(j, <span class="num">14.45</span>, cy + <span class="num">0.15</span>, <span class="num">1.6</span>)
+    titre = nom(j)
+    <span class="mot">si</span> ORDI[j] == <span class="num">1</span>
+        titre = titre + <span class="txt">&quot; (ordinateur)&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">ecris</span> (<span class="num">16.8</span>, cy + <span class="num">0.2</span>) titre <span class="fon">taille</span> <span class="num">0.3</span>
+    <span class="mot">si</span> METIER[j] == <span class="num">0</span>
+        m = <span class="txt">&quot;Au chômage&quot;</span>
+    <span class="mot">sinon</span>
+        m = METIERS[METIER[j]] + <span class="txt">&quot; · &quot;</span> + euros(salaire(j)) + <span class="txt">&quot; par mois&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">ecris</span> (<span class="num">16.8</span>, cy - <span class="num">0.1</span>) m <span class="fon">taille</span> <span class="num">0.22</span> <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
+    e = euros(ARGENT[j])
+    <span class="mot">si</span> CONGES[j] &gt; <span class="num">0</span>
+        e = e + <span class="txt">&quot; · en congés (&quot;</span> + <span class="fon">texte</span>(CONGES[j]) + <span class="txt">&quot;)&quot;</span>
+    <span class="mot">fin</span>
+    c = <span class="txt">&quot;#333333&quot;</span>
+    <span class="mot">si</span> ARGENT[j] &lt; <span class="num">0</span>
+        c = <span class="txt">&quot;#c62828&quot;</span>
+        e = e + <span class="txt">&quot; · à découvert&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">ecris</span> (<span class="num">16.8</span>, cy - <span class="num">0.42</span>) e <span class="fon">taille</span> <span class="num">0.24</span> <span class="fon">couleur</span> c
+    <span class="mot">si</span> FINI
+        r = <span class="fon">texte</span>(RANG[j]) + <span class="txt">&quot;e&quot;</span>
+        <span class="mot">si</span> RANG[j] == <span class="num">1</span>
+            r = <span class="txt">&quot;1er&quot;</span>
+        <span class="mot">fin</span>
+        <span class="fon">ecris</span> (<span class="num">19.15</span>, cy + <span class="num">0.2</span>) r <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#b8860b&quot;</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Tout l&#x27;écran.</span>
+<span class="mot">fn</span> dessine()
+    <span class="mot">glob</span> NB, POS, COULEURS, JOUEUR, MSG, DETAIL, CONSEIL, DE
+    <span class="fon">efface</span>()
+    table()
+    plateau()
+    ox = [-<span class="num">0.2</span>, <span class="num">0.2</span>, -<span class="num">0.2</span>, <span class="num">0.2</span>]          <span class="com"># chaque pion a sa place dans la case</span>
+    oy = [-<span class="num">0.16</span>, -<span class="num">0.16</span>, <span class="num">0.2</span>, <span class="num">0.2</span>]
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a NB)
+        x = case_x(POS[j]) + ox[j]
+        y = case_y(POS[j]) + oy[j]
+        <span class="mot">si</span> j == JOUEUR
+            <span class="fon">point</span> (x, y) <span class="fon">rayon</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#fffbe6&quot;</span>
+        <span class="mot">fin</span>
+        pion(j, x, y, <span class="num">1.4</span>)
+    <span class="mot">fin</span>
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a NB)
+        fiche(j)
+    <span class="mot">fin</span>
+    dessine_de(<span class="num">16.8</span>, <span class="num">1.0</span>, DE)
+    <span class="fon">ecris</span> (<span class="num">9.15</span>, <span class="num">9.35</span>) MSG <span class="fon">taille</span> <span class="num">0.4</span>
+    <span class="fon">ecris</span> (<span class="num">9.15</span>, <span class="num">8.95</span>) DETAIL <span class="fon">taille</span> <span class="num">0.27</span> <span class="fon">couleur</span> <span class="txt">&quot;#444444&quot;</span>
+    <span class="fon">ecris</span> (<span class="num">6.5</span>, -<span class="num">0.85</span>) CONSEIL <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+    montre()
+<span class="mot">fin</span>
+
+<span class="com"># Attend un clic pour continuer (les clics sur la note et le haut-parleur les basculent).</span>
+<span class="mot">fn</span> attendre_clic()
+    p = <span class="fon">clic</span>()
+    <span class="mot">tq</span> reglage(p)
+        dessine()
+        p = <span class="fon">clic</span>()
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le dé roule un instant, puis s&#x27;arrête : renvoie le résultat (de 1 à 6).</span>
+<span class="mot">fn</span> lancer_de()
+    <span class="mot">glob</span> DE, PAUSE
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">6</span>)
+        DE = <span class="fon">alea</span>(<span class="num">1</span>, <span class="num">6</span>)
+        bruit(<span class="txt">&quot;clic&quot;</span>)
+        dessine()
+        attends(PAUSE * <span class="num">0.07</span>)
+    <span class="mot">fin</span>
+    DE = <span class="fon">alea</span>(<span class="num">1</span>, <span class="num">6</span>)
+    dessine()
+    <span class="mot">ret</span> DE
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- le menu : nombre de joueurs, humain ou ordinateur pour chacun</span>
+<span class="mot">fn</span> bouton(x1, x2, y1, y2, libelle, actif)
+    c = <span class="txt">&quot;#d7d2c8&quot;</span>
+    tc = <span class="txt">&quot;#888888&quot;</span>
+    <span class="mot">si</span> actif
+        c = <span class="txt">&quot;#5d4037&quot;</span>
+        tc = <span class="txt">&quot;blanc&quot;</span>
+    <span class="mot">fin</span>
+    <span class="fon">forme</span> [x1, x2, x2, x1], [y1, y1, y2, y2] <span class="fon">couleur</span> c <span class="fon">bord</span> <span class="txt">&quot;#5d4037&quot;</span>
+    <span class="fon">ecris</span> ((x1 + x2) / <span class="num">2</span>, y1 + (y2 - y1) * <span class="num">0.3</span>) libelle <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> tc
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- les noms : clavier à l&#x27;écran, fichier des noms</span>
+CLAVIER = [<span class="txt">&quot;A&quot;</span>, <span class="txt">&quot;Z&quot;</span>, <span class="txt">&quot;E&quot;</span>, <span class="txt">&quot;R&quot;</span>, <span class="txt">&quot;T&quot;</span>, <span class="txt">&quot;Y&quot;</span>, <span class="txt">&quot;U&quot;</span>, <span class="txt">&quot;I&quot;</span>, <span class="txt">&quot;O&quot;</span>, <span class="txt">&quot;P&quot;</span>, <span class="txt">&quot;Q&quot;</span>, <span class="txt">&quot;S&quot;</span>, <span class="txt">&quot;D&quot;</span>, <span class="txt">&quot;F&quot;</span>, <span class="txt">&quot;G&quot;</span>, <span class="txt">&quot;H&quot;</span>, <span class="txt">&quot;J&quot;</span>, <span class="txt">&quot;K&quot;</span>, <span class="txt">&quot;L&quot;</span>, <span class="txt">&quot;M&quot;</span>,
+           <span class="txt">&quot;W&quot;</span>, <span class="txt">&quot;X&quot;</span>, <span class="txt">&quot;C&quot;</span>, <span class="txt">&quot;V&quot;</span>, <span class="txt">&quot;B&quot;</span>, <span class="txt">&quot;N&quot;</span>, <span class="txt">&quot;É&quot;</span>, <span class="txt">&quot;È&quot;</span>, <span class="txt">&quot;Ç&quot;</span>, <span class="txt">&quot;-&quot;</span>]
+MINUSCULES = [<span class="txt">&quot;a&quot;</span>, <span class="txt">&quot;z&quot;</span>, <span class="txt">&quot;e&quot;</span>, <span class="txt">&quot;r&quot;</span>, <span class="txt">&quot;t&quot;</span>, <span class="txt">&quot;y&quot;</span>, <span class="txt">&quot;u&quot;</span>, <span class="txt">&quot;i&quot;</span>, <span class="txt">&quot;o&quot;</span>, <span class="txt">&quot;p&quot;</span>, <span class="txt">&quot;q&quot;</span>, <span class="txt">&quot;s&quot;</span>, <span class="txt">&quot;d&quot;</span>, <span class="txt">&quot;f&quot;</span>, <span class="txt">&quot;g&quot;</span>, <span class="txt">&quot;h&quot;</span>, <span class="txt">&quot;j&quot;</span>, <span class="txt">&quot;k&quot;</span>, <span class="txt">&quot;l&quot;</span>, <span class="txt">&quot;m&quot;</span>,
+              <span class="txt">&quot;w&quot;</span>, <span class="txt">&quot;x&quot;</span>, <span class="txt">&quot;c&quot;</span>, <span class="txt">&quot;v&quot;</span>, <span class="txt">&quot;b&quot;</span>, <span class="txt">&quot;n&quot;</span>, <span class="txt">&quot;é&quot;</span>, <span class="txt">&quot;è&quot;</span>, <span class="txt">&quot;ç&quot;</span>, <span class="txt">&quot;-&quot;</span>]
+
+<span class="com"># Le coin bas-gauche de la touche n° k (10 touches par rangée).</span>
+<span class="mot">fn</span> touche_x(k)
+    <span class="mot">ret</span> <span class="num">4.4</span> + (k - <span class="num">1</span> - <span class="fon">entier</span>((k - <span class="num">1</span>) / <span class="num">10</span>) * <span class="num">10</span>) * <span class="num">0.97</span>
+<span class="mot">fin</span>
+<span class="mot">fn</span> touche_y(k)
+    <span class="mot">ret</span> <span class="num">5.2</span> - <span class="fon">entier</span>((k - <span class="num">1</span>) / <span class="num">10</span>) * <span class="num">0.9</span>
+<span class="mot">fin</span>
+
+<span class="com"># La dernière lettre d&#x27;un texte (&quot;&quot; s&#x27;il est vide).</span>
+<span class="mot">fn</span> derniere(t)
+    <span class="mot">ret</span> morceau(t, <span class="fon">taille</span>(t), <span class="fon">taille</span>(t))
+<span class="mot">fin</span>
+
+<span class="com"># Demande le nom du joueur j avec un clavier à l&#x27;écran ; actuel : le nom déjà connu (modifiable).</span>
+<span class="mot">fn</span> demander_nom(j, actuel)
+    <span class="mot">glob</span> CLAVIER, MINUSCULES
+    nom_tape = actuel
+    <span class="mot">tq</span> <span class="mot">vrai</span>
+        <span class="fon">efface</span>()
+        table()
+        pion(j, <span class="num">5.0</span>, <span class="num">7.45</span>, <span class="num">2.2</span>)
+        <span class="fon">ecris</span> (<span class="num">9.15</span>, <span class="num">7.3</span>) <span class="txt">&quot;Joueur &quot;</span> + <span class="fon">texte</span>(j) + <span class="txt">&quot; : quel est ton nom ?&quot;</span> <span class="fon">taille</span> <span class="num">0.5</span>
+        <span class="fon">forme</span> [<span class="num">5.4</span>, <span class="num">12.9</span>, <span class="num">12.9</span>, <span class="num">5.4</span>], [<span class="num">6.1</span>, <span class="num">6.1</span>, <span class="num">6.9</span>, <span class="num">6.9</span>] <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#5d4037&quot;</span>
+        <span class="fon">ecris</span> (<span class="num">9.15</span>, <span class="num">6.35</span>) nom_tape + <span class="txt">&quot;_&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span>
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">30</span>)
+            x = touche_x(k)
+            y = touche_y(k)
+            <span class="fon">forme</span> [x, x + <span class="num">0.85</span>, x + <span class="num">0.85</span>, x], [y, y, y + <span class="num">0.72</span>, y + <span class="num">0.72</span>] <span class="fon">couleur</span> <span class="txt">&quot;#fffaf0&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#8d6e63&quot;</span>
+            <span class="fon">ecris</span> (x + <span class="num">0.425</span>, y + <span class="num">0.2</span>) CLAVIER[k] <span class="fon">taille</span> <span class="num">0.34</span>
+        <span class="mot">fin</span>
+        bouton(<span class="num">4.4</span>, <span class="num">7.9</span>, <span class="num">2.4</span>, <span class="num">3.1</span>, <span class="txt">&quot;Espace&quot;</span>, <span class="mot">vrai</span>)
+        bouton(<span class="num">8.1</span>, <span class="num">10.5</span>, <span class="num">2.4</span>, <span class="num">3.1</span>, <span class="txt">&quot;Effacer&quot;</span>, <span class="mot">vrai</span>)
+        bouton(<span class="num">10.7</span>, <span class="num">13.95</span>, <span class="num">2.4</span>, <span class="num">3.1</span>, <span class="txt">&quot;Valider&quot;</span>, <span class="fon">taille</span>(nom_tape) &gt; <span class="num">0</span>)
+        <span class="fon">ecris</span> (<span class="num">9.15</span>, <span class="num">1.5</span>) <span class="txt">&quot;Le nom est gardé pour les prochaines parties&quot;</span> <span class="fon">taille</span> <span class="num">0.28</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+        p = <span class="fon">clic</span>()
+        <span class="mot">si</span> <span class="mot">non</span> reglage(p)
+            x = p[<span class="num">1</span>]
+            y = p[<span class="num">2</span>]
+            <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">30</span>)
+                <span class="mot">si</span> x &gt;= touche_x(k) <span class="mot">et</span> x &lt;= touche_x(k) + <span class="num">0.85</span> <span class="mot">et</span> y &gt;= touche_y(k) <span class="mot">et</span> y &lt;= touche_y(k) + <span class="num">0.72</span> <span class="mot">et</span> <span class="fon">taille</span>(nom_tape) &lt; <span class="num">12</span>
+                    <span class="com"># une majuscule au début du nom et après un espace ou un tiret</span>
+                    <span class="mot">si</span> nom_tape == <span class="txt">&quot;&quot;</span> <span class="mot">ou</span> contient([<span class="txt">&quot; &quot;</span>, <span class="txt">&quot;-&quot;</span>], derniere(nom_tape))
+                        nom_tape = nom_tape + CLAVIER[k]
+                    <span class="mot">sinon</span>
+                        nom_tape = nom_tape + MINUSCULES[k]
+                    <span class="mot">fin</span>
+                    bruit(<span class="txt">&quot;clic&quot;</span>)
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> y &gt;= <span class="num">2.4</span> <span class="mot">et</span> y &lt;= <span class="num">3.1</span>
+                <span class="mot">si</span> x &gt;= <span class="num">4.4</span> <span class="mot">et</span> x &lt;= <span class="num">7.9</span> <span class="mot">et</span> <span class="fon">taille</span>(nom_tape) &gt; <span class="num">0</span> <span class="mot">et</span> <span class="fon">taille</span>(nom_tape) &lt; <span class="num">12</span> <span class="mot">et</span> derniere(nom_tape) != <span class="txt">&quot; &quot;</span>
+                    nom_tape = nom_tape + <span class="txt">&quot; &quot;</span>
+                    bruit(<span class="txt">&quot;clic&quot;</span>)
+                <span class="mot">fin</span>
+                <span class="mot">si</span> x &gt;= <span class="num">8.1</span> <span class="mot">et</span> x &lt;= <span class="num">10.5</span> <span class="mot">et</span> <span class="fon">taille</span>(nom_tape) &gt; <span class="num">0</span>
+                    nom_tape = morceau(nom_tape, <span class="num">1</span>, <span class="fon">taille</span>(nom_tape) - <span class="num">1</span>)    <span class="com"># sans la dernière lettre</span>
+                    bruit(<span class="txt">&quot;clic&quot;</span>)
+                <span class="mot">fin</span>
+                <span class="mot">si</span> x &gt;= <span class="num">10.7</span> <span class="mot">et</span> x &lt;= <span class="num">13.95</span> <span class="mot">et</span> <span class="fon">taille</span>(nom_tape) &gt; <span class="num">0</span>
+                    <span class="mot">si</span> derniere(nom_tape) == <span class="txt">&quot; &quot;</span>                             <span class="com"># pas d&#x27;espace à la fin</span>
+                        nom_tape = morceau(nom_tape, <span class="num">1</span>, <span class="fon">taille</span>(nom_tape) - <span class="num">1</span>)
+                    <span class="mot">fin</span>
+                    bruit(<span class="txt">&quot;bip&quot;</span>)
+                    <span class="mot">ret</span> nom_tape
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># Relit les noms et les réglages de la dernière fois (s&#x27;il y en a) : 4 noms, le nombre de joueurs,</span>
+<span class="com"># puis pour chaque joueur 1 (ordinateur) ou 0 (humain).</span>
+<span class="mot">fn</span> lire_noms()
+    <span class="mot">glob</span> HUMAINS, NB, ORDI, FICHIER_NOMS
+    <span class="mot">essaie</span>
+        l = lignes(lis_fichier(FICHIER_NOMS))
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+            <span class="mot">si</span> k &lt;= <span class="fon">taille</span>(l)
+                HUMAINS[k] = l[k]
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        <span class="mot">si</span> <span class="fon">taille</span>(l) &gt;= <span class="num">6</span>
+            n = <span class="fon">entier</span>(l[<span class="num">5</span>])
+            <span class="mot">si</span> n &gt;= <span class="num">2</span> <span class="mot">et</span> n &lt;= <span class="num">4</span>
+                NB = n
+            <span class="mot">fin</span>
+            r = l[<span class="num">6</span>]
+            <span class="mot">si</span> <span class="fon">taille</span>(r) == <span class="num">4</span>
+                <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+                    ORDI[k] = <span class="fon">entier</span>(r[k])
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">sinon</span>
+        NB = <span class="num">2</span>                           <span class="com"># pas encore de fichier : les réglages de départ</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">fn</span> garder_noms()
+    <span class="mot">glob</span> HUMAINS, NB, ORDI, FICHIER_NOMS
+    t = <span class="txt">&quot;&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        t = t + HUMAINS[k] + <span class="txt">&quot;\n&quot;</span>
+    <span class="mot">fin</span>
+    t = t + <span class="fon">texte</span>(NB) + <span class="txt">&quot;\n&quot;</span>
+    <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        t = t + <span class="fon">texte</span>(ORDI[k])
+    <span class="mot">fin</span>
+    ecris_fichier(FICHIER_NOMS, t + <span class="txt">&quot;\n&quot;</span>)
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- le menu : nombre de joueurs, humain ou ordinateur, le nom de chacun</span>
+<span class="mot">fn</span> menu()
+    <span class="mot">glob</span> NB, ORDI, HUMAINS
+    <span class="mot">tq</span> <span class="mot">vrai</span>
+        <span class="fon">efface</span>()
+        table()
+        <span class="fon">ecris</span> (<span class="num">9.1</span>, <span class="num">7.3</span>) <span class="txt">&quot;Quarante trimestres&quot;</span> <span class="fon">taille</span> <span class="num">0.65</span>
+        <span class="fon">ecris</span> (<span class="num">9.1</span>, <span class="num">6.65</span>) <span class="txt">&quot;Chaque case est un trimestre : le premier à la retraite (case 40) arrête la partie.&quot;</span> <span class="fon">taille</span> <span class="num">0.26</span> <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
+        <span class="fon">ecris</span> (<span class="num">9.1</span>, <span class="num">6.3</span>) <span class="txt">&quot;Chacun tire un métier au sort. Le joueur le plus riche gagne.&quot;</span> <span class="fon">taille</span> <span class="num">0.26</span> <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
+        <span class="fon">ecris</span> (<span class="num">6.9</span>, <span class="num">5.4</span>) <span class="txt">&quot;Nombre de joueurs&quot;</span> <span class="fon">taille</span> <span class="num">0.32</span>
+        <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">2</span> a <span class="num">4</span>)
+            x = <span class="num">9.3</span> + (n - <span class="num">2</span>) * <span class="num">1.3</span>
+            bouton(x - <span class="num">0.5</span>, x + <span class="num">0.5</span>, <span class="num">5.2</span>, <span class="num">5.9</span>, <span class="fon">texte</span>(n), n == NB)
+        <span class="mot">fin</span>
+        <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+            y = <span class="num">4.55</span> - (k - <span class="num">1</span>) * <span class="num">0.75</span>
+            actif = k &lt;= NB
+            <span class="mot">si</span> actif
+                pion(k, <span class="num">5.6</span>, y, <span class="num">1.6</span>)
+            <span class="mot">fin</span>
+            qui = <span class="txt">&quot;prénom tiré au sort&quot;</span>
+            <span class="mot">si</span> ORDI[k] == <span class="num">0</span>
+                qui = HUMAINS[k]
+                <span class="mot">si</span> qui == <span class="txt">&quot;&quot;</span>
+                    qui = <span class="txt">&quot;(nom à taper)&quot;</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            c = <span class="txt">&quot;#333333&quot;</span>
+            <span class="mot">si</span> <span class="mot">non</span> actif
+                c = <span class="txt">&quot;#bbbbbb&quot;</span>
+            <span class="mot">fin</span>
+            <span class="fon">ecris</span> (<span class="num">7.6</span>, y - <span class="num">0.1</span>) qui <span class="fon">taille</span> <span class="num">0.3</span> <span class="fon">couleur</span> c
+            l = <span class="txt">&quot;Humain&quot;</span>
+            <span class="mot">si</span> ORDI[k] == <span class="num">1</span>
+                l = <span class="txt">&quot;Ordinateur&quot;</span>
+            <span class="mot">fin</span>
+            bouton(<span class="num">9.2</span>, <span class="num">11.6</span>, y - <span class="num">0.27</span>, y + <span class="num">0.28</span>, l, actif)
+            <span class="mot">si</span> actif <span class="mot">et</span> ORDI[k] == <span class="num">0</span>
+                bouton(<span class="num">11.8</span>, <span class="num">13.4</span>, y - <span class="num">0.27</span>, y + <span class="num">0.28</span>, <span class="txt">&quot;Nom&quot;</span>, <span class="mot">vrai</span>)
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        bouton(<span class="num">7.6</span>, <span class="num">10.6</span>, <span class="num">1.15</span>, <span class="num">1.85</span>, <span class="txt">&quot;Commencer&quot;</span>, <span class="mot">vrai</span>)
+        <span class="fon">ecris</span> (<span class="num">9.1</span>, <span class="num">0.6</span>) <span class="txt">&quot;Cliquez sur les choix, puis sur Commencer&quot;</span> <span class="fon">taille</span> <span class="num">0.28</span> <span class="fon">couleur</span> <span class="txt">&quot;gris&quot;</span>
+        p = <span class="fon">clic</span>()
+        <span class="mot">si</span> <span class="mot">non</span> reglage(p)
+            x = p[<span class="num">1</span>]
+            y = p[<span class="num">2</span>]
+            <span class="mot">si</span> y &gt;= <span class="num">5.2</span> <span class="mot">et</span> y &lt;= <span class="num">5.9</span>
+                <span class="mot">de</span> n <span class="fon">interv</span>(<span class="num">2</span> a <span class="num">4</span>)
+                    <span class="mot">si</span> abs(x - (<span class="num">9.3</span> + (n - <span class="num">2</span>) * <span class="num">1.3</span>)) &lt;= <span class="num">0.5</span>
+                        NB = n
+                        bruit(<span class="txt">&quot;clic&quot;</span>)
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a NB)
+                yk = <span class="num">4.55</span> - (k - <span class="num">1</span>) * <span class="num">0.75</span>
+                <span class="mot">si</span> y &gt;= yk - <span class="num">0.27</span> <span class="mot">et</span> y &lt;= yk + <span class="num">0.28</span>
+                    <span class="mot">si</span> x &gt;= <span class="num">9.2</span> <span class="mot">et</span> x &lt;= <span class="num">11.6</span>
+                        ORDI[k] = <span class="num">1</span> - ORDI[k]
+                        bruit(<span class="txt">&quot;clic&quot;</span>)
+                    <span class="mot">fin</span>
+                    <span class="mot">si</span> x &gt;= <span class="num">11.8</span> <span class="mot">et</span> x &lt;= <span class="num">13.4</span> <span class="mot">et</span> ORDI[k] == <span class="num">0</span>
+                        bruit(<span class="txt">&quot;clic&quot;</span>)
+                        HUMAINS[k] = demander_nom(k, HUMAINS[k])
+                        garder_noms()
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+            <span class="mot">si</span> x &gt;= <span class="num">7.6</span> <span class="mot">et</span> x &lt;= <span class="num">10.6</span> <span class="mot">et</span> y &gt;= <span class="num">1.15</span> <span class="mot">et</span> y &lt;= <span class="num">1.85</span>
+                bruit(<span class="txt">&quot;clic&quot;</span>)
+                <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a NB)              <span class="com"># les humains sans nom le tapent maintenant</span>
+                    <span class="mot">si</span> ORDI[k] == <span class="num">0</span> <span class="mot">et</span> HUMAINS[k] == <span class="txt">&quot;&quot;</span>
+                        HUMAINS[k] = demander_nom(k, <span class="txt">&quot;&quot;</span>)
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+                garder_noms()
+                <span class="mot">ret</span> <span class="num">0</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># ---------------- la partie</span>
+<span class="mot">fn</span> nouvelle_partie()
+    <span class="mot">glob</span> NB, POS, ARGENT, METIER, CONGES, METIERS, JOUEUR, FINI, MSG, DETAIL, CONSEIL
+    <span class="mot">glob</span> NOMS, HUMAINS, ORDI, FILLES, GARCONS, PIONS
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
+        POS[j] = <span class="num">0</span>
+        CONGES[j] = <span class="num">0</span>
+        METIER[j] = <span class="fon">alea</span>(<span class="num">1</span>, <span class="fon">taille</span>(METIERS))
+        ARGENT[j] = salaire(j)
+    <span class="mot">fin</span>
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)                   <span class="com"># d&#x27;abord les noms des joueurs humains</span>
+        NOMS[j] = <span class="txt">&quot;&quot;</span>
+        <span class="mot">si</span> ORDI[j] == <span class="num">0</span>
+            NOMS[j] = HUMAINS[j]
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)                   <span class="com"># puis un prénom au hasard, pas encore pris, pour les ordinateurs</span>
+        <span class="mot">tq</span> NOMS[j] == <span class="txt">&quot;&quot;</span>
+            <span class="mot">si</span> <span class="fon">alea</span>(<span class="num">1</span>, <span class="num">2</span>) == <span class="num">1</span>
+                n = FILLES[<span class="fon">alea</span>(<span class="num">1</span>, <span class="fon">taille</span>(FILLES))]
+            <span class="mot">sinon</span>
+                n = GARCONS[<span class="fon">alea</span>(<span class="num">1</span>, <span class="fon">taille</span>(GARCONS))]
+            <span class="mot">fin</span>
+            <span class="mot">si</span> <span class="mot">non</span> contient(NOMS, n)
+                NOMS[j] = n
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a NB)
+        <span class="fon">affl</span> nom(j), <span class="txt">&quot; (&quot;</span>, PIONS[j], <span class="txt">&quot;) tire le métier : &quot;</span>, METIERS[METIER[j]], <span class="txt">&quot; (&quot;</span>, euros(salaire(j)), <span class="txt">&quot; par mois)&quot;</span>
+    <span class="mot">fin</span>
+    JOUEUR = <span class="num">1</span>
+    FINI = <span class="mot">faux</span>
+    MSG = <span class="txt">&quot;Les métiers sont tirés au sort&quot;</span>
+    DETAIL = <span class="txt">&quot;Chacun commence avec un mois de salaire&quot;</span>
+    CONSEIL = <span class="txt">&quot;&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># Les dépenses courantes d&#x27;un mois (loyer, courses, factures) pour le joueur j.</span>
+<span class="mot">fn</span> charges(j)
+    <span class="mot">glob</span> CHARGES_FIXES, CHARGES_TAUX
+    <span class="mot">ret</span> CHARGES_FIXES + <span class="fon">entier</span>(salaire(j) * CHARGES_TAUX / <span class="num">100</span>)
+<span class="mot">fin</span>
+
+<span class="com"># Le pion du joueur j avance de d cases, une à une. Une case SALAIRE atteinte ou dépassée</span>
+<span class="com"># rapporte 3 mois de salaire, moins 3 mois de dépenses courantes. Renvoie le total gagné ou perdu,</span>
+<span class="com"># et compte les cases SALAIRE passées dans SALAIRES_PASSES.</span>
+<span class="mot">fn</span> avancer(j, d)
+    <span class="mot">glob</span> POS, ARGENT, PAUSE, TYPES, SALAIRES_PASSES, SONS_PIONS
+    gains = <span class="num">0</span>
+    SALAIRES_PASSES = <span class="num">0</span>
+    k = <span class="num">0</span>
+    <span class="mot">tq</span> k &lt; d <span class="mot">et</span> POS[j] &lt; <span class="num">40</span>
+        POS[j] = POS[j] + <span class="num">1</span>
+        k = k + <span class="num">1</span>
+        <span class="mot">si</span> TYPES[POS[j]] == <span class="num">1</span> <span class="mot">et</span> salaire(j) &gt; <span class="num">0</span>
+            g = <span class="num">3</span> * (salaire(j) - charges(j))
+            gains = gains + g
+            ARGENT[j] = ARGENT[j] + g
+            SALAIRES_PASSES = SALAIRES_PASSES + <span class="num">1</span>
+            bruit(<span class="txt">&quot;bip&quot;</span>)
+        <span class="mot">sinon</span>
+            bruit(SONS_PIONS[j])
+        <span class="mot">fin</span>
+        dessine()
+        attends(PAUSE * <span class="num">0.2</span>)
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> gains
+<span class="mot">fin</span>
+
+<span class="com"># L&#x27;effet de la case où le joueur j s&#x27;est arrêté ; renvoie l&#x27;explication.</span>
+<span class="mot">fn</span> effet_case(j)
+    <span class="mot">glob</span> POS, ARGENT, METIER, CONGES, METIERS, TYPES, CARTES, MONTANTS
+    <span class="mot">glob</span> IMPOT_TAUX, CREDIT, AGIOS, AMENDE, VOITURE, SANTE, VACANCES
+    t = TYPES[POS[j]]
+    <span class="mot">si</span> t == <span class="num">1</span>
+        <span class="mot">si</span> salaire(j) == <span class="num">0</span>
+            <span class="mot">ret</span> <span class="txt">&quot;Au chômage : pas de salaire&quot;</span>
+        <span class="mot">fin</span>
+        <span class="mot">ret</span> <span class="txt">&quot;&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">2</span>
+        p = <span class="fon">entier</span>(salaire(j) * IMPOT_TAUX / <span class="num">100</span>)
+        ARGENT[j] = ARGENT[j] - p
+        bruit(<span class="txt">&quot;toc&quot;</span>)
+        <span class="mot">ret</span> <span class="txt">&quot;Impôts : &quot;</span> + somme(-p) + <span class="txt">&quot; (&quot;</span> + <span class="fon">texte</span>(IMPOT_TAUX) + <span class="txt">&quot; % d&#x27;un mois de salaire)&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">3</span>
+        e = <span class="txt">&quot;Banque : remboursement du crédit &quot;</span> + somme(-CREDIT)
+        p = CREDIT
+        <span class="mot">si</span> ARGENT[j] &lt; <span class="num">0</span>
+            a = <span class="fon">entier</span>(-ARGENT[j] * AGIOS / <span class="num">100</span>)
+            p = p + a
+            e = e + <span class="txt">&quot;, agios du découvert &quot;</span> + somme(-a)
+        <span class="mot">fin</span>
+        ARGENT[j] = ARGENT[j] - p
+        bruit(<span class="txt">&quot;toc&quot;</span>)
+        <span class="mot">ret</span> e
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">4</span>
+        n = lancer_de()
+        CONGES[j] = n
+        ARGENT[j] = ARGENT[j] - VACANCES
+        <span class="mot">ret</span> <span class="txt">&quot;Congés : le dé fait &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot;, &quot;</span> + nom(j) + <span class="txt">&quot; passe &quot;</span> + <span class="fon">texte</span>(n) + <span class="txt">&quot; tour(s) ; vacances &quot;</span> + somme(-VACANCES)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">9</span>
+        ARGENT[j] = ARGENT[j] - VOITURE
+        bruit(<span class="txt">&quot;toc&quot;</span>)
+        <span class="mot">ret</span> <span class="txt">&quot;Voiture : entretien et réparation &quot;</span> + somme(-VOITURE)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">10</span>
+        ARGENT[j] = ARGENT[j] - SANTE
+        bruit(<span class="txt">&quot;toc&quot;</span>)
+        <span class="mot">ret</span> <span class="txt">&quot;Santé : dentiste et lunettes &quot;</span> + somme(-SANTE)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">5</span>
+        ARGENT[j] = ARGENT[j] - AMENDE
+        bruit(<span class="txt">&quot;erreur&quot;</span>)
+        <span class="mot">ret</span> <span class="txt">&quot;Excès de vitesse : amende de &quot;</span> + euros(AMENDE)
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">6</span>
+        <span class="mot">si</span> METIER[j] == <span class="num">0</span>
+            <span class="mot">ret</span> <span class="txt">&quot;Chômage : déjà sans emploi&quot;</span>
+        <span class="mot">fin</span>
+        e = <span class="txt">&quot;Chômage : &quot;</span> + nom(j) + <span class="txt">&quot; perd son emploi de &quot;</span> + METIERS[METIER[j]] + <span class="txt">&quot; (examen : 5 ou 6 au dé)&quot;</span>
+        METIER[j] = <span class="num">0</span>
+        bruit(<span class="txt">&quot;erreur&quot;</span>)
+        <span class="mot">ret</span> e
+    <span class="mot">fin</span>
+    <span class="mot">si</span> t == <span class="num">7</span>
+        k = <span class="fon">alea</span>(<span class="num">1</span>, <span class="fon">taille</span>(CARTES))
+        ARGENT[j] = ARGENT[j] + MONTANTS[k]
+        <span class="mot">si</span> MONTANTS[k] &gt; <span class="num">0</span>
+            bruit(<span class="txt">&quot;bip&quot;</span>)
+        <span class="mot">sinon</span>
+            bruit(<span class="txt">&quot;toc&quot;</span>)
+        <span class="mot">fin</span>
+        <span class="mot">ret</span> <span class="txt">&quot;Carte chance : &quot;</span> + CARTES[k] + <span class="txt">&quot; &quot;</span> + somme(MONTANTS[k])
+    <span class="mot">fin</span>
+    <span class="mot">ret</span> <span class="txt">&quot;&quot;</span>
+<span class="mot">fin</span>
+
+<span class="com"># Le tour du joueur JOUEUR.</span>
+<span class="mot">fn</span> tour()
+    <span class="mot">glob</span> JOUEUR, ORDI, POS, ARGENT, METIER, CONGES, METIERS, TYPES, LIBELLES
+    <span class="mot">glob</span> MSG, DETAIL, CONSEIL, FINI, PAUSE, PRIME_RETRAITE, SALAIRES_PASSES
+    j = JOUEUR
+    <span class="mot">si</span> CONGES[j] &gt; <span class="num">0</span>
+        CONGES[j] = CONGES[j] - <span class="num">1</span>
+        MSG = nom(j) + <span class="txt">&quot; est en congés&quot;</span>
+        DETAIL = <span class="txt">&quot;Encore &quot;</span> + <span class="fon">texte</span>(CONGES[j]) + <span class="txt">&quot; tour(s) après celui-ci&quot;</span>
+        <span class="mot">si</span> CONGES[j] == <span class="num">0</span>
+            DETAIL = <span class="txt">&quot;Dernier tour de congés&quot;</span>
+        <span class="mot">fin</span>
+        CONSEIL = <span class="txt">&quot;&quot;</span>
+        <span class="fon">affl</span> MSG, <span class="txt">&quot; : &quot;</span>, DETAIL
+        dessine()
+        attends(PAUSE * <span class="num">1.2</span>)
+        <span class="mot">ret</span> <span class="num">0</span>
+    <span class="mot">fin</span>
+    MSG = <span class="txt">&quot;Au tour de &quot;</span> + nom(j)
+    <span class="mot">si</span> METIER[j] == <span class="num">0</span>
+        CONSEIL = <span class="txt">&quot;Au chômage : examen, il faut 5 ou 6 pour retrouver un emploi&quot;</span>
+    <span class="mot">sinon</span>
+        CONSEIL = <span class="txt">&quot;Cliquez pour lancer le dé&quot;</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> ORDI[j] == <span class="num">1</span>
+        CONSEIL = <span class="txt">&quot;L&#x27;ordinateur lance le dé…&quot;</span>
+        dessine()
+        attends(PAUSE * <span class="num">0.8</span>)
+    <span class="mot">sinon</span>
+        dessine()
+        attendre_clic()
+    <span class="mot">fin</span>
+    CONSEIL = <span class="txt">&quot;&quot;</span>
+    d = lancer_de()
+    <span class="mot">si</span> METIER[j] == <span class="num">0</span>
+        <span class="mot">si</span> d &gt;= <span class="num">5</span>
+            METIER[j] = <span class="fon">alea</span>(<span class="num">1</span>, <span class="fon">taille</span>(METIERS))
+            MSG = nom(j) + <span class="txt">&quot; réussit l&#x27;examen avec un &quot;</span> + <span class="fon">texte</span>(d)
+            DETAIL = <span class="txt">&quot;Nouveau métier : &quot;</span> + METIERS[METIER[j]] + <span class="txt">&quot; (&quot;</span> + euros(salaire(j)) + <span class="txt">&quot; par mois)&quot;</span>
+            <span class="fon">affl</span> MSG, <span class="txt">&quot; : &quot;</span>, DETAIL
+            bruit(<span class="txt">&quot;bip&quot;</span>)
+            dessine()
+            attends(PAUSE * <span class="num">1.2</span>)
+        <span class="mot">sinon</span>
+            MSG = nom(j) + <span class="txt">&quot; rate l&#x27;examen avec un &quot;</span> + <span class="fon">texte</span>(d)
+            DETAIL = <span class="txt">&quot;Il faut 5 ou 6 : &quot;</span> + nom(j) + <span class="txt">&quot; reste sur place&quot;</span>
+            <span class="fon">affl</span> MSG, <span class="txt">&quot; : &quot;</span>, DETAIL
+            bruit(<span class="txt">&quot;erreur&quot;</span>)
+            dessine()
+            attends(PAUSE * <span class="num">1.2</span>)
+            <span class="mot">ret</span> <span class="num">0</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    MSG = nom(j) + <span class="txt">&quot; fait &quot;</span> + <span class="fon">texte</span>(d)
+    DETAIL = <span class="txt">&quot;&quot;</span>
+    gains = avancer(j, d)
+    <span class="mot">si</span> POS[j] &gt;= <span class="num">40</span>
+        ARGENT[j] = ARGENT[j] + PRIME_RETRAITE
+        MSG = nom(j) + <span class="txt">&quot; part à la retraite !&quot;</span>
+        DETAIL = <span class="txt">&quot;Prime de départ &quot;</span> + somme(PRIME_RETRAITE) + <span class="txt">&quot; : la partie est finie&quot;</span>
+        <span class="fon">affl</span> MSG, <span class="txt">&quot; &quot;</span>, DETAIL
+        FINI = <span class="mot">vrai</span>
+        <span class="mot">ret</span> <span class="num">0</span>
+    <span class="mot">fin</span>
+    e = <span class="txt">&quot;&quot;</span>
+    <span class="mot">si</span> SALAIRES_PASSES &gt; <span class="num">0</span>
+        n = <span class="num">3</span> * SALAIRES_PASSES
+        e = <span class="txt">&quot;Salaire &quot;</span> + euros(n * salaire(j)) + <span class="txt">&quot; − dépenses courantes &quot;</span> + euros(n * charges(j)) + <span class="txt">&quot; = &quot;</span> + somme(gains)
+    <span class="mot">fin</span>
+    f = effet_case(j)
+    <span class="mot">si</span> f != <span class="txt">&quot;&quot;</span>
+        <span class="mot">si</span> e != <span class="txt">&quot;&quot;</span>
+            e = e + <span class="txt">&quot; · &quot;</span>
+        <span class="mot">fin</span>
+        e = e + f
+    <span class="mot">fin</span>
+    MSG = nom(j) + <span class="txt">&quot; fait &quot;</span> + <span class="fon">texte</span>(d) + <span class="txt">&quot; : case &quot;</span> + <span class="fon">texte</span>(POS[j]) + <span class="txt">&quot;, &quot;</span> + LIBELLES[TYPES[POS[j]]]
+    DETAIL = e
+    <span class="fon">affl</span> MSG, <span class="txt">&quot; — &quot;</span>, DETAIL
+    dessine()
+    attends(PAUSE * <span class="num">1.5</span>)
+    <span class="mot">ret</span> <span class="num">0</span>
+<span class="mot">fin</span>
+
+<span class="com"># Fin de partie : classement du plus riche au moins riche.</span>
+<span class="mot">fn</span> fin_partie()
+    <span class="mot">glob</span> NB, ARGENT, RANG, ORDI, MSG, DETAIL, CONSEIL
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a NB)
+        RANG[j] = <span class="num">0</span>
+    <span class="mot">fin</span>
+    <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a NB)
+        m = <span class="num">0</span>
+        <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a NB)
+            <span class="mot">si</span> RANG[j] == <span class="num">0</span>
+                <span class="mot">si</span> m == <span class="num">0</span>
+                    m = j
+                <span class="mot">sinon</span>
+                    <span class="mot">si</span> ARGENT[j] &gt; ARGENT[m]
+                        m = j
+                    <span class="mot">fin</span>
+                <span class="mot">fin</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+        RANG[m] = r
+        <span class="fon">affl</span> r, <span class="txt">&quot;. &quot;</span>, nom(m), <span class="txt">&quot; : &quot;</span>, euros(ARGENT[m])
+        <span class="mot">si</span> r == <span class="num">1</span>
+            g = m
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    MSG = nom(g) + <span class="txt">&quot; gagne avec &quot;</span> + euros(ARGENT[g]) + <span class="txt">&quot; !&quot;</span>
+    CONSEIL = <span class="txt">&quot;Cliquez pour revenir au menu&quot;</span>
+    <span class="fon">affl</span> MSG
+    humain = <span class="mot">faux</span>
+    <span class="mot">de</span> j <span class="fon">interv</span>(<span class="num">1</span> a NB)
+        <span class="mot">si</span> ORDI[j] == <span class="num">0</span>
+            humain = <span class="mot">vrai</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    <span class="mot">si</span> ORDI[g] == <span class="num">1</span> <span class="mot">et</span> humain
+        bruit(<span class="txt">&quot;defaite&quot;</span>)
+    <span class="mot">sinon</span>
+        bruit(<span class="txt">&quot;victoire&quot;</span>)
+    <span class="mot">fin</span>
+    dessine()
+<span class="mot">fin</span>
+
+construire_parcours()
+lire_noms()
+<span class="fon">fenetre</span>(<span class="num">1150</span>, <span class="num">680</span>)
+<span class="fon">affl</span> <span class="txt">&quot;=== Quarante trimestres ===&quot;</span>
+<span class="mot">tq</span> <span class="mot">vrai</span>
+    fond(<span class="txt">&quot;joyeuse&quot;</span>)
+    menu()
+    fond(<span class="txt">&quot;calme&quot;</span>)
+    nouvelle_partie()
+    dessine()
+    attends(PAUSE * <span class="num">1.5</span>)
+    <span class="mot">tq</span> <span class="mot">non</span> FINI
+        tour()
+        <span class="mot">si</span> <span class="mot">non</span> FINI
+            JOUEUR = JOUEUR + <span class="num">1</span>
+            <span class="mot">si</span> JOUEUR &gt; NB
+                JOUEUR = <span class="num">1</span>
+            <span class="mot">fin</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+    fin_partie()
+    attendre_clic()
+<span class="mot">fin</span></pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

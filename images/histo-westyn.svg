@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12cm" height="9.9cm" viewBox="-1 -6.55 12 9.9">
+<path fill="#3a86ff" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M0 0l2 0l0 -4l-2 0z"/>
+<path fill="#3a86ff" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M2 0l2 0l0 -3.167l-2 0z"/>
+<path fill="#3a86ff" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M4 0l2 0l0 -2l-2 0z"/>
+<path fill="#3a86ff" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M6 0l2 0l0 1l-2 0z"/>
+<path fill="#3a86ff" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M8 0l2 0l0 -5l-2 0z"/>
+<text x="1" y="-4.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">120</text>
+<text x="3" y="-3.317" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">95</text>
+<text x="5" y="-2.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">60</text>
+<text x="7" y="1.55" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">-30</text>
+<text x="9" y="-5.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">150</text>
+<text x="1" y="2.35" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">lun</text>
+<text x="3" y="2.35" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mar</text>
+<text x="5" y="2.35" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mer</text>
+<text x="7" y="2.35" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">jeu</text>
+<text x="9" y="2.35" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">ven</text>
+<path fill="none" stroke="black" stroke-width="0.03" stroke-linejoin="round" d="M0 0l10 0"/>
+</svg>

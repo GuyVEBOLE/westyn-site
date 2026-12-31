@@ -1,0 +1,672 @@
+# JEU DE DAMES — les règles internationales : 10 × 10 cases, 20 pions chacun.
+# L'ordinateur réfléchit plusieurs coups d'avance avec cerveau(jeu, joueur, coups), sans Internet.
+# Il suffit de lui donner les règles, suites(jeu, joueur), et ce que vaut un jeu, note(jeu, joueur).
+# - Un pion avance en diagonale ; il prend en avant et en arrière. Une dame va aussi loin qu'elle veut.
+# - Prendre est obligatoire, et il faut prendre le plus de pièces possible.
+# - Un pion qui finit son coup au bout du damier devient une dame.
+# - Qui ne peut plus jouer a perdu ; 25 coups chacun sans prise ni pion avancé : partie nulle.
+# Lancer :  wy run exemples/dames.wy    (ou, bien plus rapide, wy build puis le programme obtenu)
+# Vous avez les blancs : cliquez sur une pièce, puis sur sa case d'arrivée.
+# Bouton « À deux joueurs » : les noirs sont joués à la souris aussi, sur le même écran.
+
+# ---------------- les règles
+# Le jeu est une liste de 50 entiers, une par case foncée, de haut en bas (la numérotation officielle) :
+# 0 vide, 1 pion blanc, 2 pion noir, 3 dame blanche, 4 dame noire. Les blancs (joueur 1) montent.
+# VOISIN donne la case voisine de chaque case dans les 4 directions (0 : le bord) :
+# 1 en haut à gauche, 2 en haut à droite, 3 en bas à gauche, 4 en bas à droite.
+fn voisin(i, d)
+    rang = entier((i - 1) / 5)               # 0 en haut, 9 en bas
+    place = (i - 1) % 5
+    si rang % 2 == 0                         # rangs pairs : la 1re case foncée est la 2e colonne
+        col = 2 * place + 1
+    sinon
+        col = 2 * place
+    fin
+    r = rang + 1
+    si d <= 2
+        r = rang - 1
+    fin
+    c = col - 1
+    si d % 2 == 0
+        c = col + 1
+    fin
+    si r < 0 ou r > 9 ou c < 0 ou c > 9
+        ret 0
+    fin
+    ret r * 5 + entier(c / 2) + 1
+fin
+
+VOISIN = []
+de i interv(1 a 50)
+    de d interv(1 a 4) VOISIN = ajoute(VOISIN, voisin(i, d))
+fin
+
+# Le jeu quand la pièce p arrive en case i : les pièces prises (marquées 5) sont enlevées,
+# un pion qui finit au bout devient une dame.
+fn arrivee(jeu, i, p)
+    si p == 1 et i <= 5
+        p = 3
+    fin
+    si p == 2 et i >= 46
+        p = 4
+    fin
+    jeu[i] = p
+    de k interv(1 a 50)
+        si jeu[k] == 5
+            jeu[k] = 0
+        fin
+    fin
+    ret jeu
+fin
+
+RAFLES = [[0]]                               # les plus longues prises trouvées, et leur nombre de pièces
+RECORD = 0
+
+# Toutes les prises de la pièce p, qui est en case i et a déjà pris n pièces.
+# Une pièce prise reste sur le damier jusqu'à la fin du coup : on ne peut pas la sauter deux fois.
+fn rafle(jeu, i, p, n)
+    glob VOISIN, RAFLES, RECORD
+    suite = faux
+    de d interv(1 a 4)
+        k = VOISIN[4 * i - 4 + d]
+        si p >= 3                            # une dame glisse jusqu'à la première pièce
+            tq k > 0 et jeu[k] == 0
+                k = VOISIN[4 * k - 4 + d]
+            fin
+        fin
+        si k > 0
+            si jeu[k] > 0 et jeu[k] < 5 et jeu[k] % 2 != p % 2
+                a = VOISIN[4 * k - 4 + d]
+                tq a > 0
+                    si jeu[a] != 0
+                        a = 0
+                    sinon
+                        suite = vrai
+                        apres = jeu
+                        apres[k] = 5
+                        rafle(apres, a, p, n + 1)
+                        si p >= 3            # une dame peut se poser plus loin
+                            a = VOISIN[4 * a - 4 + d]
+                        sinon
+                            a = 0
+                        fin
+                    fin
+                fin
+            fin
+        fin
+    fin
+    si non suite et n > 0
+        si n > RECORD
+            RECORD = n
+            RAFLES = [arrivee(jeu, i, p)]
+        sinon
+            si n == RECORD
+                RAFLES = ajoute(RAFLES, arrivee(jeu, i, p))
+            fin
+        fin
+    fin
+fin
+
+# Tous les jeux possibles après un coup du joueur : c'est ce que cerveau explore.
+fn suites(jeu, joueur)
+    glob VOISIN, RAFLES, RECORD
+    RECORD = 0
+    de i interv(1 a 50)
+        p = jeu[i]
+        si p > 0 et p % 2 == joueur % 2
+            sans = jeu
+            sans[i] = 0
+            rafle(sans, i, p, 0)
+        fin
+    fin
+    si RECORD > 0
+        ret RAFLES                           # prendre est obligatoire, et le plus possible
+    fin
+    r = []
+    de i interv(1 a 50)
+        p = jeu[i]
+        si p > 0 et p % 2 == joueur % 2
+            de d interv(1 a 4)
+                si p >= 3 ou (p == 1 et d <= 2) ou (p == 2 et d >= 3)
+                    k = VOISIN[4 * i - 4 + d]
+                    tq k > 0
+                        si jeu[k] != 0
+                            k = 0
+                        sinon
+                            sans = jeu
+                            sans[i] = 0
+                            r = ajoute(r, arrivee(sans, k, p))
+                            si p >= 3
+                                k = VOISIN[4 * k - 4 + d]
+                            sinon
+                                k = 0
+                            fin
+                        fin
+                    fin
+                fin
+            fin
+        fin
+    fin
+    ret r
+fin
+
+# ---------------- ce que vaut un jeu pour le joueur qui a la main (cerveau l'appelle à chaque fin de réflexion)
+POSITIONS = 0                                # combien de jeux l'ordinateur a étudiés
+
+# La pièce p, en case i, peut-elle avancer d'une case ?
+fn avance(jeu, i, p)
+    glob VOISIN
+    de d interv(1 a 4)
+        si p >= 3 ou (p == 1 et d <= 2) ou (p == 2 et d >= 3)
+            k = VOISIN[4 * i - 4 + d]
+            si k > 0
+                si jeu[k] == 0
+                    ret vrai
+                fin
+            fin
+        fin
+    fin
+    ret faux
+fin
+
+fn note(jeu, joueur)
+    glob POSITIONS
+    POSITIONS = POSITIONS + 1
+    total = 0
+    libre = faux                             # le joueur a-t-il au moins un coup à jouer ?
+    de i interv(1 a 50)
+        p = jeu[i]
+        si p > 0
+            si p >= 3
+                v = 300                      # une dame vaut 3 pions
+            sinon
+                rang = entier((i - 1) / 5)
+                si p == 1
+                    rang = 9 - rang
+                fin
+                v = 100 + 2 * rang           # un pion avancé vaut un peu plus
+                si rang == 0
+                    v = 109                  # un pion resté au fond empêche l'autre de faire une dame
+                fin
+            fin
+            si p % 2 == joueur % 2
+                total = total + v
+                si non libre
+                    libre = avance(jeu, i, p)
+                fin
+            sinon
+                total = total - v
+            fin
+        fin
+    fin
+    si non libre
+        si taille(suites(jeu, joueur)) == 0
+            ret -100000                      # bloqué, ou plus de pièce : perdu
+        fin
+    fin
+    ret total
+fin
+
+# ---------------- la partie
+NIVEAUX = ["Facile", "Moyen", "Fort", "À deux joueurs"]
+REFLEXION = [2, 4, 6]                        # le nombre de coups d'avance des 3 premiers
+NIVEAU = 2
+SON = vrai
+OBLIGEES = [0]                               # les cases des pièces qui doivent prendre (0 : aucune)
+
+fn debut()
+    jeu = []
+    de i interv(1 a 50)
+        v = 0
+        si i <= 20
+            v = 2
+        fin
+        si i > 30
+            v = 1
+        fin
+        jeu = ajoute(jeu, v)
+    fin
+    ret jeu
+fin
+
+# Le coup qui mène de avant à apres : [case de départ, case d'arrivée] de la pièce du joueur
+# ([0, 0] si une dame a fait le tour et revient à sa place).
+fn trajet(avant, apres, joueur)
+    r = [0, 0]
+    de i interv(1 a 50)
+        a = avant[i] > 0 et avant[i] % 2 == joueur % 2
+        b = apres[i] > 0 et apres[i] % 2 == joueur % 2
+        si a et non b
+            r[1] = i
+        fin
+        si b et non a
+            r[2] = i
+        fin
+    fin
+    ret r
+fin
+
+fn pieces(jeu, joueur)
+    n = 0
+    de p jeu
+        si p > 0 et p % 2 == joueur % 2
+            n = n + 1
+        fin
+    fin
+    ret n
+fin
+
+fn bruit(nom)
+    glob SON
+    si SON
+        son(nom)
+    fin
+fin
+
+# ---------------- le dessin : une case mesure 1 cm, le coin en bas à gauche est en (0, 0)
+fn case_x(i)
+    rang = entier((i - 1) / 5)
+    ret 2 * ((i - 1) % 5) + 1.5 - rang % 2
+fin
+fn case_y(i)
+    ret 9.5 - entier((i - 1) / 5)
+fin
+
+fn carre(x, y, c)
+    forme [x - 0.5, x + 0.5, x + 0.5, x - 0.5], [y - 0.5, y - 0.5, y + 0.5, y + 0.5] couleur c
+fin
+
+fn piece(x, y, p)
+    face = "#f7ecd2"
+    bord_p = "#a8875a"
+    si p % 2 == 0
+        face = "#4a3026"
+        bord_p = "#1f120c"
+    fin
+    point (x + 0.04, y - 0.06) rayon 0.42 couleur "#5a3a1e"
+    point (x, y) rayon 0.41 couleur bord_p
+    point (x, y + 0.02) rayon 0.36 couleur face
+    cercle (x, y + 0.02) rayon 0.27 couleur bord_p
+    si p >= 3                                # la couronne d'une dame
+        forme [x - 0.2, x + 0.2, x + 0.24, x + 0.1, x, x - 0.1, x - 0.24], [y - 0.12, y - 0.12, y + 0.16, y + 0.03, y + 0.2, y + 0.03, y + 0.16] couleur "#e9a23b" bord "#8a5a12"
+    fin
+fin
+
+# La hauteur du bouton n° k : 1 à 4 l'adversaire, puis conseil, nouvelle partie et son.
+fn bouton_y(k)
+    si k <= 4
+        ret 5.9 - 0.8 * k
+    fin
+    ret 5.65 - 0.8 * k
+fin
+
+fn bouton(y, libelle, actif)
+    fond_b = "#efe6d6"
+    encre = "#4a3026"
+    si actif
+        fond_b = "#0e8c8c"
+        encre = "blanc"
+    fin
+    forme [11.2, 15.8, 15.8, 11.2], [y - 0.36, y - 0.36, y + 0.36, y + 0.36] couleur fond_b bord "#b79b74"
+    ecris (13.5, y - 0.12) libelle taille 0.36 couleur encre
+fin
+
+# Tout l'écran. marques : les cases à colorer ; teinte : leur couleur ; lignes_infos : les textes à droite.
+fn dessine(jeu, titre, marques, teinte, lignes_infos)
+    glob NIVEAU, NIVEAUX, SON, OBLIGEES
+    efface()
+    forme [-0.9, 16.4, 16.4, -0.9], [-0.9, -0.9, 10.9, 10.9] couleur "#fbf7ef"
+    forme [-0.35, 10.35, 10.35, -0.35], [-0.35, -0.35, 10.35, 10.35] couleur "#6b4220"
+    forme [0, 10, 10, 0], [0, 0, 10, 10] couleur "#ecd3a4"
+    de i interv(1 a 50)
+        x = case_x(i)
+        y = case_y(i)
+        carre(x, y, "#9a6a3c")
+        ecris (x - 0.34, y + 0.3) texte(i) taille 0.17 couleur "#e8cfa0"
+    fin
+    de i OBLIGEES                            # en orange : les pièces qui doivent prendre
+        si i > 0
+            carre(case_x(i), case_y(i), "#e0702c")
+        fin
+    fin
+    de i marques
+        si i > 0
+            carre(case_x(i), case_y(i), teinte)
+        fin
+    fin
+    de i interv(1 a 50)
+        si jeu[i] > 0
+            piece(case_x(i), case_y(i), jeu[i])
+        fin
+    fin
+    ecris (13.5, 9.75) "JEU DE DAMES" taille 0.55 couleur "#6b4220"
+    ecris (13.5, 9.05) titre taille 0.36
+    piece(11.9, 8.2, 1)
+    ecris (12.8, 8.07) texte(pieces(jeu, 1)) taille 0.42
+    piece(14.2, 8.2, 2)
+    ecris (15.1, 8.07) texte(pieces(jeu, 2)) taille 0.42
+    y = 7.2
+    de t lignes_infos
+        ecris (13.5, y) t taille 0.28 couleur "#555555"
+        y = y - 0.45
+    fin
+    de k interv(1 a 4) bouton(bouton_y(k), NIVEAUX[k], k == NIVEAU)
+    bouton(bouton_y(5), "Conseil", faux)
+    bouton(bouton_y(6), "Nouvelle partie", faux)
+    si SON
+        bouton(bouton_y(7), "Son : oui", faux)
+    sinon
+        bouton(bouton_y(7), "Son : non", faux)
+    fin
+fin
+
+# La pièce qui se déplace glisse de sa case à l'autre.
+fn glisse(avant, t, titre, infos)
+    si t[1] == 0
+        ret
+    fin
+    sans = avant
+    sans[t[1]] = 0
+    de k interv(1 a 6)
+        u = k / 6
+        dessine(sans, titre, t, "#c79a3a", infos)
+        piece(case_x(t[1]) + u * (case_x(t[2]) - case_x(t[1])), case_y(t[1]) + u * (case_y(t[2]) - case_y(t[1])), avant[t[1]])
+        montre()
+        attends(0.03)
+    fin
+fin
+
+# Le bouton cliqué (1 à 4 : l'adversaire, 5 : conseil, 6 : nouvelle partie, 7 : son), ou 0.
+fn bouton_clique(p)
+    si p[1] >= 11.2 et p[1] <= 15.8
+        de k interv(1 a 7)
+            y = bouton_y(k)
+            si p[2] >= y - 0.36 et p[2] <= y + 0.36
+                ret k
+            fin
+        fin
+    fin
+    ret 0
+fin
+
+# La case foncée cliquée, ou 0.
+fn case_cliquee(p)
+    de i interv(1 a 50)
+        si abs(p[1] - case_x(i)) < 0.5 et abs(p[2] - case_y(i)) < 0.5
+            ret i
+        fin
+    fin
+    ret 0
+fin
+
+fn avantage(v)
+    si v > 50000
+        ret "gagne"
+    fin
+    si v < -50000
+        ret "perd"
+    fin
+    si abs(v) < 5
+        ret "jeu égal"
+    fin
+    t = texte(arrondi(v / 100, 1))
+    si v > 0
+        t = "+" + t
+    fin
+    ret t + " pion"
+fin
+
+# Le conseil : cerveau_notes donne la note de chaque coup ; on montre les 3 meilleurs.
+fn conseil(jeu, joueur)
+    possibles = suites(jeu, joueur)
+    notes = cerveau_notes(jeu, joueur, 4)
+    r = ["Les meilleurs coups, 4 coups d'avance :"]
+    premier = [0, 0]
+    de k interv(1 a min(3, taille(notes)))
+        b = 1
+        de i interv(1 a taille(notes))
+            si notes[i] > notes[b]
+                b = i
+            fin
+        fin
+        t = trajet(jeu, possibles[b], joueur)
+        si k == 1
+            premier = t
+        fin
+        r = ajoute(r, texte(t[1]) + " à " + texte(t[2]) + " : " + avantage(notes[b]))
+        notes[b] = -1000000.0
+    fin
+    ret r
+fin
+
+# Les cases de départ des coups possibles du joueur, sans répétition ([0] s'il n'y en a pas).
+fn departs(jeu, possibles, joueur)
+    r = [0]
+    de s possibles
+        t = trajet(jeu, s, joueur)
+        si non contient(r, t[1])
+            r = ajoute(r, t[1])
+        fin
+    fin
+    ret r
+fin
+
+# Pourquoi la pièce en case c ne peut pas jouer (n : le nombre de pièces à prendre, 0 : aucune prise).
+fn refus(jeu, c, n)
+    glob OBLIGEES
+    si n == 0
+        ret ["La pièce " + texte(c) + " est bloquée :", "choisissez-en une autre."]
+    fin
+    cases = ""
+    de i OBLIGEES
+        si i > 0
+            si cases != ""
+                cases = cases + " ou "
+            fin
+            cases = cases + texte(i)
+        fin
+    fin
+    s = ""
+    si n > 1
+        s = "s"
+    fin
+    r = ["Il faut prendre " + texte(n) + " pièce" + s + " :", "jouez la pièce en orange (" + cases + ")."]
+    si n > 1
+        r = ajoute(r, "On prend toujours le plus possible.")
+    fin
+    ret r
+fin
+
+CAMPS = ["blancs", "noirs"]
+
+# Le titre affiché quand c'est à une personne de jouer.
+fn titre_tour(joueur, a_prendre)
+    glob NIVEAU, CAMPS
+    si NIVEAU == 4
+        si a_prendre > 0
+            ret "Aux " + CAMPS[joueur] + " : prise obligatoire"
+        fin
+        ret "Aux " + CAMPS[joueur] + " de jouer"
+    fin
+    si a_prendre > 0
+        ret "À vous : la prise est obligatoire"
+    fin
+    ret "À vous de jouer"
+fin
+
+fn joue_partie()
+    glob CAMPS, NIVEAU, REFLEXION, SON, POSITIONS, OBLIGEES
+    OBLIGEES = [0]
+    jeu = debut()
+    joueur = 1
+    calmes = 0                               # demi-coups sans prise ni pion avancé
+    marques = [0]
+    teinte = "#c79a3a"
+    infos = ["Cliquez sur une pièce,", "puis sur sa case d'arrivée."]
+    tq vrai
+        possibles = suites(jeu, joueur)
+        si taille(possibles) == 0 ou calmes >= 50
+            titre = "Partie nulle"
+            si taille(possibles) == 0
+                titre = "Bravo, vous avez gagné !"
+                si joueur == 1
+                    titre = "L'ordinateur a gagné"
+                fin
+                si NIVEAU == 4
+                    titre = "Les " + CAMPS[3 - joueur] + " ont gagné !"
+                fin
+            fin
+            affl titre
+            dessine(jeu, titre, marques, teinte, ["Cliquez pour rejouer."])
+            montre()
+            si titre == "L'ordinateur a gagné"
+                bruit("defaite")
+            sinon
+                bruit("victoire")
+            fin
+            p = clic()
+            ret
+        fin
+        apres = jeu
+        change = faux                        # l'ordinateur prend-il les noirs en cours de tour ?
+        si joueur == 2 et NIVEAU < 4
+            dessine(jeu, "L'ordinateur réfléchit…", marques, teinte, infos)
+            montre()
+            attends(0.1)
+            POSITIONS = 0
+            apres = cerveau(jeu, 2, REFLEXION[NIVEAU])
+            infos = [texte(REFLEXION[NIVEAU]) + " coups d'avance :", texte(POSITIONS) + " positions étudiées"]
+            si taille(possibles) == 1
+                infos = ["Un seul coup possible"]
+            fin
+        sinon
+            a_prendre = pieces(jeu, 3 - joueur) - pieces(possibles[1], 3 - joueur)
+            si a_prendre > 0
+                OBLIGEES = departs(jeu, possibles, joueur)
+            fin
+            choisie = 0
+            refuse = faux                    # la dernière explication vient-elle d'un clic refusé ?
+            attente = vrai
+            tq attente
+                titre = titre_tour(joueur, a_prendre)
+                dessine(jeu, titre, marques, teinte, infos)
+                montre()
+                p = clic()
+                b = bouton_clique(p)
+                si b >= 1 et b <= 4
+                    NIVEAU = b
+                    bruit("clic")
+                    si joueur == 2 et b < 4  # c'est aux noirs : l'ordinateur les reprend tout de suite
+                        change = vrai
+                        marques = [0]
+                        infos = [""]
+                        attente = faux
+                    fin
+                fin
+                si b == 5
+                    dessine(jeu, "Je réfléchis…", marques, teinte, infos)
+                    montre()
+                    attends(0.05)
+                    infos = conseil(jeu, joueur)
+                    refuse = faux
+                fin
+                si b == 6
+                    ret
+                fin
+                si b == 7
+                    SON = non SON
+                fin
+                c = case_cliquee(p)
+                si c > 0
+                    # une arrivée possible de la pièce choisie ? (t[1] == 0 : une prise qui fait le tour
+                    # et revient à sa place ; on clique alors deux fois sur la pièce)
+                    de s possibles
+                        t = trajet(jeu, s, joueur)
+                        si attente et choisie > 0 et ((t[1] == choisie et t[2] == c) ou (t[1] == 0 et c == choisie))
+                            apres = s
+                            attente = faux
+                        fin
+                    fin
+                    si attente et choisie > 0 et jeu[c] == 0
+                        # une case où la pièce choisie ne peut pas finir : on garde la pièce et on le rappelle
+                        bruit("erreur")
+                        infos = ["Pièce " + texte(choisie) + " : cliquez sur une case verte,", "son arrivée finale."]
+                        refuse = vrai
+                        c = 0
+                    fin
+                fin
+                si c > 0
+                    si attente               # sinon, une pièce qui peut jouer ? On montre ses arrivées
+                        choisie = 0
+                        marques = [0]
+                        teinte = "#5fa85a"
+                        de s possibles
+                            t = trajet(jeu, s, joueur)
+                            si jeu[c] > 0 et (t[1] == c ou (t[1] == 0 et jeu[c] % 2 == joueur % 2))
+                                choisie = c
+                                marques = ajoute(ajoute(marques, c), t[2])
+                            fin
+                        fin
+                        si choisie == 0
+                            bruit("erreur")
+                            infos = ["C'est aux " + CAMPS[joueur] + " de jouer."]
+                            si jeu[c] > 0 et jeu[c] % 2 == joueur % 2
+                                infos = refus(jeu, c, a_prendre)
+                            fin
+                            refuse = vrai
+                        sinon
+                            si refuse
+                                infos = ["Pièce " + texte(c) + " : cliquez sur une case verte."]
+                                refuse = faux
+                            fin
+                        fin
+                    fin
+                fin
+            fin
+        fin
+        OBLIGEES = [0]
+        si non change
+            t = trajet(jeu, apres, joueur)
+            prises = pieces(jeu, 3 - joueur) - pieces(apres, 3 - joueur)
+            qui = "Blancs"
+            si joueur == 2
+                qui = "Noirs"
+            fin
+            affl qui, " : ", t[1], " à ", t[2], " (", prises, " prise(s))"
+            glisse(jeu, t, "", infos)
+            calmes = calmes + 1
+            si prises > 0
+                calmes = 0
+            fin
+            si t[1] > 0
+                si jeu[t[1]] <= 2
+                    calmes = 0
+                fin
+            fin
+            si prises > 0
+                bruit("toc")
+            sinon
+                bruit("tac")
+            fin
+            si NIVEAU == 4
+                infos = ["Dernier coup : " + texte(t[1]) + " à " + texte(t[2])]
+                si t[1] == 0                     # une prise qui revient à son départ
+                    infos = ["Dernier coup : une prise en boucle"]
+                fin
+                si prises > 0
+                    infos = ajoute(infos, "Pièces prises : " + texte(prises))
+                fin
+            fin
+            jeu = apres
+            marques = t
+            teinte = "#c79a3a"
+            joueur = 3 - joueur
+        fin
+    fin
+fin
+
+fenetre(1000, 700)
+affl "=== Jeu de dames ==="
+tq vrai
+    joue_partie()
+fin

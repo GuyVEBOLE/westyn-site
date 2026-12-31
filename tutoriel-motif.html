@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D'un petit carreau au plateau de jeu — Westyn</title>
+<meta name="description" content="Tutoriel Westyn : répéter un petit dessin ou un bout de photo avec motif pour faire un damier, un plateau de jeu et un fond d&#x27;écran.">
+<link rel="canonical" href="https://westyn.fr/tutoriel-motif.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="D&#x27;un petit carreau au plateau de jeu — Westyn">
+<meta property="og:description" content="Tutoriel Westyn : répéter un petit dessin ou un bout de photo avec motif pour faire un damier, un plateau de jeu et un fond d&#x27;écran.">
+<meta property="og:url" content="https://westyn.fr/tutoriel-motif.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="tutoriels.html">Tutoriels</a> ›</p>
+  <h1>D'un petit carreau au plateau de jeu</h1>
+  <p class="chapeau">Un petit dessin répété remplit n'importe quelle forme : un damier, un plateau de jeu, un fond d'écran. Niveau : débutant.</p>
+</section>
+<article class="tuto">
+
+<h2>1. Le carreau</h2>
+<p>Un damier est toujours le même carreau, répété. On dessine ce carreau une seule fois.</p>
+<div class="exemple"><pre class="code"><span class="com"># le carreau : 2 cm sur 2 cm, deux cases claires et deux cases foncées</span>
+<span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">2</span>, <span class="num">2</span>) <span class="fon">couleur</span> <span class="txt">&quot;#f4e3c1&quot;</span>
+<span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">1</span>, <span class="num">1</span>) <span class="fon">couleur</span> <span class="txt">&quot;#8b5a2b&quot;</span>
+<span class="fon">rectangle</span> (<span class="num">1</span>, <span class="num">1</span>) a (<span class="num">2</span>, <span class="num">2</span>) <span class="fon">couleur</span> <span class="txt">&quot;#8b5a2b&quot;</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/motif1.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>2. Le plateau et ses pions</h2>
+<p><code>motif([0, 0, 2, 2], 2)</code> prend le morceau du dessin entre (0, 0) et (2, 2), large de 2 cm. On range le résultat dans <code>damier</code>, on efface le modèle, puis <code>damier</code> s'emploie <strong>comme une couleur</strong>.</p>
+<div class="exemple"><pre class="code"><span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">2</span>, <span class="num">2</span>) <span class="fon">couleur</span> <span class="txt">&quot;#f4e3c1&quot;</span>
+<span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">1</span>, <span class="num">1</span>) <span class="fon">couleur</span> <span class="txt">&quot;#8b5a2b&quot;</span>
+<span class="fon">rectangle</span> (<span class="num">1</span>, <span class="num">1</span>) a (<span class="num">2</span>, <span class="num">2</span>) <span class="fon">couleur</span> <span class="txt">&quot;#8b5a2b&quot;</span>
+damier = <span class="fon">motif</span>([<span class="num">0</span>, <span class="num">0</span>, <span class="num">2</span>, <span class="num">2</span>], <span class="num">2</span>)
+<span class="fon">efface</span>()
+
+<span class="fon">rectangle</span> (-<span class="num">0.5</span>, -<span class="num">0.5</span>) a (<span class="num">8.5</span>, <span class="num">8.5</span>) <span class="fon">coins</span> <span class="num">0.3</span> <span class="fon">couleur</span> <span class="txt">&quot;#4a2c12&quot;</span>
+<span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">8</span>, <span class="num">8</span>) <span class="fon">couleur</span> damier
+
+<span class="com"># les pions : une case foncée sur deux, sur les deux premières rangées</span>
+<span class="mot">de</span> y <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">1</span>)
+    <span class="mot">de</span> x <span class="fon">interv</span>(<span class="num">0</span> a <span class="num">7</span>)
+        <span class="mot">si</span> (x + y) % <span class="num">2</span> == <span class="num">0</span>
+            <span class="fon">point</span> (x + <span class="num">0.5</span>, y + <span class="num">0.5</span>) <span class="fon">rayon</span> <span class="num">0.36</span> <span class="fon">couleur</span> <span class="txt">&quot;#fff8e7&quot;</span>
+            <span class="fon">point</span> (<span class="num">7.5</span> - x, <span class="num">7.5</span> - y) <span class="fon">rayon</span> <span class="num">0.36</span> <span class="fon">couleur</span> <span class="txt">&quot;#1b1410&quot;</span>
+        <span class="mot">fin</span>
+    <span class="mot">fin</span>
+<span class="mot">fin</span></pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/motif2.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>3. Un bout de photo</h2>
+<p>Avec un nom de fichier, le morceau vient d'une photo. Les quatre nombres sont deux coins opposés, en pixels, comptés depuis le haut à gauche ; <code>2</code> est la largeur d'un morceau en cm. <code>"miroir"</code> retourne un morceau sur deux : les bords se raccordent.</p>
+<p>Pour essayer avec la même photo : <a href="images/tutos/mer.jpg" download>mer.jpg</a> (photo aérienne de l'IGN).</p>
+<div class="exemple"><pre class="code">mer = <span class="fon">motif</span>(<span class="txt">&quot;mer.jpg&quot;</span>, [<span class="num">0</span>, <span class="num">0</span>, <span class="num">300</span>, <span class="num">300</span>], <span class="num">2</span>, <span class="txt">&quot;miroir&quot;</span>)
+<span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">8</span>, <span class="num">6</span>) <span class="fon">coins</span> <span class="num">1</span> <span class="fon">couleur</span> mer
+<span class="fon">cercle</span> (<span class="num">12</span>, <span class="num">3</span>) <span class="fon">rayon</span> <span class="num">3</span> <span class="fon">couleur</span> mer
+<span class="fon">forme</span> [<span class="num">16</span>, <span class="num">22</span>, <span class="num">19</span>], [<span class="num">0</span>, <span class="num">0</span>, <span class="num">6</span>] <span class="fon">couleur</span> mer</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/motif3.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>4. Un fond d'écran</h2>
+<p><code>png("fond.png", 1920, 1080)</code> enregistre le dessin en image. Sous Windows, un clic droit sur l'image permet de la mettre en arrière-plan du Bureau.</p>
+<div class="exemple"><pre class="code"><span class="com"># 32 x 18 : les proportions d&#x27;un écran de 1920 x 1080</span>
+<span class="fon">rectangle</span> (<span class="num">0</span>, <span class="num">0</span>) a (<span class="num">32</span>, <span class="num">18</span>) <span class="fon">couleur</span> <span class="fon">motif</span>(<span class="txt">&quot;mer.jpg&quot;</span>, [<span class="num">0</span>, <span class="num">0</span>, <span class="num">300</span>, <span class="num">300</span>], <span class="num">4</span>, <span class="txt">&quot;miroir&quot;</span>)
+<span class="fon">ecris</span> (<span class="num">16</span>, <span class="num">8</span>) <span class="txt">&quot;WESTYN&quot;</span> <span class="fon">taille</span> <span class="num">3</span> <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span>
+<span class="fon">png</span>(<span class="txt">&quot;fond.png&quot;</span>, <span class="num">1920</span>, <span class="num">1080</span>)</pre><div class="res-titre">Le dessin obtenu</div><img class="dessin" src="images/tutos/motif4.svg" alt="Dessin produit par le programme" loading="lazy"></div>
+<h2>À vous</h2>
+<ul><li>Remplacez <code>"miroir"</code> par <code>"quinconce"</code>.</li>
+<li>Changez les couleurs du carreau, ou ajoutez-lui un petit cercle au milieu.</li>
+<li>Avec <a href="programme-atelier_motif.html">l'atelier des motifs</a>, choisissez le morceau à la souris : il écrit la ligne à recopier.</li></ul>
+
+<p class="suite">Pour essayer : copiez le programme dans un fichier <code>.wy</code> et lancez <code>wy run fichier.wy</code>.
+Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+</article>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

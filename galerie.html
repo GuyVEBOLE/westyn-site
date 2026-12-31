@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html" class="ici">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html" class="ici">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main class="vaste">
 
@@ -34,6 +34,50 @@
   <p class="chapeau">Chaque image est dessinée par un programme Westyn : aucune n'est retouchée.</p>
 </section>
 <section class="galerie">
+  <figure id="moteur" class="large" style="--fond: #e5ecf6">
+    <video poster="images/moteur.jpg" autoplay muted loop playsinline controls aria-label="Le moteur à explosion"><source src="images/moteur.webm" type="video/webm"><source src="images/moteur.mp4" type="video/mp4"></video>
+    <figcaption><strong>Le moteur à explosion</strong>Un moteur à quatre temps coupé en deux, en relief, qui tourne : admission, compression, explosion, échappement. Chaque phase est expliquée pendant qu&#x27;elle se déroule, avec les noms des pièces et la pression dans le cylindre, calculée par un modèle simplifié. Le piston, la bielle et le vilebrequin suivent leur vraie géométrie ; l&#x27;arbre à cames tourne deux fois moins vite. Pas de logiciel 3D ni d&#x27;image importée : chaque face est une forme calculée et colorée par le programme. Avec les boutons, on met en pause, on passe à la phase suivante, on change la vitesse et on tourne la vue. La vidéo montre deux cycles complets, image par image.<span class="lignes">833 lignes de Westyn · <a href="programme-moteur.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="tissemots" class="large" style="--fond: #17324f">
+    <a href="images/tissemots.jpg"><img src="images/tissemots.jpg" alt="Tissemots" loading="lazy"></a>
+    <figcaption><strong>Tissemots</strong>Trouver le plus de mots possible dans 16 lettres, en 3 minutes, à la souris ou au clavier. Les lettres d&#x27;un mot doivent se toucher. À la fin, l&#x27;ordinateur montre les mots courants manqués. Mots acceptés : dictionnaire libre de Grammalecte (MPL 2.0) ; mots courants choisis d&#x27;après les fréquences de wordfreq (CC BY-SA 4.0).<span class="lignes">570 lignes de Westyn · <a href="programme-tissemots.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="dames" class="large" style="--fond: #6a421f">
+    <a href="images/dames.jpg"><img src="images/dames.jpg" alt="Jeu de dames" loading="lazy"></a>
+    <figcaption><strong>Jeu de dames</strong>Les règles internationales, 10 × 10 cases et 20 pions chacun, contre l&#x27;ordinateur (trois niveaux) ou à deux. Le programme écrit seulement les règles et la valeur d&#x27;une position ; l&#x27;instruction cerveau cherche le meilleur coup, plusieurs coups d&#x27;avance, sans Internet. Le bouton Conseil montre les meilleurs coups et leur note.<span class="lignes">672 lignes de Westyn · <a href="programme-dames.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="grand_spectacle" class="large" style="--fond: #e5ecf4">
+    <video poster="images/grand_spectacle.jpg" autoplay muted loop playsinline controls aria-label="Le grand spectacle"><source src="images/grand_spectacle.webm" type="video/webm"><source src="images/grand_spectacle.mp4" type="video/mp4"></video>
+    <figcaption><strong>Le grand spectacle</strong>Cinq scènes dans une seule fenêtre : un tournesol de 500 graines placées par le nombre d&#x27;or ; 600 billes qui tombent au hasard pendant que l&#x27;histogramme monte ; la même épidémie simulée dans deux villes ; trois façons de trier les mêmes nombres ; et une partie de puissance 4 contre l&#x27;ordinateur, qui montre ce qu&#x27;il pense de chaque colonne. Rien n&#x27;est écrit d&#x27;avance : chaque nombre affiché est compté pendant que ça tourne. La vidéo montre le début de chaque scène.<span class="lignes">790 lignes de Westyn · <a href="programme-grand_spectacle.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="atelier_motif" class="large" style="--fond: #e5ecf6">
+    <a href="images/atelier_motif.jpg"><img src="images/atelier_motif.jpg" alt="L&#x27;atelier des motifs" loading="lazy"></a>
+    <figcaption><strong>L&#x27;atelier des motifs</strong>On clique sur deux coins dans une photo, et ce morceau remplit un plateau de jeu, une étoile, un cercle ou des lettres : c&#x27;est l&#x27;instruction motif. Un bouton enregistre un fond d&#x27;écran, un autre une page à imprimer, et la ligne de Westyn à recopier s&#x27;écrit en bas. Photo de l&#x27;exemple : IGN.<span class="lignes">208 lignes de Westyn · <a href="programme-atelier_motif.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="quarante_trimestres" class="large" style="--fond: #f7f3ea">
+    <a href="images/quarante_trimestres.jpg"><img src="images/quarante_trimestres.jpg" alt="Quarante trimestres" loading="lazy"></a>
+    <figcaption><strong>Quarante trimestres</strong>Un jeu de parcours jusqu&#x27;à la retraite, de 2 à 4 joueurs, humains ou ordinateur. On tire un métier au sort, on lance le dé, et chaque case apporte son lot : salaire, impôts, congés, chômage, chance. Le plateau est dessiné sur une photo aérienne de la mer, de la campagne et de la ville (photos : IGN).<span class="lignes">1095 lignes de Westyn · <a href="programme-quarante_trimestres.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="courbe" style="--fond: #ffffff">
+    <a href="images/courbe.jpg"><img src="images/courbe.jpg" alt="Température et pluie" loading="lazy"></a>
+    <figcaption><strong>Température et pluie</strong>Deux instructions, un seul dessin : histo pour la pluie de la semaine, puis courbe pour la température, posée par-dessus.<span class="lignes">7 lignes de Westyn · <a href="programme-courbe.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="histo" style="--fond: #ffffff">
+    <a href="images/histo.jpg"><img src="images/histo.jpg" alt="Un histogramme" loading="lazy"></a>
+    <figcaption><strong>Un histogramme</strong>Une barre par valeur, rouge pour une perte. La barre négative descend sous l&#x27;axe.<span class="lignes">17 lignes de Westyn · <a href="programme-histo.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="tennis" style="--fond: #1c591f">
+    <video poster="images/tennis.jpg" autoplay muted loop playsinline controls aria-label="Tennis"><source src="images/tennis.webm" type="video/webm"><source src="images/tennis.mp4" type="video/mp4"></video>
+    <figcaption><strong>Tennis</strong>Un vrai jeu, à la souris : un clic pour courir, un clic pour viser, et le joueur frappe tout seul quand la balle passe à sa portée. Score officiel (15, 30, 40, avantage, jeu décisif) contre l&#x27;ordinateur. Les deux joueurs virtuels sont des images SVG posées avec l&#x27;instruction image. Dans la vidéo, pour la démonstration, ton joueur est guidé par un petit pilote automatique ajouté au programme : il sert, puis court là où la balle sera frappable.<span class="lignes">512 lignes de Westyn · <a href="programme-tennis.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="camembert" class="large" style="--fond: #ffffff">
+    <a href="images/camembert.jpg"><img src="images/camembert.jpg" alt="Un budget, deux dessins" loading="lazy"></a>
+    <figcaption><strong>Un budget, deux dessins</strong>Les mêmes dépenses en barres et en quartiers. Les barres sont plus larges quand la valeur est grande : la largeur vient d&#x27;une petite fonction du programme.<span class="lignes">11 lignes de Westyn · <a href="programme-camembert.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="station_meteo_diagrammes" class="large" style="--fond: #dfe7f2">
+    <a href="images/station_meteo_diagrammes.jpg"><img src="images/station_meteo_diagrammes.jpg" alt="La météo en diagrammes" loading="lazy"></a>
+    <figcaption><strong>La météo en diagrammes</strong>Les températures des sept prochains jours, tracées avec courbe, et les heures froides ou douces comptées avec camembert. Ici, Paris le 31 décembre 2026, avec les vraies prévisions du moment (Open-Meteo).<span class="lignes">959 lignes de Westyn</span></figcaption>
+  </figure>
   <figure id="station_meteo" class="large" style="--fond: #0c1d3b">
     <a href="images/station_meteo.jpg"><img src="images/station_meteo.jpg" alt="Station météo" loading="lazy"></a>
     <figcaption><strong>Station météo</strong>Une vraie application : la ville trouvée d&#x27;après la connexion, l&#x27;heure locale qui tourne, la météo lue sur Internet avec web() et json(), rose des vents, pression, humidité, UV, 24 heures et 7 jours. Ici, Tokyo un soir de décembre, avec les vraies données du moment.<span class="lignes">724 lignes de Westyn</span></figcaption>
@@ -49,10 +93,6 @@
   <figure id="velib" class="large" style="--fond: #dde2e8">
     <a href="images/velib.jpg"><img src="images/velib.jpg" alt="Comment marche une application Vélib&#x27; ?" loading="lazy"></a>
     <figcaption><strong>Comment marche une application Vélib&#x27; ?</strong>Ce programme refait, dans l&#x27;écran d&#x27;une tablette dessinée par Westyn, les cinq étapes d&#x27;une application de vélos en libre-service : 1. trouver l&#x27;adresse tapée, avec le service d&#x27;adresses de l&#x27;IGN ; 2. lire les stations Vélib&#x27; en direct, dans les données ouvertes de Vélib&#x27; Métropole ; 3. calculer la distance de chaque station à partir des latitudes et longitudes ; 4. les classer de la plus proche à la plus lointaine ; 5. dessiner la carte à 1 km autour, avec le nombre de vélos dans chaque station, et la liste des 10 plus proches : vélos mécaniques et électriques, places libres. En fond, le Plan IGN en filigrane : le service de cartes de l&#x27;IGN renvoie exactement le carré autour de l&#x27;adresse, posé avec image … opacite 0.4. Les stations trop serrées sont écartées pour rester lisibles, un trait fin les relie à leur vraie position. Toucher le champ de l&#x27;adresse fait monter un clavier dessiné, avec clic() : on tape une autre adresse, une gare ou un monument (le clavier de l&#x27;ordinateur marche aussi), et la carte se met à jour toute seule chaque minute. La liste est alignée avec ecris … aligne « gauche » et « droite ». Des données ouvertes, sans compte ni clé, lues avec web() et json_liste(). Ici, autour du 10 rue de Rivoli, le 27 décembre 2026 à 17 h 01, avec les vraies données du moment.<span class="lignes">598 lignes de Westyn · <a href="programme-velib.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="tennis" style="--fond: #1c591f">
-    <video poster="images/tennis.jpg" autoplay muted loop playsinline controls aria-label="Tennis"><source src="images/tennis.webm" type="video/webm"><source src="images/tennis.mp4" type="video/mp4"></video>
-    <figcaption><strong>Tennis</strong>Un vrai jeu, à la souris : un clic pour courir, un clic pour viser, et le joueur frappe tout seul quand la balle passe à sa portée. Score officiel (15, 30, 40, avantage, jeu décisif) contre l&#x27;ordinateur. Les deux joueurs virtuels sont des images SVG posées avec l&#x27;instruction image. Dans la vidéo, pour la démonstration, ton joueur est guidé par un petit pilote automatique ajouté au programme : il sert, puis court là où la balle sera frappable.<span class="lignes">512 lignes de Westyn · <a href="programme-tennis.html">Voir le programme</a></span></figcaption>
   </figure>
   <figure id="labyrinthe" style="--fond: #0a1510">
     <video poster="images/labyrinthe.jpg" autoplay muted loop playsinline controls aria-label="Labyrinthe"><source src="images/labyrinthe.webm" type="video/webm"><source src="images/labyrinthe.mp4" type="video/mp4"></video>
@@ -74,6 +114,10 @@
     <a href="images/newton.jpg"><img src="images/newton.jpg" alt="Fractale de Newton" loading="lazy"></a>
     <figcaption><strong>Fractale de Newton</strong>La méthode de Newton z ↦ z − (z³ − 1)/(3z²), lancée depuis 66 000 points du plan complexe, nombres complexes calculés à la main. Chaque point prend la couleur de la racine atteinte (1, j ou j²), plus sombre quand il a fallu plus d&#x27;itérations : les frontières entre bassins sont fractales. Avec wy build, le calcul prend 0,025 seconde ; wy run met 1,9 seconde.<span class="lignes">62 lignes de Westyn · <a href="programme-newton.html">Voir le programme</a></span></figcaption>
   </figure>
+  <figure id="double_pendule" style="--fond: #0a1020">
+    <a href="images/double_pendule.jpg"><img src="images/double_pendule.jpg" alt="Le double pendule" loading="lazy"></a>
+    <figcaption><strong>Le double pendule</strong>Deux doubles pendules lâchés de 2 rad et de 2,001 rad, intégrés par Runge-Kutta 4 (20 000 pas de 0,001 s pour chacun, équations de Lagrange). Les deux trajectoires du bout du bras s&#x27;écartent nettement après 5,25 s : c&#x27;est le chaos. Le programme contrôle lui-même son calcul : l&#x27;énergie ne varie que de 27 milliardièmes en 20 s.<span class="lignes">67 lignes de Westyn · <a href="programme-double_pendule.html">Voir le programme</a></span></figcaption>
+  </figure>
   <figure id="bifurcation" class="large" style="--fond: #0a1020">
     <a href="images/bifurcation.jpg"><img src="images/bifurcation.jpg" alt="Bifurcation de la suite logistique" loading="lazy"></a>
     <figcaption><strong>Bifurcation de la suite logistique</strong>Pour chaque r de 2,8 à 4 par pas de 0,002, la suite x ↦ r·x·(1 − x) est itérée 400 fois, puis ses 80 valeurs suivantes sont placées : 48 080 points. La période double à r = 3, puis à 3,449, et ainsi de suite jusqu&#x27;au chaos vers 3,570 ; la bande sombre vers 3,828 est la fenêtre de période 3.<span class="lignes">29 lignes de Westyn · <a href="programme-bifurcation.html">Voir le programme</a></span></figcaption>
@@ -81,18 +125,6 @@
   <figure id="papillon" class="large" style="--fond: #0a1020">
     <a href="images/papillon.jpg"><img src="images/papillon.jpg" alt="Le papillon de Temple Fay" loading="lazy"></a>
     <figcaption><strong>Le papillon de Temple Fay</strong>La courbe r = e^cos(t) − 2·cos(4t) − sin⁵(t/12), découverte en 1989 : il faut 12 tours complets, 4 320 degrés, pour qu&#x27;elle se referme. Avec de t interv(0 a 4320 pas 0.1), Westyn la trace en 43 200 segments, colorés du turquoise au rose avec melange. Le pas fin est indispensable : les boucles des ailes sont presque superposées, et un pas grossier les écrase en zigzags.<span class="lignes">22 lignes de Westyn · <a href="programme-papillon.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="double_pendule" style="--fond: #0a1020">
-    <a href="images/double_pendule.jpg"><img src="images/double_pendule.jpg" alt="Le double pendule" loading="lazy"></a>
-    <figcaption><strong>Le double pendule</strong>Deux doubles pendules lâchés de 2 rad et de 2,001 rad, intégrés par Runge-Kutta 4 (20 000 pas de 0,001 s pour chacun, équations de Lagrange). Les deux trajectoires du bout du bras s&#x27;écartent nettement après 5,25 s : c&#x27;est le chaos. Le programme contrôle lui-même son calcul : l&#x27;énergie ne varie que de 27 milliardièmes en 20 s.<span class="lignes">67 lignes de Westyn · <a href="programme-double_pendule.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="kaleidoscope" style="--fond: #fffefe">
-    <video poster="images/kaleidoscope.jpg" autoplay muted loop playsinline controls aria-label="Kaléidoscope"><source src="images/kaleidoscope.webm" type="video/webm"><source src="images/kaleidoscope.mp4" type="video/mp4"></video>
-    <figcaption><strong>Kaléidoscope</strong>Un motif dessiné dans un secteur de 30°, recopié 12 fois en miroir ; chaque couleur est fabriquée avec rgb(rouge, vert, bleu). Les couleurs et les formes changent à chaque image, et le bas affiche la recette de la couleur principale.<span class="lignes">86 lignes de Westyn · <a href="programme-kaleidoscope.html">Voir le programme</a></span></figcaption>
-  </figure>
-  <figure id="courbes" style="--fond: #ffffff">
-    <a href="images/courbes.jpg"><img src="images/courbes.jpg" alt="Recueil de courbes" loading="lazy"></a>
-    <figcaption><strong>Recueil de courbes</strong>Ellipse, cardioïde, astroïde, rosaces, courbe de Lissajous, lemniscate, spirale… avec des angles en degrés.<span class="lignes">84 lignes de Westyn · <a href="programme-courbes.html">Voir le programme</a></span></figcaption>
   </figure>
   <figure id="fourier" class="large" style="--fond: #0a1020">
     <a href="images/fourier.jpg"><img src="images/fourier.jpg" alt="Fourier et le phénomène de Gibbs" loading="lazy"></a>
@@ -109,6 +141,14 @@
   <figure id="chaleur" class="large" style="--fond: #0a1020">
     <a href="images/chaleur.jpg"><img src="images/chaleur.jpg" alt="L&#x27;équation de la chaleur" loading="lazy"></a>
     <figcaption><strong>L&#x27;équation de la chaleur</strong>Différences finies sur une barre de 101 points, schéma explicite stable (dt = 0,4·dx²), 5 000 pas de temps. Les courbes montrent le profil à 8 instants ; les points blancs sont la solution exacte, que le programme calcule aussi : le plus grand écart est 0,00052. Avec wy build, le calcul prend 0,009 seconde ; wy run met 1,5 seconde.<span class="lignes">53 lignes de Westyn · <a href="programme-chaleur.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="kaleidoscope" style="--fond: #fffefe">
+    <video poster="images/kaleidoscope.jpg" autoplay muted loop playsinline controls aria-label="Kaléidoscope"><source src="images/kaleidoscope.webm" type="video/webm"><source src="images/kaleidoscope.mp4" type="video/mp4"></video>
+    <figcaption><strong>Kaléidoscope</strong>Un motif dessiné dans un secteur de 30°, recopié 12 fois en miroir ; chaque couleur est fabriquée avec rgb(rouge, vert, bleu). Les couleurs et les formes changent à chaque image, et le bas affiche la recette de la couleur principale.<span class="lignes">86 lignes de Westyn · <a href="programme-kaleidoscope.html">Voir le programme</a></span></figcaption>
+  </figure>
+  <figure id="courbes" style="--fond: #ffffff">
+    <a href="images/courbes.jpg"><img src="images/courbes.jpg" alt="Recueil de courbes" loading="lazy"></a>
+    <figcaption><strong>Recueil de courbes</strong>Ellipse, cardioïde, astroïde, rosaces, courbe de Lissajous, lemniscate, spirale… avec des angles en degrés.<span class="lignes">84 lignes de Westyn · <a href="programme-courbes.html">Voir le programme</a></span></figcaption>
   </figure>
   <figure id="vitrine5" class="large" style="--fond: #ffffff">
     <a href="images/vitrine5.jpg"><img src="images/vitrine5.jpg" alt="Papillon et ensembles de Julia" loading="lazy"></a>

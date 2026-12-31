@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/courbes.jpg"><img class="apercu-prog" src="images/courbes.jpg" alt="Recueil de courbes"></a>
   <p class="actions"><a class="bouton" href="programmes/courbes.wy" download>Télécharger courbes.wy</a>
   <a class="bouton clair" href="galerie.html#courbes">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run courbes.wy</code> ; pour en faire un programme autonome : <code>wy build courbes.wy</code>.
@@ -103,7 +104,7 @@ total = <span class="num">0</span>
     <span class="com"># cadre léger de la case</span>
     bx = ((no - <span class="num">1</span>) % <span class="num">4</span>) * <span class="num">9.0</span> - <span class="num">4.3</span>
     by = <span class="num">0.0</span> - <span class="fon">entier</span>((no - <span class="num">1</span>) / <span class="num">4</span>) * <span class="num">10.0</span>
-    <span class="fon">ligne</span> (bx, by - <span class="num">5.6</span>) a (bx + <span class="num">8.6</span>, by - <span class="num">5.6</span>) couleur <span class="txt">&quot;#dddddd&quot;</span>
+    <span class="fon">ligne</span> (bx, by - <span class="num">5.6</span>) a (bx + <span class="num">8.6</span>, by - <span class="num">5.6</span>) <span class="fon">couleur</span> <span class="txt">&quot;#dddddd&quot;</span>
     <span class="com"># la courbe</span>
     x0 = cx + px(no, <span class="num">0.0</span>)
     y0 = cy + py(no, <span class="num">0.0</span>)
@@ -111,20 +112,20 @@ total = <span class="num">0</span>
         t = i * PAS
         x1 = cx + px(no, t)
         y1 = cy + py(no, t)
-        <span class="fon">ligne</span> (x0, y0) a (x1, y1) couleur COUL[no]
+        <span class="fon">ligne</span> (x0, y0) a (x1, y1) <span class="fon">couleur</span> COUL[no]
         x0 = x1
         y0 = y1
         total = total + <span class="num">1</span>
     <span class="mot">fin</span>
     <span class="com"># nom et équations</span>
-    ecris (bx + <span class="num">4.3</span>, by - <span class="num">4.1</span>) NOMS[no] <span class="fon">taille</span> <span class="num">0.5</span>
-    ecris (bx + <span class="num">4.3</span>, by - <span class="num">4.75</span>) EQX[no] <span class="fon">taille</span> <span class="num">0.26</span> couleur <span class="txt">&quot;#555555&quot;</span>
-    ecris (bx + <span class="num">4.3</span>, by - <span class="num">5.25</span>) EQY[no] <span class="fon">taille</span> <span class="num">0.26</span> couleur <span class="txt">&quot;#555555&quot;</span>
+    <span class="fon">ecris</span> (bx + <span class="num">4.3</span>, by - <span class="num">4.1</span>) NOMS[no] <span class="fon">taille</span> <span class="num">0.5</span>
+    <span class="fon">ecris</span> (bx + <span class="num">4.3</span>, by - <span class="num">4.75</span>) EQX[no] <span class="fon">taille</span> <span class="num">0.26</span> <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
+    <span class="fon">ecris</span> (bx + <span class="num">4.3</span>, by - <span class="num">5.25</span>) EQY[no] <span class="fon">taille</span> <span class="num">0.26</span> <span class="fon">couleur</span> <span class="txt">&quot;#555555&quot;</span>
     <span class="fon">affl</span> no, <span class="txt">&quot;. &quot;</span>, NOMS[no], <span class="txt">&quot; : &quot;</span>, <span class="fon">entier</span>(TMAX[no] / PAS), <span class="txt">&quot; segments    &quot;</span>, EQX[no], <span class="txt">&quot;   &quot;</span>, EQY[no]
 <span class="mot">fin</span>
 
-ecris (<span class="num">13.5</span>, <span class="num">4.6</span>) <span class="txt">&quot;Recueil de courbes mathématiques (t en degrés)&quot;</span> <span class="fon">taille</span> <span class="num">0.7</span> couleur <span class="txt">&quot;#12355b&quot;</span>
-ecris (<span class="num">13.5</span>, -<span class="num">26.6</span>) <span class="txt">&quot;Westyn — créé par Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#12355b&quot;</span>
+<span class="fon">ecris</span> (<span class="num">13.5</span>, <span class="num">4.6</span>) <span class="txt">&quot;Recueil de courbes mathématiques (t en degrés)&quot;</span> <span class="fon">taille</span> <span class="num">0.7</span> <span class="fon">couleur</span> <span class="txt">&quot;#12355b&quot;</span>
+<span class="fon">ecris</span> (<span class="num">13.5</span>, -<span class="num">26.6</span>) <span class="txt">&quot;Westyn — créé par Guy VEBOLE&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;#12355b&quot;</span>
 <span class="fon">affl</span> <span class="txt">&quot;Total : &quot;</span>, total, <span class="txt">&quot; segments tracés&quot;</span></pre>
 </section>
 

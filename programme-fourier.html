@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/fourier.jpg"><img class="apercu-prog" src="images/fourier.jpg" alt="Fourier et le phénomène de Gibbs"></a>
   <p class="actions"><a class="bouton" href="programmes/fourier.wy" download>Télécharger fourier.wy</a>
   <a class="bouton clair" href="galerie.html#fourier">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run fourier.wy</code> ; pour en faire un programme autonome : <code>wy build fourier.wy</code>.
@@ -45,13 +46,13 @@
   <pre class="code"><span class="com"># Série de Fourier du signal carré : S_N(t) = 4/π · Σ sin(k·t) / k, pour k impair ≤ N</span>
 <span class="com"># Plus on ajoute d&#x27;harmoniques, plus la somme colle au carré… sauf près des sauts,</span>
 <span class="com"># où un dépassement d&#x27;environ 9 % du saut ne disparaît jamais : le phénomène de Gibbs.</span>
-forme [-<span class="num">13</span>, <span class="num">13</span>, <span class="num">13</span>, -<span class="num">13</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] couleur <span class="txt">&quot;#0b1020&quot;</span>
+<span class="fon">forme</span> [-<span class="num">13</span>, <span class="num">13</span>, <span class="num">13</span>, -<span class="num">13</span>], [-<span class="num">8.5</span>, -<span class="num">8.5</span>, <span class="num">8.5</span>, <span class="num">8.5</span>] <span class="fon">couleur</span> <span class="txt">&quot;#0b1020&quot;</span>
 ECH_X = <span class="num">11.0</span> / <span class="num">360</span>
 ECH_Y = <span class="num">5.0</span>
 <span class="com"># le signal carré : +1 de 0 à 180°, −1 de 180 à 360°, sur deux périodes</span>
 <span class="mot">de</span> k <span class="fon">interv</span>(-<span class="num">2</span> a <span class="num">1</span>)
     yk = <span class="num">1</span> - <span class="num">2</span> * ((k + <span class="num">2</span>) % <span class="num">2</span>)
-    <span class="fon">ligne</span> (k * <span class="num">5.5</span>, yk * ECH_Y) a ((k + <span class="num">1</span>) * <span class="num">5.5</span>, yk * ECH_Y) couleur <span class="txt">&quot;#55607a&quot;</span>
+    <span class="fon">ligne</span> (k * <span class="num">5.5</span>, yk * ECH_Y) a ((k + <span class="num">1</span>) * <span class="num">5.5</span>, yk * ECH_Y) <span class="fon">couleur</span> <span class="txt">&quot;#55607a&quot;</span>
 <span class="mot">fin</span>
 NS = [<span class="num">1</span>, <span class="num">3</span>, <span class="num">9</span>, <span class="num">99</span>]
 COUL = [<span class="txt">&quot;#3a86ff&quot;</span>, <span class="txt">&quot;#2ec4b6&quot;</span>, <span class="txt">&quot;#ffbf69&quot;</span>, <span class="txt">&quot;#ff5d8f&quot;</span>]
@@ -73,15 +74,15 @@ maxi = <span class="num">0.0</span>
         <span class="mot">fin</span>
         x = t * ECH_X
         <span class="mot">si</span> t &gt; -<span class="num">360</span>
-            <span class="fon">ligne</span> (px, py) a (x, y * ECH_Y) couleur COUL[q]
+            <span class="fon">ligne</span> (px, py) a (x, y * ECH_Y) <span class="fon">couleur</span> COUL[q]
         <span class="mot">fin</span>
         px = x
         py = y * ECH_Y
     <span class="mot">fin</span>
-    ecris -<span class="num">9</span> + (q - <span class="num">1</span>) * <span class="num">6</span>, -<span class="num">7.2</span>, <span class="txt">&quot;N = &quot;</span> + <span class="fon">texte</span>(N) <span class="fon">taille</span> <span class="num">0.45</span> couleur COUL[q]
+    <span class="fon">ecris</span> -<span class="num">9</span> + (q - <span class="num">1</span>) * <span class="num">6</span>, -<span class="num">7.2</span>, <span class="txt">&quot;N = &quot;</span> + <span class="fon">texte</span>(N) <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> COUL[q]
 <span class="mot">fin</span>
-ecris <span class="num">0</span>, <span class="num">7.4</span>, <span class="txt">&quot;Gibbs : avec 50 harmoniques, la somme monte encore à &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(maxi, <span class="num">4</span>)) + <span class="txt">&quot; au lieu de 1&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span>
-ecris <span class="num">0</span>, -<span class="num">8</span>, <span class="txt">&quot;dépassement : &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>((maxi - <span class="num">1</span>) / <span class="num">2</span> * <span class="num">100</span>, <span class="num">2</span>)) + <span class="txt">&quot; % du saut (la théorie donne 8,95 % quand N tend vers l&#x27;infini)&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span> couleur <span class="txt">&quot;#cfd8e3&quot;</span></pre>
+<span class="fon">ecris</span> <span class="num">0</span>, <span class="num">7.4</span>, <span class="txt">&quot;Gibbs : avec 50 harmoniques, la somme monte encore à &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>(maxi, <span class="num">4</span>)) + <span class="txt">&quot; au lieu de 1&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span>
+<span class="fon">ecris</span> <span class="num">0</span>, -<span class="num">8</span>, <span class="txt">&quot;dépassement : &quot;</span> + <span class="fon">texte</span>(<span class="fon">arrondi</span>((maxi - <span class="num">1</span>) / <span class="num">2</span> * <span class="num">100</span>, <span class="num">2</span>)) + <span class="txt">&quot; % du saut (la théorie donne 8,95 % quand N tend vers l&#x27;infini)&quot;</span> <span class="fon">taille</span> <span class="num">0.38</span> <span class="fon">couleur</span> <span class="txt">&quot;#cfd8e3&quot;</span></pre>
 </section>
 
 </main>

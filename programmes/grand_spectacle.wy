@@ -1,0 +1,790 @@
+# LE GRAND SPECTACLE — cinq scènes qui s'enchaînent toutes seules, une seule fenêtre.
+# 1. Le tournesol  : 500 graines placées par le nombre d'or (√, ², φ)
+# 2. Les billes    : 600 billes tombent au hasard ; histo monte en direct, camembert compte
+# 3. L'épidémie    : deux villes simulées côte à côte ; courbe et camembert vivants
+# 4. La course     : trois façons de trier les mêmes nombres, à égalité de comparaisons
+# 5. Le cerveau    : puissance 4 contre l'ordinateur ; histo montre ce qu'il pense de chaque colonne
+# Rien n'est écrit d'avance : chaque nombre affiché est compté pendant que ça tourne.
+# Lancer :  wy run exemples/grand_spectacle.wy    (ou, plus rapide, wy build puis le programme obtenu)
+# Les boutons du haut changent de scène ; fermer la fenêtre arrête tout.
+
+NOMS = ["Le tournesol", "Les billes", "L'épidémie", "La course", "Le cerveau"]
+NUIT = "#0b1230"
+FOND = "#e6ecf5"
+TEXTE = "#16213e"
+DOUX = "#5d6b86"
+ROUGE = "#e63946"
+VERT = "#2a9d8f"
+BLEU = "#3a86ff"
+OR = "#ffb703"
+scene = 1
+avec_musique = vrai
+souris = [0.0, 0.0]         # le dernier clic dans la scène
+a_clique = faux
+
+# ------------------------------------------------------------------ outils
+fn decor(fond)                         # le fond et la barre de boutons
+    efface()
+    rectangle (0.0, 0.0) a (32.0, 18.0) couleur fond
+    rectangle (0.0, 16.4) a (32.0, 18.0) couleur "#070c20"
+    ecris (0.7, 17.0) "WESTYN" taille 0.6 couleur OR aligne "gauche"
+    de k interv(1 a 5)
+        x = 5.0 + (k - 1) * 4.5
+        si k == scene
+            rectangle (x, 16.75) a (x + 4.2, 17.7) coins 0.3 couleur OR
+            ecris (x + 2.1, 17.07) NOMS[k] taille 0.42 couleur "#070c20"
+        sinon
+            rectangle (x, 16.75) a (x + 4.2, 17.7) coins 0.3 couleur "#22305c"
+            ecris (x + 2.1, 17.07) NOMS[k] taille 0.42 couleur "#ffffff"
+        fin
+    fin
+    rectangle (28.0, 16.75) a (31.4, 17.7) coins 0.3 couleur "#0f766e"
+    t = "Musique : non"
+    si avec_musique t = "Musique : oui"
+    ecris (29.7, 17.09) t taille 0.36 couleur "#ffffff"
+fin
+
+fn titre(t, phrase)
+    ecris (16.0, 15.35) t taille 0.7 couleur TEXTE
+    ecris (16.0, 14.75) phrase taille 0.36 couleur DOUX
+fin
+
+# Montre l'image pendant s secondes. Un clic sur un bouton du haut change de scène.
+fn montrer(s)
+    glob scene, avec_musique, souris, a_clique
+    a_clique = faux
+    p = clic(s)
+    si taille(p) == 2
+        si p[2] > 16.4
+            de k interv(1 a 5)
+                x = 5.0 + (k - 1) * 4.5
+                si dans(p, x, 16.75, x + 4.2, 17.7) scene = k
+            fin
+            si dans(p, 28.0, 16.75, 31.4, 17.7)
+                avec_musique = non avec_musique
+                si avec_musique
+                    musique("calme")
+                sinon
+                    musique("")
+                fin
+            fin
+        sinon
+            souris = p
+            a_clique = vrai
+        fin
+    fin
+fin
+
+# La même image pendant n × 0,2 seconde, sauf si l'on change de scène.
+fn patienter(n)
+    depart = scene
+    de k interv(1 a n)
+        si scene == depart montrer(0.2)
+    fin
+fin
+
+# ------------------------------------------------------------------ 1. le tournesol
+fn tournesol()
+    glob scene
+    n = 0
+    t = 0
+    tq scene == 1 et t < 520
+        t = t + 1
+        n = min(500, n + 4)
+        # une fois la fleur ouverte, l'angle s'écarte à peine du nombre d'or, puis y revient
+        ecart = 0.0
+        si t > 170 ecart = 0.9 * sin((t - 170) * 360 / 350)²
+        angle = 360 ÷ φ² + ecart
+        decor(NUIT)
+        de k interv(1 a n)
+            r = 0.33√k
+            a = k * angle + t * 0.4
+            c = melange("#ffd166", "#ef476f", k / 330.0)
+            si k > 330 c = melange("#ef476f", "#7b2ff7", (k - 330) / 170.0)
+            point (16 + r * cos(a), 8.15 + r * sin(a)) rayon 0.07 + 0.0055√k couleur c
+        fin
+        ecris (0.9, 14.2) "Un point, une règle" taille 0.62 couleur "#ffffff" aligne "gauche"
+        ecris (0.9, 13.1) "rayon = 0.33√k" taille 0.45 couleur OR aligne "gauche"
+        ecris (0.9, 12.3) "angle = k × 360 ÷ φ²" taille 0.45 couleur OR aligne "gauche"
+        ecris (0.9, 1.7) texte(n) + " graines" taille 0.62 couleur "#ffffff" aligne "gauche"
+        ecris (0.9, 1.0) "φ : le nombre d'or" taille 0.36 couleur "#9fb0d8" aligne "gauche"
+        ecris (31.1, 1.7) texte(arrondi(angle, 2)) + "°" taille 0.62 couleur "#ffffff" aligne "droite"
+        ecris (31.1, 1.0) "entre deux graines" taille 0.36 couleur "#9fb0d8" aligne "droite"
+        si ecart > 0.02
+            ecris (31.1, 14.2) "+ " + texte(arrondi(ecart, 2)) + "°" taille 0.62 couleur "#ff7b9c" aligne "droite"
+            ecris (31.1, 13.4) "et tout l'ordre change" taille 0.42 couleur "#ff7b9c" aligne "droite"
+        fin
+        montrer(0.03)
+    fin
+    si scene == 1 scene = 2
+fin
+
+# ------------------------------------------------------------------ 2. les billes
+RANGS = 12
+BILLES = 600
+PAS = 1.45                             # écart entre deux clous, et largeur d'une barre
+
+fn billes()
+    glob scene
+    compte = []
+    calcul = []                        # part attendue dans chaque case : le triangle de Pascal
+    c = 1.0
+    de k interv(0 a RANGS)
+        compte = ajoute(compte, 0)
+        calcul = ajoute(calcul, c / puissance(2, RANGS))
+        c = c * (RANGS - k) / (k + 1)
+    fin
+    couleurs = []
+    de k interv(0 a RANGS) couleurs = ajoute(couleurs, melange("#3a86ff", "#ff006e", k / 12.0))
+    age = []
+    place = []                         # nombre de fois à droite
+    droite = []                        # 1 : la bille tombe à droite du prochain clou
+    lancees = 0
+    arrivees = 0
+    x0 = 0.9
+    milieu = x0 + PAS * (RANGS + 1) / 2
+    repos = 0
+    tq scene == 2 et repos < 25
+        de k interv(1 a 3)
+            si lancees < BILLES
+                lancees = lancees + 1
+                age = ajoute(age, -2 * k)
+                place = ajoute(place, 0)
+                droite = ajoute(droite, alea(0, 1))
+            fin
+        fin
+        decor(FOND)
+        rectangle (0.4, 0.4) a (20.3, 16.0) coins 0.3 couleur "#ffffff"
+        rectangle (20.7, 0.4) a (31.6, 16.0) coins 0.3 couleur "#ffffff"
+        ecris (1.0, 15.1) "600 billes, 12 rangées de clous" taille 0.55 couleur TEXTE aligne "gauche"
+        ecris (1.0, 14.5) "à chaque clou : à gauche ou à droite, au hasard" taille 0.36 couleur DOUX aligne "gauche"
+        de r interv(0 a RANGS - 1)
+            de k interv(0 a r) point (milieu + (k - r / 2) * PAS, 14.0 - r * 0.6) rayon 0.07 couleur "#9aa7bf"
+        fin
+        # les billes en l'air ; les autres quittent la liste
+        na = []
+        np = []
+        nd = []
+        de i interv(1 a taille(age) pas 1)
+            a = age[i] + 1
+            p = place[i]
+            d = droite[i]
+            si a >= 4
+                a = 0
+                p = p + 1000 + d       # une rangée de plus (les milliers), à droite ou non
+                d = alea(0, 1)
+            fin
+            rang = entier(p / 1000)
+            si rang >= RANGS
+                compte[p % 1000 + 1] = compte[p % 1000 + 1] + 1
+                arrivees = arrivees + 1
+            sinon
+                na = ajoute(na, a)
+                np = ajoute(np, p)
+                nd = ajoute(nd, d)
+                f = max(a, 0) / 4.0
+                x = milieu + (p % 1000 - rang / 2 + (d - 0.5) * f) * PAS
+                y = 14.2 - (rang + f²) * 0.6 + 0.25 * sin(180 * f)
+                si a < 0 y = 14.2 - a * 0.1
+                point (x, y) rayon 0.13 couleur OR
+            fin
+        fin
+        age = na
+        place = np
+        droite = nd
+        # l'échelle est la même du début à la fin : 1 cm = 25 billes
+        plus = max(compte)
+        si plus > 0
+            histo (x0, 1.0) compte largeur PAS hauteur plus / 25.0 couleur couleurs
+        fin
+        de k interv(1 a RANGS)
+            ligne (x0 + (k - 0.5) * PAS, 1.0 + calcul[k] * arrivees / 25) a (x0 + (k + 0.5) * PAS, 1.0 + calcul[k + 1] * arrivees / 25) couleur TEXTE
+        fin
+        ecris (26.1, 15.1) "Où sont-elles tombées ?" taille 0.5 couleur TEXTE
+        gauche = 0
+        a_droite = 0
+        centre = 0
+        ecart = 0.0
+        de k interv(1 a RANGS + 1)
+            si k < 6
+                gauche = gauche + compte[k]
+            sinon si k > 8
+                a_droite = a_droite + compte[k]
+            sinon
+                centre = centre + compte[k]
+            fin
+            ecart = ecart + abs(compte[k] - calcul[k] * arrivees)
+        fin
+        si arrivees > 0
+            camembert (26.1, 10.6) [a_droite, centre, gauche] noms ["à droite", "3 du milieu", "à gauche"] rayon 2.7 couleur ["#ff006e", "#9d4edd", "#3a86ff"]
+        fin
+        ecris (26.1, 5.7) texte(arrivees) + " arrivées sur " + texte(BILLES) taille 0.6 couleur TEXTE
+        ligne (21.6, 4.35) a (22.6, 4.35) couleur TEXTE
+        ecris (22.9, 4.2) "ce que prévoit le calcul" taille 0.38 couleur TEXTE aligne "gauche"
+        ecris (22.9, 3.6) "pour autant de billes" taille 0.38 couleur TEXTE aligne "gauche"
+        si arrivees > 0
+            ecris (26.1, 2.1) "écart moyen : " + texte(arrondi(ecart / (RANGS + 1), 1)) + " bille(s) par case" taille 0.42 couleur ROUGE
+        fin
+        si arrivees == BILLES
+            si repos == 0 son("clochette")
+            repos = repos + 1
+            montrer(0.2)
+        sinon
+            montrer(0.03)
+        fin
+    fin
+    si scene == 2 scene = 3
+fin
+
+# ------------------------------------------------------------------ 3. l'épidémie
+GENS = 90
+GUERISON = 60                          # images avant de guérir
+CONTACT = 0.22                         # distance de contagion, en cm
+
+fn epidemie()
+    glob scene
+    # les deux villes à la suite dans les mêmes listes : 1 à 90, puis 91 à 180
+    xs = []
+    ys = []
+    vx = []
+    vy = []
+    etat = []                          # 0 : jamais malade ; 1 et plus : malade depuis … ; -1 : guéri
+    de i interv(1 a 2 * GENS)
+        xs = ajoute(xs, 0.3 + 8.4 * hasard())
+        ys = ajoute(ys, 0.3 + 6.0 * hasard())
+        a = alea(0, 359)
+        vitesse = 0.13
+        si i > GENS et (i - GENS) % 10 > 2 vitesse = 0.0        # deuxième ville : 7 sur 10 ne bougent pas
+        vx = ajoute(vx, vitesse * cos(a))
+        vy = ajoute(vy, vitesse * sin(a))
+        e = 0
+        si i % GENS == 1 ou i % GENS == 2 e = 1            # deux malades au départ, qui bougent
+        etat = ajoute(etat, e)
+    fin
+    suivi1 = [2]
+    suivi2 = [2]
+    pic1 = 2
+    pic2 = 2
+    releve = 8                         # un point de courbe toutes les 8 images, puis 16, 32…
+    t = 0
+    repos = 0
+    tq scene == 3 et repos < 30
+        malades = [0, 0]
+        gueris = [0, 0]
+        si repos == 0
+            t = t + 1
+            de i interv(1 a 2 * GENS)
+                si vx[i] != 0.0 ou vy[i] != 0.0
+                    x = xs[i] + vx[i]
+                    y = ys[i] + vy[i]
+                    si x < 0.2 ou x > 8.8
+                        vx[i] = 0.0 - vx[i]
+                        x = xs[i]
+                    fin
+                    si y < 0.2 ou y > 6.4
+                        vy[i] = 0.0 - vy[i]
+                        y = ys[i]
+                    fin
+                    xs[i] = x
+                    ys[i] = y
+                fin
+            fin
+            # contagion : seulement entre habitants de la même ville
+            nouveaux = []
+            de i interv(1 a 2 * GENS)
+                si etat[i] > 0
+                    debut = 1
+                    si i > GENS debut = GENS + 1
+                    de j interv(debut a debut + GENS - 1)
+                        si etat[j] == 0
+                            si (xs[i] - xs[j])² + (ys[i] - ys[j])² < CONTACT² nouveaux = ajoute(nouveaux, j)
+                        fin
+                    fin
+                    etat[i] = etat[i] + 1
+                    si etat[i] > GUERISON etat[i] = -1
+                fin
+            fin
+            de j nouveaux etat[j] = 1
+        fin
+        de i interv(1 a 2 * GENS)
+            v = 1
+            si i > GENS v = 2
+            si etat[i] > 0 malades[v] = malades[v] + 1
+            si etat[i] < 0 gueris[v] = gueris[v] + 1
+        fin
+        pic1 = max(pic1, malades[1])
+        pic2 = max(pic2, malades[2])
+        si repos == 0 et t % releve == 0
+            suivi1 = ajoute(suivi1, malades[1])
+            suivi2 = ajoute(suivi2, malades[2])
+            si taille(suivi1) > 18     # la courbe est pleine : on garde un relevé sur deux
+                s1 = []
+                s2 = []
+                de k interv(1 a taille(suivi1) pas 2)
+                    s1 = ajoute(s1, suivi1[k])
+                    s2 = ajoute(s2, suivi2[k])
+                fin
+                suivi1 = s1
+                suivi2 = s2
+                releve = 2 * releve
+            fin
+        fin
+        decor(FOND)
+        titre("La même maladie dans deux villes", "simulation, différente à chaque fois : 90 habitants par ville, 2 malades au départ, contagion par contact")
+        de v interv(1 a 2)
+            ox = 0.4 + (v - 1) * 15.8
+            rectangle (ox, 0.4) a (ox + 15.4, 14.4) coins 0.3 couleur "#ffffff"
+            t1 = "Tout le monde circule"
+            si v == 2 t1 = "7 habitants sur 10 restent chez eux"
+            ecris (ox + 7.7, 13.75) t1 taille 0.44 couleur TEXTE
+            rectangle (ox + 0.4, 6.7) a (ox + 9.4, 13.3) couleur "#f1f4fa"
+            de i interv((v - 1) * GENS + 1 a v * GENS)
+                c = BLEU
+                si etat[i] > 0 c = ROUGE
+                si etat[i] < 0 c = "#94a3b8"
+                point (ox + 0.4 + xs[i], 6.7 + ys[i]) rayon 0.13 couleur c
+            fin
+            camembert (ox + 12.4, 10.2) [malades[v], gueris[v], GENS - malades[v] - gueris[v]] noms ["malades", "guéris", "indemnes"] rayon 1.6 couleur [ROUGE, "#94a3b8", BLEU]
+            suivi = suivi1
+            pic = pic1
+            si v == 2
+                suivi = suivi2
+                pic = pic2
+            fin
+            # la même échelle pour les deux villes : 1 cm = 20 malades
+            courbe (ox + 0.4, 1.0) suivi largeur min(1.6, 14.4 / taille(suivi)) hauteur max(0.05, max(suivi) / 20.0) couleur ROUGE
+            ecris (ox + 0.7, 6.1) "malades au même moment, sur 90" taille 0.34 couleur DOUX aligne "gauche"
+            ecris (ox + 14.9, 6.1) "au plus fort : " + texte(pic) taille 0.44 couleur ROUGE aligne "droite"
+        fin
+        si malades[1] + malades[2] == 0 ou t > 1500
+            si repos == 0 son("clochette")
+            repos = repos + 1
+            montrer(0.2)
+        sinon
+            montrer(0.03)
+        fin
+    fin
+    si scene == 3 scene = 4
+fin
+
+# ------------------------------------------------------------------ 4. la course des tris
+NB = 20
+
+fn etape(l, i, j)                      # une photo du tri : les nombres, puis les deux que l'on compare
+    ret ajoute(ajoute(l, i), j)
+fin
+
+fn tri_bulles(l)
+    r = []
+    de fini interv(1 a NB - 1)
+        de i interv(1 a NB - fini)
+            r = ajoute(r, etape(l, i, i + 1))
+            si l[i] > l[i + 1]
+                x = l[i]
+                l[i] = l[i + 1]
+                l[i + 1] = x
+            fin
+        fin
+    fin
+    ret ajoute(r, etape(l, 0, 0))
+fin
+
+fn tri_insertion(l)
+    r = []
+    de k interv(2 a NB)
+        i = k
+        tq i > 1
+            r = ajoute(r, etape(l, i - 1, i))
+            si l[i - 1] > l[i]
+                x = l[i]
+                l[i] = l[i - 1]
+                l[i - 1] = x
+                i = i - 1
+            sinon
+                i = 0
+            fin
+        fin
+    fin
+    ret ajoute(r, etape(l, 0, 0))
+fin
+
+fn tri_rapide(l)                       # on choisit un nombre, les plus petits passent devant lui
+    r = []
+    debuts = [1]
+    fins = [NB]
+    tq taille(debuts) > 0
+        n = taille(debuts)
+        d = debuts[n]
+        f = fins[n]
+        debuts = morceau(debuts, 1, n - 1)
+        fins = morceau(fins, 1, n - 1)
+        si d < f
+            m = d
+            de i interv(d a f - 1)
+                r = ajoute(r, etape(l, i, f))
+                si l[i] < l[f]
+                    x = l[i]
+                    l[i] = l[m]
+                    l[m] = x
+                    m = m + 1
+                fin
+            fin
+            x = l[f]
+            l[f] = l[m]
+            l[m] = x
+            debuts = ajoute(ajoute(debuts, m + 1), d)
+            fins = ajoute(ajoute(fins, f), m - 1)
+        fin
+    fin
+    ret ajoute(r, etape(l, 0, 0))
+fin
+
+fn course()
+    glob scene
+    l = []
+    de k interv(1 a NB) l = ajoute(l, k)
+    de k interv(1 a NB)                # on mélange
+        j = alea(k, NB)
+        x = l[k]
+        l[k] = l[j]
+        l[j] = x
+    fin
+    e1 = tri_bulles(l)
+    e2 = tri_insertion(l)
+    e3 = tri_rapide(l)
+    noms = ["Tri à bulles", "Tri par insertion", "Tri rapide"]
+    phrases = ["on échange deux voisins mal rangés", "on glisse chaque nombre à sa place", "on sépare les petits des grands"]
+    longueurs = [taille(e1), taille(e2), taille(e3)]
+    t = 0
+    repos = 0
+    tq scene == 4 et repos < 30
+        t = t + 1
+        decor(FOND)
+        titre("Trois façons de ranger les mêmes nombres", "à chaque image, chacun a droit à une seule comparaison ; en jaune, les deux nombres comparés")
+        de v interv(1 a 3)
+            ox = 0.4 + (v - 1) * 10.5
+            n = min(t, longueurs[v])
+            si v == 1
+                e = e1[n]
+            sinon si v == 2
+                e = e2[n]
+            sinon
+                e = e3[n]
+            fin
+            valeurs = morceau(e, 1, NB)
+            fini = n == longueurs[v]
+            couleurs = []
+            de i interv(1 a NB)
+                c = melange("#3a86ff", "#ff006e", valeurs[i] / 20.0)
+                si i == e[NB + 1] ou i == e[NB + 2] c = "#ffc300"
+                couleurs = ajoute(couleurs, c)
+            fin
+            rectangle (ox, 0.4) a (ox + 10.2, 14.4) coins 0.3 couleur "#ffffff"
+            ecris (ox + 5.1, 13.6) noms[v] taille 0.52 couleur TEXTE
+            ecris (ox + 5.1, 13.0) phrases[v] taille 0.34 couleur DOUX
+            histo (ox + 0.5, 3.4) valeurs largeur 0.46 hauteur 8.6 couleur couleurs
+            ecris (ox + 5.1, 2.0) texte(n - 1) + " comparaisons" taille 0.6 couleur TEXTE
+            si fini
+                rang = 1
+                de w interv(1 a 3)
+                    si longueurs[w] < longueurs[v] rang = rang + 1
+                fin
+                m = "rangé ! " + texte(rang) + "e"
+                si rang == 1 m = "rangé ! 1er"
+                ecris (ox + 5.1, 1.1) m taille 0.55 couleur VERT
+                si n == t son("clochette")
+            fin
+        fin
+        si t >= max(longueurs)
+            repos = repos + 1
+            montrer(0.2)
+        sinon
+            montrer(0.06)
+        fin
+    fin
+    si scene == 4 scene = 5
+fin
+
+# ------------------------------------------------------------------ 5. le cerveau : puissance 4
+# jeu : 42 cases (0 vide, 1 toi, 2 l'ordinateur ; ligne du bas d'abord), puis la dernière case jouée
+LIGNES = [[0]]                         # les 69 façons d'aligner 4 pions
+PAR_CASE = [[0]]                       # pour chaque case, les numéros des lignes qui y passent
+ETUDES = 0
+COUPS = 6                              # combien de coups l'ordinateur voit d'avance
+
+fn preparer()
+    glob LIGNES, PAR_CASE
+    LIGNES = []
+    PAR_CASE = []
+    de k interv(1 a 42) PAR_CASE = ajoute(PAR_CASE, [0])
+    de l interv(0 a 5)
+        de c interv(0 a 6)
+            de s [[0, 1], [1, 0], [1, 1], [1, -1]]
+                si l + 3 * s[1] <= 5 et c + 3 * s[2] <= 6 et c + 3 * s[2] >= 0
+                    q = []
+                    de k interv(0 a 3) q = ajoute(q, (l + k * s[1]) * 7 + c + k * s[2] + 1)
+                    LIGNES = ajoute(LIGNES, q)
+                    de x q
+                        PAR_CASE[x] = ajoute(PAR_CASE[x], taille(LIGNES))
+                    fin
+                fin
+            fin
+        fin
+    fin
+fin
+
+fn gagnante(jeu)                       # la ligne gagnante qui passe par le dernier pion, ou 0
+    d = jeu[43]
+    si d == 0 ret 0
+    j = jeu[d]
+    de n PAR_CASE[d]
+        si n > 0
+            q = LIGNES[n]
+            si jeu[q[1]] == j et jeu[q[2]] == j et jeu[q[3]] == j et jeu[q[4]] == j ret n
+        fin
+    fin
+    ret 0
+fin
+
+fn case_libre(jeu, c)                  # la case où tombe un pion dans la colonne c (0 : pleine)
+    de l interv(0 a 5)
+        si jeu[l * 7 + c] == 0 ret l * 7 + c
+    fin
+    ret 0
+fin
+
+fn suites(jeu, joueur)                 # les règles : tout ce que cerveau a besoin de savoir…
+    r = []
+    si gagnante(jeu) > 0 ret r
+    de c interv(1 a 7)
+        x = case_libre(jeu, c)
+        si x > 0
+            s = jeu
+            s[x] = joueur
+            s[43] = x
+            r = ajoute(r, s)
+        fin
+    fin
+    ret r
+fin
+
+fn note(jeu, joueur)                   # … et ce que vaut un jeu pour celui qui a la main
+    glob ETUDES
+    ETUDES = ETUDES + 1
+    si gagnante(jeu) > 0 ret -100      # l'autre vient d'aligner 4 pions
+    total = 0
+    de q LIGNES
+        moi = 0
+        lui = 0
+        de x q
+            si jeu[x] == joueur
+                moi = moi + 1
+            sinon si jeu[x] > 0
+                lui = lui + 1
+            fin
+        fin
+        si lui == 0 et moi > 1 total = total + 2 * moi - 3
+        si moi == 0 et lui > 1 total = total - 2 * lui + 3
+    fin
+    ret total
+fin
+
+CX = 1.5                               # largeur d'une colonne, et d'une barre
+OX = 1.0
+
+fn case_x(c)
+    ret OX + (c - 0.5) * CX
+fin
+
+fn plateau(jeu, notes, choix, message, phrase, parties)
+    decor(FOND)
+    rectangle (0.4, 0.4) a (12.1, 16.0) coins 0.3 couleur "#ffffff"
+    rectangle (12.5, 0.4) a (31.6, 16.0) coins 0.3 couleur "#ffffff"
+    ecris (6.25, 15.3) "Ce que l'ordinateur pense de chaque colonne" taille 0.4 couleur TEXTE
+    couleurs = []
+    de c interv(1 a 7)
+        k = "#a9bbdd"
+        si c == choix k = VERT
+        couleurs = ajoute(couleurs, k)
+    fin
+    si choix > 0
+        plus = 0.0
+        de nt notes plus = max(plus, abs(nt))
+        # 100 et plus : une victoire vue d'avance
+        histo (OX, 11.8) notes largeur CX hauteur min(2.6, 0.05 + plus / 8) decimales 0 couleur couleurs
+    sinon
+        ecris (6.25, 12.0) "il attend ton premier coup" taille 0.38 couleur DOUX
+    fin
+    rectangle (OX - 0.2, 0.8) a (OX + 7 * CX + 0.2, 8.0) coins 0.3 couleur "#1d4ed8"
+    g = gagnante(jeu)
+    de l interv(0 a 5)
+        de c interv(1 a 7)
+            x = l * 7 + c
+            k = "#dbe6ff"
+            si jeu[x] == 1 k = OR
+            si jeu[x] == 2 k = ROUGE
+            y = 1.4 + l * 1.18
+            si x == jeu[43] point (case_x(c), y) rayon 0.56 couleur "#ffffff"
+            si g > 0
+                si contient(LIGNES[g], x) point (case_x(c), y) rayon 0.58 couleur "#22c55e"
+            fin
+            point (case_x(c), y) rayon 0.48 couleur k
+        fin
+    fin
+    ecris (22.05, 14.7) "Joue contre Westyn" taille 0.8 couleur TEXTE
+    ecris (22.05, 13.7) message taille 0.6 couleur VERT
+    ecris (22.05, 12.9) phrase taille 0.38 couleur DOUX
+    point (14.6, 10.95) rayon 0.32 couleur OR
+    ecris (15.3, 10.8) "toi" taille 0.45 couleur TEXTE aligne "gauche"
+    point (14.6, 9.75) rayon 0.32 couleur ROUGE
+    ecris (15.3, 9.6) "l'ordinateur" taille 0.45 couleur TEXTE aligne "gauche"
+    rectangle (14.3, 8.25) a (14.9, 8.85) couleur VERT
+    ecris (15.3, 8.4) "la colonne qu'il a choisie" taille 0.45 couleur TEXTE aligne "gauche"
+    ecris (14.3, 6.6) "Barre haute : bon pour lui." taille 0.42 couleur TEXTE aligne "gauche"
+    ecris (14.3, 5.9) "Barre sous l'axe : dangereux pour lui." taille 0.42 couleur TEXTE aligne "gauche"
+    ecris (14.3, 5.2) "Autour de 100 : il voit une victoire." taille 0.42 couleur TEXTE aligne "gauche"
+    ecris (14.3, 3.6) texte(ETUDES) taille 0.9 couleur BLEU aligne "gauche"
+    ecris (14.3, 2.9) "jeux étudiés pour son dernier coup, " + texte(COUPS) + " coups d'avance, sans Internet" taille 0.38 couleur DOUX aligne "gauche"
+    si parties[1] + parties[2] + parties[3] > 0
+        ecris (27.6, 11.6) "parties" taille 0.42 couleur TEXTE
+        camembert (27.6, 8.5) parties noms ["toi", "ordinateur", "nulles"] rayon 1.5 couleur [OR, ROUGE, "#94a3b8"]
+    fin
+fin
+
+fn colonne_de(x)
+    ret (x - 1) % 7 + 1
+fin
+
+# Les notes des 7 colonnes (0 si la colonne est pleine)
+fn reflechir(jeu, joueur, coups)
+    n = cerveau_notes(jeu, joueur, coups)
+    r = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    s = suites(jeu, joueur)
+    de k interv(1 a taille(s)) r[colonne_de(s[k][43])] = n[k]
+    ret r
+fin
+
+fn meilleure(jeu, notes)               # la meilleure colonne ; à égalité, la plus proche du centre
+    b = 0
+    de c [4, 3, 5, 2, 6, 1, 7]
+        si case_libre(jeu, c) > 0
+            si b == 0
+                b = c
+            sinon si notes[c] > notes[b]
+                b = c
+            fin
+        fin
+    fin
+    ret b
+fin
+
+fn puissance4()
+    glob scene, ETUDES
+    parties = [0, 0, 0]
+    seul = 0                           # parties finies sans aucun clic
+    tq scene == 5 et seul < 1
+        jeu = []
+        de k interv(1 a 43) jeu = ajoute(jeu, 0)
+        notes = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        choix = 0
+        ETUDES = 0
+        joueur = 1
+        clics = 0
+        fini = faux
+        tq scene == 5 et non fini
+            c = 0
+            si joueur == 1
+                attente = 0
+                limite = 40            # sans clic pendant 8 secondes, la démonstration joue à ta place
+                si clics == 0 et choix > 0 limite = 7
+                si clics > 0 limite = 100000
+                tq scene == 5 et c == 0
+                    p2 = "clique sur une colonne"
+                    si clics == 0 p2 = "clique sur une colonne ; sinon, la démonstration joue à ta place"
+                    plateau(jeu, notes, choix, "À toi de jouer", p2, parties)
+                    montrer(0.2)
+                    si a_clique et souris[1] > OX et souris[1] < OX + 7 * CX
+                        c = entier((souris[1] - OX) / CX) + 1
+                        si case_libre(jeu, c) == 0
+                            c = 0
+                            son("erreur")
+                        sinon
+                            clics = clics + 1
+                        fin
+                    fin
+                    attente = attente + 1
+                    si c == 0 et attente >= limite
+                        avant = ETUDES
+                        c = meilleure(jeu, reflechir(jeu, 1, 2))
+                        ETUDES = avant
+                        si choix == 0 c = alea(1, 7)       # premier coup au hasard : une partie différente à chaque fois
+                    fin
+                fin
+            sinon
+                plateau(jeu, notes, choix, "Il réfléchit…", texte(COUPS) + " coups d'avance", parties)
+                montrer(0.1)
+                ETUDES = 0
+                notes = reflechir(jeu, 2, COUPS)
+                c = meilleure(jeu, notes)
+                choix = c
+            fin
+            si scene == 5 et c > 0
+                x = case_libre(jeu, c)
+                haut = 1.4 + entier((x - 1) / 7) * 1.18
+                teinte = OR
+                si joueur == 2 teinte = ROUGE
+                y = 9.0
+                tq y > haut et scene == 5   # le pion tombe
+                    plateau(jeu, notes, choix, "", "", parties)
+                    point (case_x(c), y) rayon 0.48 couleur teinte
+                    montrer(0.02)
+                    y = y - 1.1
+                fin
+                jeu[x] = joueur
+                jeu[43] = x
+                son("toc")
+                m = ""
+                si gagnante(jeu) > 0
+                    fini = vrai
+                    parties[joueur] = parties[joueur] + 1
+                    m = "Tu as gagné !"
+                    si joueur == 2 m = "L'ordinateur a gagné"
+                    si joueur == 1
+                        son("victoire")
+                    sinon
+                        son("defaite")
+                    fin
+                sinon si taille(suites(jeu, 1)) == 0
+                    fini = vrai
+                    parties[3] = parties[3] + 1
+                    m = "Partie nulle"
+                fin
+                si fini
+                    plateau(jeu, notes, choix, m, "une autre partie commence dans un instant", parties)
+                    patienter(35)
+                fin
+                joueur = 3 - joueur
+            fin
+        fin
+        si clics == 0 seul = seul + 1
+    fin
+    si scene == 5 scene = 1            # personne ne joue : le spectacle recommence
+fin
+
+# ------------------------------------------------------------------ le spectacle
+fenetre(1280, 760)
+preparer()
+musique("calme")
+tq vrai
+    si scene == 1
+        tournesol()
+    sinon si scene == 2
+        billes()
+    sinon si scene == 3
+        epidemie()
+    sinon si scene == 4
+        course()
+    sinon
+        puissance4()
+    fin
+fin

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16cm" height="14.35cm" viewBox="-1 -12.55 16 14.35">
+<path fill="cyan" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M0 0l2 0l0 -2l-2 0z"/>
+<path fill="cyan" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M2 0l2 0l0 0l-2 0z"/>
+<path fill="cyan" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M4 0l2 0l0 -1l-2 0z"/>
+<path fill="cyan" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M6 0l2 0l0 -3l-2 0z"/>
+<path fill="cyan" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M8 0l2 0l0 -2l-2 0z"/>
+<path fill="cyan" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M10 0l2 0l0 0l-2 0z"/>
+<path fill="cyan" stroke="white" stroke-width="0.03" stroke-linejoin="round" d="M12 0l2 0l0 -1l-2 0z"/>
+<text x="1" y="-2.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">2</text>
+<text x="3" y="-0.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">0</text>
+<text x="5" y="-1.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">1</text>
+<text x="7" y="-3.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">3</text>
+<text x="9" y="-2.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">2</text>
+<text x="11" y="-0.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">0</text>
+<text x="13" y="-1.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">1</text>
+<text x="1" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">lun</text>
+<text x="3" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mar</text>
+<text x="5" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">mer</text>
+<text x="7" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">jeu</text>
+<text x="9" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">ven</text>
+<text x="11" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">sam</text>
+<text x="13" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">dim</text>
+<path fill="none" stroke="black" stroke-width="0.03" stroke-linejoin="round" d="M0 0l14 0M0 0l14 0"/>
+<path fill="none" stroke="red" stroke-width="0.03" stroke-linejoin="round" d="M1 -6l2 -3l2 1l2 3l2 -2l2 -4l2 1"/>
+<g fill="red">
+<circle cx="1" cy="-6" r="0.08"/>
+<circle cx="3" cy="-9" r="0.08"/>
+<circle cx="5" cy="-8" r="0.08"/>
+<circle cx="7" cy="-5" r="0.08"/>
+<circle cx="9" cy="-7" r="0.08"/>
+<circle cx="11" cy="-11" r="0.08"/>
+<circle cx="13" cy="-10" r="0.08"/>
+</g>
+<text x="1" y="-6.15" font-size="0.4" font-family="sans-serif" text-anchor="end" fill="black">6</text>
+<text x="3" y="-9.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">9</text>
+<text x="5" y="-8.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">8</text>
+<text x="7" y="-4.45" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">5</text>
+<text x="9" y="-7.15" font-size="0.4" font-family="sans-serif" text-anchor="end" fill="black">7</text>
+<text x="11" y="-11.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">11</text>
+<text x="13" y="-10.15" font-size="0.4" font-family="sans-serif" text-anchor="start" fill="black">10</text>
+</svg>

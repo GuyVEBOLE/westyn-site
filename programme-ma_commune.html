@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/ma_commune.jpg"><img class="apercu-prog" src="images/ma_commune.jpg" alt="Ma commune en carte"></a>
   <p class="actions"><a class="bouton" href="programmes/ma_commune.wy" download>Télécharger ma_commune.wy</a>
   <a class="bouton clair" href="galerie.html#ma_commune">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run ma_commune.wy</code> ; pour en faire un programme autonome : <code>wy build ma_commune.wy</code>.
@@ -99,15 +100,15 @@ NOMS_CLASSES = [<span class="txt">&quot;moins de 50&quot;</span>, <span class="t
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> gauche(x, y, t, h, c)
-    ecris (x, y) t <span class="fon">taille</span> h couleur c aligne <span class="txt">&quot;gauche&quot;</span>
+    <span class="fon">ecris</span> (x, y) t <span class="fon">taille</span> h <span class="fon">couleur</span> c aligne <span class="txt">&quot;gauche&quot;</span>
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> droite(x, y, t, h, c)
-    ecris (x, y) t <span class="fon">taille</span> h couleur c aligne <span class="txt">&quot;droite&quot;</span>
+    <span class="fon">ecris</span> (x, y) t <span class="fon">taille</span> h <span class="fon">couleur</span> c aligne <span class="txt">&quot;droite&quot;</span>
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> bandeau(x, haut, t, fond, c)        <span class="com"># une ligne d&#x27;information sous le champ de recherche</span>
-    forme [x, x + <span class="num">13.2</span>, x + <span class="num">13.2</span>, x], [haut + <span class="num">0.98</span>, haut + <span class="num">0.98</span>, haut + <span class="num">1.58</span>, haut + <span class="num">1.58</span>] couleur fond bord c
+    <span class="fon">forme</span> [x, x + <span class="num">13.2</span>, x + <span class="num">13.2</span>, x], [haut + <span class="num">0.98</span>, haut + <span class="num">0.98</span>, haut + <span class="num">1.58</span>, haut + <span class="num">1.58</span>] <span class="fon">couleur</span> fond <span class="fon">bord</span> c
     gauche(x + <span class="num">0.3</span>, haut + <span class="num">1.17</span>, t, <span class="num">0.3</span>, c)
 <span class="mot">fin</span>
 
@@ -195,12 +196,12 @@ PAS = <span class="num">2.9</span>                              <span class="com
     y = y_rangee(r, bas)
     xa = x0 + (s1 - <span class="num">1</span>) * PAS
     xb = x0 + s2 * PAS - <span class="num">0.3</span>
-    forme [xa, xb, xb, xa], [y - <span class="num">0.6</span>, y - <span class="num">0.6</span>, y + <span class="num">0.6</span>, y + <span class="num">0.6</span>] couleur fond bord <span class="txt">&quot;#aab3c0&quot;</span>
-    ecris ((xa + xb) / <span class="num">2</span>, y - <span class="num">0.18</span>) t <span class="fon">taille</span> <span class="num">0.5</span> couleur c
+    <span class="fon">forme</span> [xa, xb, xb, xa], [y - <span class="num">0.6</span>, y - <span class="num">0.6</span>, y + <span class="num">0.6</span>, y + <span class="num">0.6</span>] <span class="fon">couleur</span> fond <span class="fon">bord</span> <span class="txt">&quot;#aab3c0&quot;</span>
+    <span class="fon">ecris</span> ((xa + xb) / <span class="num">2</span>, y - <span class="num">0.18</span>) t <span class="fon">taille</span> <span class="num">0.5</span> <span class="fon">couleur</span> c
 <span class="mot">fin</span>
 
 <span class="mot">fn</span> clavier(x0, bas)
-    forme [x0 - <span class="num">0.5</span>, x0 + <span class="num">10</span> * PAS + <span class="num">0.2</span>, x0 + <span class="num">10</span> * PAS + <span class="num">0.2</span>, x0 - <span class="num">0.5</span>], [bas, bas, bas + <span class="num">7.9</span>, bas + <span class="num">7.9</span>] couleur <span class="txt">&quot;#d1d6de&quot;</span> bord <span class="txt">&quot;#aab3c0&quot;</span>
+    <span class="fon">forme</span> [x0 - <span class="num">0.5</span>, x0 + <span class="num">10</span> * PAS + <span class="num">0.2</span>, x0 + <span class="num">10</span> * PAS + <span class="num">0.2</span>, x0 - <span class="num">0.5</span>], [bas, bas, bas + <span class="num">7.9</span>, bas + <span class="num">7.9</span>] <span class="fon">couleur</span> <span class="txt">&quot;#d1d6de&quot;</span> <span class="fon">bord</span> <span class="txt">&quot;#aab3c0&quot;</span>
     <span class="mot">de</span> r <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">4</span>)
         <span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="fon">taille</span>(RANGEES[r]))
             bouton(k, k, r, morceau(RANGEES[r], k, k), <span class="txt">&quot;#ffffff&quot;</span>, <span class="txt">&quot;#1d2330&quot;</span>, x0, bas)
@@ -222,7 +223,7 @@ bavard = <span class="num">0</span>                             <span class="com
 marche = <span class="mot">vrai</span>
 X = <span class="num">0.0</span>                                <span class="com"># bord gauche du panneau de droite</span>
 haut = <span class="num">0.0</span>                             <span class="com"># hauteur de la carte</span>
-fenetre(<span class="num">1300</span>, <span class="num">900</span>)
+<span class="fon">fenetre</span>(<span class="num">1300</span>, <span class="num">900</span>)
 <span class="mot">tq</span> marche
     <span class="mot">si</span> demande != <span class="txt">&quot;&quot;</span>
         <span class="mot">si</span> charge != <span class="txt">&quot;&quot;</span>                <span class="com"># dire tout de suite que la recherche est partie</span>
@@ -266,7 +267,7 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
                     n = <span class="fon">taille</span>(communes)
                     <span class="com"># Pour chaque commune : nom, code, population, densité ; ses points vont à la suite dans xs, ys</span>
                     <span class="com"># (lon, lat), et debut / fin_ disent où commence et finit chacun de ses contours.</span>
-                    noms = [<span class="txt">&quot;&quot;</span>]
+                    <span class="fon">noms</span> = [<span class="txt">&quot;&quot;</span>]
                     codes = [<span class="txt">&quot;&quot;</span>]
                     pops = [<span class="num">0</span>]
                     dens = [<span class="num">0.0</span>]
@@ -277,7 +278,7 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
                     qui = [<span class="num">0</span>]                          <span class="com"># à quelle commune appartient chaque contour</span>
                     <span class="mot">de</span> i <span class="fon">interv</span>(<span class="num">1</span> a n)
                         cm = communes[i]
-                        noms = <span class="fon">ajoute</span>(noms, json(cm, <span class="txt">&quot;nom&quot;</span>))
+                        <span class="fon">noms</span> = <span class="fon">ajoute</span>(<span class="fon">noms</span>, json(cm, <span class="txt">&quot;nom&quot;</span>))
                         codes = <span class="fon">ajoute</span>(codes, json(cm, <span class="txt">&quot;code&quot;</span>))
                         pop = <span class="num">0</span>
                         <span class="mot">essaie</span>
@@ -373,21 +374,21 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
         i = choix
         <span class="mot">si</span> bavard == <span class="num">1</span>
             <span class="fon">affl</span> <span class="txt">&quot;&quot;</span>
-            <span class="fon">affl</span> noms[i], <span class="txt">&quot; (&quot;</span>, nom_dep, <span class="txt">&quot;) : &quot;</span>, milliers(pops[i]), <span class="txt">&quot; habitants, &quot;</span>, <span class="fon">arrondi</span>(dens[i]), <span class="txt">&quot; habitants par km²&quot;</span>
+            <span class="fon">affl</span> <span class="fon">noms</span>[i], <span class="txt">&quot; (&quot;</span>, nom_dep, <span class="txt">&quot;) : &quot;</span>, milliers(pops[i]), <span class="txt">&quot; habitants, &quot;</span>, <span class="fon">arrondi</span>(dens[i]), <span class="txt">&quot; habitants par km²&quot;</span>
             <span class="fon">affl</span> <span class="txt">&quot;   rang par population : &quot;</span>, ieme(rang_pop[i], dep), <span class="txt">&quot; sur &quot;</span>, n, <span class="txt">&quot; &quot;</span>, unite, <span class="txt">&quot;s ; par densité : &quot;</span>, ieme(rang_dens[i], dep), <span class="txt">&quot; sur &quot;</span>, n
             bavard = <span class="num">0</span>
         <span class="mot">fin</span>
 
-        efface()
+        <span class="fon">efface</span>()
         <span class="com"># un fond toujours de la même taille : ouvrir le clavier ne fait pas bouger la carte</span>
         X = <span class="fon">max</span>(larg, <span class="num">16.0</span>) + <span class="num">1.6</span>
         bas = <span class="fon">min</span>(-<span class="num">0.6</span>, haut - <span class="num">20.5</span>)
         xc = (X + <span class="num">13.2</span> - <span class="num">10</span> * PAS) / <span class="num">2</span> + <span class="num">0.15</span>
-        forme [-<span class="num">1.0</span>, X + <span class="num">13.7</span>, X + <span class="num">13.7</span>, -<span class="num">1.0</span>], [bas - <span class="num">0.4</span>, bas - <span class="num">0.4</span>, haut + <span class="num">3.1</span>, haut + <span class="num">3.1</span>] couleur <span class="txt">&quot;#ffffff&quot;</span>
+        <span class="fon">forme</span> [-<span class="num">1.0</span>, X + <span class="num">13.7</span>, X + <span class="num">13.7</span>, -<span class="num">1.0</span>], [bas - <span class="num">0.4</span>, bas - <span class="num">0.4</span>, haut + <span class="num">3.1</span>, haut + <span class="num">3.1</span>] <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span>
         <span class="com"># le cadre de la carte</span>
-        forme [-<span class="num">0.6</span>, larg + <span class="num">0.6</span>, larg + <span class="num">0.6</span>, -<span class="num">0.6</span>], [-<span class="num">0.6</span>, -<span class="num">0.6</span>, haut + <span class="num">0.6</span>, haut + <span class="num">0.6</span>] couleur <span class="txt">&quot;#f7f9fc&quot;</span> bord TRAIT
+        <span class="fon">forme</span> [-<span class="num">0.6</span>, larg + <span class="num">0.6</span>, larg + <span class="num">0.6</span>, -<span class="num">0.6</span>], [-<span class="num">0.6</span>, -<span class="num">0.6</span>, haut + <span class="num">0.6</span>, haut + <span class="num">0.6</span>] <span class="fon">couleur</span> <span class="txt">&quot;#f7f9fc&quot;</span> <span class="fon">bord</span> TRAIT
         <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(debut))
-            forme morceau(xs, debut[c], fin_[c]), morceau(ys, debut[c], fin_[c]) couleur TEINTES[classe(dens[qui[c]])] bord <span class="txt">&quot;#ffffff&quot;</span>
+            <span class="fon">forme</span> morceau(xs, debut[c], fin_[c]), morceau(ys, debut[c], fin_[c]) <span class="fon">couleur</span> TEINTES[classe(dens[qui[c]])] <span class="fon">bord</span> <span class="txt">&quot;#ffffff&quot;</span>
         <span class="mot">fin</span>
         <span class="com"># la commune choisie, par-dessus, et son nom au milieu</span>
         sx = <span class="num">0.0</span>
@@ -395,7 +396,7 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
         np = <span class="num">0</span>
         <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">2</span> a <span class="fon">taille</span>(debut))
             <span class="mot">si</span> qui[c] == i
-                forme morceau(xs, debut[c], fin_[c]), morceau(ys, debut[c], fin_[c]) couleur <span class="txt">&quot;#ffd166&quot;</span> bord ROUGE
+                <span class="fon">forme</span> morceau(xs, debut[c], fin_[c]), morceau(ys, debut[c], fin_[c]) <span class="fon">couleur</span> <span class="txt">&quot;#ffd166&quot;</span> <span class="fon">bord</span> ROUGE
                 <span class="mot">de</span> j <span class="fon">interv</span>(debut[c] a fin_[c])
                     sx = sx + xs[j]
                     sy = sy + ys[j]
@@ -405,26 +406,26 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
         <span class="mot">fin</span>
         cx = sx / np
         cy = sy / np
-        lt = <span class="fon">taille</span>(noms[i]) * <span class="num">0.1</span> + <span class="num">0.35</span>
-        forme [cx - lt, cx + lt, cx + lt, cx - lt], [cy + <span class="num">0.25</span>, cy + <span class="num">0.25</span>, cy + <span class="num">0.85</span>, cy + <span class="num">0.85</span>] couleur <span class="txt">&quot;blanc&quot;</span> bord ROUGE
-        ecris (cx, cy + <span class="num">0.4</span>) noms[i] <span class="fon">taille</span> <span class="num">0.36</span> couleur <span class="txt">&quot;#1d2330&quot;</span>
+        lt = <span class="fon">taille</span>(<span class="fon">noms</span>[i]) * <span class="num">0.1</span> + <span class="num">0.35</span>
+        <span class="fon">forme</span> [cx - lt, cx + lt, cx + lt, cx - lt], [cy + <span class="num">0.25</span>, cy + <span class="num">0.25</span>, cy + <span class="num">0.85</span>, cy + <span class="num">0.85</span>] <span class="fon">couleur</span> <span class="txt">&quot;blanc&quot;</span> <span class="fon">bord</span> ROUGE
+        <span class="fon">ecris</span> (cx, cy + <span class="num">0.4</span>) <span class="fon">noms</span>[i] <span class="fon">taille</span> <span class="num">0.36</span> <span class="fon">couleur</span> <span class="txt">&quot;#1d2330&quot;</span>
 
         <span class="com"># le panneau de droite</span>
         <span class="com"># le champ de recherche</span>
         <span class="mot">si</span> tape == <span class="num">1</span>
-            forme [X, X + <span class="num">13.2</span>, X + <span class="num">13.2</span>, X], [haut + <span class="num">1.7</span>, haut + <span class="num">1.7</span>, haut + <span class="num">2.8</span>, haut + <span class="num">2.8</span>] couleur <span class="txt">&quot;#ffffff&quot;</span> bord BLEU
+            <span class="fon">forme</span> [X, X + <span class="num">13.2</span>, X + <span class="num">13.2</span>, X], [haut + <span class="num">1.7</span>, haut + <span class="num">1.7</span>, haut + <span class="num">2.8</span>, haut + <span class="num">2.8</span>] <span class="fon">couleur</span> <span class="txt">&quot;#ffffff&quot;</span> <span class="fon">bord</span> BLEU
             <span class="mot">si</span> saisie == <span class="txt">&quot;&quot;</span>
                 gauche(X + <span class="num">0.4</span>, haut + <span class="num">2.1</span>, <span class="txt">&quot;Tapez une commune (Lille, Saint-Denis 93…)&quot;</span>, <span class="num">0.36</span>, <span class="txt">&quot;#8a93a3&quot;</span>)
             <span class="mot">sinon</span>
                 gauche(X + <span class="num">0.4</span>, haut + <span class="num">2.1</span>, morceau(saisie, <span class="fon">max</span>(<span class="num">1</span>, <span class="fon">taille</span>(saisie) - <span class="num">44</span>), <span class="fon">taille</span>(saisie)) + <span class="txt">&quot;|&quot;</span>, <span class="num">0.4</span>, <span class="txt">&quot;#1d2330&quot;</span>)
             <span class="mot">fin</span>
         <span class="mot">sinon</span>
-            forme [X, X + <span class="num">13.2</span>, X + <span class="num">13.2</span>, X], [haut + <span class="num">1.7</span>, haut + <span class="num">1.7</span>, haut + <span class="num">2.8</span>, haut + <span class="num">2.8</span>] couleur <span class="txt">&quot;#eef2f7&quot;</span> bord TRAIT
-            <span class="fon">cercle</span> (X + <span class="num">0.55</span>, haut + <span class="num">2.3</span>) rayon <span class="num">0.2</span> couleur GRIS                <span class="com"># loupe</span>
-            <span class="fon">ligne</span> (X + <span class="num">0.69</span>, haut + <span class="num">2.16</span>) a (X + <span class="num">0.9</span>, haut + <span class="num">1.95</span>) couleur GRIS
+            <span class="fon">forme</span> [X, X + <span class="num">13.2</span>, X + <span class="num">13.2</span>, X], [haut + <span class="num">1.7</span>, haut + <span class="num">1.7</span>, haut + <span class="num">2.8</span>, haut + <span class="num">2.8</span>] <span class="fon">couleur</span> <span class="txt">&quot;#eef2f7&quot;</span> <span class="fon">bord</span> TRAIT
+            <span class="fon">cercle</span> (X + <span class="num">0.55</span>, haut + <span class="num">2.3</span>) <span class="fon">rayon</span> <span class="num">0.2</span> <span class="fon">couleur</span> GRIS                <span class="com"># loupe</span>
+            <span class="fon">ligne</span> (X + <span class="num">0.69</span>, haut + <span class="num">2.16</span>) a (X + <span class="num">0.9</span>, haut + <span class="num">1.95</span>) <span class="fon">couleur</span> GRIS
             gauche(X + <span class="num">1.2</span>, haut + <span class="num">2.12</span>, <span class="txt">&quot;Touchez ici pour chercher une autre commune&quot;</span>, <span class="num">0.36</span>, GRIS)
         <span class="mot">fin</span>
-        gauche(X, haut + <span class="num">0.1</span>, noms[i], <span class="fon">min</span>(<span class="num">0.9</span>, <span class="num">13.0</span> / (<span class="fon">taille</span>(noms[i]) * <span class="num">0.55</span>)), BLEU)
+        gauche(X, haut + <span class="num">0.1</span>, <span class="fon">noms</span>[i], <span class="fon">min</span>(<span class="num">0.9</span>, <span class="num">13.0</span> / (<span class="fon">taille</span>(<span class="fon">noms</span>[i]) * <span class="num">0.55</span>)), BLEU)
         gauche(X, haut - <span class="num">0.9</span>, nom_dep + <span class="txt">&quot; (&quot;</span> + dep + <span class="txt">&quot;)&quot;</span>, <span class="num">0.42</span>, GRIS)
         gauche(X, haut - <span class="num">2.2</span>, milliers(pops[i]) + <span class="txt">&quot; habitants&quot;</span>, <span class="num">0.55</span>, <span class="txt">&quot;#1d2330&quot;</span>)
         gauche(X, haut - <span class="num">3.0</span>, <span class="fon">texte</span>(<span class="fon">arrondi</span>(dens[i])) + <span class="txt">&quot; habitants par km²&quot;</span>, <span class="num">0.42</span>, <span class="txt">&quot;#1d2330&quot;</span>)
@@ -450,8 +451,8 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
                 <span class="mot">si</span> j == i
                     coul = ROUGE
                 <span class="mot">fin</span>
-                gauche(X, y, <span class="fon">texte</span>(r) + <span class="txt">&quot;. &quot;</span> + couper(noms[j], <span class="num">26</span>), <span class="num">0.32</span>, coul)
-                forme [X + <span class="num">6.4</span>, X + <span class="num">6.4</span> + <span class="num">4.6</span> * pops[j] / pmax, X + <span class="num">6.4</span> + <span class="num">4.6</span> * pops[j] / pmax, X + <span class="num">6.4</span>], [y - <span class="num">0.02</span>, y - <span class="num">0.02</span>, y + <span class="num">0.3</span>, y + <span class="num">0.3</span>] couleur <span class="txt">&quot;#7cc47a&quot;</span>
+                gauche(X, y, <span class="fon">texte</span>(r) + <span class="txt">&quot;. &quot;</span> + couper(<span class="fon">noms</span>[j], <span class="num">26</span>), <span class="num">0.32</span>, coul)
+                <span class="fon">forme</span> [X + <span class="num">6.4</span>, X + <span class="num">6.4</span> + <span class="num">4.6</span> * pops[j] / pmax, X + <span class="num">6.4</span> + <span class="num">4.6</span> * pops[j] / pmax, X + <span class="num">6.4</span>], [y - <span class="num">0.02</span>, y - <span class="num">0.02</span>, y + <span class="num">0.3</span>, y + <span class="num">0.3</span>] <span class="fon">couleur</span> <span class="txt">&quot;#7cc47a&quot;</span>
                 droite(X + <span class="num">13.2</span>, y, milliers(pops[j]), <span class="num">0.3</span>, coul)
             <span class="mot">fin</span>
         <span class="mot">fin</span>
@@ -461,7 +462,7 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
         gauche(X, y, <span class="txt">&quot;Habitants par km²&quot;</span>, <span class="num">0.36</span>, BLEU)
         <span class="mot">de</span> c <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">6</span>)
             y = y - <span class="num">0.6</span>
-            forme [X, X + <span class="num">0.6</span>, X + <span class="num">0.6</span>, X], [y - <span class="num">0.05</span>, y - <span class="num">0.05</span>, y + <span class="num">0.35</span>, y + <span class="num">0.35</span>] couleur TEINTES[c] bord TRAIT
+            <span class="fon">forme</span> [X, X + <span class="num">0.6</span>, X + <span class="num">0.6</span>, X], [y - <span class="num">0.05</span>, y - <span class="num">0.05</span>, y + <span class="num">0.35</span>, y + <span class="num">0.35</span>] <span class="fon">couleur</span> TEINTES[c] <span class="fon">bord</span> TRAIT
             gauche(X + <span class="num">0.9</span>, y, NOMS_CLASSES[c], <span class="num">0.3</span>, GRIS)
             droite(X + <span class="num">6.0</span>, y, <span class="fon">texte</span>(nb_classe[c]) + <span class="txt">&quot; sur &quot;</span> + <span class="fon">texte</span>(n), <span class="num">0.3</span>, GRIS)
         <span class="mot">fin</span>
@@ -484,7 +485,7 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
             <span class="com"># touche, puis on prend toutes celles en attente avant de redessiner une seule fois</span>
             ks = [<span class="txt">&quot;&quot;</span>]
             <span class="mot">tq</span> <span class="fon">taille</span>(ks) == <span class="num">1</span>
-                p = clic(<span class="num">0.3</span>)
+                p = <span class="fon">clic</span>(<span class="num">0.3</span>)
                 <span class="mot">si</span> <span class="fon">taille</span>(p) == <span class="num">2</span>
                     car = touche_ecran(p[<span class="num">1</span>], p[<span class="num">2</span>], xc, bas)
                     <span class="mot">si</span> car != <span class="txt">&quot;&quot;</span>
@@ -518,7 +519,7 @@ fenetre(<span class="num">1300</span>, <span class="num">900</span>)
                 <span class="mot">fin</span>
             <span class="mot">fin</span>
         <span class="mot">sinon</span>
-            p = clic()
+            p = <span class="fon">clic</span>()
             <span class="mot">si</span> p[<span class="num">1</span>] &gt;= X <span class="mot">et</span> p[<span class="num">1</span>] &lt;= X + <span class="num">13.2</span> <span class="mot">et</span> p[<span class="num">2</span>] &gt;= haut + <span class="num">1.7</span> <span class="mot">et</span> p[<span class="num">2</span>] &lt;= haut + <span class="num">2.8</span>
                 tape = <span class="num">1</span>
                 saisie = <span class="txt">&quot;&quot;</span>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21.5cm" height="8.35cm" viewBox="-1 -6.55 21.5 8.35">
+<path fill="none" stroke="black" stroke-width="0.03" stroke-linejoin="round" d="M0 0l19.5 0"/>
+<path fill="none" stroke="#c8372d" stroke-width="0.03" stroke-linejoin="round" d="M0.75 -5l1.5 0.453l1.5 1.158l1.5 1.376l1.5 1.124l1.5 0.672l1.5 0.217l1.5 -0.217l1.5 -0.672l1.5 -1.124l1.5 -1.376l1.5 -1.158l1.5 -0.453"/>
+<g fill="#c8372d">
+<circle cx="0.75" cy="-5" r="0.08"/>
+<circle cx="2.25" cy="-4.547" r="0.08"/>
+<circle cx="3.75" cy="-3.389" r="0.08"/>
+<circle cx="5.25" cy="-2.013" r="0.08"/>
+<circle cx="6.75" cy="-0.889" r="0.08"/>
+<circle cx="8.25" cy="-0.217" r="0.08"/>
+<circle cx="9.75" cy="0" r="0.08"/>
+<circle cx="11.25" cy="-0.217" r="0.08"/>
+<circle cx="12.75" cy="-0.889" r="0.08"/>
+<circle cx="14.25" cy="-2.013" r="0.08"/>
+<circle cx="15.75" cy="-3.389" r="0.08"/>
+<circle cx="17.25" cy="-4.547" r="0.08"/>
+<circle cx="18.75" cy="-5" r="0.08"/>
+</g>
+<text x="0.75" y="-5.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">3</text>
+<text x="2.25" y="-4.697" font-size="0.4" font-family="sans-serif" text-anchor="start" fill="black">2.7</text>
+<text x="3.75" y="-3.539" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">2</text>
+<text x="5.25" y="-2.163" font-size="0.4" font-family="sans-serif" text-anchor="start" fill="black">1.2</text>
+<text x="6.75" y="-1.039" font-size="0.4" font-family="sans-serif" text-anchor="start" fill="black">0.5</text>
+<text x="8.25" y="-0.367" font-size="0.4" font-family="sans-serif" text-anchor="start" fill="black">0.1</text>
+<text x="9.75" y="-0.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">0</text>
+<text x="11.25" y="-0.367" font-size="0.4" font-family="sans-serif" text-anchor="end" fill="black">0.1</text>
+<text x="12.75" y="-1.039" font-size="0.4" font-family="sans-serif" text-anchor="end" fill="black">0.5</text>
+<text x="14.25" y="-2.163" font-size="0.4" font-family="sans-serif" text-anchor="end" fill="black">1.2</text>
+<text x="15.75" y="-3.539" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">2</text>
+<text x="17.25" y="-4.697" font-size="0.4" font-family="sans-serif" text-anchor="end" fill="black">2.7</text>
+<text x="18.75" y="-5.15" font-size="0.4" font-family="sans-serif" text-anchor="middle" fill="black">3</text>
+<text x="0.75" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">0°</text>
+<text x="2.25" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">30°</text>
+<text x="3.75" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">60°</text>
+<text x="5.25" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">90°</text>
+<text x="6.75" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">120°</text>
+<text x="8.25" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">150°</text>
+<text x="9.75" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">180°</text>
+<text x="11.25" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">210°</text>
+<text x="12.75" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">240°</text>
+<text x="14.25" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">270°</text>
+<text x="15.75" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">300°</text>
+<text x="17.25" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">330°</text>
+<text x="18.75" y="0.8" font-size="0.5" font-family="sans-serif" text-anchor="middle" fill="black">360°</text>
+</svg>

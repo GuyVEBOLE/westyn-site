@@ -19,13 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=0b74c175ce">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
 <script src="assets/contact.js" defer></script>
 </head>
 <body>
 <header class="haut">
   <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
-  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
 
@@ -38,6 +38,7 @@
   <a href="images/newton.jpg"><img class="apercu-prog" src="images/newton.jpg" alt="Fractale de Newton"></a>
   <p class="actions"><a class="bouton" href="programmes/newton.wy" download>Télécharger newton.wy</a>
   <a class="bouton clair" href="galerie.html#newton">Retour à la galerie</a></p>
+  
   <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
   <a href="telecharger.html">Télécharger</a>.</p>
   <p>Pour le lancer : <code>wy run newton.wy</code> ; pour en faire un programme autonome : <code>wy build newton.wy</code>.
@@ -96,14 +97,14 @@ formes = <span class="num">0</span>
             xb = (X0 + i * D) * ECH + <span class="num">0.01</span>
             ya = (Y0 + j * D) * ECH
             yb = ya + D * ECH * <span class="num">1.15</span>
-            forme [xa, xb, xb, xa], [ya, ya, yb, yb] couleur c0
+            <span class="fon">forme</span> [xa, xb, xb, xa], [ya, ya, yb, yb] <span class="fon">couleur</span> c0
             formes = formes + <span class="num">1</span>
             debut = i
             c0 = c
         <span class="mot">fin</span>
     <span class="mot">fin</span>
 <span class="mot">fin</span>
-ecris <span class="num">0</span>, -<span class="num">7.9</span>, <span class="txt">&quot;Newton sur z³ = 1 : &quot;</span> + <span class="fon">texte</span>(cases) + <span class="txt">&quot; points de départ, &quot;</span> + <span class="fon">texte</span>(formes) + <span class="txt">&quot; bandes&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span></pre>
+<span class="fon">ecris</span> <span class="num">0</span>, -<span class="num">7.9</span>, <span class="txt">&quot;Newton sur z³ = 1 : &quot;</span> + <span class="fon">texte</span>(cases) + <span class="txt">&quot; points de départ, &quot;</span> + <span class="fon">texte</span>(formes) + <span class="txt">&quot; bandes&quot;</span> <span class="fon">taille</span> <span class="num">0.45</span></pre>
 </section>
 
 </main>

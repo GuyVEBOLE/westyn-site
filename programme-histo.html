@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Un histogramme — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Un histogramme » (17 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-histo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Un histogramme — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Un histogramme » (17 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-histo.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#histo">Galerie</a> ›</p>
+  <h1>Un histogramme</h1>
+  <p class="chapeau">Le programme complet : 17 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/histo.jpg"><img class="apercu-prog" src="images/histo.jpg" alt="Un histogramme"></a>
+  <p class="actions"><a class="bouton" href="programmes/histo.wy" download>Télécharger histo.wy</a>
+  <a class="bouton clair" href="galerie.html#histo">Retour à la galerie</a></p>
+  
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run histo.wy</code> ; pour en faire un programme autonome : <code>wy build histo.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># HISTO — un histogramme à partir de listes</span>
+ventes = [<span class="num">120</span>, <span class="num">95</span>, <span class="num">0</span>, -<span class="num">30</span>]
+ventes = <span class="fon">ajoute</span>(ventes, <span class="num">150</span>)
+jours = [<span class="txt">&quot;lun&quot;</span>, <span class="txt">&quot;mar&quot;</span>, <span class="txt">&quot;mer&quot;</span>, <span class="txt">&quot;jeu&quot;</span>, <span class="txt">&quot;ven&quot;</span>]
+
+<span class="com"># une couleur par barre : rouge pour une perte</span>
+couleurs = []
+<span class="mot">de</span> v ventes
+    <span class="mot">si</span> v &lt; <span class="num">0</span>
+        couleurs = <span class="fon">ajoute</span>(couleurs, <span class="txt">&quot;rouge&quot;</span>)
+    <span class="mot">sinon</span>
+        couleurs = <span class="fon">ajoute</span>(couleurs, <span class="txt">&quot;bleu&quot;</span>)
+    <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="com"># la plus grande barre mesure 6 cm ; les nombres écrits sont les vraies valeurs</span>
+<span class="fon">histo</span> ventes <span class="fon">noms</span> jours <span class="fon">largeur</span> <span class="num">2</span> <span class="fon">hauteur</span> <span class="num">6</span> <span class="fon">couleur</span> couleurs</pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>
