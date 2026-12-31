@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme : Le flocon de neige — Westyn</title>
+<meta name="description" content="Le programme Westyn complet de « Le flocon de neige » (17 lignes), en français, à lire, copier ou télécharger.">
+<link rel="canonical" href="https://westyn.fr/programme-flocon.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Westyn">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Programme : Le flocon de neige — Westyn">
+<meta property="og:description" content="Le programme Westyn complet de « Le flocon de neige » (17 lignes), en français, à lire, copier ou télécharger.">
+<meta property="og:url" content="https://westyn.fr/programme-flocon.html">
+<meta property="og:image" content="https://westyn.fr/images/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westyn, programmer en français : logo et dessins faits avec le langage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=79dd06a5eb">
+<script src="assets/contact.js" defer></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="index.html"><img src="assets/icone.svg" alt="Logo" width="34" height="34"><span>Westyn</span></a>
+  <nav><a href="apprendre.html">Apprendre</a><a href="tutoriels.html">Tutoriels</a><a href="westyn-et-python.html">Westyn et Python</a><a href="galerie.html">Galerie</a><a href="defi.html">Défi</a><a href="enseignants.html">Enseignants</a><a href="telecharger.html">Télécharger</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="titre-page">
+  <p class="fil"><a href="galerie.html#flocon">Galerie</a> ›</p>
+  <h1>Le flocon de neige</h1>
+  <p class="chapeau">Le programme complet : 17 lignes de Westyn. Vous pouvez le reprendre et le modifier pour vos propres programmes.</p>
+</section>
+<section class="tuto programme">
+  <a href="images/flocon.jpg"><img class="apercu-prog" src="images/flocon.jpg" alt="Le flocon de neige"></a>
+  <p class="actions"><a class="bouton" href="programmes/flocon.wy" download>Télécharger flocon.wy</a>
+  <a class="bouton clair" href="galerie.html#flocon">Retour à la galerie</a></p>
+  
+  <p class="avis">Pour lancer ce programme, il faut installer Westyn, pour Windows, Linux ou macOS : voir la page
+  <a href="telecharger.html">Télécharger</a>.</p>
+  <p>Pour le lancer : <code>wy run flocon.wy</code> ; pour en faire un programme autonome : <code>wy build flocon.wy</code>.
+  Chaque mot a sa fiche dans les <a href="reference.html">instructions et commandes</a>.</p>
+  <pre class="code"><span class="com"># Un flocon de neige : chaque branche porte trois branches deux fois plus petites</span>
+<span class="com"># Changez l&#x27;angle ci-dessous : 25, 72, 90, 120, 150… chaque nombre donne un autre flocon</span>
+angle = <span class="num">60</span>
+<span class="fon">rectangle</span> (-<span class="num">6</span>, -<span class="num">6</span>) a (<span class="num">6</span>, <span class="num">6</span>) <span class="fon">couleur</span> <span class="txt">&quot;#0b1a30&quot;</span>
+
+<span class="mot">fn</span> <span class="fon">branche</span>(x, y, a, n)
+  u = x + n * <span class="fon">cos</span>(a)
+  v = y + n * <span class="fon">sin</span>(a)
+  <span class="fon">ligne</span> (x, y) a (u, v) <span class="fon">couleur</span> <span class="txt">&quot;cyan&quot;</span>
+  <span class="mot">si</span> n &gt; <span class="num">0.2</span>
+    <span class="fon">branche</span>(u, v, a, n / <span class="num">2</span>)
+    <span class="fon">branche</span>(u, v, a + angle, n / <span class="num">2</span>)
+    <span class="fon">branche</span>(u, v, a - angle, n / <span class="num">2</span>)
+  <span class="mot">fin</span>
+<span class="mot">fin</span>
+
+<span class="mot">de</span> k <span class="fon">interv</span>(<span class="num">1</span> a <span class="num">6</span>) <span class="fon">branche</span>(<span class="num">0</span>, <span class="num">0</span>, <span class="num">60</span>k, <span class="num">3</span>)</pre>
+</section>
+
+</main>
+<footer class="bas">
+  <p>Westyn, le langage de programmation en français — créé par Guy VEBOLE</p>
+  <p>Contact : <a class="courriel" data-u="contact" data-d="westyn.fr" href="contact.html">écrire à Westyn</a></p>
+  <p>Vidéos : <a href="https://www.tiktok.com/@westyn.fr" rel="me">Westyn sur TikTok</a></p>
+  <p><a href="mentions-legales.html">Mentions légales</a> · Ce site n'utilise aucun cookie et ne suit pas ses visiteurs.</p>
+</footer>
+</body>
+</html>

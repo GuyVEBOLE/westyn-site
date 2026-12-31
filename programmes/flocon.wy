@@ -1,0 +1,17 @@
+# Un flocon de neige : chaque branche porte trois branches deux fois plus petites
+# Changez l'angle ci-dessous : 25, 72, 90, 120, 150… chaque nombre donne un autre flocon
+angle = 60
+rectangle (-6, -6) a (6, 6) couleur "#0b1a30"
+
+fn branche(x, y, a, n)
+  u = x + n * cos(a)
+  v = y + n * sin(a)
+  ligne (x, y) a (u, v) couleur "cyan"
+  si n > 0.2
+    branche(u, v, a, n / 2)
+    branche(u, v, a + angle, n / 2)
+    branche(u, v, a - angle, n / 2)
+  fin
+fin
+
+de k interv(1 a 6) branche(0, 0, 60k, 3)
