@@ -37,14 +37,14 @@
   }, { threshold: 0.4 });
   function media(p) {
     var ordre = p.video ? [film, dessin] : [dessin, film];
-    function dessin() { return el("img", { src: p.image, alt: "Dessin de " + p.nom, loading: "lazy" }); }
+    function dessin() { return el("img", { src: p.image, alt: "Résultat du programme de " + p.nom, loading: "lazy" }); }
     function film() {
       var v = el("video", { src: p.image, controls: "", loop: "", playsinline: "", preload: "metadata", "aria-label": "Animation de " + p.nom });
       v.muted = true;
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) regard.observe(v);
       return v;
     }
-    function lien() { return el("a", { "class": "sans-image", href: p.url }, "Voir le dessin sur GitHub"); }
+    function lien() { return el("a", { "class": "sans-image", href: p.url }, "Voir le résultat sur GitHub"); }
     var e = ordre[0]();
     e.onerror = function () {
       var b = ordre[1]();
@@ -89,6 +89,7 @@
       t.querySelector(".defi-texte").textContent = cree.texte;
       t.querySelector(".defi-genre").textContent = cree.genre;
       t.querySelector(".defi-filmer").hidden = !cree.anime;
+      t.querySelector(".defi-capturer").hidden = !cree.capture;
       t.querySelector(".defi-contrainte").textContent = cree.contrainte;
       t.querySelector(".defi-fin").textContent = "Envoi jusqu'au " + dire(cree.fin) + " minuit, puis vote jusqu'au " + dire(cree.vote) + ".";
       cree.mots.forEach(function (m, i) { t.querySelector(".defi-mots").append(i ? ", " : "", el("code", null, m)); });
@@ -110,7 +111,8 @@
       }
       defis.filter(function (d) { return d.fin < auj && auj <= d.vote; }).forEach(function (d) {
         var c = de(d);
-        V.append(el("h2", null, "Au vote : " + d.titre), el("p", null, c.length ? "Mettez un 👍 sous les programmes que vous préférez, jusqu'au " + dire(d.vote) + ". Le compte final ne retient pas le vote d'un auteur pour lui-même." : "Aucune participation pour ce défi."), c.length ? mur(c, "oui") : null);
+        V.append(el("h2", null, "Au vote : " + d.titre), el("p", null, c.length ? "Mettez un 👍 sous les programmes que vous préférez, jusqu'au " + dire(d.vote) + ". Le compte final ne retient pas le vote d'un auteur pour lui-même." : "Aucune participation pour ce défi."));
+        if (c.length) V.append(mur(c, "oui"));
       });
       var finis = defis.filter(function (d) { return d.vote < auj; }).reverse().map(function (d) { return [d, de(d)]; }).filter(function (x) { return x[1].length; });
       if (finis.length) F.append(el("h2", null, "Les défis passés"));

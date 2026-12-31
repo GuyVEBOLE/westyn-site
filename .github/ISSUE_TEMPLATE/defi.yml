@@ -26,10 +26,11 @@ body:
   - type: textarea
     id: image
     attributes:
-      label: L'image ou l'animation
+      label: L'image, l'animation ou la capture d'écran
       description: |
         Image fixe : glissez ici le dessin obtenu (le fichier .svg fabriqué à côté du programme) ou une capture d'écran.
-        Dessin animé : glissez ici une vidéo .mp4 ou un GIF, muet, de 10 Mo au plus. Attendez la fin de l'envoi avant de valider.
+        Dessin animé : glissez ici une vidéo .mp4 ou un GIF, muet, de 10 Mo au plus.
+        Jeu, texte ou calcul : collez ici une capture d'écran du résultat (dans Windows : touches Windows + Maj + S, puis Ctrl + V). Attendez la fin de l'envoi avant de valider.
     validations:
       required: true
   - type: textarea
@@ -44,5 +45,5 @@ body:
     attributes:
       label: Accord
       options:
-        - label: J'ai fait ce programme, et j'accepte que le programme, l'image et le pseudo soient montrés sur westyn.fr.
+        - label: J'ai fait ce programme, et j'accepte que le programme, son résultat et le pseudo soient montrés sur westyn.fr.
           required: true
