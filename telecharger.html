@@ -31,8 +31,8 @@
 
 <section class="titre-page">
   <h1>Télécharger Westyn</h1>
-  <p class="chapeau">Les paquets d'installation pour Windows, Linux et macOS seront bientôt disponibles ici.</p>
-  
+  <p class="chapeau">Westyn 1.2.0, pour Windows, Linux et macOS.</p>
+  <p>En installant Westyn, vous acceptez sa licence d'utilisation, résumée dans les <a href="mentions-legales.html">mentions légales</a> et jointe à chaque paquet.</p>
 </section>
 <section class="cartes">
   <article class="carte">
@@ -44,25 +44,28 @@
     <p class="badge-store"><a href="https://apps.microsoft.com/detail/9NNHB56NW83S?hl=fr-FR&amp;gl=FR"><img src="assets/microsoft-store-fr.svg" alt="Télécharger Westyn dans le Microsoft Store" width="220" height="60"></a></p>
     <h3>L'installeur direct</h3>
     <p>Téléchargé depuis westyn.fr, si le Store est bloqué ou si vous utilisez déjà VS Code : il ajoute son extension, et met les exemples et le guide dans le menu Démarrer.</p>
-    <p class="boutons"><p class="bientot">Bientôt disponible</p></p>
+    <p class="boutons"><a class="bouton clair" href="telechargement/Westyn-1.2.0-Setup.exe" download>Télécharger l'installeur (6,3&nbsp;Mo)</a></p>
     <details class="petit"><summary>Un avertissement s'affiche&nbsp;?</summary>
     <p>L'installeur n'est pas encore signé, Edge ou Windows peut donc demander confirmation.</p>
     <p><strong>Dans Edge</strong> («&nbsp;n'est pas fréquemment téléchargé&nbsp;») : dans la liste des téléchargements, «&nbsp;…&nbsp;», «&nbsp;Conserver&nbsp;», puis la flèche à côté de «&nbsp;Supprimer&nbsp;» et «&nbsp;Conserver quand même&nbsp;».</p>
     <p><strong>Écran bleu de Windows</strong> : «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;».</p></details>
     <p><a href="#premiers-pas">Après l'installation : votre premier programme</a></p>
-    
+    <p class="petit">Sans installation (clé USB, PC partagé) : <a href="telechargement/Westyn-1.2.0-windows-x64.zip" download>version portable</a> (5,2 Mo), à décompresser.</p>
   </article>
   <article class="carte">
     <h2>Linux</h2>
     <p>Pour Linux 64 bits (x64). Une archive à décompresser : la commande <code>wy</code>, les exemples, le guide, l'extension pour VS Code et la licence. Construite sur Ubuntu 22.04, elle convient aux distributions de la même époque ou plus récentes.</p>
-    <p class="boutons"><p class="bientot">Bientôt disponible</p></p>
-    
+    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.2.0-linux-x64.tar.gz" download>Télécharger l'archive (5,0&nbsp;Mo)</a></p>
+    <p class="petit">Dans un terminal, depuis le dossier du téléchargement :</p><pre class="code">tar xzf Westyn-1.2.0-linux-x64.tar.gz -C ~
+echo 'export PATH="$HOME/Westyn-1.2.0-linux-x64/bin:$PATH"' &gt;&gt; ~/.bashrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
   </article>
   <article class="carte">
     <h2>macOS</h2>
     <p>Pour les Mac à puce Apple (M1 et suivantes). Une archive à décompresser, avec le même contenu que pour Linux. Les Mac à processeur Intel ne sont pas pris en charge pour l'instant.</p>
-    <p class="boutons"><p class="bientot">Bientôt disponible</p></p>
-    
+    <p class="boutons"><a class="bouton" href="telechargement/Westyn-1.2.0-macos-arm64.tar.gz" download>Télécharger l'archive (4,2&nbsp;Mo)</a></p>
+    <p class="petit">Dans le Terminal, depuis le dossier Téléchargements (la deuxième ligne lève le blocage de macOS sur les programmes non signés) :</p><pre class="code">tar xzf Westyn-1.2.0-macos-arm64.tar.gz -C ~
+xattr -dr com.apple.quarantine ~/Westyn-1.2.0-macos-arm64
+echo 'export PATH="$HOME/Westyn-1.2.0-macos-arm64/bin:$PATH"' &gt;&gt; ~/.zshrc</pre><p class="petit">puis ouvrez un nouveau terminal et tapez <code>wy</code>.</p>
   </article>
   <article class="carte">
     <h2>Extension pour VS Code</h2>
@@ -71,7 +74,7 @@
     <p class="petit">Elle a besoin de Westyn. L'installeur du site l'ajoute si VS Code est déjà là ; avec le Microsoft Store, il faut l'ajouter soi-même. <a href="#premiers-pas">Comment faire</a>.</p>
   </article>
   <article class="carte">
-    <h2>En attendant</h2>
+    <h2>Pour apprendre</h2>
     <p>Lisez le <a href="guide.html">guide de programmation</a> et les <a href="reference.html">fiches des instructions</a> : tous les exemples y sont avec leur résultat.</p>
   </article>
 </section>
@@ -117,6 +120,19 @@ montre()</pre><button type="button" class="copier" aria-label="Copier le program
   </div>
 </section>
 
+
+<section class="tuto">
+  <h2>Vérifier le fichier téléchargé</h2>
+  <p>Chaque fichier a une empreinte SHA-256 : si celle de votre fichier est identique, il est bien celui publié ici, sans modification.</p>
+  <ul class="empreintes">
+  <li><p><strong>Westyn-1.2.0-Setup.exe</strong> <span class="petit">6,3&nbsp;Mo</span></p><div class="a-copier empreinte"><pre>272101a14709520998edd33c266ac39759b1f22ba4190bcd806144ad1c50c040</pre><button type="button" class="copier" aria-label="Copier l&#x27;empreinte de Westyn-1.2.0-Setup.exe">Copier</button></div></li>
+<li><p><strong>Westyn-1.2.0-windows-x64.zip</strong> <span class="petit">5,2&nbsp;Mo</span></p><div class="a-copier empreinte"><pre>2de484af48da71cb0acca823ffeda54f0541ca2d64cd4d4cf8fbcfaff67a7da8</pre><button type="button" class="copier" aria-label="Copier l&#x27;empreinte de Westyn-1.2.0-windows-x64.zip">Copier</button></div></li>
+<li><p><strong>Westyn-1.2.0-linux-x64.tar.gz</strong> <span class="petit">5,0&nbsp;Mo</span></p><div class="a-copier empreinte"><pre>7344b74bd6e70b5744efc6b4aee841765780dda40623cc4c455b750389f65cb7</pre><button type="button" class="copier" aria-label="Copier l&#x27;empreinte de Westyn-1.2.0-linux-x64.tar.gz">Copier</button></div></li>
+<li><p><strong>Westyn-1.2.0-macos-arm64.tar.gz</strong> <span class="petit">4,2&nbsp;Mo</span></p><div class="a-copier empreinte"><pre>d1c4f47947e45574fa094cfae40639a8ffbdf7707e3415b0191a86af86bb2055</pre><button type="button" class="copier" aria-label="Copier l&#x27;empreinte de Westyn-1.2.0-macos-arm64.tar.gz">Copier</button></div></li>
+</ul>
+  <p>Pour calculer l'empreinte : sous Windows, <code>certutil -hashfile Westyn-1.2.0-Setup.exe SHA256</code> ;
+  sous Linux, <code>sha256sum</code> suivi du nom du fichier ; sur Mac, <code>shasum -a 256</code> suivi du nom du fichier.</p>
+</section>
 
 <script src="assets/copier.js" defer></script>
 
